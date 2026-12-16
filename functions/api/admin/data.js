@@ -12,6 +12,31 @@ export const onRequest = guard(async function (ctx) {
   const seen = await getJson(env, 'admin:seen', { fb: 0, vip: 0 });
   const auditList = await getJson(env, 'audit:list', []);
 
+  /* the accounts that exist, so the admin can see who is on the site before
+     anything is written from them (leaderboard seeding included) */
+  const users = [];
+  const db = env.DB;
+  if (db && typeof db.prepare === 'function') {
+    try {
+      const res = await db.prepare("SELECT k, v FROM kv WHERE k LIKE 'u:%' LIMIT 500").all();
+      const rows = (res && res.results) || [];
+      for (let i = 0; i < rows.length; i++) {
+        let u = null;
+        try { u = JSON.parse(rows[i].v); } catch (e) { u = null; }
+        if (!u || !u.username) continue;
+        users.push({
+          username: u.username,
+          rating: u.rating || 1200,
+          games: u.games || 0,
+          puzzles: u.puzzles || 0,
+          created_at: u.created_at || null,
+          migrated: !!u.migrated
+        });
+      }
+      users.sort(function (a, b) { return (b.rating || 0) - (a.rating || 0); });
+    } catch (e) { /* keep the panel working even if the query fails */ }
+  }
+
   const reqs = (Array.isArray(requests) ? requests : []).map(function (r) {
     return {
       id: r.id, phone: r.phone, plan: r.plan, ref: r.ref, at: r.at,
@@ -37,6 +62,8 @@ export const onRequest = guard(async function (ctx) {
     feedback: fbs.slice(0, 100),
     codes: (Array.isArray(codes) ? codes : []).slice(0, 100),
     seen: { fb: ms(seen.fb), vip: ms(seen.vip) },
-    audit: (Array.isArray(auditList) ? auditList : []).slice(0, 50)
+    audit: (Array.isArray(auditList) ? auditList : []).slice(0, 50),
+    users: users,
+    users_total: users.length
   });
 });
