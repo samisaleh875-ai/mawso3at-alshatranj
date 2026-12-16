@@ -1,10 +1,10 @@
 import { json } from '../_lib/util.js';
 import { getJson, getJsonMany, putJson } from '../_lib/store.js';
 
-/* Build the board from the accounts themselves when the snapshot is empty.
-   Migrated accounts (and any account that never played a rated game through
-   lbUpsert) are only in `u:<name>`, so without this the board stays empty
-   even though players with a rating exist. */
+/* Build the board from the accounts themselves.
+   Migrated accounts (and any account that never went through lbUpsert) live
+   only in `u:<name>`, so without this the board stays empty even though
+   players with a rating exist. */
 async function seedFromAccounts(env) {
   const db = env && env.DB;
   if (!db || typeof db.prepare !== 'function') return [];
@@ -33,21 +33,27 @@ async function seedFromAccounts(env) {
   return out.slice(0, 50);
 }
 
+/* drop rows for accounts that were deleted after they reached the board */
+async function liveRows(env, rows) {
+  if (!rows.length) return [];
+  const keys = rows.map(function (r) { return 'u:' + String(r.username).toLowerCase(); });
+  const found = await getJsonMany(env, keys);
+  return rows.filter(function (r) { return !!found['u:' + String(r.username).toLowerCase()]; });
+}
+
 export const onRequest = async function (ctx) {
   const env = ctx.env;
   const list = await getJson(env, 'lb:list', []);
-  let rows = Array.isArray(list) ? list : [];
-  if (!rows.length) {
+  const rows = Array.isArray(list) ? list : [];
+
+  let players = await liveRows(env, rows);
+  if (!players.length) {
+    /* empty, or every row points at an account that no longer exists */
     const seeded = await seedFromAccounts(env);
     if (seeded.length) {
       await putJson(env, 'lb:list', seeded);
-      rows = seeded;
+      players = await liveRows(env, seeded);
     }
   }
-  if (!rows.length) return json({ ok: true, players: [] });
-  /* drop rows for accounts that were deleted after they reached the board */
-  const keys = rows.map(function (r) { return 'u:' + String(r.username).toLowerCase(); });
-  const found = await getJsonMany(env, keys);
-  const players = rows.filter(function (r) { return !!found['u:' + String(r.username).toLowerCase()]; });
   return json({ ok: true, players: players });
 };
