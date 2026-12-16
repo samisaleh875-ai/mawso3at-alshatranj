@@ -3,7 +3,7 @@
 <head><script>try{var s=localStorage.getItem("sami.a11y.v2"),p=null;if(s){try{p=(JSON.parse(s)||{}).palette}catch(e){}}if(!p)p=localStorage.getItem("jq_theme");if(p&&/^(bronze|sky|gold|emerald)$/.test(p))document.documentElement.setAttribute("data-jqt",p);}catch(e){}</script><script>try{var _q=(location.search.match(/[?&]lang=([a-z]{2})/)||[])[1];var _f=document.documentElement.getAttribute("data-force-lang");var _d=(document.documentElement.getAttribute("lang")||"ar").slice(0,2);var _l=_f||_q||localStorage.getItem("sc_lang")||_d;window.__langReady=function(){document.documentElement.removeAttribute("data-i18n-pending");};if(_l&&_l!=="ar"&&_l!==_d){document.documentElement.setAttribute("data-i18n-pending","1");var _st=document.createElement("style");_st.textContent="html[data-i18n-pending] body>*:not(script):not(style){visibility:hidden}"+"html[data-i18n-pending] body::before{content:\"\";position:fixed;left:50%;top:45%;width:34px;height:34px;margin:-17px 0 0 -17px;border:3px solid rgba(128,128,128,.28);border-top-color:var(--gold,#e0b552);border-radius:50%;animation:lspin .8s linear infinite;z-index:9999}"+"@keyframes lspin{to{transform:rotate(360deg)}}";(document.head||document.documentElement).appendChild(_st);window.__LANG_PRELOAD_P=fetch("/lang/"+_l+".json").then(function(r){return r.ok?r.json():null;}).then(function(j){return j?{code:_l,dict:j}:null;}).catch(function(){return null;});setTimeout(function(){try{window.__langReady();}catch(e){}},3000);}}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Redirecting to Shatranj Pro</title>
+<title>Two players | Shatranj Encyclopedia</title>
 <meta name="description" content="Two players on one device: player names, a turn alert, automatic check and checkmate, and an undo button.">
 <!-- preview build: remove the next line when the site goes public -->
 <meta name="robots" content="index,follow">
@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="/style.css?v=80"><link rel="stylesheet" href="/palette.css?v=1">
 <link rel="stylesheet" href="/install-app.css">
 <!--seo-->
-<link rel="canonical" href="https://shatranj-pro.pages.dev/en/duel">
+<link rel="canonical" href="https://mawso3at-alshatranj.pages.dev/en/duel">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Shatranj Encyclopedia">
 <meta property="og:locale" content="en_US">
@@ -38,7 +38,6 @@
 <link rel="alternate" hreflang="x-default" href="https://mawso3at-alshatranj.pages.dev/duel">
 <link rel="stylesheet" href="/navgroups.css">
 <script>try{var _k='sami.a11y.v1';if(!localStorage.getItem(_k)){var f=parseInt(localStorage.getItem('sc_fs')||'0',10)||0;var c=localStorage.getItem('sc_hc')==='1';if(f||c){localStorage.setItem(_k,JSON.stringify({index:Math.min(6,f+1),contrast:c}));}}var _t=localStorage.getItem('sc_theme');if((_t==='light'||_t==='dark')&&!localStorage.getItem('sh_theme')){localStorage.setItem('sh_theme',JSON.stringify(_t));}}catch(e){}</script><script defer src="/sami-a11y.js?v=2.3" data-mount="accessibility-slot" data-side="start"></script>
-<meta http-equiv="refresh" content="0;url=https://shatranj-pro.pages.dev/en/duel">
 </head>
 <body data-page="duel">
 <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
@@ -52,7 +51,7 @@
       </a>
       <span class="devbadge hdr" data-i18n="dev_badge">Under development</span>
       <span id="accessibility-slot"></span><div class="spacer"></div>
-      <a class="themebtn ac-hdr" href="https://shatranj-pro.pages.dev/en/account" data-i18n-aria="nav_account" aria-label="My account"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c.9-3.6 4-5.5 7.5-5.5s6.6 1.9 7.5 5.5"/></svg></a>
+      <a class="themebtn ac-hdr" href="/en/account" data-i18n-aria="nav_account" aria-label="My account"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c.9-3.6 4-5.5 7.5-5.5s6.6 1.9 7.5 5.5"/></svg></a>
       <select id="lang" class="langsel" data-i18n-aria="lang_aria" aria-label="Change language"></select>
     </div>
     <nav class="main" data-i18n-aria="menu" aria-label="Menu">
@@ -62,8 +61,8 @@
 <div class="navg-list">
 <a href="/en/#play" data-page="play" data-i18n="nav_play">Play now</a>
 <a href="/en/replay" data-page="replay" data-i18n="nav_replay">Game replayer</a>
-<a href="https://shatranj-pro.pages.dev/en/games" data-page="games" data-i18n="nav_games">Games</a>
-<a href="https://shatranj-pro.pages.dev/en/duel" data-page="duel" data-i18n="nav_duel">Two players</a>
+<a href="/en/games" data-page="games" data-i18n="nav_games">Games</a>
+<a href="/en/duel" data-page="duel" data-i18n="nav_duel">Two players</a>
 <a href="/en/speed" data-page="speed" data-i18n="nav_speed">Speed run</a>
 <a href="/en/rush" data-page="rush" data-i18n="nav_rush">Puzzle Rush</a>
 <a href="/en/impossible" data-page="impossible" data-i18n="nav_impossible">Impossible Position</a>
@@ -109,25 +108,63 @@
 <a href="/en/wallpapers" data-page="wallpapers" data-i18n="nav_wallpapers">Wallpapers</a>
 <a href="/en/analyze" data-page="analyze" data-i18n="nav_analyze">Analysis</a>
 <a href="/en/game-review" data-page="game-review" data-i18n="nav_review">Game review</a>
-<a href="https://shatranj-pro.pages.dev/en/leaderboard" data-page="leaderboard" data-i18n="nav_leaderboard">Leaderboard</a>
+<a href="/en/leaderboard" data-page="leaderboard" data-i18n="nav_leaderboard">Leaderboard</a>
 <a href="/en/download" data-page="download" data-i18n="nav_download">Download the app</a>
 </div></div>
 <div class="navg" data-navgrp="account">
 <button type="button" class="navg-b" data-navg="account" data-i18n="navg_account" aria-expanded="false">Account</button>
 <div class="navg-list">
-<a href="https://shatranj-pro.pages.dev/en/account" data-page="account" data-i18n="nav_account">My account</a>
+<a href="/en/account" data-page="account" data-i18n="nav_account">My account</a>
 <a href="/en/vip" data-page="vip" data-i18n="nav_vip">VIP</a>
 </div></div>
     </nav>
   </div>
 </header>
 <main id="main">
-<section class="band"><div class="wrap" style="text-align:center;padding:40px 0">
-<h1>Taking you to the app…</h1>
-<p class="lead">“Two players” now lives inside Shatranj Pro, the app — in English, on the same account you already have.</p>
-<p><a class="btn" href="https://shatranj-pro.pages.dev/en/duel">Open it in Shatranj Pro</a> <a class="btn" href="/en/">Encyclopedia home</a></p>
-</div></section>
-<script>location.replace("https://shatranj-pro.pages.dev/en/duel");</script>
+  <section class="band">
+    <div class="wrap">
+      <h1 data-i18n="duel_02">Two players</h1>
+      <p class="lead" data-i18n="duel_03">Two people on one device. Put in the names and the site tells you whose turn it is.</p>
+      <style>
+.du-wrap{max-width:440px;margin:10px auto}
+.du-setup label{display:block;font-weight:700;margin:10px 0 4px;font-size:.98rem}
+.du-setup input{width:100%;font:inherit;padding:12px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:inherit}
+html[data-theme="light"] .du-setup input{background:#fff}
+.du-turn{display:block;text-align:center;font-size:1.15rem;font-weight:800;padding:10px 12px;border-radius:12px;margin:6px 0 10px;border:1px solid var(--line)}
+.du-turn.w{background:rgba(255,255,255,.14)}
+.du-turn.b{background:rgba(0,0,0,.28)}
+.du-turn.over{background:rgba(224,181,82,.18);color:var(--gold)}
+.du-ctl{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.du-log{list-style:none;padding:0;margin:8px 0;max-height:220px;overflow:auto}
+.du-li{display:flex;justify-content:space-between;gap:10px;padding:7px 4px;border-bottom:1px solid var(--line);font-size:.96rem}
+.du-li b{color:var(--gold)}
+</style>
+      <section class="card du-setup" id="duSetup">
+        <p style="margin:0 0 4px"><b data-i18n="duel_04">Two players on one device.</b> اكتبوا الأسماء، والموقع ينبّه على صاحب الدور في كل نقلة، ويقول «كش» و«كش مات» بنفسه.</p>
+        <label for="duNameW" data-i18n="duel_05">White's name</label>
+        <input id="duNameW" maxlength="18" placeholder="الأبيض" autocomplete="off">
+        <label for="duNameB" data-i18n="duel_06">Black's name</label>
+        <input id="duNameB" maxlength="18" placeholder="الأسود" autocomplete="off">
+        <div class="du-ctl"><button class="btn btn-primary" type="button" id="duStart" data-i18n="duel_07">Start the game</button></div>
+      </section>
+
+      <div class="du-wrap" id="duGame" hidden>
+        <div class="du-turn w" id="duTurn" data-i18n="duel_08">To move: White</div>
+        <div id="duRoot">
+          <div class="board-wrap"><div class="board" id="board"></div></div>
+          <p id="duStatus" class="status info" role="status" aria-live="polite"></p>
+        </div>
+        <div class="du-ctl">
+          <button class="btn btn-ghost" type="button" id="duUndo" data-i18n="duel_09">Take back a move</button>
+          <button class="btn btn-ghost" type="button" id="duNew" data-i18n="duel_10">New game</button>
+        </div>
+        <h2 style="margin-top:14px" data-i18n="duel_11">Moves</h2>
+        <ol class="du-log" id="duLog"></ol>
+      </div>
+
+      <p style="margin-top:20px"><a class="btn btn-ghost" href="/en/coach" data-i18n="duel_12">The coach</a> <a class="btn btn-ghost" href="/en/games" data-i18n="duel_13">Small games</a> <a class="btn btn-ghost" href="/en/speed" data-i18n="duel_14">Speed run</a> <a class="btn btn-ghost" href="/en/rules" data-i18n="duel_15">Rules</a></p>
+    </div>
+  </section>
 </main>
 <footer class="site">
   <div class="wrap">
