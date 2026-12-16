@@ -1,13 +1,34 @@
 import { json, fail, readJson, clean } from '../../_lib/util.js';
 import { guard, audit } from '../../_lib/admin.js';
-import { getJson, putJson } from '../../_lib/store.js';
+import { getJson, putJson, del } from '../../_lib/store.js';
 
 export const onRequest = guard(async function (ctx) {
   if (ctx.request.method !== 'POST') return fail('method', 'POST only', 405);
   const env = ctx.env;
   const b = await readJson(ctx.request);
   const id = clean(b.id, 24);
-  const kind = b.kind === 'feedback' ? 'feedback' : 'request';
+  const kind = b.kind === 'feedback' ? 'feedback' : (b.kind === 'vip' ? 'vip' : 'request');
+
+  /* kind=vip removes an active VIP record for one phone number: the record the
+     site reads (`vip:<phone>` in the store) and the same row in the legacy
+     table, so a later migration cannot bring it back. Nothing else is touched. */
+  if (kind === 'vip') {
+    const phone = String(b.phone || '').replace(/[^\d]/g, '');
+    if (!/^01[0125]\d{8}$/.test(phone)) return fail('phone', 'رقم الموبايل مش صح.');
+    const before = await getJson(env, 'vip:' + phone, null);
+    await del(env, 'vip:' + phone);
+    let legacy = 0;
+    const db = env.DB;
+    if (db && typeof db.prepare === 'function') {
+      try {
+        const r = await db.prepare("DELETE FROM vip WHERE replace(replace(replace(phone,' ',''),'-',''),'+','') = ?1").bind(phone).run();
+        legacy = (r && r.meta && Number(r.meta.changes)) || 0;
+      } catch (e) { legacy = 0; }
+    }
+    await audit(env, ctx.request, 'delete_vip', 'حذف VIP للرقم ' + phone + ' (كان: ' + (before ? (before.plan || '') + ' ' + (before.until || '') : 'مفيش') + ')' + ' · صفوف الجدول القديم: ' + legacy);
+    return json({ ok: true, phone: phone, had_record: !!before, legacy_rows: legacy });
+  }
+
   if (!id) return fail('missing', 'مفيش رقم.');
 
   if (kind === 'request') {
