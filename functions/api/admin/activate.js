@@ -1,5 +1,5 @@
 import { json, fail, readJson, clean } from '../../_lib/util.js';
-import { guard } from '../../_lib/admin.js';
+import { guard, audit } from '../../_lib/admin.js';
 import { getJson, putJson } from '../../_lib/store.js';
 
 export const onRequest = guard(async function (ctx) {
@@ -18,5 +18,6 @@ export const onRequest = guard(async function (ctx) {
   req.status = 'active';
   req.active_at = Date.now();
   await putJson(env, 'vipreq:list', list);
+  await audit(env, ctx.request, 'activate', 'تفعيل ' + plan + ' للرقم ' + req.phone + ' لحد ' + until.slice(0, 10));
   return json({ ok: true, until: until, phone: req.phone, plan: plan });
 });

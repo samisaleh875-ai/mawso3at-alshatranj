@@ -1,5 +1,5 @@
 import { json, fail, readJson, clean } from '../../_lib/util.js';
-import { guard } from '../../_lib/admin.js';
+import { guard, audit } from '../../_lib/admin.js';
 import { getJson, putJson } from '../../_lib/store.js';
 
 export const onRequest = guard(async function (ctx) {
@@ -14,5 +14,6 @@ export const onRequest = guard(async function (ctx) {
   const codes = await getJson(env, 'vipcode:list', []);
   const arr = (Array.isArray(codes) ? codes : []).filter(function (c) { return c.code !== code; });
   await putJson(env, 'vipcode:list', arr);
+  await audit(env, ctx.request, 'revoke', 'إلغاء الكود ' + code);
   return json({ ok: true });
 });

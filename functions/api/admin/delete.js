@@ -1,5 +1,5 @@
 import { json, fail, readJson, clean } from '../../_lib/util.js';
-import { guard } from '../../_lib/admin.js';
+import { guard, audit } from '../../_lib/admin.js';
 import { getJson, putJson } from '../../_lib/store.js';
 
 export const onRequest = guard(async function (ctx) {
@@ -25,6 +25,7 @@ export const onRequest = guard(async function (ctx) {
       await putJson(env, 'vipcode:list', (Array.isArray(codes) ? codes : []).filter(function (c) { return c.code !== row.code; }));
     }
     await putJson(env, 'vipreq:list', arr.filter(function (r) { return r.id !== id; }));
+    await audit(env, ctx.request, 'delete_request', 'حذف طلب ' + row.phone + ' (' + row.id + ')');
     return json({ ok: true });
   }
 
@@ -34,5 +35,6 @@ export const onRequest = guard(async function (ctx) {
     return json({ ok: false, error: 'no_feedback', message: 'الملاحظة مش موجودة.' }, 404);
   }
   await putJson(env, 'fb:list', arr.filter(function (f) { return f.id !== id; }));
+  await audit(env, ctx.request, 'delete_feedback', 'حذف ملاحظة ' + id);
   return json({ ok: true });
 });

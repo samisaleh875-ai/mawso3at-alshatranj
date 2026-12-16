@@ -1,5 +1,5 @@
 import { json, fail, readJson, clean, randCode } from '../../_lib/util.js';
-import { guard } from '../../_lib/admin.js';
+import { guard, audit } from '../../_lib/admin.js';
 import { getJson, putJson } from '../../_lib/store.js';
 
 export const onRequest = guard(async function (ctx) {
@@ -28,5 +28,6 @@ export const onRequest = guard(async function (ctx) {
   req.code = code;
   req.code_at = Date.now();
   await putJson(env, 'vipreq:list', list);
+  await audit(env, ctx.request, 'code', 'كود ' + code + ' للرقم ' + req.phone + ' (' + plan + ')');
   return json({ ok: true, code: code, plan: plan, request_id: req.id });
 });

@@ -46,6 +46,23 @@ export async function endAdmin(req, env) {
   if (t) await delRaw(env, 'asess:' + t);
 }
 
+/* سجل العمليات الإدارية: مين عمل إيه وامتى. */
+export async function audit(env, req, action, detail) {
+  try {
+    const ip = await ipHash(req || new Request('https://x/'));
+    const list = await getJson(env, 'audit:list', []);
+    const arr = Array.isArray(list) ? list : [];
+    arr.unshift({
+      at: Date.now(),
+      who: 'admin',
+      ip: ip.slice(0, 8),
+      action: String(action || ''),
+      detail: String(detail || '').slice(0, 200)
+    });
+    await putJson(env, 'audit:list', arr.slice(0, 200));
+  } catch (e) { /* السجل ما يوقفش العملية */ }
+}
+
 export function guard(handler) {
   return async function (ctx) {
     if (!(await isAdmin(ctx.request, ctx.env))) {

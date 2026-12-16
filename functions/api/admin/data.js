@@ -10,6 +10,7 @@ export const onRequest = guard(async function (ctx) {
   const feedback = await getJson(env, 'fb:list', []);
   const codes = await getJson(env, 'vipcode:list', []);
   const seen = await getJson(env, 'admin:seen', { fb: 0, vip: 0 });
+  const auditList = await getJson(env, 'audit:list', []);
 
   const reqs = (Array.isArray(requests) ? requests : []).map(function (r) {
     return {
@@ -35,6 +36,7 @@ export const onRequest = guard(async function (ctx) {
     requests: reqs.slice(0, 100),
     feedback: fbs.slice(0, 100),
     codes: (Array.isArray(codes) ? codes : []).slice(0, 100),
-    seen: { fb: ms(seen.fb), vip: ms(seen.vip) }
+    seen: { fb: ms(seen.fb), vip: ms(seen.vip) },
+    audit: (Array.isArray(auditList) ? auditList : []).slice(0, 50)
   });
 });
