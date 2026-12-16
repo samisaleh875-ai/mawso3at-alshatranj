@@ -1,5 +1,6 @@
 /* auth.js — sessions, password hashing and the public user shape. */
 import { cookie, setCookie, clearCookie, randHex, sha256hex, pbkdf2, eqHex } from './util.js';
+import { getJson, putJson, delRaw } from './store.js';
 
 export const SESS_COOKIE = 'sc_sess';
 const SESS_TTL = 60 * 60 * 24 * 30;
@@ -18,10 +19,10 @@ export async function hashPassword(password, saltHex) {
 export async function session(req, env) {
   const t = cookie(req, SESS_COOKIE);
   if (!t) return null;
-  const s = await env.KV.get('sess:' + t, 'json');
+  const s = await getJson(env, 'sess:' + t, null);
   if (!s || !s.u) return null;
   if (s.exp && s.exp < Date.now()) return null;
-  const u = await env.KV.get('u:' + s.u, 'json');
+  const u = await getJson(env, 'u:' + s.u, null);
   if (!u) return null;
   if ((u.pv || 0) !== (s.pv || 0)) return null;
   return { key: s.u, user: u, token: t };
@@ -29,9 +30,9 @@ export async function session(req, env) {
 
 export async function startSession(env, key, pv) {
   const token = randHex(24);
-  await env.KV.put('sess:' + token, JSON.stringify({
+  await putJson(env, 'sess:' + token, {
     u: key, pv: pv || 0, exp: Date.now() + SESS_TTL * 1000
-  }), { expirationTtl: SESS_TTL });
+  }, { ttl: SESS_TTL });
   return token;
 }
 
@@ -45,7 +46,7 @@ export function killCookie() {
 
 export async function endSession(req, env) {
   const t = cookie(req, SESS_COOKIE);
-  if (t) { try { await env.KV.delete('sess:' + t); } catch (e) {} }
+  if (t) { try { await delRaw(env, 'sess:' + t); } catch (e) {} }
 }
 
 export function pub(u) {
