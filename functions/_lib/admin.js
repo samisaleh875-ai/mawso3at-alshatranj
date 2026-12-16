@@ -14,6 +14,14 @@ export function adminKillCookie() {
 }
 
 export async function isAdmin(req, env) {
+  /* مسار آلي: نفس كلمة السر في هيدر، للمهام اللي بتتنفذ من سطر أوامر */
+  const hdr = String(req.headers.get('x-admin-key') || '');
+  const secret = String(env.VIP_ADMIN_PASSWORD || '');
+  if (hdr && secret) {
+    const a = await sha256hex(hdr);
+    const b = await sha256hex(secret);
+    if (eqHex(a, b)) return true;
+  }
   const t = cookie(req, ADMIN_COOKIE);
   if (!t) return false;
   const s = await getJson(env, 'asess:' + t, null);
