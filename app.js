@@ -1,0 +1,675 @@
+/* shared site behaviour: languages, nav, puzzle wiring */
+(function () {
+  'use strict';
+
+  var LANGS = [
+    { code: 'ar', name: 'العربية', dir: 'rtl' },
+    { code: 'en', name: 'English', dir: 'ltr' },
+    { code: 'fr', name: 'Français', dir: 'ltr' },
+    { code: 'es', name: 'Español', dir: 'ltr' },
+    { code: 'de', name: 'Deutsch', dir: 'ltr' },
+    { code: 'tr', name: 'Türkçe', dir: 'ltr' },
+    { code: 'ur', name: 'اردو', dir: 'rtl' },
+    { code: 'id', name: 'Indonesian', dir: 'ltr' },
+    { code: 'ru', name: 'Русский', dir: 'ltr' },
+    { code: 'zh', name: '中文', dir: 'ltr' }
+  ];
+  /* صفحات ملهاش نسخة إنجليزية بتعلّم نفسها data-no-en، فبنشيل خيار English من قائمة اللغات */
+  var NO_EN = false;
+  try { NO_EN = document.documentElement.getAttribute('data-no-en') === '1'; } catch (e) {}
+  var SHOWN = LANGS.filter(function (l) { return !(NO_EN && l.code === 'en'); });
+  var DICT = {};
+  var lang = 'ar';
+
+  function dirOf(code) {
+    for (var i = 0; i < LANGS.length; i++) if (LANGS[i].code === code) return LANGS[i].dir;
+    return 'ltr';
+  }
+
+  window.T = function (k) {
+    var v = DICT[k];
+    if (v !== undefined) return v;
+    return k;
+  };
+  window.getLang = function () { return lang; };
+
+  function applyDict() {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = dirOf(lang);
+    document.body.setAttribute('data-lang', lang);
+    var yr = document.getElementById('year');
+    if (yr) yr.textContent = String(new Date().getFullYear()); /* سنة لاتينية دايماً — أوضح للقارئ */
+
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var k = el.dataset.i18n;
+      var v = DICT[k];
+      if (v !== undefined) el.textContent = v;
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function (el) {
+      var v = DICT[el.dataset.i18nAria];
+      if (v !== undefined) el.setAttribute('aria-label', v);
+    });
+    document.querySelectorAll('[data-i18n-ph]').forEach(function (el) {
+      var v = DICT[el.dataset.i18nPh];
+      if (v !== undefined) el.setAttribute('placeholder', v);
+    });
+    /* لو الصفحة نفسها اتترجمت للغة الزائر، صندوق «English summary» ملوش لازمة.
+       الصفحات اللي لسه عربي (أو لغة من غير ترجمة) بتفضل شايفاه. */
+    var _full = false, _hits = 0;
+    var _els = document.querySelectorAll('main [data-i18n]');
+    for (var _i = 0; _i < _els.length; _i++) {
+      var _k = _els[_i].getAttribute('data-i18n');
+      if (DICT[_k] !== undefined) {
+        _hits++;
+        if (lang !== 'ar' && /_\d{2}$/.test(_k)) _full = true;
+      }
+    }
+    /* الصفحة مترجمة للغة الزائر لو أغلب نصوصها موجودة في القاموس */
+    var _translated = _hits >= 3;
+    document.body.classList.toggle('lang-full', _full);
+
+    var t = document.querySelector('title');
+    if (t && DICT[t.dataset.titleKey]) t.textContent = DICT[t.dataset.titleKey];
+    var m = document.querySelector('meta[name="description"]');
+    if (m && DICT[m.dataset.descKey]) m.setAttribute('content', DICT[m.dataset.descKey]);
+
+    /* الميتا الاجتماعية بتتغير مع اللغة كمان */
+    var tk = t && t.dataset.titleKey, dk = m && m.dataset.descKey;
+    var ogt = DICT[tk], ogd = DICT[dk];
+    ['og:title', 'twitter:title'].forEach(function (prop) {
+      var el = document.querySelector('meta[property="' + prop + '"], meta[name="' + prop + '"]');
+      if (el && ogt) el.setAttribute('content', ogt);
+    });
+    ['og:description', 'twitter:description'].forEach(function (prop) {
+      var el = document.querySelector('meta[property="' + prop + '"], meta[name="' + prop + '"]');
+      if (el && ogd) el.setAttribute('content', ogd);
+    });
+    var LOC = { ar: 'ar_EG', en: 'en_US', fr: 'fr_FR', es: 'es_ES', de: 'de_DE', tr: 'tr_TR', ur: 'ur_PK', id: 'id_ID', ru: 'ru_RU', zh: 'zh_CN' };
+    var ogl = document.querySelector('meta[property="og:locale"]');
+    if (ogl) ogl.setAttribute('content', LOC[lang] || 'en_US');
+
+    /* اتجاه المحتوى بيتحدد من لغة المحتوى نفسه مش من لغة القوائم:
+       صفحة نصها عربي مكتوب تفضل RTL حتى لو الواجهة إنجليزي،
+       والصفحة اللي اترجمت بالكامل تاخد اتجاه اللغة. الصفحات اللي
+       محددة dir في الهيكل (أبواب الموسوعة) مبنلمسهاش. */
+    var mainEl = document.querySelector('main');
+    if (mainEl && (!mainEl.hasAttribute('dir') || mainEl.getAttribute('data-dir-auto'))) {
+      var _mt = mainEl.textContent || '';
+      var _ar = (_mt.match(/[\u0600-\u06FF]/g) || []).length;
+      var _en = (_mt.match(/[A-Za-z]/g) || []).length;
+      /* لو الصفحة نفسها اتترجمت للغة الزائر، اتجاهها اتجاه اللغة — مش عدد الحروف.
+         الصفحات اللي لسه نصها عربي (زي النهايات) بتفضل RTL. */
+      mainEl.setAttribute('dir', (_translated || !(_ar > 300 && _ar > _en)) ? dirOf(lang) : 'rtl');
+      mainEl.setAttribute('data-dir-auto', '1');
+    }
+
+    var sel = document.getElementById('lang');
+    if (sel && sel.value !== lang) sel.value = lang;
+
+    if (window.__themeLabel) window.__themeLabel();
+    if (window.__navLabel) window.__navLabel();
+    if (window.__liveLabel) window.__liveLabel();
+    if (window.__searchRelang) window.__searchRelang();
+    if (window.renderRelease) window.renderRelease();
+    if (window.__langQuick) window.__langQuick();
+    if (window.__pageLang) window.__pageLang();
+    if (window.__gvRelang) window.__gvRelang();
+    if (window.__pp) window.__pp.reLang();
+    if (window.__langReady) window.__langReady();
+    if (window.__play) window.__play.reLang();
+  }
+
+  function loadLang(code) {
+    if (DICT.__code === code) { applyDict(); return Promise.resolve(); }
+    /* الترجمة بتبدأ تتحمّل من الهيدر قبل الرسم، فبنستنى نفس الطلب بدل ما نعمله تاني */
+    var pre = window.__LANG_PRELOAD_P || Promise.resolve(null);
+    return pre.then(function (loaded) {
+      if (loaded && loaded.code === code && loaded.dict) {
+        DICT = loaded.dict; DICT.__code = code; applyDict();
+        return;
+      }
+      return fetch('/lang/' + code + '.json', { cache: 'no-cache' })
+        .then(function (r) { if (!r.ok) throw new Error('lang'); return r.json(); })
+        .then(function (j) { DICT = j; DICT.__code = code; applyDict(); })
+        .catch(function () { if (code !== 'ar') { return loadLang('ar'); } });
+    });
+  }
+
+  window.setLang = function (code) {
+    if (code === 'en' && NO_EN) { return Promise.resolve(); }
+    /* لينك اللغة: العربي على المسار العادي، والإنجليزي على /en/... لو الصفحة ليها نسخة إنجليزية فعلاً */
+    var path = location.pathname;
+    var onEn = path === '/en' || path.indexOf('/en/') === 0;
+    if (code === 'en' && !onEn) {
+      var enPath = '/en' + (path === '/' ? '/' : path);
+      var goInPlace = function () {
+        lang = 'en';
+        try { var u = new URL(location.href); u.searchParams.set('lang', 'en'); history.replaceState(null, '', u.toString()); } catch (e) {}
+        return loadLang('en');
+      };
+      return fetch(enPath, { method: 'HEAD', cache: 'no-store' }).then(function (r) {
+        if (r && r.ok && r.status !== 404) { try { localStorage.setItem('sc_lang', 'en'); } catch (e) {} location.href = enPath; return; }
+        return goInPlace();
+      }).catch(goInPlace);
+    }
+    if (code !== 'en' && onEn) {
+      var base = path.replace(/^\/en/, '') || '/';
+      try { localStorage.setItem('sc_lang', 'ar'); } catch (e) {}
+      location.href = base;
+      return Promise.resolve();
+    }
+    lang = code;
+    try { localStorage.setItem('sc_lang', code); } catch (e) {}
+    var url = new URL(location.href);
+    url.searchParams.set('lang', code);
+    history.replaceState(null, '', url.toString());
+    return loadLang(code);
+  };
+
+  /* رابط البحث في القائمة، في أول الشريط */
+  function setupSearchLink() {
+    var nav = document.querySelector('header.site nav.main');
+    if (!nav || nav.querySelector('a[data-page="search"]')) return;
+    var a = document.createElement('a');
+    a.href = '/search';
+    a.setAttribute('data-page', 'search');
+    a.className = 'navsearch';
+    a.setAttribute('data-i18n', 'nav_search');
+    a.textContent = 'بحث';
+    var home = nav.querySelector('a[data-page="index"]');
+    if (home && home.nextSibling) nav.insertBefore(a, home.nextSibling);
+    else nav.insertBefore(a, nav.firstChild);
+  }
+
+  /* رابط صفحة البث في القايمة العلوية: ظاهر دايمًا، وبينوّر لما يكون فيه بث شغال */
+  var LIVE_LINK = null, LIVE_CHIP = null;
+  function liveLabel() {
+    var a = LIVE_LINK;
+    if (!a) return;
+    var code = document.documentElement.lang || 'ar';
+    var en = code !== 'ar' && code !== 'ur';
+    var st = a.getAttribute('data-live');
+    var on = (st === null) || (st === '1');   /* افتراضيًا مباشر، وبس الـAPI يقدر يقول مش شغال */
+    var t = a.querySelector('.live-txt');
+    if (t) t.textContent = on ? (en ? 'Championship Live' : 'البطولة مباشر') : (en ? 'Last game' : 'آخر جولة');
+    a.href = en ? '/en/encyclopedia/live' : '/encyclopedia/live';
+    a.title = on ? (en ? 'The championship is streaming now' : 'البطولة بتتبث دلوقتي') : (en ? 'Last game' : 'آخر جولة');
+    document.body.classList.toggle('live-now', on);
+    if (LIVE_CHIP) {
+      LIVE_CHIP.href = a.href;
+      LIVE_CHIP.classList.toggle('on', on);
+      var ct = LIVE_CHIP.querySelector('.live-txt');
+      if (ct) ct.textContent = en ? 'Live' : 'مباشر';
+      LIVE_CHIP.setAttribute('aria-label', on ? (en ? 'Championship live now' : 'البطولة مباشر دلوقتي') : (en ? 'Live' : 'مباشر'));
+    }
+  }
+
+  function setupLiveLink() {
+    var nav = document.querySelector('header.site nav.main');
+    if (!nav) return;
+    var a = nav.querySelector('a[data-page="live"]');
+    if (!a) {
+      a = document.createElement('a');
+      a.setAttribute('data-page', 'live');
+      a.className = 'live-link';
+      a.innerHTML = '<span class="live-dot" aria-hidden="true"></span><span class="live-txt"></span>';
+      /* أول حاجة في القايمة: زرار البطولة */
+      nav.insertBefore(a, nav.firstChild);
+    }
+    LIVE_LINK = a;
+    /* شريحة «مباشر» جنب زرار القايمة على الموبايل */
+    var bar = document.querySelector('header.site .bar');
+    if (bar && !bar.querySelector('.live-chip')) {
+      var chip = document.createElement('a');
+      chip.className = 'live-chip';
+      chip.href = a.href;
+      chip.innerHTML = '<span class="live-dot" aria-hidden="true"></span><span class="live-txt">مباشر</span>';
+      var tg = bar.querySelector('.navtoggle');
+      if (tg) bar.insertBefore(chip, tg); else bar.appendChild(chip);
+      LIVE_CHIP = chip;
+    }
+    liveLabel();
+    /* «مباشر» من نفس مصدر اللوحة (/api/live-board) عشان الاسم يبقى واحد في كل الصفحات */
+    try {
+      fetch('/api/live-board', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+        var on = !!(d && d.ok && d.live && (d.moves || []).length);
+        if (on) { a.setAttribute('data-live', '1'); a.classList.add('on'); }
+        else { a.removeAttribute('data-live'); a.classList.remove('on'); }
+        liveLabel();
+      }).catch(function () {});
+    } catch (e) {}
+  }
+  window.__liveLabel = liveLabel;
+
+  /* الوضع الفاتح/الغامق: الاختيار اليدوي بقى في مكوّن «أ» (sami-a11y v2.1) وهو اللي بيستعيده عند التحميل.
+     الموقع بس بيحدد الوضع الافتراضي حسب ساعة الجهاز لو الزائر ما اختارش حاجة. مفيش زرار مظهر تاني. */
+  function setupTheme() {
+    var root = document.documentElement;
+    function byClock() { var h = new Date().getHours(); return h >= 6 && h < 18 ? 'light' : 'dark'; }
+    if (!root.hasAttribute('data-theme')) root.setAttribute('data-theme', byClock());
+    window.__themeLabel = function () {};
+  }
+
+  /* رابط الافتتاحيات في القائمة، بعد «أبطال» */
+  function setupOpeningsLink() {
+    var nav = document.querySelector('header.site nav.main');
+    if (!nav || nav.querySelector('a[data-page="openings"]')) return;
+    var a = document.createElement('a');
+    a.href = '/openings';
+    a.setAttribute('data-page', 'openings');
+    a.setAttribute('data-i18n', 'nav_openings');
+    a.textContent = '\u0627\u0641\u062a\u062a\u0627\u062d\u064a\u0627\u062a';
+    var ch = nav.querySelector('a[data-page="champions"]');
+    if (ch && ch.parentNode === nav) ch.insertAdjacentElement('afterend', a);
+    else nav.insertBefore(a, nav.firstChild);
+  }
+
+  /* شريط الموبايل: زرار قائمة واحد يفتح الأقسام في لوحة */
+  function setupMobileNav() {
+    var header = document.querySelector('header.site');
+    var bar = header && header.querySelector('.bar');
+    var nav = header && header.querySelector('nav.main');
+    if (!bar || !nav || bar.querySelector('.navtoggle')) return;
+    nav.id = nav.id || 'siteNav';
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'navtoggle';
+    btn.setAttribute('aria-controls', nav.id);
+    btn.setAttribute('aria-expanded', 'false');
+    btn.textContent = '\u2630';
+    bar.appendChild(btn);
+
+    var mq = window.matchMedia('(max-width: 760px)');
+    var sel = document.getElementById('lang');
+
+    function setLabel() {
+      var k = window.T ? window.T('menu') : 'menu';
+      btn.setAttribute('aria-label', k === 'menu' ? '\u0627\u0644\u0642\u0627\u0626\u0645\u0629' : k);
+    }
+    function close() {
+      nav.classList.remove('open');
+      btn.textContent = '\u2630';
+      btn.setAttribute('aria-expanded', 'false');
+    }
+    function open() {
+      nav.classList.add('open');
+      btn.textContent = '\u2715';
+      btn.setAttribute('aria-expanded', 'true');
+    }
+
+    btn.addEventListener('click', function () {
+      if (nav.classList.contains('open')) close(); else open();
+    });
+    nav.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a') : null;
+      if (a) close();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') close();
+    });
+    document.addEventListener('click', function (e) {
+      if (!nav.classList.contains('open')) return;
+      if (header.contains(e.target)) return;
+      close();
+    });
+
+    /* على الموبايل: زرار لغة صغير في الشريط فوق بيفتح قائمة اللغات */
+    var quick = null, pop = null;
+    function closePop() { if (pop && pop.parentNode) pop.parentNode.removeChild(pop); pop = null; }
+    function paintQuick() {
+      if (!quick) return;
+      var hit = null;
+      for (var i = 0; i < LANGS.length; i++) { if (LANGS[i].code === lang) { hit = LANGS[i]; break; } }
+      quick.textContent = hit ? hit.name : (lang || 'ar').toUpperCase().slice(0, 2);
+    }
+    function openPop() {
+      closePop();
+      pop = document.createElement('div');
+      pop.className = 'langpop';
+      SHOWN.forEach(function (l) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = l.name;
+        if (l.code === lang) b.setAttribute('aria-current', 'true');
+        b.addEventListener('click', function () { closePop(); window.setLang(l.code); });
+        pop.appendChild(b);
+      });
+      header.appendChild(pop);
+    }
+    window.__langQuick = paintQuick;
+    document.addEventListener('click', function () { if (pop) closePop(); });
+
+    function placeLang() {
+      if (!sel) return;
+      if (mq.matches) {
+        if (sel.parentNode !== nav) nav.appendChild(sel);
+        if (!quick) {
+          quick = document.createElement('button');
+          quick.type = 'button';
+          quick.className = 'langquick';
+          var _la = window.T ? window.T('lang_aria') : '';
+          quick.setAttribute('aria-label', (_la && _la !== 'lang_aria') ? _la : '\u0627\u0644\u0644\u063a\u0629');
+          quick.addEventListener('click', function (e) {
+            e.stopPropagation();
+            if (pop) closePop(); else openPop();
+          });
+          bar.insertBefore(quick, btn);
+        }
+        paintQuick();
+      } else {
+        closePop();
+        if (quick && quick.parentNode) quick.parentNode.removeChild(quick);
+        quick = null;
+        if (sel.parentNode !== bar) bar.insertBefore(sel, btn);
+      }
+    }
+
+    placeLang();
+    close();
+    setLabel();
+    window.__navLabel = setLabel;
+    window.__navClose = close;
+    if (mq.addEventListener) {
+      mq.addEventListener('change', function () { close(); placeLang(); });
+    }
+  }
+
+  function initialLang() {
+    /* صفحات /en بتعلن لغتها في الهيكل، فمفيش داعي للسؤال */
+    var forced = document.documentElement.getAttribute('data-force-lang');
+    if (forced) return forced;
+    var qs = (location.search.match(/[?&]lang=([a-z]{2})/) || [])[1];
+    if (qs) {
+      for (var i = 0; i < LANGS.length; i++) if (LANGS[i].code === qs) return qs;
+    }
+    try {
+      var saved = localStorage.getItem('sc_lang');
+      for (var j = 0; j < LANGS.length; j++) if (LANGS[j].code === saved) return saved;
+    } catch (e) {}
+    /* لغة الصفحة نفسها هي الأصل: الصفحة العربي عربي، وصفحات /en إنجليزي.
+       لغة المتصفح مش دليل، لأن الإنجليزي له مسار لوحده /en. */
+    var doc = (document.documentElement.getAttribute('lang') || 'ar').slice(0, 2);
+    for (var k = 0; k < LANGS.length; k++) if (LANGS[k].code === doc) return doc;
+    return 'ar';
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    var sel = document.getElementById('lang');
+    if (sel) {
+      SHOWN.forEach(function (l) {
+        var o = document.createElement('option');
+        o.value = l.code;
+        o.textContent = l.name;
+        sel.appendChild(o);
+      });
+      sel.addEventListener('change', function () { window.setLang(sel.value); });
+    }
+    lang = initialLang();
+    loadLang(lang);
+
+    setupMobileNav();
+
+    setupTheme();
+        setupSearchLink();
+    setupLiveLink();
+    setupOpeningsLink();
+
+    var page = document.body.dataset.page;
+    if (page) {
+      var link = document.querySelector('nav.main a[data-page="' + page + '"]');
+      if (link) link.setAttribute('aria-current', 'page');
+    }
+    var y = document.getElementById('year');
+    if (y) y.textContent = String(new Date().getFullYear());
+
+    var mini = document.getElementById('miniboard');
+    if (mini && window.Chess) {
+      var b = new window.Chess.Board(mini);
+      var pos = window.Chess.parseFEN('6k1/5ppp/8/8/8/8/5PPP/4R1K1 w - - 0 1');
+      b.render(pos, {});
+      mini.style.pointerEvents = 'none';
+    }
+
+    var root = document.getElementById('puzzle');
+    if (root && window.Chess && window.Puzzles) {
+      var pp = new window.Chess.PuzzlePlayer(root, window.Puzzles);
+      window.__pp = pp;
+      var tabs = root.querySelectorAll('.tab[data-tier]');
+      tabs.forEach(function (tb) {
+        tb.addEventListener('click', function () {
+          tabs.forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+          tb.setAttribute('aria-pressed', 'true');
+          pp.tier = tb.dataset.tier;
+          pp.next();
+        });
+      });
+      var nb = root.querySelector('#newPuzzle');
+      if (nb) nb.addEventListener('click', function () { pp.next(); });
+      var hb = root.querySelector('#hintBtn');
+      if (hb) hb.addEventListener('click', function () { pp.hint(); });
+      var sb = root.querySelector('#solBtn');
+      if (sb) sb.addEventListener('click', function () { pp.solution(); });
+      pp.next();
+      if (window.PZ && window.PZ.init) { window.PZ.init(pp, root); } else {
+      /* مكتبة ألغاز إضافية بتتحمّل شوية شوية (ملفات صغيرة) من غير ما تتقل على الموبايل القديم */
+      var pzIdx = null, pzLoaded = {}, pzCount = 0;
+      function pzMore() {
+        if (pzCount >= 8) return;
+        var go = function () {
+          var tiers = Object.keys(pzIdx), t = tiers[Math.floor(Math.random() * tiers.length)];
+          var n = Math.floor(Math.random() * pzIdx[t]), k = t + '-' + n;
+          if (pzLoaded[k]) return;
+          pzLoaded[k] = 1; pzCount++;
+          fetch('/pz/' + k + '.json').then(function (r) { return r.json(); }).then(function (L) {
+            var have = {}; pp.all.forEach(function (p) { have[p.id] = 1; });
+            L.forEach(function (p) { if (!have[p.id]) pp.all.push(p); });
+          }).catch(function () {});
+        };
+        if (pzIdx) go(); else fetch('/pz/index.json').then(function (r) { return r.json(); }).then(function (j) { pzIdx = j; go(); }).catch(function () {});
+      }
+      setTimeout(pzMore, 1500);
+      if (nb) nb.addEventListener('click', function () { pzMore(); });
+      tabs.forEach(function (tb) { tb.addEventListener('click', function () { pzMore(); }); });
+      }
+    }
+  });
+})();
+(function () { if (window.Sound) return; var s = document.createElement('script'); s.src = '/sound.js'; document.head.appendChild(s); })();
+
+/* تثبيت التطبيق (PWA): تسجيل الـservice worker وزرار «ثبّت التطبيق» */
+(function () {
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(function () {}); });
+  }
+  var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone;
+  /* التحميل المباشر (APK) مش بيعتمد على أي حاجة من PWA، فمفيش return هنا */
+  var deferred = null;
+  var ua = navigator.userAgent || '';
+  var ios = /iphone|ipad|ipod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  function tt(k, f) { var v = window.T ? window.T(k) : k; return v && v !== k ? v : f; }
+  function build() {
+    /* قسم التثبيت: آخر حاجة في الصفحة قبل الفوتر (مش جوه الفوتر) */
+    var footer = document.querySelector('footer.site');
+    var foot = footer && footer.querySelector('.wrap');
+    if (!foot || !footer || document.getElementById('installBtn')) return;
+    var p = document.createElement('p');
+    var b = document.createElement('button');
+    b.type = 'button'; b.id = 'installBtn'; b.className = 'btn btn-ghost';
+    b.setAttribute('data-i18n', 'install_btn');
+    b.textContent = tt('install_btn', 'ثبّت التطبيق على جهازك');
+    var note = document.createElement('p');
+    note.className = 'small muted'; note.hidden = true; note.id = 'installNote';
+    note.setAttribute('data-i18n', 'install_ios');
+    note.textContent = tt('install_ios', 'من متصفح Safari: دوس زرار المشاركة، وبعدها «إضافة إلى الشاشة الرئيسية».');
+    p.appendChild(b); p.appendChild(note);
+    var strip = document.createElement('div');
+    strip.className = 'wrap install-strip'; strip.id = 'installStrip';
+    strip.appendChild(p);
+    var apk = document.createElement('a');
+    apk.id = 'apkBtn'; apk.className = 'btn btn-primary'; apk.href = '/download/latest.apk';
+    apk.setAttribute('download', ''); apk.setAttribute('data-i18n', 'apk_btn');
+    apk.textContent = tt('apk_btn', 'تحميل التطبيق (APK)');
+    apk.style.marginInlineEnd = '10px';
+    p.insertBefore(apk, b);
+    footer.parentNode.insertBefore(strip, footer);
+    b.hidden = !(ios || deferred);
+    if (b.hidden) b.style.display = 'none';
+    function act() {
+      if (deferred) { deferred.prompt(); deferred.userChoice.then(function () { deferred = null; hideAll(); }); }
+      else {
+        var old = document.getElementById('installToast'); if (old) { old.remove(); return; }
+        var t = document.createElement('div'); t.id = 'installToast'; t.className = 'install-toast'; t.setAttribute('role', 'status');
+        t.textContent = tt('install_ios', 'من متصفح Safari: دوس زرار المشاركة، وبعدها «إضافة إلى الشاشة الرئيسية».');
+        t.addEventListener('click', function () { t.remove(); });
+        document.body.appendChild(t); setTimeout(function () { if (t.parentNode) t.remove(); }, 12000);
+      }
+    }
+    b.addEventListener('click', act);
+    /* أيقونة التثبيت في الهيدر: نفس السلوك في كل الصفحات */
+    var bar = document.querySelector('header.site .bar');
+    if (bar && !document.getElementById('installHdr')) {
+      var h = document.createElement('a');
+      h.id = 'installHdr'; h.className = 'themebtn'; h.href = '/download/latest.apk';
+      h.setAttribute('download', '');
+      h.setAttribute('data-i18n-aria', 'apk_btn');
+      h.setAttribute('aria-label', tt('apk_btn', 'تحميل التطبيق (APK)'));
+      h.title = tt('apk_btn', 'تحميل التطبيق (APK)');
+      h.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"/><path d="M8 11l4 4 4-4"/><path d="M5 19h14"/></svg>';
+      var ac = bar.querySelector('.ac-hdr');
+      if (ac) bar.insertBefore(h, ac); else bar.appendChild(h);
+    }
+  }
+  function hideAll() { var e = document.getElementById('installBtn'); if (e) { e.hidden = true; e.style.display = 'none'; } }
+  function showAll() { var e = document.getElementById('installBtn'); if (e) { e.hidden = false; e.style.display = ''; } }
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault(); deferred = e; build();
+    showAll();
+  });
+  window.addEventListener('appinstalled', hideAll);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
+})();
+
+/* يخفي الأزرار العائمة (.si-fab و .navpad) عندما تكون واقفة فوق صف أزرار،
+   حتى لا تغطي زرًّا يحتاجه المستخدم — خصوصًا على شاشة 360. */
+(function () {
+  var last = null, ticking = false;
+  function check() {
+    ticking = false;
+    var H = window.innerHeight || 0, hot = false;
+    var nodes = document.querySelectorAll('.rowbtns, .timegrid');
+    for (var i = 0; i < nodes.length; i++) {
+      var r = nodes[i].getBoundingClientRect();
+      if (r.height > 0 && r.bottom > H - 104 && r.top < H - 4) { hot = true; break; }
+    }
+    if (hot !== last) { last = hot; document.body.classList.toggle('hide-floats', hot); }
+  }
+  function onScroll() { if (!ticking) { ticking = true; (window.requestAnimationFrame || setTimeout)(check); } }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', check); } else { check(); }
+})();
+
+/* ---------- in-app update check ----------
+ * The installed app sends its build in the user agent (ShatranjProApp/1.28.0)
+ * or as ?appv=1.28.0. The site compares it with /version.json and, if the
+ * build is older, shows a full-width bar at the top that installs the new APK
+ * over the old one. Nothing is shown in a normal browser.
+ */
+(function (w, d) {
+  'use strict';
+  var LS = 'shatranjAppVersion';
+  function appVersion() {
+    var ua = navigator.userAgent || '';
+    var m = ua.match(/ShatranjProApp\/(\d+(?:\.\d+){0,3})/i);
+    if (m) { try { localStorage.setItem(LS, m[1]); } catch (e) {} return m[1]; }
+    try {
+      var q = new URLSearchParams(location.search).get('appv');
+      if (q && /^\d+(\.\d+){0,3}$/.test(q)) { localStorage.setItem(LS, q); return q; }
+      return localStorage.getItem(LS) || '';
+    } catch (e) { return ''; }
+  }
+  function parts(v) { return String(v).split('.').map(function (n) { return parseInt(n, 10) || 0; }); }
+  function older(a, b) {
+    var x = parts(a), y = parts(b), i;
+    for (i = 0; i < Math.max(x.length, y.length); i++) {
+      var p = x[i] || 0, q = y[i] || 0;
+      if (p < q) return true;
+      if (p > q) return false;
+    }
+    return false;
+  }
+  function mount(cur, meta) {
+    if (d.getElementById('appUpdBar')) return;
+    var ar = (d.documentElement.lang || 'ar').toLowerCase().indexOf('ar') === 0;
+    var needUninstall = (meta.debug_signed || []).indexOf(cur) !== -1;
+    var style = d.createElement('style');
+    style.textContent =
+      '#appUpdBar{position:fixed;top:0;left:0;right:0;width:100%;z-index:99999;background:#12232b;' +
+      'border-bottom:3px solid #e0b552;padding:7px 10px;display:flex;align-items:center;gap:10px;' +
+      'box-shadow:0 4px 16px rgba(0,0,0,.55);direction:' + (ar ? 'rtl' : 'ltr') + ';' +
+      'font-family:Tahoma,"Segoe UI",Arial,sans-serif}' +
+      '#appUpdBar .au-txt{flex:1 1 auto;color:#f6ecd0;font-size:16px;line-height:1.45;font-weight:700}' +
+      '#appUpdBar .au-txt small{display:block;font-weight:400;font-size:15px;line-height:1.4;color:#cfe0d8;margin-top:2px}' +
+      '#appUpdBar a.au-go{flex:0 0 auto;background:#e0b552;color:#111;text-decoration:none;font-weight:800;' +
+      'font-size:16px;padding:10px 16px;border-radius:10px;white-space:nowrap}' +
+      '#appUpdBar button.au-x{flex:0 0 auto;background:transparent;border:2px solid #4b6b73;color:#e8e2d4;' +
+      'font-size:20px;line-height:1;width:40px;height:40px;border-radius:10px;cursor:pointer;padding:0}' +
+      '@media(max-width:420px){#appUpdBar{padding:8px 10px;gap:8px;flex-wrap:wrap}#appUpdBar .au-txt{font-size:16px;flex:1 1 100%}#appUpdBar a.au-go{flex:1 1 auto;text-align:center}' +
+      '#appUpdBar a.au-go{padding:9px 12px;font-size:16px}}';
+    d.head.appendChild(style);
+
+    var bar = d.createElement('div');
+    bar.id = 'appUpdBar';
+    bar.setAttribute('role', 'alert');
+    var t = ar
+      ? '<span class="au-txt">نسخة جديدة (' + meta.latest + '): دوس تحديث وتتثبت فوق القديمة.' +
+        (needUninstall ? '<small>نسختك تجريبية، فامسحها مرة واحدة الأول.</small>' : '') + '</span>'
+      : '<span class="au-txt">New version (' + meta.latest + '): tap update, it installs over the old one.' +
+        (needUninstall ? '<small>Your build is debug-signed: uninstall it once first.</small>' : '') + '</span>';
+    bar.innerHTML = t +
+      '<a class="au-go" href="' + (meta.apk || '/download/latest.apk') + '" download>' + (ar ? 'تحديث' : 'Update') + '</a>' +
+      '<button class="au-x" type="button" aria-label="' + (ar ? 'إغلاق' : 'Close') + '">×</button>';
+    d.body.appendChild(bar);
+    function pad() { d.body.style.paddingTop = bar.offsetHeight + 'px'; }
+    pad();
+    w.addEventListener('resize', pad);
+    bar.querySelector('.au-x').addEventListener('click', function () {
+      d.body.style.paddingTop = '';
+      bar.remove();
+    });
+  }
+  function check() {
+    var cur = appVersion();
+    if (!cur) return;
+    fetch('/version.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (meta) {
+        if (!meta || !meta.latest) return;
+        if (older(cur, meta.latest)) mount(cur, meta);
+      })
+      .catch(function () {});
+  }
+  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', check);
+  else check();
+})(window, document);
+
+/* روابط الأدوات الجديدة في قائمة «الأدوات» على كل الصفحات */
+(function () {
+  'use strict';
+  var LINKS = [['/clock', '\u0633\u0627\u0639\u0629 \u0627\u0644\u0634\u0637\u0631\u0646\u062c', 'clock'], ['/plan', '\u062e\u0637\u0629 \u062a\u062f\u0631\u064a\u0628 \u0623\u0633\u0628\u0648\u0639\u064a\u0629', 'plan']];
+  function add() {
+    var list = document.querySelector('header.site .navg[data-navgrp="tools"] .navg-list');
+    if (!list) return;
+    for (var i = 0; i < LINKS.length; i++) {
+      var href = LINKS[i][0];
+      if (list.querySelector('a[href="' + href + '"]')) continue;
+      var a = document.createElement('a');
+      a.href = href;
+      a.setAttribute('data-page', LINKS[i][2]);
+      a.textContent = LINKS[i][1];
+      list.appendChild(a);
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', add);
+  else add();
+})();
