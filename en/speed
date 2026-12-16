@@ -51,7 +51,7 @@
       </a>
       <span class="devbadge hdr" data-i18n="dev_badge">Under development</span>
       <span id="accessibility-slot"></span><div class="spacer"></div>
-      <a class="themebtn ac-hdr" href="https://shatranj-pro.pages.dev/en/account" data-i18n-aria="nav_account" aria-label="My account"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c.9-3.6 4-5.5 7.5-5.5s6.6 1.9 7.5 5.5"/></svg></a>
+      <a class="themebtn ac-hdr" href="/en/account" data-i18n-aria="nav_account" aria-label="My account"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c.9-3.6 4-5.5 7.5-5.5s6.6 1.9 7.5 5.5"/></svg></a>
       <select id="lang" class="langsel" data-i18n-aria="lang_aria" aria-label="Change language"></select>
     </div>
     <nav class="main" data-i18n-aria="menu" aria-label="Menu">
@@ -61,8 +61,8 @@
 <div class="navg-list">
 <a href="/en/#play" data-page="play" data-i18n="nav_play">Play now</a>
 <a href="/en/replay" data-page="replay" data-i18n="nav_replay">Game replayer</a>
-<a href="https://shatranj-pro.pages.dev/en/games" data-page="games" data-i18n="nav_games">Games</a>
-<a href="https://shatranj-pro.pages.dev/en/duel" data-page="duel" data-i18n="nav_duel">Two players</a>
+<a href="/en/games" data-page="games" data-i18n="nav_games">Games</a>
+<a href="/en/duel" data-page="duel" data-i18n="nav_duel">Two players</a>
 <a href="/en/speed" data-page="speed" data-i18n="nav_speed">Speed run</a>
 <a href="/en/rush" data-page="rush" data-i18n="nav_rush">Puzzle Rush</a>
 <a href="/en/impossible" data-page="impossible" data-i18n="nav_impossible">Impossible Position</a>
@@ -108,13 +108,13 @@
 <a href="/en/wallpapers" data-page="wallpapers" data-i18n="nav_wallpapers">Wallpapers</a>
 <a href="/en/analyze" data-page="analyze" data-i18n="nav_analyze">Analysis</a>
 <a href="/en/game-review" data-page="game-review" data-i18n="nav_review">Game review</a>
-<a href="https://shatranj-pro.pages.dev/en/leaderboard" data-page="leaderboard" data-i18n="nav_leaderboard">Leaderboard</a>
+<a href="/en/leaderboard" data-page="leaderboard" data-i18n="nav_leaderboard">Leaderboard</a>
 <a href="/en/download" data-page="download" data-i18n="nav_download">Download the app</a>
 </div></div>
 <div class="navg" data-navgrp="account">
 <button type="button" class="navg-b" data-navg="account" data-i18n="navg_account" aria-expanded="false">Account</button>
 <div class="navg-list">
-<a href="https://shatranj-pro.pages.dev/en/account" data-page="account" data-i18n="nav_account">My account</a>
+<a href="/en/account" data-page="account" data-i18n="nav_account">My account</a>
 <a href="/en/vip" data-page="vip" data-i18n="nav_vip">VIP</a>
 </div></div>
     </nav>
@@ -166,7 +166,7 @@ html[data-theme="light"] .sp-ctl select{background:#fff}
         <p class="small muted" id="spBest"></p>
       </div>
 
-      <p style="margin-top:20px"><a class="btn btn-ghost" href="/en/puzzles" data-i18n="speed_13">All puzzles</a> <a class="btn btn-ghost" href="https://shatranj-pro.pages.dev/en/games" data-i18n="speed_14">Small games</a> <a class="btn btn-ghost" href="https://shatranj-pro.pages.dev/en/leaderboard" data-i18n="speed_15">Leaderboard</a> <a class="btn btn-ghost" href="/en/coach" data-i18n="speed_16">The coach</a></p>
+      <p style="margin-top:20px"><a class="btn btn-ghost" href="/en/puzzles" data-i18n="speed_13">All puzzles</a> <a class="btn btn-ghost" href="/en/games" data-i18n="speed_14">Small games</a> <a class="btn btn-ghost" href="/en/leaderboard" data-i18n="speed_15">Leaderboard</a> <a class="btn btn-ghost" href="/en/coach" data-i18n="speed_16">The coach</a></p>
     </div>
   </section>
 </main>

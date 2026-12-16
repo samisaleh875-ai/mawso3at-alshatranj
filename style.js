@@ -276,7 +276,7 @@
     g.font = '500 32px ' + FONT;
     g.textAlign = 'left';
     g.direction = 'ltr';
-    g.fillText('shatranj-pro.pages.dev', 90, H - 110);
+    g.fillText('mawso3at-alshatranj.pages.dev', 90, H - 110);
 
     try { return c.toDataURL('image/jpeg', 0.92); } catch (e) { return c.toDataURL('image/png'); }
   }
