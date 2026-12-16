@@ -113,3 +113,24 @@ export async function pushCapped(env, key, item, cap, ttlSeconds) {
   await putJson(env, key, out, ttlSeconds ? { ttl: ttlSeconds } : null);
   return out;
 }
+
+/* read several keys in one round trip (used by the leaderboard) */
+export async function getJsonMany(env, keys) {
+  const out = {};
+  if (!keys || !keys.length) return out;
+  const db = d1(env);
+  if (db) {
+    await ensure(db);
+    const ph = keys.map(function (_, i) { return '?' + (i + 1); }).join(',');
+    try {
+      const res = await db.prepare('SELECT k, v FROM kv WHERE k IN (' + ph + ')').bind.apply(null, keys).all();
+      (res.results || []).forEach(function (r) { out[r.k] = r.v; });
+      return out;
+    } catch (e) { /* fall back to one read at a time */ }
+  }
+  for (let i = 0; i < keys.length; i++) {
+    const v = await getRaw(env, keys[i]);
+    if (v !== null) out[keys[i]] = v;
+  }
+  return out;
+}
