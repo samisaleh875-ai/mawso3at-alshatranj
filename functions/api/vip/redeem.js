@@ -29,5 +29,7 @@ export const onRequest = async function (ctx) {
   rec.used_at = Date.now();
   await putJson(env, 'vipcode:' + code, rec);
   await putJson(env, 'vip:' + phone, { until: until, plan: rec.plan, code: code, at: Date.now() });
+  const list = await getJson(env, 'vipcode:list', []);
+  await putJson(env, 'vipcode:list', (Array.isArray(list) ? list : []).filter(function (c) { return c.code !== code; }));
   return json({ ok: true, until: until, plan: rec.plan });
 };
