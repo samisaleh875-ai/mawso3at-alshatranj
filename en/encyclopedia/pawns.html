@@ -195,153 +195,84 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
     </nav>
   </div>
 </header>
-<main id="main" dir="ltr">
-<div class="enc-wrap">
-<p class="enc-back"><a href="/en/encyclopedia"><svg class="arw" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Encyclopedia</span></a></p>
-<h1 class="enc-h1">Pawns and Structure: Weakness and Strength</h1>
-<p class="enc-lead">Pawns never go back. So every pawn move is a permanent decision, and every pawn weakness lasts until the end of the game. A player who can read pawn structure knows where to attack, where to defend, and which endgame he wants to reach.</p>
+<main id="main" dir="ltr"><div class="enc-wrap">
+<p class="enc-back"><a href="/en/encyclopedia"><span class="arw">←</span> Back to the encyclopedia</a></p>
+<h1 class="enc-h1">Pawns and structure: weakness and strength</h1>
+<p class="enc-lead">Pawns never come back. Every pawn move changes the position for good, which is why the pawn structure decides the plan before any calculation starts.</p>
 
 <div class="enc-sec">
-<h2><bdi dir="ltr" class="mv">1.</bdi> Why pawns matter more than pieces</h2>
-<p class="enc-p">Pieces can move and come back; a pawn cannot. The moment you put a pawn on a square you fix the shape of the whole game: the open files, the strong squares, and the weak squares that no pawn will ever defend again.</p>
-<p class="enc-p">That is why coaches say: look at the pawns first, then at the pieces. The pawns are the frame, and the pieces live inside it.</p>
+<h2>1. A pawn never moves backwards</h2>
+<p class="enc-p">Every pawn moves forward only, and never returns. That means every pawn move changes the shape of the position for ever. That is why pawns are the part of the game that needs the longest thought in the middlegame.</p>
+<p class="enc-p">The question that decides whether a pawn move is good: is the square it leaves behind now weak? If it is, the opponent puts a piece there and you have a problem that cannot be undone.</p>
+<p class="enc-p">The general rule: move a pawn when you need space or a line for a piece, not to defend or to chase without a plan.</p>
 </div>
 
 <div class="enc-sec">
-<h2><bdi dir="ltr" class="mv">2.</bdi> The chain: strong shape, weak base</h2>
-<p class="enc-p">A pawn chain is a group of pawns on one diagonal, each protecting the next. The chain is strong at the front and weak at its base: hit the base and the whole chain loosens.</p>
-<div class="enc-board" role="img" aria-label="After 1.e4 e6 2.d4 d5 3.e5: White's chain is e5 and d4, Black's is d5 and e6.">
+<h2>2. Doubled pawns</h2>
+<p class="enc-p">Doubled pawns happen when two pawns of the same side stand on the same file. The drawback is that they do not guard each other the way two neighbouring pawns do, and they cannot easily produce a passed pawn.</p>
+<p class="enc-p">But doubled pawns are not an automatic loss. If the file they sit on is open for you, or if they give you control of central squares, the weakness is acceptable.</p>
+<p class="enc-p">The right way to handle them: use the open file the doubled pawns created, and try to open the position so your pieces work instead of your pawn structure.</p>
+</div>
+
+<div class="enc-sec">
+<h2>3. The isolated pawn</h2>
+<p class="enc-p">An isolated pawn is a pawn with no friendly pawns on the neighbouring files. The result is that no pawn guards it, so any piece attacking it needs a piece to guard it, and the defence eats pieces.</p>
+<p class="enc-p">The plan against it is well known: blockade it with a piece, press on it with the heavy pieces, and do not hurry to take it. An isolated pawn in the middlegame is a permanent target.</p>
+<p class="enc-p">But it has an advantage. The owner gets space and active squares for his pieces. If he can attack before the blockade is complete, the advantage is bigger than the weakness.</p>
+</div>
+
+<div class="enc-sec">
+<h2>4. The passed pawn</h2>
+<p class="enc-p">A passed pawn has no enemy pawn in front of it on its file or on the neighbouring files. That means the road to promotion is open, which makes it worth more than its nominal value.</p>
+<p class="enc-p">In the middlegame a passed pawn restricts the opponent's pieces: every piece has to watch it, and someone eventually has to stop it. That restriction alone is a real advantage.</p>
+<p class="enc-p">And the rule: a passed pawn must move. A passed pawn that stands still is a target, and one that advances is a threat. The closer it gets to promotion, the more it is worth.</p>
+</div>
+
+<div class="enc-sec">
+<h2>5. The pawn shape decides the plan</h2>
+<p class="enc-p">Before you think about a move, look at the pawns. Where is the majority? Where is the opponent's weak pawn? Which wing can you open a file on? Those answers decide the plan before any calculation.</p>
+<div class="enc-board" role="img" aria-label="After castling in the Queen's Gambit Declined: White has an isolated pawn on d4, and the whole plan revolves around defending it or getting rid of it.">
 <div class="enc-lbl">8</div>
-<div class="enc-sq l"><span class="bp">r</span></div>
-<div class="enc-sq d"><span class="bp">n</span></div>
-<div class="enc-sq l"><span class="bp">b</span></div>
-<div class="enc-sq d"><span class="bp">q</span></div>
-<div class="enc-sq l"><span class="bp">k</span></div>
-<div class="enc-sq d"><span class="bp">b</span></div>
-<div class="enc-sq l"><span class="bp">n</span></div>
-<div class="enc-sq d"><span class="bp">r</span></div>
-<div class="enc-lbl">7</div>
-<div class="enc-sq d"><span class="bp">p</span></div>
-<div class="enc-sq l"><span class="bp">p</span></div>
-<div class="enc-sq d"><span class="bp">p</span></div>
+<div class="enc-sq l"><span class="bp">R</span></div>
+<div class="enc-sq d"><span class="bp">N</span></div>
+<div class="enc-sq l"><span class="bp">B</span></div>
+<div class="enc-sq d"><span class="bp">Q</span></div>
 <div class="enc-sq l"></div>
+<div class="enc-sq d"><span class="bp">R</span></div>
+<div class="enc-sq l"><span class="bp">K</span></div>
 <div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="bp">p</span></div>
-<div class="enc-sq d"><span class="bp">p</span></div>
-<div class="enc-sq l"><span class="bp">p</span></div>
+<div class="enc-lbl">7</div>
+<div class="enc-sq d"><span class="bp">P</span></div>
+<div class="enc-sq l"><span class="bp">P</span></div>
+<div class="enc-sq d"><span class="bp">P</span></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"><span class="bp">B</span></div>
+<div class="enc-sq l"><span class="bp">P</span></div>
+<div class="enc-sq d"><span class="bp">P</span></div>
+<div class="enc-sq l"><span class="bp">P</span></div>
 <div class="enc-lbl">6</div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
-<div class="enc-sq l hl"><span class="bp">p</span></div>
-<div class="enc-sq d"></div>
+<div class="enc-sq l"><span class="bp">P</span></div>
+<div class="enc-sq d"><span class="bp">N</span></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
 <div class="enc-lbl">5</div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
-<div class="enc-sq l hl"><span class="bp">p</span></div>
-<div class="enc-sq d hl"><span class="wp">P</span></div>
+<div class="enc-sq l"><span class="bp">P</span></div>
+<div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-lbl">4</div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d hl"><span class="wp">P</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">3</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">2</div>
-<div class="enc-sq l"><span class="wp">P</span></div>
-<div class="enc-sq d"><span class="wp">P</span></div>
-<div class="enc-sq l"><span class="wp">P</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="wp">P</span></div>
-<div class="enc-sq l"><span class="wp">P</span></div>
-<div class="enc-sq d"><span class="wp">P</span></div>
-<div class="enc-lbl">1</div>
-<div class="enc-sq d"><span class="wp">R</span></div>
-<div class="enc-sq l"><span class="wp">N</span></div>
-<div class="enc-sq d"><span class="wp">B</span></div>
-<div class="enc-sq l"><span class="wp">Q</span></div>
-<div class="enc-sq d"><span class="wp">K</span></div>
 <div class="enc-sq l"><span class="wp">B</span></div>
-<div class="enc-sq d"><span class="wp">N</span></div>
-<div class="enc-sq l"><span class="wp">R</span></div>
-<div class="enc-lbl"></div>
-<div class="enc-lbl">a</div>
-<div class="enc-lbl">b</div>
-<div class="enc-lbl">c</div>
-<div class="enc-lbl">d</div>
-<div class="enc-lbl">e</div>
-<div class="enc-lbl">f</div>
-<div class="enc-lbl">g</div>
-<div class="enc-lbl">h</div>
-</div>
-<p class="enc-cap">After <bdi dir="ltr" class="mv">1.e4 e6 2.d4 d5 3.e5</bdi>: White's chain is <bdi dir="ltr" class="mv">e5</bdi> and <bdi dir="ltr" class="mv">d4</bdi>, Black's is <bdi dir="ltr" class="mv">d5</bdi> and <bdi dir="ltr" class="mv">e6</bdi>. The real fight is against the base of each chain.</p>
-<p class="enc-p">The practical plan follows from that: White attacks on the wing his chain points to, the kingside, and Black attacks on the queenside. That is not a stylistic choice, it is geometry.</p>
-</div>
-
-<div class="enc-sec">
-<h2><bdi dir="ltr" class="mv">3.</bdi> Doubled and isolated pawns</h2>
-<p class="enc-p">Doubled pawns on the same file cannot protect each other, so they struggle to advance. An isolated pawn has no pawn beside it, so when it moves forward nothing can support it.</p>
-<div class="enc-board" role="img" aria-label="After 4.Bxc6 dxc6: Black has doubled c-pawns.">
-<div class="enc-lbl">8</div>
-<div class="enc-sq l"><span class="bp">r</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="bp">b</span></div>
-<div class="enc-sq d"><span class="bp">q</span></div>
-<div class="enc-sq l"><span class="bp">k</span></div>
-<div class="enc-sq d"><span class="bp">b</span></div>
-<div class="enc-sq l"><span class="bp">n</span></div>
-<div class="enc-sq d"><span class="bp">r</span></div>
-<div class="enc-lbl">7</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="bp">p</span></div>
-<div class="enc-sq d hl"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="bp">p</span></div>
-<div class="enc-sq l"><span class="bp">p</span></div>
-<div class="enc-sq d"><span class="bp">p</span></div>
-<div class="enc-sq l"><span class="bp">p</span></div>
-<div class="enc-lbl">6</div>
-<div class="enc-sq l"><span class="bp">p</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l hl"><span class="bp">p</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">5</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="bp">p</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">4</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
+<div class="enc-sq d"><span class="wp">P</span></div>
 <div class="enc-sq l"><span class="wp">P</span></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
@@ -359,20 +290,20 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <div class="enc-sq l"><span class="wp">P</span></div>
 <div class="enc-sq d"><span class="wp">P</span></div>
 <div class="enc-sq l"><span class="wp">P</span></div>
-<div class="enc-sq d"><span class="wp">P</span></div>
+<div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"><span class="wp">P</span></div>
 <div class="enc-sq l"><span class="wp">P</span></div>
 <div class="enc-sq d"><span class="wp">P</span></div>
 <div class="enc-lbl">1</div>
 <div class="enc-sq d"><span class="wp">R</span></div>
-<div class="enc-sq l"><span class="wp">N</span></div>
+<div class="enc-sq l"></div>
 <div class="enc-sq d"><span class="wp">B</span></div>
 <div class="enc-sq l"><span class="wp">Q</span></div>
-<div class="enc-sq d"><span class="wp">K</span></div>
-<div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"><span class="wp">R</span></div>
+<div class="enc-sq d"><span class="wp">K</span></div>
+<div class="enc-sq l"></div>
 <div class="enc-lbl"></div>
 <div class="enc-lbl">a</div>
 <div class="enc-lbl">b</div>
@@ -382,36 +313,70 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <div class="enc-lbl">f</div>
 <div class="enc-lbl">g</div>
 <div class="enc-lbl">h</div>
-</div>
-<p class="enc-cap">After <bdi dir="ltr" class="mv">1.e4 c5 2.Nf3 Nc6 3.Bb5 a6 4.Bxc6 dxc6</bdi>: Black has doubled c-pawns. He has traded structure for the bishop pair.</p>
-<p class="enc-p">Note that Black lost no material: the loss is structural. This is the lesson intermediate players learn late: a position can be equal in count and unequal in value, and the difference sits in the pawns.</p>
+<div class="enc-lbl"></div></div>
+<p class="enc-cap">After castling in the Queen's Gambit Declined: White has an isolated pawn on d4, and the whole plan revolves around defending it or getting rid of it.</p>
+<p class="enc-p">In this position the pawns are almost symmetrical in the centre, and the difference is in the pieces. It is an isolated pawn position: one pawn in the centre, and the plan turns around it.</p>
+<p class="enc-p">White has two choices here. Defend the d4 pawn and try to attack with the pieces, or push it to d5 and get rid of the isolation. The choice depends on the speed of the attack against the solidity of the centre.</p>
+<p class="enc-p">Black plays on the same pawn: blockading with a knight on c6, a bishop on f6 and a queen on e7, waiting for the moment the pawn moves so he can take it or fix the weakness.</p>
 </div>
 
 <div class="enc-sec">
-<h2><bdi dir="ltr" class="mv">4.</bdi> How to use a pawn weakness</h2>
+<h2>6. The pawn majority: the slow weapon</h2>
+<p class="enc-p">A pawn majority means you have more pawns than your opponent on one wing. The majority turns into a passed pawn if you push it correctly, but the process is slow and needs pieces to support it.</p>
+<p class="enc-p">The famous plan in the Queen's Gambit is called the minority attack: White uses his minority on the queenside to create a weak pawn for Black. It runs against intuition, and that is what makes it hard for a beginner.</p>
+</div>
+
+<div class="enc-sec">
+<h2>7. The pawn chain: it tells you where to attack</h2>
+<p class="enc-p">Pawns standing in a chain, each guarding the one in front, tell you where you have to attack. The old rule: attack in the direction your pawns point, meaning the side the head of the chain points to.</p>
+<p class="enc-p">A clear example. If your pawns are on e4, d4 and c3, the head of the chain is e4, and the space in front of you opens on that side. The attack belongs on the kingside or in the centre. If the pawns are on d4, e3 and f2, the chain points straight at the kingside.</p>
 <ul class="enc-list">
-<li><b>Press the weak pawn</b> with your pieces instead of grabbing it. The pressure keeps his pieces tied to its defence.</li>
-<li><b>Open a file against it.</b> An isolated pawn becomes a real target once your rook reaches the open file.</li>
-<li><b>Do not trade all the pieces</b> when he has a weakness. A weakness needs pieces to attack it, and an equal endgame erases it.</li>
-<li><b>Watch that you do not create your own.</b> Before every pawn move ask which square you are leaving undefended.</li>
+<li>The chain sets your direction, and its base sets what you have to defend.</li>
+<li>Closed files belong at the back of the chain, and the pieces need open files at the front.</li>
+<li>If the opponent has a chain pointing at your king, the first answer is to break it with a pawn, without losing material.</li>
 </ul>
 </div>
 
 <div class="enc-sec">
-<details class="enc-q"><summary>Are doubled pawns always bad?</summary><p>No. They can give you an open file or central control in return. The judgement depends on the position: with a plan that uses the open file, doubled pawns are acceptable.</p></details>
-<details class="enc-q"><summary>What is the difference between an isolated and a backward pawn?</summary><p>An isolated pawn has no pawn on either neighbouring file. A backward pawn has fallen behind its neighbours, can no longer advance safely, and stays a target on a half-open file.</p></details>
-<details class="enc-q"><summary>Why does White attack the kingside in a French chain?</summary><p>Because his pawns point that way. Attack follows the direction of your pawns, not your wishes; attacking against the chain just opens your own position.</p></details>
+<h2>8. Permanent and temporary weaknesses</h2>
+<p class="enc-p">A permanent weakness is one the opponent cannot repair, and a temporary weakness is one that is fixed in a move or two. The important kinds: the backward pawn, which leaves an empty square in front of it with no neighbouring pawn to guard it, and the hanging pawns, two pawns side by side with no pawns behind to support them.</p>
+<p class="enc-p">A permanent weakness deserves moves spent on it, because as time passes it stays weak. A temporary weakness does not deserve a war, because the opponent will repair it if you give him the chance.</p>
 </div>
 
 <div class="enc-sec">
-<h2>Next</h2>
-<p class="enc-p">Next lesson: open files and strong squares, meaning how to use empty files and squares no pawn can chase you from.</p>
-<p class="enc-p"><a class="enc-cta" href="/en/encyclopedia/open-files">Open files and strong squares</a></p>
+<h2>9. How to repair your pawn structure</h2>
+<p class="enc-p">The pawn structure is the foundation every plan is built on, and some problems in it are never repaired. The ones that can be repaired are repaired one way: by trading.</p>
+<p class="enc-p">An isolated pawn is repaired if you trade the bishop pressing on it, or if you merge it into a neighbouring pawn with a calculated push. Doubled pawns stay doubled, but they lose value if you open a file and compensate with control. A backward pawn is repaired when you push it at the right moment, not at any moment.</p>
+<ul class="enc-list">
+<li>Before you trade, know what is trading: your weak pawn for his healthy one.</li>
+<li>If you have no useful trade, cover the weakness with a piece and play on the other wing.</li>
+<li>A healthy structure lets your pieces play freely, and a bad one locks them up before the opponent does.</li>
+</ul>
 </div>
 
-<p class="enc-by">Prepared by Sami Saleh — Shatranj Encyclopedia. Original content written for this site, all rights reserved.</p>
+<div class="enc-sec">
+<h2>10. The wing majority: the advantage that wins the endgame</h2>
+<p class="enc-p">A majority means you have more pawns on one wing, and he has more on the other. This advantage does not win in the middlegame, it wins after the pieces come off, because one passed pawn decides the endgame.</p>
+<p class="enc-p">The plan is fixed: trade pieces, do not trade pawns on the wing where you have the majority, and push the passed pawn. If he tries to open the other wing, you are working against a clock, so every defensive move has to cost as little as possible.</p>
 </div>
 
+<div class="enc-sec">
+<h2>Common beginner mistakes</h2>
+<p class="enc-p">1. Pushing pawns with no plan. Every pawn move leaves a weak square for ever. Move a pawn when you need space or a line, not just to chase something.</p>
+<p class="enc-p">2. Fearing the isolated pawn too much. It is a real weakness, but its owner gets active squares. That fear makes a player defend all game and give up the attack.</p>
+<p class="enc-p">3. Freezing a passed pawn. A passed pawn that stands still is a target. It must move, or at least be guarded by a piece and ready to move at any moment.</p>
+</div>
+
+<div class="enc-sec">
+<h2>Exercises</h2>
+<details class="enc-q"><summary>Your opponent has an isolated pawn. What is your plan?</summary><p>Blockade the square in front of it, press on the pawn with the heavy pieces, and trade its defenders. Do not rush to take it.</p></details>
+<details class="enc-q"><summary>When do you accept doubled pawns?</summary><p>When the open file they create gives you play, or when they control important central squares. The structure matters less than what the pieces can do.</p></details>
+<details class="enc-q"><summary>Your pawns are on d4, e3 and f2. Where do you attack?</summary><p>On the kingside. The head of the chain points there, and that is where your pawns open the road.</p></details>
+<details class="enc-q"><summary>Why is a wing majority an endgame advantage and not a middlegame one?</summary><p>Because it only becomes a passed pawn after the pieces come off. In the middlegame the opponent still has pieces to blockade it.</p></details>
+</div>
+
+<div class="enc-vol"><h2>Where this chapter sits</h2><p>Volume 3: the middlegame, after the chapter on sacrifices.</p><ol><li><a href="/en/encyclopedia/pawns">Pawns and structure: weakness and strength</a><span class="enc-tag">Available</span></li></ol></div>
+</div>
 </main>
 <script>(function(){var last=window.pageYOffset||0,t=null;
 document.body.classList.add('enc-hide');
