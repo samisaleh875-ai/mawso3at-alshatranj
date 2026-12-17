@@ -205,6 +205,8 @@
   }
 
   function setupLiveLink() {
+    /* مؤقتًا: مفيش جولة مجدولة، فمفيش لينك بطولة في القايمة ولا شريحة «مباشر». */
+    return;
     var nav = document.querySelector('header.site nav.main');
     if (!nav) return;
     var a = nav.querySelector('a[data-page="live"]');
