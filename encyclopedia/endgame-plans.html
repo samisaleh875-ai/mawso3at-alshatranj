@@ -202,7 +202,7 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 </header>
 <main id="main" dir="rtl">
 <div class="enc-wrap">
-<p class="enc-back"><a href="/encyclopedia"><svg class="arw" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>الموسوعة</span></a></p>
+<p class="enc-back"><a href="/encyclopedia"><span class="arw">←</span> رجوع إلى الموسوعة</a></p>
 <p class="lesson-crumb">المجلد الرابع: النهايات · الدرس 38 من 46</p>
 <h1 class="enc-h1">خطط النهايات العملية</h1>
 <p class="enc-lead">كل الدروس السابقة كانت عن وضعيات محددة، وهذا الدرس عن الطريقة: كيف تتعامل مع نهاية لم تحفظها؟ في وسط المباراة تجد خطة في الهجوم على الملك، وفي النهاية لا يوجد ملك تهاجمه، فتصبح الخطة هي المسألة كلها.</p>
@@ -211,12 +211,12 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <h2>1. في النهاية لا نقلات محفوظة، بل أفكار</h2>
 <p class="enc-p">من يحفظ النهايات كنقلات يضيع عند أول وضعية مختلفة قليلًا. ومن يفهم الأفكار يجد طريقه: الملك النشط، والبيدق الحر، والمربع الذي يمنع الخصم من التقدم. هذه ثلاثة أفكار تكفي لمعظم ما ستقابله.</p>
 <p class="enc-p">والقاعدة الأولى في كل نهاية: ابحث أولًا عن ملكك، لا عن بيدقك. الملك النشط في وسط الرقعة يساوي بيدقًا كاملًا في أغلب النهايات، والملك المتراجع يخسر بيدقًا كان في يده.</p>
+<p class="enc-p">وهذا هو الفرق الأكبر بين اللاعب المتوسط واللاعب القوي: الأول يعد البيادق، والثاني يعد المسافة التي يقطعها الملك للوصول إلى المربع المهم.</p>
 </div>
 
 <div class="enc-sec">
 <h2>2. الملك النشط يربح</h2>
-<p class="enc-p">انظر إلى هذه الوضعية: بيدقان متقابلان على العمود نفسه، وملكان على مسافة واحدة تقريبًا. الفارق الوحيد أن الملك الأبيض أقرب إلى بيدق الخصم من ملكه إلى بيدقه، وهذا الفارق وحده يحسم النهاية.</p>
-<div class="enc-board" role="img" aria-label="ملك أبيض d5 وبيدق c4 وملك أسود e7 وبيدق أسود c5: الأبيض يربح.">
+<div class="enc-board" role="img" aria-label="بيدقان متقابلان على العمود c، وملك أبيض في d5 وملك أسود في e7: الفارق أن الملك الأبيض أقرب إلى بيدق الخصم، وهذا وحده يحسم النهاية.">
 <div class="enc-lbl">8</div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
@@ -231,7 +231,7 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
-<div class="enc-sq d hl"><span class="bp">k</span></div>
+<div class="enc-sq d"><span class="bp">K</span></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
@@ -247,8 +247,8 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <div class="enc-lbl">5</div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
-<div class="enc-sq d hl"><span class="bp">p</span></div>
-<div class="enc-sq l hl"><span class="wp">K</span></div>
+<div class="enc-sq d"><span class="bp">P</span></div>
+<div class="enc-sq l"><span class="wp">K</span></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
@@ -256,7 +256,7 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <div class="enc-lbl">4</div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
-<div class="enc-sq l hl"><span class="wp">P</span></div>
+<div class="enc-sq l"><span class="wp">P</span></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
@@ -298,230 +298,81 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <div class="enc-lbl">f</div>
 <div class="enc-lbl">g</div>
 <div class="enc-lbl">h</div>
-</div>
-<p class="enc-cap">ملك أبيض في <bdi dir="ltr" class="mv">d5</bdi> وبيدق في <bdi dir="ltr" class="mv">c4</bdi>، وملك أسود في <bdi dir="ltr" class="mv">e7</bdi> وبيدق أسود في <bdi dir="ltr" class="mv">c5</bdi>: الأبيض يربح، لأن ملكه يصل إلى البيدق أولًا.</p>
+<div class="enc-lbl"></div></div>
+<p class="enc-cap">بيدقان متقابلان على العمود c، وملك أبيض في d5 وملك أسود في e7: الفارق أن الملك الأبيض أقرب إلى بيدق الخصم، وهذا وحده يحسم النهاية.</p>
+<p class="enc-p">انظر إلى هذه الوضعية: بيدقان متقابلان على العمود نفسه، وملكان على مسافة واحدة تقريبًا. الفارق الوحيد أن الملك الأبيض أقرب إلى بيدق الخصم من ملكه إلى بيدقه، وهذا الفارق وحده يحسم النهاية.</p>
+<p class="enc-p">ملك أبيض في d5 وبيدق في c4، وملك أسود في e7 وبيدق أسود في c5: الأبيض يربح، لأن ملكه يصل إلى البيدق أولًا.</p>
 <p class="enc-p">ولهذا لا تُقاس النهايات بعدد البيادق فقط، بل بمن يصل أولًا. وقبل أن تبادل إلى نهاية، اسأل نفسك سؤالًا واحدًا: أين سيكون ملكي حين تبدأ النهاية؟</p>
 </div>
 
 <div class="enc-sec">
 <h2>3. البيدق الحر خارجي: كيف يُترجم إلى ربح</h2>
 <p class="enc-p">البيدق الحر في طرف الرقعة أقوى من قيمته، لأنه يجبر ملك الخصم على أن يبتعد عن الجناح الآخر. وحين يبتعد الملك، يجد صاحب البيدق الحر طريقًا إلى البيادق الأخرى.</p>
-<div class="enc-board" role="img" aria-label="ملك أبيض b5 وبيدقان a5 وb4 وملك أسود f6 وبيدق أسود h6: الأبيض يربح.">
-<div class="enc-lbl">8</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">7</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">6</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d hl"><span class="bp">k</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="bp">p</span></div>
-<div class="enc-lbl">5</div>
-<div class="enc-sq d hl"><span class="wp">P</span></div>
-<div class="enc-sq l hl"><span class="wp">K</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">4</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d hl"><span class="wp">P</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">3</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">2</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">1</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl"></div>
-<div class="enc-lbl">a</div>
-<div class="enc-lbl">b</div>
-<div class="enc-lbl">c</div>
-<div class="enc-lbl">d</div>
-<div class="enc-lbl">e</div>
-<div class="enc-lbl">f</div>
-<div class="enc-lbl">g</div>
-<div class="enc-lbl">h</div>
-</div>
-<p class="enc-cap">ملك أبيض في <bdi dir="ltr" class="mv">b5</bdi> وبيدقان في <bdi dir="ltr" class="mv">a5</bdi> و<bdi dir="ltr" class="mv">b4</bdi>، وملك أسود في <bdi dir="ltr" class="mv">f6</bdi> وبيدق أسود في <bdi dir="ltr" class="mv">h6</bdi>: الأبيض يربح، لأن بيدقه الحر يشد الملك الأسود.</p>
+<p class="enc-p">ملك أبيض في b5 وبيدقان في a5 وb4، وملك أسود في f6 وبيدق أسود في h6: الأبيض يربح، لأن بيدقه الحر يشد الملك الأسود.</p>
 <p class="enc-p">والطريقة دائمًا واحدة: قدّم البيدق الحر أولًا، ثم استعمل انشغال ملك الخصم به لتدخل بالملك إلى الجهة الأخرى. ولا تحاول أن تربح بالبيدق الحر نفسه إن كان الخصم يستطيع إيقافه، بل اجعله فخًّا يشغل الملك.</p>
 </div>
 
 <div class="enc-sec">
 <h2>4. ومتى لا يوجد ما تفعله</h2>
 <p class="enc-p">ليست كل نهاية تُلعب للفوز. إذا كانت البيادق متقابلة ومغلقة، والملكان متواجهان، فالنتيجة تعادل ولا يوجد خطة تكسرها. ومعرفة ذلك فضيلة، لأن من لا يعرفها يفسد وضعيته بحثًا عن ربح غير موجود.</p>
-<div class="enc-board" role="img" aria-label="ملك أبيض f3 وبيدق f4 وملك أسود f6 وبيدق أسود f5: تعادل.">
-<div class="enc-lbl">8</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">7</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">6</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d hl"><span class="bp">k</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">5</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l hl"><span class="bp">p</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">4</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d hl"><span class="wp">P</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">3</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l hl"><span class="wp">K</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">2</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">1</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl"></div>
-<div class="enc-lbl">a</div>
-<div class="enc-lbl">b</div>
-<div class="enc-lbl">c</div>
-<div class="enc-lbl">d</div>
-<div class="enc-lbl">e</div>
-<div class="enc-lbl">f</div>
-<div class="enc-lbl">g</div>
-<div class="enc-lbl">h</div>
-</div>
-<p class="enc-cap">ملك أبيض في <bdi dir="ltr" class="mv">f3</bdi> وبيدق في <bdi dir="ltr" class="mv">f4</bdi>، وملك أسود في <bdi dir="ltr" class="mv">f6</bdi> وبيدق أسود في <bdi dir="ltr" class="mv">f5</bdi>: تعادل، والبيادق مغلقة والملكان متوازنان.</p>
+<p class="enc-p">ملك أبيض في f3 وبيدق في f4، وملك أسود في f6 وبيدق أسود في f5: تعادل، والبيادق مغلقة والملكان متوازنان.</p>
 <p class="enc-p">والخطأ العملي هنا هو تحريك بيدق أو ملك بلا سبب. كل نقلة في نهاية متعادلة يجب أن تكون إما ضرورية أو مفيدة، وإلا فهي التي تخسر النصف نقطة.</p>
 </div>
 
 <div class="enc-sec">
 <h2>5. طريقة عملية لأي نهاية</h2>
 <ul class="enc-list">
-<li><b>اسأل: ما هدف كل ملك؟</b> الملك النشط في المركز أو قريب من بيادق الخصم هو أول ما تبحث عنه.</li>
-<li><b>اعرف عدد البيادق وأعمدتها</b>: بيدق حر، أو بيادق مزدوجة، أو بيدق على الحافة، هذه هي التي تقرر.</li>
-<li><b>ابحث عن البيدق الحر</b>، وإن لم يكن عندك فابحث عن الطريق الذي يخلقه.</li>
-<li><b>احسب مكان الملك لا قيمة القطعة</b>: في النهاية الحصان قد يكون أفضل من الفيل أو العكس، والمكان هو الذي يقرر.</li>
-<li><b>اعرف متى تتوقف</b>: إذا كانت الوضعية متعادلة فعليًا، فالتعادل نتيجة جيدة، وليس فشلًا.</li>
+<li>اسأل: ما هدف كل ملك؟ الملك النشط في المركز أو قريب من بيادق الخصم هو أول ما تبحث عنه.</li>
+<li>اعرف عدد البيادق وأعمدتها: بيدق حر، أو بيادق مزدوجة، أو بيدق على الحافة، هذه هي التي تقرر.</li>
+<li>ابحث عن البيدق الحر، وإن لم يكن عندك فابحث عن الطريق الذي يخلقه.</li>
+<li>احسب مكان الملك لا قيمة القطعة: في النهاية الحصان قد يكون أفضل من الفيل أو العكس، والمكان هو الذي يقرر.</li>
+<li>اعرف متى تتوقف: إذا كانت الوضعية متعادلة فعليًا، فالتعادل نتيجة جيدة، وليس فشلًا.</li>
 </ul>
 </div>
 
+<p class="enc-p">وهناك فكرة ثالثة تكمل الاثنتين: القطعة الأقل قيمة قد تكون الأقوى في النهاية، لأن الموقف هو الذي يحدد. الحصان في نهاية مقفولة أقوى من الفيل، والفيل في نهاية مفتوحة أقوى من الحصان، والرخ في نهاية البيادق على جناحين أقوى من القطعة الصغيرة.</p>
 <div class="enc-sec">
-<h2>6. خلاصة المجلد الرابع</h2>
+<h2>6. الفرق بين التبادل الصحيح والتبادل الخاطئ</h2>
+<p class="enc-p">أكثر ما يقرر نتيجة النهاية يحدث قبل النهاية: التبادل الأخير. حين تبادل قطعة، تخيل النهاية التي ستصل إليها واسأل: هل ملكي أفضل من ملكه في تلك النهاية؟</p>
+<p class="enc-p">ولو كانت الإجابة لا، فالتبادل خاطئ حتى لو كان متساويًا في المادة. ولو كانت الإجابة نعم، فالتبادل صحيح حتى لو خسرت ربع بيدق في التقدير.</p>
+</div>
+
+<div class="enc-sec">
+<h2>7. الأخطاء المتكررة</h2>
+<p class="enc-p">الخطأ الأول: تحريك البيادق في النهاية بدل تحريك الملك. البيادق لا تعود، وكل نقلة بيدق تخلق ضعفًا دائمًا. الملك يتحرك ويصلح نفسه، والبيدق لا.</p>
+<p class="enc-p">الخطأ الثاني: اللعب على الفوز في وضعية تعادل نظرية، وإفساد الموقف في المحاولة. والثالث: القبول بالتعادل في وضعية ربح واضح، وتضييع نقطة كاملة مقابل نصف.</p>
+</div>
+
+<div class="enc-sec">
+<h2>8. كيف تتدرب على النهايات</h2>
+<p class="enc-p">الطريقة الأفضل ليست حفظ الوضعيات، بل لعبها. ابدأ بوضعية فيها ملك وبيدق وملك، والعبها ضد الحاسوب أو ضد صديق، وجرب الطرفين: مرة المهاجم ومرة المدافع.</p>
+<p class="enc-p">ثم كرر الأمر مع نهاية الرخ، ونهاية الوزير، ونهاية القطعة الصغيرة. كل نهاية تعلمك فكرة واحدة، والفكرة تتكرر في غيرها.</p>
+</div>
+
+<p class="enc-p">وأخيرًا، لا تنس أن النهاية تُلعب بنفس مبادئ وسط المباراة: الأمان، والنشاط، والتنسيق. الملك الآمن في النهاية هو الملك النشط، والقطعة النشطة هي التي تقف على مربع تعمل منه، والتنسيق هو أن تعمل القطع على نفس الهدف.</p>
+<div class="enc-sec">
+<h2>9. خلاصة المجلد الرابع</h2>
 <p class="enc-p">هذا آخر درس في مجلد النهايات. أخذت فيه خمس قواعد: الملك يقاتل مثل قطعة، ومربعات المفتاح هي التي تحسم نهايات البيادق، والقطعة الخفيفة تعطي نقلات انتظار تكسر الجمود، والوزير لا يربح وحده ضد بيدق على الصف السابع، وأخيرًا الخطة أهم من النقلات.</p>
 <p class="enc-p">إن حفظت هذه الخمس، فأنت تعرف من النهايات أكثر مما يعرفه معظم اللاعبين، ويكفي أن تتذكرها قبل التبادل الأخير، لا بعده.</p>
 </div>
 
 <div class="enc-sec">
-<details class="enc-q"><summary>هل النهايات تحتاج حفظًا أم فهمًا؟</summary><p>الاثنان معًا، لكن الفهم أولًا. الوضعيات الأساسية القليلة يجب أن تُعرف عن قرب، وما عداها يُلعب بالأفكار: الملك النشط، والبيدق الحر، والمربع الذي يمنع الخصم. من يفهم يستطيع أن يستنتج، ومن يحفظ فقط يضيع عند أول اختلاف.</p></details>
-<details class="enc-q"><summary>ما أكثر خطأ يتكرر في النهايات؟</summary><p>تحريك البيدق بدل تحريك الملك. اللاعب المبتدئ يدفع بيدقه إلى الأمام فيبطئ نفسه، واللاعب القوي يقدّم ملكه أولًا ويدفع البيدق حين يكون الملك في المكان الصحيح. هذا الفرق وحده يحسم مئات النهايات.</p></details>
-<details class="enc-q"><summary>كيف أتدرّب على النهايات؟</summary><p>ابدأ بالوضعيات الأساسية القليلة، ثم العب النهايات من مواقع مأخوذة من مبارياتك، مرة بميزة ومرة بدونها. والطريقة الأفضل أن تحاول أن تشرح لنفسك ما هدف كل ملك قبل كل نقلة، لأن هذا الشرح هو ما ينقص معظم اللاعبين.</p></details>
+<h2>10. تمرين</h2>
+<details class="enc-q"><summary>هل النهايات تحتاج حفظًا أم فهمًا؟</summary><p>فهمًا. الأفكار ثلاثة: الملك النشط، والبيدق الحر، والمربع الذي يمنع التقدم. ومن فهمها يستطيع التعامل مع وضعيات لم يرها.</p></details>
+<details class="enc-q"><summary>ما أكثر خطأ يتكرر في النهايات؟</summary><p>تحريك البيادق بدل تحريك الملك. البيادق لا تعود، وكل نقلة بيدق تخلق ضعفًا دائمًا لا يمكن إصلاحه.</p></details>
+<details class="enc-q"><summary>كيف أتدرّب على النهايات؟</summary><p>باللعب لا بالحفظ. خذ وضعية بسيطة والعبها بالطرفين، ثم انتقل إلى نهاية الرخ، ثم الوزير، ثم القطعة الصغيرة.</p></details>
+<details class="enc-q"><summary>ما السؤال الذي تسأله قبل التبادل الأخير؟</summary><p>أين سيكون ملكي في النهاية، وأين سيكون ملكه. الملك الأقرب هو الذي يقرر النتيجة، لا عدد البيادق.</p></details>
 </div>
 
-<div class="enc-sec">
-<h2>الدرس التالي</h2>
-<p class="enc-p">انتهى المجلد الرابع. يبدأ بعده المجلد الخامس: طريق الاحتراف، وكيف تبني تدريبًا حقيقيًا وتحلل مبارياتك وتتعامل مع البطولة.</p>
-<p class="enc-p"><a class="enc-cta" href="/encyclopedia">العودة إلى خريطة الموسوعة</a></p>
+<div class="enc-vol"><h2>مكان الباب</h2><p>المجلد الرابع: النهايات، الدرس الأخير.</p><ol><li><a href="/encyclopedia/endgame-plans">خطط النهايات العملية</a><span class="enc-tag">متاح</span></li></ol></div>
+<div class="enc-sec enc-rel"><h2>مواضيع قريبة</h2><ul style="list-style:none;padding:0;margin:0;display:grid;gap:10px"><li style="margin:0"><a href="/encyclopedia/king-pawn" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(224,181,82,.35)">الملك والبيدق ضد الملك</a></li><li style="margin:0"><a href="/encyclopedia/passed-pawn" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(224,181,82,.35)">البيدق الحر وقاعدة المربع</a></li><li style="margin:0"><a href="/encyclopedia/rook-endgames" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(224,181,82,.35)">نهايات الرخ: الملك والرخ والبيدق</a></li><li style="margin:0"><a href="/encyclopedia/draw-or-win" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(224,181,82,.35)">تعادل ولا فوز؟ القرار في النهاية</a></li><li style="margin:0"><a href="/encyclopedia" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(224,181,82,.35)">خريطة الموسوعة كلها</a></li></ul></div>
+
 </div>
-
-<div class="enc-sec enc-rel"><h2>مواضيع قريبة</h2><ul style="list-style:none;padding:0;margin:0;display:grid;gap:10px"><li style="margin:0"><a href="/encyclopedia/minor-endings" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(224,181,82,.35)">نهايات الحصان والفيل</a></li><li style="margin:0"><a href="/encyclopedia/king-pawn" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(224,181,82,.35)">الملك والبيدق ضد الملك</a></li><li style="margin:0"><a href="/encyclopedia/queen-vs-pawn" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(224,181,82,.35)">الوزير ضد بيدق على الصف السابع</a></li><li style="margin:0"><a href="/encyclopedia/rook-pawn" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(224,181,82,.35)">الرخ والبيدق: المربع الحاسم</a></li><li style="margin:0"><a href="/encyclopedia" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(224,181,82,.35)">خريطة الموسوعة كلها</a></li></ul></div>
-
 <nav class="lesson-nav" aria-label="التنقل بين الدروس">
 <a class="ln-prev" href="/encyclopedia/queen-endgames"><span class="ln-dir" aria-hidden="true">→</span> <span class="ln-lbl">الدرس 37</span> <span class="ln-title">نهاية الوزير: إزاي تكسب بوزير ضد قطعة أقل</span></a>
 <a class="ln-up" href="/encyclopedia#vol-4">كل دروس النهايات</a>
 <a class="ln-next" href="/encyclopedia/game-preparation"><span class="ln-lbl">الدرس 39</span> <span class="ln-title">التحضير للمباريات</span> <span class="ln-dir" aria-hidden="true">←</span></a>
 </nav>
-<p class="enc-by">موسوعة الشطرنج. المحتوى أصلي مكتوب لهذا الموقع، وجميع حقوقه محفوظة.</p>
-</div>
-
 </main>
 <script>(function(){var last=window.pageYOffset||0,t=null;
 document.body.classList.add('enc-hide');

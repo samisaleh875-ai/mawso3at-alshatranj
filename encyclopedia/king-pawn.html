@@ -202,7 +202,7 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 </header>
 <main id="main" dir="rtl">
 <div class="enc-wrap">
-<p class="enc-back"><a href="/encyclopedia"><svg class="arw" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>الموسوعة</span></a></p>
+<p class="enc-back"><a href="/encyclopedia"><span class="arw">←</span> رجوع إلى الموسوعة</a></p>
 <p class="lesson-crumb">المجلد الرابع: النهايات · الدرس 29 من 46</p>
 <h1 class="enc-h1">الملك والبيدق ضد الملك</h1>
 <p class="enc-lead">هذه أبسط نهاية في الشطرنج، وهي أساس كل النهايات. من يفهمها يعرف متى يربح ومتى يتعادل قبل أن يصل إليها، ولهذا يبدأ بها كل كتاب نهايات.</p>
@@ -211,17 +211,17 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <h2>1. الملك يقاتل مثل قطعة</h2>
 <p class="enc-p">في النهاية لا يبقى إلا الملك والبيدق، فيصبح الملك أهم قطعة على الرقعة. البيدق وحده لا يستطيع أن يتقدم بلا حماية، والملك هو الذي يفتح له الطريق ويطرد المدافع.</p>
 <p class="enc-p">والقاعدة الأولى: قدّم ملكك قبل بيدقك. البيدق الذي يتقدم بلا ملك يُوقف، والملك الذي يتقدم قبل البيدق يفتح له الطريق.</p>
+<p class="enc-p">ولهذا فإن اللاعب الذي يخاف من تقديم ملكه في النهاية يخسر أنصاف نقاط بلا سبب. الملك في النهاية ليس قطعة يُحمى منها، بل هو القطعة التي تحمي.</p>
 </div>
 
 <div class="enc-sec">
 <h2>2. مربعات المفتاح</h2>
-<p class="enc-p">لكل بيدق ثلاثة مربعات مفتاح على الصف الذي أمامه. إن وصل ملكك إلى واحد منها، فالبيدق يرقّى مهما كان دور الحركة. وإن لم يصل، فالنتيجة تعادل في أغلب الأحوال.</p>
-<div class="enc-board" role="img" aria-label="بيدق أبيض على d4 ومربعات المفتاح c6 وd6 وe6.">
+<div class="enc-board" role="img" aria-label="بيدق أبيض على d4: مربعات المفتاح هي c6 وd6 وe6. من يصل إليها أولًا يقرر نتيجة النهاية.">
 <div class="enc-lbl">8</div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="bp">k</span></div>
+<div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
@@ -238,9 +238,9 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <div class="enc-lbl">6</div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
-<div class="enc-sq l hl"></div>
-<div class="enc-sq d hl"></div>
-<div class="enc-sq l hl"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"><span class="bp">K</span></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
@@ -248,7 +248,7 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="wp">K</span></div>
+<div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
@@ -267,7 +267,7 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
+<div class="enc-sq d"><span class="wp">K</span></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
@@ -298,133 +298,78 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <div class="enc-lbl">f</div>
 <div class="enc-lbl">g</div>
 <div class="enc-lbl">h</div>
-</div>
-<p class="enc-cap">بيدق أبيض على <bdi dir="ltr" class="mv">d4</bdi>: مربعات المفتاح هي <bdi dir="ltr" class="mv">c6</bdi> و<bdi dir="ltr" class="mv">d6</bdi> و<bdi dir="ltr" class="mv">e6</bdi>. من يصل إليها أولًا يقرر نتيجة النهاية.</p>
+<div class="enc-lbl"></div></div>
+<p class="enc-cap">بيدق أبيض على d4: مربعات المفتاح هي c6 وd6 وe6. من يصل إليها أولًا يقرر نتيجة النهاية.</p>
+<p class="enc-p">لكل بيدق ثلاثة مربعات مفتاح على الصف الذي أمامه. إن وصل ملكك إلى واحد منها، فالبيدق يرقّى مهما كان دور الحركة. وإن لم يصل، فالنتيجة تعادل في أغلب الأحوال.</p>
+<p class="enc-p">بيدق أبيض على d4: مربعات المفتاح هي c6 وd6 وe6. من يصل إليها أولًا يقرر نتيجة النهاية.</p>
 <p class="enc-p">ولاحظ أن المربعات المعلّمة ليست أمام البيدق مباشرة، بل على الصف الذي يليه. ولهذا لا يكفي أن يصل الملك إلى الصف الخامس، بل لا بد أن يصل إلى الصف السادس.</p>
+<p class="enc-p">هذه النقطة تحديدًا هي التي تفصل بين لاعب حسب النقلات ولاعب حسب المربعات. العدّ الصحيح يبدأ من مربعات المفتاح، لا من عدد النقلات الباقية.</p>
 </div>
 
+<p class="enc-p">وقبل أي شيء، هذه النهاية تعلمك الصبر: الملك يتقدم خطوة، والبيدق ينتظر، ثم يتقدم الملك خطوة أخرى. اللاعب الذي يستعجل هنا هو الذي يتعادل في وضعية كان يربحها.</p>
 <div class="enc-sec">
 <h2>3. المعارضة: من يقف أمام من</h2>
 <p class="enc-p">المعارضة أن يقف الملكان على العمود نفسه وبينهما مربع واحد. الملك الذي ليس عليه الدور يستطيع أن يمنع ملك الخصم من التقدم، وهذا هو سلاح المدافع في كل نهاية بيدق.</p>
 <p class="enc-p">وإذا كان البيدق على حافة الرقعة، فالنتيجة تعادل عادة، لأن الملك المدافع يستطيع أن يبقى في الزاوية ولا يُطرد منها.</p>
-<div class="enc-board" role="img" aria-label="ملك أبيض a6 وبيدق a5 وملك أسود a8: تعادل.">
-<div class="enc-lbl">8</div>
-<div class="enc-sq l hl"><span class="bp">k</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">7</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">6</div>
-<div class="enc-sq l"><span class="wp">K</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">5</div>
-<div class="enc-sq d hl"><span class="wp">P</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">4</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">3</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">2</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">1</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl"></div>
-<div class="enc-lbl">a</div>
-<div class="enc-lbl">b</div>
-<div class="enc-lbl">c</div>
-<div class="enc-lbl">d</div>
-<div class="enc-lbl">e</div>
-<div class="enc-lbl">f</div>
-<div class="enc-lbl">g</div>
-<div class="enc-lbl">h</div>
+<p class="enc-p">ملك أبيض على a6 وبيدق على a5، وملك أسود على a8: بيدق الحافة لا يرقّى إذا بقي الملك الأسود أمامه.</p>
+<p class="enc-p">والسبب في ذلك أن الملك المهاجم لا يجد مربعًا يتجاوز منه ملك الخصم، لأن الرقعة تنتهي على الحافة. فبيدق الحافة يحتاج مساعدة قطعة أخرى، وهذا ما يجعله أضعف من بيدق في المنتصف.</p>
 </div>
-<p class="enc-cap">ملك أبيض على <bdi dir="ltr" class="mv">a6</bdi> وبيدق على <bdi dir="ltr" class="mv">a5</bdi>، وملك أسود على <bdi dir="ltr" class="mv">a8</bdi>: بيدق الحافة لا يرقّى إذا بقي الملك الأسود أمامه.</p>
+
+<p class="enc-p">وإذا كان البيدق على العمود نفسه الذي يقف عليه الملك المدافع، فالمسألة تصبح مسألة مربع واحد: من يصل إلى المربع الحاسم قبل الآخر. ولهذا فإن أول ما تفعله في هذه النهاية هو أن تعد المربعات الثلاثة وتحدد أيها الأقرب لملكك، ثم تتقدم نحوه مباشرة بلا تردد.</p>
+<div class="enc-sec">
+<h2>4. متى يربح المهاجم</h2>
+<p class="enc-p">المهاجم يربح إذا وصل ملكه إلى أحد مربعات المفتاح قبل أن يصل المدافع إلى المعارضة. والطريقة هي التقدم بالملك مباشرة إلى المربع، لا التقدم بالبيدق ثم البحث عن طريق للملك.</p>
+<p class="enc-p">وإذا كانت المعارضة قائمة، فالطريقة هي استخدام نقلات الانتظار: يدفع البيدق نقلة عندما يكون الملك في المربع الصحيح، فيضطر المدافع إلى التخلي عن المعارضة. ولهذا فإن البيدق يجب أن يكون متأخرًا خطوة، لا متقدمًا.</p>
 </div>
 
 <div class="enc-sec">
-<h2>4. ما يجب أن تحفظه من هذه النهاية</h2>
+<h2>5. متى يتعادل المدافع</h2>
+<p class="enc-p">المدافع يتعادل إذا وصل إلى المعارضة أمام البيدق، أو إذا كان البيدق على الحافة وملكه أمامه، أو إذا وصل ملكه إلى المربع الذي يقف فيه البيدق بعد أن يتقدم.</p>
+<p class="enc-p">والقاعدة الذهبية للمدافع: لا تتحرك إلا إذا اضطررت، وابقَ أمام البيدق. كل نقلة جانبية منك تفتح للمهاجم الطريق.</p>
+</div>
+
+<p class="enc-p">وهناك خطأ حسابي شائع: أن تعد النقلات التي يحتاجها ملكك للوصول، وتنسى أن دور الحركة يضيف نقلة كاملة. الفارق بين «يصله في ثلاث نقلات» و«يصله في أربع» هو غالبًا الفارق بين الفوز والتعادل، ولهذا يُحسب الدور أولًا قبل أي شيء آخر.</p>
+<div class="enc-sec">
+<h2>6. الخطأ الذي يخسر النهاية</h2>
+<p class="enc-p">الخطأ الأشهر أن يدفع اللاعب بيدقه إلى الصف السادس أو السابع في وقت مبكر، فيقف الملك المدافع أمامه ولا يجد المهاجم مربعًا يتجاوزه منه.</p>
+<p class="enc-p">والخطأ الثاني أن يتأخر الملك، فيصل إلى الصف الخامس فقط ويظن أنه وصل. الصف الخامس لا يكفي، والوصول الحقيقي يكون إلى المربع المفتاح.</p>
+</div>
+
+<div class="enc-sec">
+<h2>7. ما يجب أن تحفظه من هذه النهاية</h2>
 <ul class="enc-list">
-<li><b>قدّم الملك أولًا</b>، ولا تدفع البيدق إلا بعد أن يصل ملكك إلى مربع نافع.</li>
-<li><b>احسب المربعات لا النقلات</b>: انظر إلى مربعات المفتاح الثلاثة واسأل من يصل إليها أولًا.</li>
-<li><b>المدافع يقف أمام البيدق</b> ولا يتحرك إلا مضطرًا، ويحاول الوصول إلى المعارضة.</li>
-<li><b>بيدق الحافة غالبًا تعادل</b>، فإذا كان عندك بيدق على الحافة فاعلم أن الطريق أصعب.</li>
+<li>قدّم الملك أولًا، ولا تدفع البيدق إلا بعد أن يصل ملكك إلى مربع نافع.</li>
+<li>احسب المربعات لا النقلات: انظر إلى مربعات المفتاح الثلاثة واسأل من يصل إليها أولًا.</li>
+<li>المدافع يقف أمام البيدق ولا يتحرك إلا مضطرًا، ويحاول الوصول إلى المعارضة.</li>
+<li>بيدق الحافة غالبًا تعادل، فإذا كان عندك بيدق على الحافة فاعلم أن الطريق أصعب.</li>
 </ul>
 </div>
 
+<p class="enc-p">ومما يستحق التذكير أن النهاية هذه تُلعب بلا ساعة في التحليل وبساعة في المباراة. اللاعب الذي يعرف أن وضعيته ربح يلعبها بثقة ويوفر وقته، واللاعب الذي لا يعرف يقضي دقائقه في الحساب ثم يخطئ في النقلة الأخيرة.</p>
 <div class="enc-sec">
-<details class="enc-q"><summary>هل الملك والبيدق يربحان دائمًا؟</summary><p>لا. يربحان إذا وصل الملك إلى مربع مفتاح، ويتعادلان إذا بقي الملك المدافع أمام البيدق وحصل على المعارضة. ولهذا تُحسب هذه النهاية بالمربعات لا بالنقلات.</p></details>
-<details class="enc-q"><summary>لماذا بيدق الحافة أضعف؟</summary><p>لأن الملك المدافع لا يُطرد من الزاوية: لا توجد مساحة على الجانب الآخر للالتفاف. فيبقى الملك في <bdi dir="ltr" class="mv">a8</bdi> أو <bdi dir="ltr" class="mv">h8</bdi> ويحصل على التعادل.</p></details>
-<details class="enc-q"><summary>ما فائدة هذه النهاية في المباراة العملية؟</summary><p>أن تعرف قبل التبادلات الأخيرة هل تريد الدخول إلى نهاية بيدق أم لا. من يعرف النتيجة يقرر التبادل، ومن لا يعرفها يقامر.</p></details>
+<h2>8. لماذا تهم هذه النهاية في المباراة العملية</h2>
+<p class="enc-p">هذه النهاية لا تُلعب كثيرًا كما هي، لكنها تظهر في نهاية كل تبادل تقريبًا. حين تعرف أن نهاية الملك والبيدق ربح، فأنت تبادل إلى نهاية الملك والبيدق بثقة، وحين تعرف أنها تعادل فأنت تتجنبها.</p>
+<p class="enc-p">وأهم من ذلك: المبدأ نفسه يتكرر في كل النهايات. الملك النشط، والمربع الحاسم، والعدّ بالمربعات لا بالنقلات. من فهم هذا الدرس يجد نفسه يفهم نصف المجلد الرابع بلا جهد إضافي.</p>
 </div>
 
+<p class="enc-p">والخلاصة العملية: من يعرف هذه النهاية يعرف أيضًا متى يبادل إلى نهاية الملك والبيدق ومتى يتجنبها، وهذا القرار وحده يفرق بين لاعب يخسر أنصاف نقاط كثيرة ولاعب يحوّل كل ميزة صغيرة إلى نقطة كاملة.</p>
 <div class="enc-sec">
-<h2>الدرس التالي</h2>
-<p class="enc-p">الدرس التالي: الرخ والبيدق، والمربع الحاسم الذي يمنع البيدق من الترقية.</p>
-<p class="enc-p"><a class="enc-cta" href="/encyclopedia/rook-pawn">الرخ والبيدق: المربع الحاسم</a></p>
+<h2>9. تمرين</h2>
+<details class="enc-q"><summary>هل الملك والبيدق يربحان دائمًا؟</summary><p>لا. يربحان إذا وصل الملك إلى مربع مفتاح أو إذا لم يصل المدافع إلى المعارضة. وإذا كان البيدق على الحافة، فالتعادل هو الأغلب.</p></details>
+<details class="enc-q"><summary>لماذا بيدق الحافة أضعف؟</summary><p>لأن الملك المهاجم لا يجد مربعًا يتجاوز منه ملك الخصم، فالرقعة تنتهي. ولهذا يحتاج بيدق الحافة مساعدة قطعة أخرى.</p></details>
+<details class="enc-q"><summary>ما فائدة هذه النهاية في المباراة العملية؟</summary><p>أنها تحدد قرارك قبل التبادل الأخير: هل تبادل إلى نهاية ربح أم إلى تعادل. ومن يعرف النتيجة مسبقًا لا يخسر أنصاف نقاط في التقدير.</p></details>
+<details class="enc-q"><summary>ماذا تفعل إذا كان البيدق متقدمًا والملك متأخرًا؟</summary><p>أوقف البيدق وأعد تنظيم الملك. البيدق المتقدم بلا ملك يتحول إلى عبء، والملك هو الذي يفتح له الطريق.</p></details>
 </div>
 
-<div class="enc-sec enc-rel"><h2>مواضيع قريبة</h2><ul style="list-style:none;padding:0;margin:0;display:grid;gap:10px"><li style="margin:0"><a href="/encyclopedia/rook-pawn" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(224,181,82,.35)">الرخ والبيدق: المربع الحاسم</a></li><li style="margin:0"><a href="/encyclopedia/queen-vs-pawn" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(224,181,82,.35)">الوزير ضد بيدق على الصف السابع</a></li><li style="margin:0"><a href="/encyclopedia/minor-endings" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(224,181,82,.35)">نهايات الحصان والفيل</a></li><li style="margin:0"><a href="/encyclopedia/endgame-plans" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(224,181,82,.35)">خطط النهايات العملية</a></li><li style="margin:0"><a href="/encyclopedia" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(224,181,82,.35)">خريطة الموسوعة كلها</a></li></ul></div>
+<div class="enc-vol"><h2>مكان الباب</h2><p>المجلد الرابع: النهايات، الدرس الأول.</p><ol><li><a href="/encyclopedia/king-pawn">الملك والبيدق ضد الملك</a><span class="enc-tag">متاح</span></li></ol></div>
+<div class="enc-sec enc-rel"><h2>مواضيع قريبة</h2><ul style="list-style:none;padding:0;margin:0;display:grid;gap:10px"><li style="margin:0"><a href="/encyclopedia/passed-pawn" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(224,181,82,.35)">البيدق الحر وقاعدة المربع</a></li><li style="margin:0"><a href="/encyclopedia/rook-pawn" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(224,181,82,.35)">الرخ والبيدق: المربع الحاسم</a></li><li style="margin:0"><a href="/encyclopedia/endgame-plans" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(224,181,82,.35)">خطط النهايات العملية</a></li><li style="margin:0"><a href="/encyclopedia" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(224,181,82,.35)">خريطة الموسوعة كلها</a></li></ul></div>
 
+</div>
 <nav class="lesson-nav" aria-label="التنقل بين الدروس">
 <a class="ln-prev" href="/encyclopedia/initiative"><span class="ln-dir" aria-hidden="true">→</span> <span class="ln-lbl">الدرس 28</span> <span class="ln-title">المبادرة: اللي بيقول النقلة هو اللي بيكسب</span></a>
 <a class="ln-up" href="/encyclopedia#vol-4">كل دروس النهايات</a>
 <a class="ln-next" href="/encyclopedia/passed-pawn"><span class="ln-lbl">الدرس 30</span> <span class="ln-title">البيدق الحر وقاعدة المربع</span> <span class="ln-dir" aria-hidden="true">←</span></a>
 </nav>
-<p class="enc-by">موسوعة الشطرنج. المحتوى أصلي مكتوب لهذا الموقع، وجميع حقوقه محفوظة.</p>
-</div>
-
 </main>
 <script>(function(){var last=window.pageYOffset||0,t=null;
 document.body.classList.add('enc-hide');
