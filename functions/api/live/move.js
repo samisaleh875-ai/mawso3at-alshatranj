@@ -1,5 +1,6 @@
 import { json, fail, readJson } from '../../_lib/util.js';
 import { loadRoom, saveRoom, stateOf, sideOf, applyMove, indexUpdate } from '../../_lib/live.js';
+import { settleLive } from '../../_lib/liveRate.js';
 
 export const onRequest = async function (ctx) {
   const { request, env } = ctx;
@@ -26,6 +27,7 @@ export const onRequest = async function (ctx) {
     }
     return json({ ok: false, error: res.error, message: 'اللعبة مش شغالة دلوقتي.' }, 409);
   }
+  if (room.status === 'over') await settleLive(env, room);
   await saveRoom(env, room);
   if (room.status === 'over') await indexUpdate(env, room);
   return json(stateOf(room));

@@ -11,6 +11,7 @@ export const onRequest = guard(async function (ctx) {
   const codes = await getJson(env, 'vipcode:list', []);
   const seen = await getJson(env, 'admin:seen', { fb: 0, vip: 0 });
   const auditList = await getJson(env, 'audit:list', []);
+  const flagList = await getJson(env, 'cheat:flags', []);
 
   /* the accounts that exist, so the admin can see who is on the site before
      anything is written from them (leaderboard seeding included) */
@@ -63,6 +64,8 @@ export const onRequest = guard(async function (ctx) {
     codes: (Array.isArray(codes) ? codes : []).slice(0, 100),
     seen: { fb: ms(seen.fb), vip: ms(seen.vip) },
     audit: (Array.isArray(auditList) ? auditList : []).slice(0, 50),
+    flags: (Array.isArray(flagList) ? flagList : []).slice(0, 50),
+    flags_total: (Array.isArray(flagList) ? flagList : []).length,
     users: users,
     users_total: users.length
   });

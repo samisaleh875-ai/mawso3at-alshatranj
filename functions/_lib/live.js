@@ -21,6 +21,9 @@ export function newRoom(opts) {
     inc: opts.inc,
     white: opts.white || '',
     black: '',
+    wu: opts.wu || '',
+    bu: opts.bu || '',
+    times: [],
     wt: opts.wt,
     bt: '',
     fen: START,
@@ -68,6 +71,7 @@ export function stateOf(room) {
     result: room.result || null,
     reason: room.reason || null,
     rated: !!room.rated,
+    rating: room.rating || null,
     chat: (room.chat || []).slice(-20)
   };
 }
@@ -105,6 +109,7 @@ export function applyMove(room, side, fromName, toName, promo) {
   if (!mv) return { error: 'illegal' };
 
   const after = C.makeMove(pos, mv);
+  room.times = (room.times || []).concat([Math.round(elapsed)]);
   room.moves = (room.moves || []).concat([uci(mv)]);
   room.fen = fenOf(after);
   room.turn = after.turn;

@@ -1,6 +1,7 @@
 import { json, fail, readJson, clean, int } from '../../_lib/util.js';
 import { getJson } from '../../_lib/store.js';
 import { newRoom, saveRoom, indexUpdate, newCode, newToken, roomKey } from '../../_lib/live.js';
+import { session } from '../../_lib/auth.js';
 
 export const onRequest = async function (ctx) {
   const { request, env } = ctx;
@@ -14,7 +15,9 @@ export const onRequest = async function (ctx) {
     if (!(await getJson(env, roomKey(code), null))) break;
     code = newCode();
   }
-  const room = newRoom({ code: code, minutes: minutes, inc: inc, white: name, wt: newToken() });
+  const s = await session(request, env);
+  const wu = s && s.user && s.user.username ? String(s.user.username).toLowerCase() : '';
+  const room = newRoom({ code: code, minutes: minutes, inc: inc, white: (s && s.user && s.user.username) || name, wt: newToken(), wu: wu });
   await saveRoom(env, room);
   await indexUpdate(env, room);
   return json({ ok: true, code: room.code, token: room.wt, minutes: minutes, inc: inc });

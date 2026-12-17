@@ -1,6 +1,7 @@
 import { json, fail, readJson, clean, int } from '../../_lib/util.js';
 import { getJson, putJson } from '../../_lib/store.js';
 import { newRoom, saveRoom, indexUpdate, newCode, newToken, roomKey } from '../../_lib/live.js';
+import { session } from '../../_lib/auth.js';
 
 const WAIT = 90 * 1000;
 
@@ -23,6 +24,9 @@ export const onRequest = async function (ctx) {
   const minutes = int(b.minutes, 1, 60, 5);
   const inc = int(b.inc, 0, 60, 0);
   const name = clean(b.name, 24) || 'لاعب';
+  const s = await session(request, env);
+  const meKey = s && s.user && s.user.username ? String(s.user.username).toLowerCase() : '';
+  const meName = (s && s.user && s.user.username) || name;
   const key = 'q:' + minutes + '+' + inc;
 
   const already = await getJson(env, 'match:' + cid, null);
@@ -44,9 +48,11 @@ export const onRequest = async function (ctx) {
       if (!(await getJson(env, roomKey(code), null))) break;
       code = newCode();
     }
-    const room = newRoom({ code: code, minutes: minutes, inc: inc, white: other.name || 'لاعب', wt: newToken() });
+    const same = meKey && String(other.k || '').toLowerCase() === meKey;
+    const room = newRoom({ code: code, minutes: minutes, inc: inc, white: other.name || 'لاعب', wt: newToken(), wu: same ? '' : (other.k || '') });
     room.bt = newToken();
-    room.black = name;
+    room.black = meName;
+    room.bu = same ? '' : meKey;
     room.status = 'playing';
     room.last = Date.now();
     await saveRoom(env, room);
@@ -56,7 +62,7 @@ export const onRequest = async function (ctx) {
     return json({ ok: true, matched: true, code: code, color: 'b' });
   }
 
-  queue.push({ cid: cid, name: name, at: Date.now() });
+  queue.push({ cid: cid, name: meName, k: meKey, at: Date.now() });
   await putJson(env, key, queue.slice(-50), { ttl: 3600 });
   return json({ ok: true, matched: false, code: 'Q' + newCode() });
 };

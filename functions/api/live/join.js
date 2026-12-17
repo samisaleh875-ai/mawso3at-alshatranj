@@ -1,5 +1,6 @@
 import { json, fail, readJson, clean } from '../../_lib/util.js';
 import { loadRoom, saveRoom, indexUpdate, newToken } from '../../_lib/live.js';
+import { session } from '../../_lib/auth.js';
 
 export const onRequest = async function (ctx) {
   const { request, env } = ctx;
@@ -13,8 +14,14 @@ export const onRequest = async function (ctx) {
   if (room.status !== 'waiting' || room.bt) {
     return json({ ok: false, error: 'full', message: 'الغرفة دي فيها لاعبين خلاص. اعمل غرفة جديدة.' }, 409);
   }
+  const s = await session(request, env);
+  const bu = s && s.user && s.user.username ? String(s.user.username).toLowerCase() : '';
+  if (bu && bu === String(room.wu || '').toLowerCase()) {
+    return json({ ok: false, error: 'self', message: 'مش ممكن تلعب ضد نفسك في نفس الغرفة.' }, 409);
+  }
   room.bt = newToken();
-  room.black = name;
+  room.black = (s && s.user && s.user.username) || name;
+  room.bu = bu;
   room.status = 'playing';
   room.last = Date.now();
   await saveRoom(env, room);
