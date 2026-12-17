@@ -1265,3 +1265,8 @@ html[data-hc="1"] #bkCount{color:#fff}
 
 /* الموبايل: سطر الروابط الصغير تحت الأزرار لازم يتقرأ — الحروف العربية الصغيرة بتفقد نقطها */
 @media(max-width:430px){.dl-meta{font-size:1.1rem;line-height:1.7}.devbadge.hdr{font-size:.82rem}.devbadge.ftr{font-size:.86rem}.langquick{font-size:.88rem}.badge{font-size:.9rem}.navg-b{font-size:.95rem}.card p,.card li,.cards p,.cards li{font-size:.95rem}.small{font-size:.95rem}}
+
+/* نموذج البحث: ما يتعداش عرض الشاشة على الموبايل */
+.sform{display:flex;gap:8px;flex-wrap:wrap;align-items:center;max-width:100%}
+.sform input{flex:1 1 10rem;min-width:0;max-width:100%;box-sizing:border-box}
+.sform button{flex:0 0 auto;max-width:100%}
