@@ -64,13 +64,21 @@
       msg('liveStatus', res + (why ? ' — ' + why : ''), st.result === mine ? 'good' : 'bad');
       if (st.rated && !S.ratedShown) {
         S.ratedShown = true;
-        fetch('/api/me', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
-          var u = (d && d.user) || d || {};
-          if (u && u.rating) {
-            var el = $('liveStatus');
-            if (el) el.textContent = el.textContent + L(' — المباراة اتحفظت في حسابك، تقييمك بقى ',' — saved to your account, your new rating is ') + u.rating;
-          }
-        }).catch(function () {});
+        var el = $('liveStatus');
+        var side = st.rating ? (mine === 'w' ? st.rating.w : st.rating.b) : null;
+        if (el && side && side.before != null && side.after != null) {
+          var d = (side.delta != null) ? side.delta : (side.after - side.before);
+          var sign = d > 0 ? '+' : '';
+          el.textContent = el.textContent + L(' — تقييمك: ',' — your rating: ') +
+            side.before + ' → ' + side.after + ' (' + sign + d + ')';
+        } else if (el) {
+          fetch('/api/me', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (dd) {
+            var u = (dd && dd.user) || dd || {};
+            if (u && u.rating) {
+              el.textContent = el.textContent + L(' — المباراة اتحفظت في حسابك، تقييمك بقى ',' — saved to your account, your new rating is ') + u.rating;
+            }
+          }).catch(function () {});
+        }
       }
     }
     if (st.chat && st.chat.length !== S.chatN) {
