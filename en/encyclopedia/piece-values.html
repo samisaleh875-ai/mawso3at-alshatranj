@@ -195,63 +195,73 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
     </nav>
   </div>
 </header>
-<main id="main" dir="ltr">
-<div class="enc-wrap">
+<main id="main" dir="ltr"><div class="enc-wrap">
 <p class="enc-back"><a href="/en/encyclopedia"><span class="arw">←</span> Back to the encyclopedia</a></p>
 <h1 class="enc-h1">Piece values and exchanges</h1>
-<p class="enc-lead">Every piece has an approximate price, and a strong player buys high and sells low. This chapter gives you the numbers and shows when the number stops being the whole story.</p>
+<p class="enc-lead">Without piece values you cannot judge a trade, and you cannot tell whether you are winning or losing one. This chapter gives the numbers every chess player uses, and shows where those numbers go wrong.</p>
+
 <div class="enc-sec">
-<h2>1. The basic numbers</h2>
-<p class="enc-p">These numbers are not a law, they are a ruler you measure with in the middlegame. A pawn is 1, a knight 3, a bishop 3, a rook 5, a queen 9. The king is not counted, because losing it ends the game.</p>
-<ul class="enc-list"><li>Pawn = 1</li><li>Knight = 3</li><li>Bishop = 3 (a little more in open positions)</li><li>Rook = 5</li><li>Queen = 9</li></ul>
-<div class="enc-note">Bishop and knight are both 3, which does not make them equal. The bishop works from a distance on an open board, the knight wins in closed positions and on squares nobody is watching.</div>
+<h2>1. The basic table</h2>
+<p class="enc-p">These values are counted against the pawn, and the pawn is 1. They are approximate, but they cover most ordinary positions.</p>
+<ul class="enc-list">
+<li>Pawn = 1</li>
+<li>Knight = 3</li>
+<li>Bishop = 3</li>
+<li>Rook = 5</li>
+<li>Queen = 9</li>
+<li>King = not counted</li>
+</ul>
+<p class="enc-p">Why are the knight and bishop the same? Because each covers the board in its own way: the knight reaches eight squares but jumps, and the bishop covers long distances on one colour only. The two come out roughly equal.</p>
+<p class="enc-p">Why is the rook 5? Because it controls whole ranks and files. And the queen is 9 because it does both jobs at once. In most positions the queen is stronger than a rook and bishop, and weaker than two rooks.</p>
 </div>
+
 <div class="enc-sec">
-<h2>2. The number moves with the square</h2>
-<p class="enc-p">A piece in the centre with many moves is worth more than its price, and a piece stuck on the rim with no role is worth much less. A bishop shut behind its own pawns is worth a pawn, not a bishop.</p>
-<div class="enc-board" role="img" aria-label="Opening position: white bishop on c4 and black knight on c6, pawns on both sides.">
+<h2>2. Counting an exchange step by step</h2>
+<p class="enc-p">A trade is not a guess. The method: count what comes off and what stays. If you take a three point piece and lose a three point piece, the trade is equal. If you take five and lose three, you have gained two.</p>
+<p class="enc-p">And more important than the count: does the trade improve your position? A trade that is equal on the numbers can be a gain for you because it simplifies into a position you are winning, or because it wrecks the pawns in front of his king.</p>
+<div class="enc-board" role="img" aria-label="Equal material. Any trade here has to be judged by the pieces left on the board, not by the count alone.">
 <div class="enc-lbl">8</div>
-<div class="enc-sq l"><span class="bp">r</span></div>
+<div class="enc-sq l"><span class="bp">R</span></div>
 <div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="bp">b</span></div>
-<div class="enc-sq d"><span class="bp">q</span></div>
-<div class="enc-sq l"><span class="bp">k</span></div>
-<div class="enc-sq d"></div>
+<div class="enc-sq l"><span class="bp">B</span></div>
+<div class="enc-sq d"><span class="bp">Q</span></div>
 <div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="bp">r</span></div>
-<div class="enc-lbl">7</div>
-<div class="enc-sq d"><span class="bp">p</span></div>
-<div class="enc-sq l"><span class="bp">p</span></div>
-<div class="enc-sq d"><span class="bp">p</span></div>
-<div class="enc-sq l"><span class="bp">p</span></div>
+<div class="enc-sq d"><span class="bp">R</span></div>
+<div class="enc-sq l"><span class="bp">K</span></div>
 <div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="bp">p</span></div>
-<div class="enc-sq d"><span class="bp">p</span></div>
-<div class="enc-sq l"><span class="bp">p</span></div>
+<div class="enc-lbl">7</div>
+<div class="enc-sq d"><span class="bp">P</span></div>
+<div class="enc-sq l"><span class="bp">P</span></div>
+<div class="enc-sq d"><span class="bp">P</span></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"><span class="bp">B</span></div>
+<div class="enc-sq l"><span class="bp">P</span></div>
+<div class="enc-sq d"><span class="bp">P</span></div>
+<div class="enc-sq l"><span class="bp">P</span></div>
 <div class="enc-lbl">6</div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="bp">n</span></div>
+<div class="enc-sq l"><span class="bp">N</span></div>
 <div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="bp">n</span></div>
+<div class="enc-sq l"><span class="bp">P</span></div>
+<div class="enc-sq d"><span class="bp">N</span></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
 <div class="enc-lbl">5</div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="bp">b</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="bp">p</span></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"><span class="bp">P</span></div>
+<div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-lbl">4</div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="wp">B</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="wp">P</span></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"><span class="wp">P</span></div>
+<div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
@@ -260,15 +270,15 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <div class="enc-sq l"></div>
 <div class="enc-sq d"><span class="wp">N</span></div>
 <div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
+<div class="enc-sq d"><span class="wp">P</span></div>
 <div class="enc-sq l"><span class="wp">N</span></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-lbl">2</div>
 <div class="enc-sq l"><span class="wp">P</span></div>
 <div class="enc-sq d"><span class="wp">P</span></div>
-<div class="enc-sq l"><span class="wp">P</span></div>
-<div class="enc-sq d"><span class="wp">P</span></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"><span class="wp">P</span></div>
 <div class="enc-sq l"><span class="wp">P</span></div>
@@ -279,7 +289,7 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <div class="enc-sq d"><span class="wp">B</span></div>
 <div class="enc-sq l"><span class="wp">Q</span></div>
 <div class="enc-sq d"><span class="wp">K</span></div>
-<div class="enc-sq l"></div>
+<div class="enc-sq l"><span class="wp">B</span></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"><span class="wp">R</span></div>
 <div class="enc-lbl"></div>
@@ -291,35 +301,77 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <div class="enc-lbl">f</div>
 <div class="enc-lbl">g</div>
 <div class="enc-lbl">h</div>
+<div class="enc-lbl"></div></div>
+<p class="enc-cap">Equal material. Any trade here has to be judged by the pieces left on the board, not by the count alone.</p>
 </div>
-<p class="enc-cap">The bishop on <bdi dir="ltr" class="mv">c4</bdi> has long diagonals, the knight on <bdi dir="ltr" class="mv">c6</bdi> needs a strong square in front of it before its value shows. Same piece, two different prices.</p>
-</div>
+
 <div class="enc-sec">
-<h2>3. Equal trades and winning trades</h2>
-<p class="enc-p">Taking a piece and giving one of the same price is an equal trade. But the question does not end at the price: does this trade improve your position or ruin it? Sometimes an equal trade closes your game down, sometimes it repairs it.</p>
-<p class="enc-p">A winning trade is one where you take more than you give. The simplest case is a knight taking a rook. The sharper case: giving a bishop for a knight in a closed position, because the knight is worth much more there.</p>
+<h2>3. When the value changes</h2>
+<p class="enc-p">The numbers assume every piece is working. When a piece is idle, its real value drops.</p>
+<ul class="enc-list">
+<li>A knight on the edge covers four squares instead of eight, so it is worth less. A knight on the rim is dim.</li>
+<li>A rook stuck behind its own pawns on a closed file is worth far less than five. A rook needs an open file.</li>
+<li>The bishop pair in an open position is stronger than bishop and knight, because the two cover both colours.</li>
+<li>A passed pawn on the sixth or seventh rank gains value as it nears promotion, and is sometimes worth more than a piece.</li>
+<li>The king turns from nothing into a strong piece in the endgame. In the opening it hides, and in the endgame it walks out and works.</li>
+</ul>
 </div>
+
 <div class="enc-sec">
-<h2>4. Trade the active piece for the passive one</h2>
-<p class="enc-p">The most important rule of exchange: trade your pieces that do nothing for the opponent pieces that work. If your rook sits on no open file and your opponent rook controls the only open file, trade the rooks at once.</p>
-<p class="enc-p">And the reverse: never trade a working piece for a sleeping one. A sleeping piece is a missing piece, so leave it sleeping.</p>
+<h2>4. Trading pieces is not trading pawns</h2>
+<p class="enc-p">When you trade a piece for a piece, think about what is left on the board. If you are ahead in pieces, the trade brings the win closer because the endgame is easier. If you are behind, the trade reduces your chances of creating problems.</p>
+<p class="enc-p">And pawns are the foundation of your position in the endgame. One extra pawn is enough to win a great many endgames, especially a passed pawn.</p>
+<p class="enc-p">Pawns decide endgames. Every extra pawn matters, and every pawn you give away carelessly is a chance you will miss later.</p>
 </div>
+
 <div class="enc-sec">
-<h2>5. Bishop against knight: when do you win?</h2>
-<p class="enc-p">There is no single answer, there are conditions. The bishop wins when the board opens up, when pawns are spread over both wings, and when you have a passed pawn on a wing.</p>
-<ul class="enc-list"><li>Bishop better: open board, pawns on both wings, long-range targets.</li><li>Knight better: blocked pawns in the centre, a strong square in front of it, a direct attack on the king.</li></ul>
+<h2>5. A worked example: a chain of exchanges</h2>
+<p class="enc-p">In real positions a trade is rarely one move, it is a chain: capture, recapture, capture again. The player who calculates the chain wins the piece, and the player who stops halfway loses it.</p>
+<p class="enc-p">In the position above both sides have developed and the centre is open. If an exchange happens on e5, you have to count who captures first, who captures last, and what remains after the final capture.</p>
+<p class="enc-p">The method: start from the last capture and work backwards. The last piece to capture decides the result of the chain. If the last capture is in your favour, the whole chain is in your favour even if the first capture went against you.</p>
 </div>
+
 <div class="enc-sec">
-<h2>6. Sacrifices: give a little for a lot</h2>
-<p class="enc-p">A sacrifice is not a gamble, it is arithmetic. If the sacrifice forces mate in three moves, there is no price to argue about. If it needs the opponent to blunder, it is not a sacrifice, it is a bet.</p>
-<div class="enc-note">Before any sacrifice: count the pieces left on the board afterwards. If you end up a piece down with no clear mate, do not play it.</div>
+<h2>6. Values in the opening are not values in the endgame</h2>
+<p class="enc-p">In the opening there are many pieces and the board is crowded, so the knight and bishop are about equal, and the knight is sometimes better because it jumps over the crowd. As the board empties the bishop gains, because it works at long range.</p>
+<p class="enc-p">In the endgame the values change even more: a passed pawn matters more than its number, a rook is stronger on an open file, and the king turns from a piece that hides into a piece that works.</p>
+<p class="enc-p">And when you judge a trade in the endgame, count squares rather than numbers. Who reaches the promotion square first? Whose king is closer to the pawns? The numbers give you a starting point, the position is the judge.</p>
+<p class="enc-p">One last rule: if you are unsure about a trade, ask who will be comfortable afterwards. The side whose pieces work easily is the side that gained, even when the numbers are equal.</p>
 </div>
+
 <div class="enc-sec">
-<h2>7. Exercises: what is worth more?</h2>
-<details class="enc-q"><summary>A rook on an open file against a knight stuck on the rim with no moves. Which is worth more here?</summary><p>The rook. The rook uses the whole file, the knight on the rim has two squares, so one is really worth 5 and the other is really worth closer to 2.</p></details>
-<details class="enc-q"><summary>When do you give a bishop to take a knight?</summary><p>When the pawns are blocked in the centre, or when the knight stands on a strong square inside your position. Then the knight is really worth more than the bishop, not just on paper.</p></details>
+<h2>7. A quick counting drill</h2>
+<p class="enc-p">Before every trade, count in your head: what comes off and what stays. If the balance is a pawn or more in your favour with no clear compensation for him, the trade is a gain. If the balance is equal, ask about activity and structure.</p>
+<p class="enc-p">The drill: in any game you play, before every capture say quietly the value you are giving and the value you are taking. After ten games the counting becomes automatic.</p>
 </div>
-<div class="enc-vol"><h2>Where this chapter sits</h2><p>Volume 1: the basics, after the chapter on notation.</p><ol><li><a href="/en/encyclopedia/piece-values">Piece values and exchanges</a><span class="enc-tag">Available</span></li></ol></div>
+
+<div class="enc-sec">
+<h2>8. When to stop counting and play the position</h2>
+<p class="enc-p">Counting works when there are few pieces and the moves are limited. In open positions with many pieces, counting gets hard, and it is better to play by principles: piece activity, king safety, and control of the centre. The numbers give you a direction, they are not a substitute for judging the position.</p>
+</div>
+
+<div class="enc-sec">
+<h2>9. A final drill: judge your position in ten seconds</h2>
+<p class="enc-p">In any position, count the pieces: who has the two bishops? Who has a knight on a strong square? Who has a rook on an open file? Those answers give you a faster and more accurate picture than counting every trade separately, and they tell you which wing to play on.</p>
+<p class="enc-p">And if you find yourself counting for more than a minute in an ordinary position, more counting will not help. Play by principles, write the position down, and go back to it after the game with an engine.</p>
+</div>
+
+<div class="enc-sec">
+<h2>Common beginner mistakes</h2>
+<p class="enc-p">1. Trading for no reason. Beginners trade to make the board simpler or to feel safe. The result is an endgame they cannot play, or a stronger piece left in the opponent's hands. A trade needs a purpose: a better structure, less pressure, or simplification while ahead.</p>
+<p class="enc-p">2. Counting by number of pieces instead of value. Two knights are not automatically stronger than a rook, and a queen is stronger than a rook and bishop. Count the values.</p>
+<p class="enc-p">3. Ignoring the passed pawn in the endgame. A player trades a piece for a passed pawn near promotion and thinks he is winning, and two moves later the pawn promotes and the game turns. A passed pawn on the sixth or seventh rank is worth more than its number.</p>
+</div>
+
+<div class="enc-sec">
+<h2>Exercises</h2>
+<details class="enc-q"><summary>You can take a rook for a bishop. What is the count?</summary><p>You gain two points. But check the position: if the bishop was doing an important job, the two points may not be the whole story.</p></details>
+<details class="enc-q"><summary>Why can a knight on the edge be worth less than three?</summary><p>Because it covers four squares instead of eight. The number assumes the piece is working, and on the edge it is not.</p></details>
+<details class="enc-q"><summary>In a chain of exchanges, which capture decides the result?</summary><p>The last one. Work backwards from it, and if it is in your favour the whole chain is in your favour.</p></details>
+<details class="enc-q"><summary>When is a passed pawn worth more than a piece?</summary><p>When it is on the sixth or seventh rank and supported by the king. Then it decides the game, and the piece cannot stop it alone.</p></details>
+</div>
+
+<div class="enc-vol"><h2>Where this chapter sits</h2><p>Volume 1: the basics, before the chapter on trading pieces.</p><ol><li><a href="/en/encyclopedia/piece-values">Piece values and exchanges</a><span class="enc-tag">Available</span></li></ol></div>
 </div>
 </main>
 <script>(function(){var last=window.pageYOffset||0,t=null;

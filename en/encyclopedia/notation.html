@@ -195,170 +195,102 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
     </nav>
   </div>
 </header>
-<main id="main" dir="ltr">
-
-<div class="enc-wrap">
-<p class="enc-back"><a href="/en/encyclopedia"><svg class="arw" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M20 12H5M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Encyclopedia</span></a></p>
-<h1 class="enc-h1">Lesson 4: notation and reading games</h1>
-<p class="enc-lead">Every move has a written name. Whoever knows that name can read any game in a book or on a site, record his own games, and come back to them months later and understand what happened.</p>
+<main id="main" dir="ltr"><div class="enc-wrap">
+<p class="enc-back"><a href="/en/encyclopedia"><span class="arw">←</span> Back to the encyclopedia</a></p>
+<h1 class="enc-h1">Notation and reading games</h1>
+<p class="enc-lead">Every game in the world is written in one language: algebraic notation. Without it you cannot read a chess book, follow a lesson, write your own games down, or analyse them. This chapter teaches that language from zero.</p>
 
 <div class="enc-sec">
-<h2><bdi dir="ltr" class="mv">1.</bdi> Why we write moves down</h2>
-<p class="enc-p">Notation does three things: it lets you read other people's games from books and sites, it lets you keep your own games for later analysis, and it lets you pass a position to a coach or a friend in words alone.</p>
-</div>
-
-<div class="enc-sec">
-<h2><bdi dir="ltr" class="mv">2.</bdi> The piece letters</h2>
-<p class="enc-p">Each piece has one letter: K for king, Q for queen, R for rook, B for bishop, N for knight. The pawn has no letter at all.</p>
-<p class="enc-p">The knight takes N because the other letters are taken: K belongs to the king and B to the bishop. A pawn move is written with no letter, only the square it moved to.</p>
-</div>
-
-<div class="enc-sec">
-<h2><bdi dir="ltr" class="mv">3.</bdi> The shape of a move</h2>
-<p class="enc-p">An ordinary move is the piece letter followed by the square it lands on. <bdi dir="ltr" class="mv">Nf3</bdi> means the knight moved to <bdi dir="ltr" class="mv">f3</bdi>, and <bdi dir="ltr" class="mv">Bc4</bdi> means the bishop moved to <bdi dir="ltr" class="mv">c4</bdi>.</p>
-<p class="enc-p">A pawn move is the square alone: <bdi dir="ltr" class="mv">e4</bdi> means a pawn moved to <bdi dir="ltr" class="mv">e4</bdi>.</p>
-</div>
-
-<div class="enc-sec">
-<h2><bdi dir="ltr" class="mv">4.</bdi> Captures</h2>
-<p class="enc-p">When a move takes a piece, an x goes between the piece letter and the square: <bdi dir="ltr" class="mv">Nxf3</bdi> means the knight captured on <bdi dir="ltr" class="mv">f3</bdi>. A pawn capture puts its file first, then x, then the square: <bdi dir="ltr" class="mv">exd5</bdi> means the pawn on the e-file captured on <bdi dir="ltr" class="mv">d5</bdi>.</p>
-<p class="enc-p">Naming the pawn's file is necessary, because a pawn has no letter, so the file is what identifies it.</p>
-</div>
-
-<div class="enc-sec">
-<h2><bdi dir="ltr" class="mv">5.</bdi> Check, mate, castling and promotion</h2>
+<h2>1. The shape of a move: piece plus square</h2>
+<p class="enc-p">Every move is written in two parts: the move number, then White's move, then Black's move. So 1.e4 e5 means White played the pawn to e4, and then Black played the pawn to e5.</p>
+<p class="enc-p">A piece move is written with its letter followed by the square it went to. Nf3 means the knight went to f3. Notice that we do not write the square it came from, because the piece is identified by its letter and the square it reached.</p>
+<p class="enc-p">The pawn is the only piece written without a letter. e4 means the pawn went to e4. If two pawns could reach the same square, you write the file of the pawn that moved.</p>
 <ul class="enc-list">
-<li>Check is written with + after the move: <bdi dir="ltr" class="mv">Qh5+</bdi>.</li>
-<li>Mate is written with #, or with ++ in some books: <bdi dir="ltr" class="mv">Qh7#</bdi>.</li>
-<li>Short castling is <bdi dir="ltr" class="mv">O-O</bdi>, long castling is <bdi dir="ltr" class="mv">O-O-O</bdi>.</li>
-<li>Promotion is written with = and the new piece: <bdi dir="ltr" class="mv">e8=Q</bdi> means the pawn reached <bdi dir="ltr" class="mv">e8</bdi> and became a queen.</li>
+<li>King = K, queen = Q, rook = R, bishop = B, knight = N, because K is taken by the king.</li>
+<li>Pawn = no letter at all.</li>
+<li>Files run from a to h, ranks from 1 to 8.</li>
 </ul>
 </div>
 
 <div class="enc-sec">
-<h2><bdi dir="ltr" class="mv">6.</bdi> Numbering the moves</h2>
-<p class="enc-p">Moves are numbered by White's moves: the number, then White's move, then Black's. So <bdi dir="ltr" class="mv">1. e4 e5</bdi> means White played <bdi dir="ltr" class="mv">e4</bdi> first and Black answered <bdi dir="ltr" class="mv">e5</bdi>.</p>
-</div>
-
-<div class="enc-sec">
-<h2><bdi dir="ltr" class="mv">7.</bdi> When two pieces could go there</h2>
-<p class="enc-p">If two pieces of the same kind can reach the same square, the move adds what tells them apart: the file or the rank. <bdi dir="ltr" class="mv">Nbd2</bdi> means the knight on the b-file went to <bdi dir="ltr" class="mv">d2</bdi>, and <bdi dir="ltr" class="mv">R1e1</bdi> means the rook on the first rank went to <bdi dir="ltr" class="mv">e1</bdi>.</p>
-</div>
-
-<div class="enc-sec">
-<h2><bdi dir="ltr" class="mv">8.</bdi> A worked example</h2>
-<p class="enc-p">These are the first three moves of an Italian game: <bdi dir="ltr" class="mv">1. e4 e5 2. Nf3 Nc6 3. Bc4</bdi>. Read word by word:</p>
+<h2>2. The symbols that change the meaning</h2>
+<p class="enc-p">Small symbols sit next to a move and change its meaning completely. If you miss them, you read the game wrong.</p>
 <ul class="enc-list">
-<li><bdi dir="ltr" class="mv">1. e4</bdi>: a white pawn to <bdi dir="ltr" class="mv">e4</bdi>.</li>
-<li><bdi dir="ltr" class="mv">e5</bdi>: a black pawn to <bdi dir="ltr" class="mv">e5</bdi>, so the two meet in the centre.</li>
-<li><bdi dir="ltr" class="mv">2. Nf3</bdi>: a white knight to <bdi dir="ltr" class="mv">f3</bdi>, attacking the black pawn on <bdi dir="ltr" class="mv">e5</bdi>.</li>
-<li><bdi dir="ltr" class="mv">Nc6</bdi>: a black knight to <bdi dir="ltr" class="mv">c6</bdi>, defending the pawn on <bdi dir="ltr" class="mv">e5</bdi>.</li>
-<li><bdi dir="ltr" class="mv">3. Bc4</bdi>: a white bishop to <bdi dir="ltr" class="mv">c4</bdi>, aiming at the square <bdi dir="ltr" class="mv">f7</bdi> next to the black king.</li>
+<li>x = capture. Nxe5 means the knight took something on e5.</li>
+<li>+ = check. Bb5+ means the bishop went to b5 and gave check.</li>
+<li># = checkmate. Qh5 mate means the queen mated on h5.</li>
+<li>O-O = castling short, O-O-O = castling long.</li>
+<li>=Q = the pawn promotes to a queen, and the same with =R, =B or =N.</li>
+<li>e.p. = en passant, which only some books bother to write.</li>
 </ul>
-<div class="enc-board" role="img" aria-label="The position after 1. e4 e5 2. Nf3 Nc6 3. Bc4.">
-<div class="enc-lbl">8</div>
-<div class="enc-sq l"><span class="bp">r</span></div>
-<div class="enc-sq d"><span class="bp">n</span></div>
-<div class="enc-sq l"><span class="bp">b</span></div>
-<div class="enc-sq d"><span class="bp">q</span></div>
-<div class="enc-sq l"><span class="bp">k</span></div>
-<div class="enc-sq d"><span class="bp">b</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="bp">r</span></div>
-<div class="enc-lbl">7</div>
-<div class="enc-sq d"><span class="bp">p</span></div>
-<div class="enc-sq l"><span class="bp">p</span></div>
-<div class="enc-sq d"><span class="bp">p</span></div>
-<div class="enc-sq l"><span class="bp">p</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="bp">p</span></div>
-<div class="enc-sq d"><span class="bp">p</span></div>
-<div class="enc-sq l"><span class="bp">p</span></div>
-<div class="enc-lbl">6</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="bp">n</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">5</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="bp">p</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">4</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="wp">B</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="wp">P</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">3</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="wp">N</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">2</div>
-<div class="enc-sq l"><span class="wp">P</span></div>
-<div class="enc-sq d"><span class="wp">P</span></div>
-<div class="enc-sq l"><span class="wp">P</span></div>
-<div class="enc-sq d"><span class="wp">P</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="wp">P</span></div>
-<div class="enc-sq l"><span class="wp">P</span></div>
-<div class="enc-sq d"><span class="wp">P</span></div>
-<div class="enc-lbl">1</div>
-<div class="enc-sq d"><span class="wp">R</span></div>
-<div class="enc-sq l"><span class="wp">N</span></div>
-<div class="enc-sq d"><span class="wp">B</span></div>
-<div class="enc-sq l"><span class="wp">Q</span></div>
-<div class="enc-sq d"><span class="wp">K</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="wp">R</span></div>
-<div class="enc-lbl"></div>
-<div class="enc-lbl">a</div>
-<div class="enc-lbl">b</div>
-<div class="enc-lbl">c</div>
-<div class="enc-lbl">d</div>
-<div class="enc-lbl">e</div>
-<div class="enc-lbl">f</div>
-<div class="enc-lbl">g</div>
-<div class="enc-lbl">h</div>
-</div>
-<p class="enc-cap">The position after <bdi dir="ltr" class="mv">1. e4 e5 2. Nf3 Nc6 3. Bc4</bdi>.</p>
 </div>
 
 <div class="enc-sec">
-<h2><bdi dir="ltr" class="mv">9.</bdi> Test yourself</h2>
-<details class="enc-q"><summary>Reading the notation only, apart from the position above: what does <bdi dir="ltr" class="mv">Nxf6</bdi> mean?</summary><p>A knight captured a piece on <bdi dir="ltr" class="mv">f6</bdi>.</p></details>
-<details class="enc-q"><summary>And in the same way: what does <bdi dir="ltr" class="mv">exd5</bdi> mean?</summary><p>The pawn on the e-file captured a piece on <bdi dir="ltr" class="mv">d5</bdi> and landed there.</p></details>
-<details class="enc-q"><summary>How is a promotion to a knight on the <bdi dir="ltr" class="mv">a8</bdi> square written?</summary><p><bdi dir="ltr" class="mv">a8=N</bdi>.</p></details>
-<details class="enc-q"><summary>What does <bdi dir="ltr" class="mv">O-O-O</bdi> mean?</summary><p>Long castling, castling toward the queen's side.</p></details>
-<details class="enc-q"><summary>Why does a pawn have no letter?</summary><p>Because the pawn is the only piece without one, so it is recognised by the missing letter, and only its square or file is written.</p></details>
+<h2>3. When two pieces can reach the same square</h2>
+<p class="enc-p">If you have two knights that can both reach the same square, you must say which one moved. The method is to write the file or the rank of the piece that moved.</p>
+<p class="enc-p">Nbd2 means the knight on the b file went to d2, and Nfd2 means the knight on the f file. If both are on the same file, you write the rank: N1d2. If you need more clarity, you write both.</p>
+<p class="enc-p">And in a rare case you will see three dots after the move number, as in 3...a6. Those dots mean this move is Black's, and they are written in articles so the reader knows who is moving.</p>
 </div>
 
 <div class="enc-sec">
-<h2>Next</h2>
-<p class="enc-p">Next lesson: a full game from the first move to the last, read together, stopping at every decision.</p>
-<p class="enc-p"><a class="enc-cta" href="/en/encyclopedia">Back to the map</a></p>
+<h2>4. Annotation symbols: not part of the move, but important</h2>
+<p class="enc-p">In books and articles you will find symbols next to moves that rate them. They are not part of the game, but they show you the author's opinion.</p>
+<ul class="enc-list">
+<li>! a strong move.</li>
+<li>? a mistake.</li>
+<li>!! a very strong move.</li>
+<li>?? a blunder, usually one that loses the game.</li>
+<li>!? an interesting move, not sure about it.</li>
+<li>?! a dubious move.</li>
+</ul>
 </div>
 
-<p class="enc-by">Prepared by Sami Saleh — Shatranj Encyclopedia. Original content written for this site, all rights reserved.</p>
+<div class="enc-sec">
+<h2>5. A short game written in notation</h2>
+<p class="enc-p">Here is a short teaching game. Read it in notation first, then play it out on a board to make sure you understood every move.</p>
+<div class="enc-moves">1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.d3 Nf6 5.O-O d6 6.Bg5 h6 7.Bxf6 Qxf6 8.Nc3 Bg4 9.Nd5 Qd8 10.c3 exd4 11.cxd4 Bb4+ 12.Bd2 Bxd2 13.Qxd2 O-O</div>
+<p class="enc-p">Look at 10...exd4: the letter x means the pawn took something. In 11...Bb4+ the bishop went to b4 and gave check, which is why the + is written. In 13...O-O Black castled short, and the king went to g8 and the rook to f8 in one move.</p>
+<p class="enc-p">If you play the game out on a board without looking at the moves, you will find that every move has a reason: developing a piece, answering a threat, or making the king safe. Notation records the result, but you have to find the reason in the position.</p>
 </div>
 
+<div class="enc-sec">
+<h2>6. Writing your own move: a practical exercise</h2>
+<p class="enc-p">The easiest way to master notation is to write a game yourself. Take a simple position, choose a move, and write it in the correct form: the piece letter, the square, and the sign for check or capture if there is one.</p>
+<p class="enc-p">For example, if the white bishop on b5 takes the black knight on c6, the move is written Bxc6. If that move also gives check, you add the +.</p>
+<p class="enc-p">And notice that a capture is not always a gain. Before you write the move, you have to have calculated it. Notation records your decision, it does not make it for you.</p>
+</div>
+
+<div class="enc-sec">
+<h2>7. Reading a game from a book, step by step</h2>
+<p class="enc-p">When you open a chess book, the game will be written in two columns or in one continuous line. The right way to read it: take it one move at a time, play each move on a real board, and do not look at the next move before you understand the one before.</p>
+<p class="enc-p">If a move does not make sense, go back one move and ask what changed. Is that piece now attacked? Did that file open? Most strange moves have a simple reason, you just have to see the position before them.</p>
+<p class="enc-p">And watch the annotation symbols. A move marked with ! is not automatically the best move in the position, it is the author's opinion. Old books call moves brilliant that modern analysis shows to be mistakes.</p>
+<p class="enc-p">Finally: do not read a whole game in one sitting while you are still a beginner. Take ten moves, understand them, then continue. Slow understanding beats fast reading.</p>
+</div>
+
+<div class="enc-sec">
+<h2>8. A practical notation drill</h2>
+<p class="enc-p">Take any short game on the site and write its moves on paper without looking at the notation shown. When you finish, compare. Most of your errors will be in captures, in checks, or in telling which piece moved.</p>
+<p class="enc-p">Then reverse the drill: take the notation and play the moves on an empty board until you reach the final position. If the final position matches the picture, your reading is correct.</p>
+</div>
+
+<div class="enc-sec">
+<h2>Common beginner mistakes</h2>
+<p class="enc-p">1. Reading a move without its check sign. Bb5 and Bb5+ are completely different moves. If you miss the check, you may think the position is safe when it is not.</p>
+<p class="enc-p">2. Confusing N for knight and K for king. The knight is N and the king is K. That mistake reverses the meaning of the move, especially in endgames where a king and a knight are both on the board.</p>
+<p class="enc-p">3. Ignoring the move number. Nf3 on move one is not Nf3 on move twenty. Without the numbers you cannot follow the order of the moves, and you cannot go back to a position.</p>
+</div>
+
+<div class="enc-sec">
+<h2>Exercises</h2>
+<details class="enc-q"><summary>What does Nxe5+ tell you?</summary><p>A knight captured something on e5, and the move gave check. Three pieces of information in four characters.</p></details>
+<details class="enc-q"><summary>How do you write it when two knights can reach the same square?</summary><p>You add the file of the knight that moved, as in Nbd2. If both are on the same file, you add the rank instead.</p></details>
+<details class="enc-q"><summary>Why does the pawn have no letter?</summary><p>Because it is the only piece without one, so the square alone identifies the move. Any letter at the start of a move means a piece.</p></details>
+<details class="enc-q"><summary>What does the symbol ?! mean?</summary><p>A dubious move: the author thinks it is probably not good, but is not certain. It is an opinion, not a fact.</p></details>
+</div>
+
+<div class="enc-vol"><h2>Where this chapter sits</h2><p>Volume 1: the basics, after the chapter on draws and the rules of a game.</p><ol><li><a href="/en/encyclopedia/notation">Notation and reading games</a><span class="enc-tag">Available</span></li></ol></div>
+</div>
 </main>
 <script>(function(){var last=window.pageYOffset||0,t=null;
 document.body.classList.add('enc-hide');
