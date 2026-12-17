@@ -195,35 +195,66 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
     </nav>
   </div>
 </header>
-<main id="main" dir="ltr">
-<div class="enc-wrap">
+<main id="main" dir="ltr"><div class="enc-wrap">
 <p class="enc-back"><a href="/en/encyclopedia"><span class="arw">←</span> Back to the encyclopedia</a></p>
-<h1 class="enc-h1">Converting an extra pawn into a win</h1>
-<p class="enc-lead">Reaching an extra pawn is the easy part, converting it into a win is the real work. This chapter lays out the technique step by step.</p>
+<h1 class="enc-h1">Turning an extra pawn into a win</h1>
+<p class="enc-lead">An extra pawn is not a win, it is a promise of one. The win starts when you know what to do with the pawn: who supports it, where it walks, and when to trade. This chapter sets out the correct order, from the first extra pawn to the last one promoting.</p>
+
 <div class="enc-sec">
-<h2>1. The basic idea</h2>
-<p class="enc-p">An extra pawn on its own is not a win. What wins is bringing your king and rook to better squares, making a passed pawn, and walking it to the eighth rank.</p>
+<h2>1. An extra pawn is not a win</h2>
+<p class="enc-p">An extra pawn on its own is the weakest thing on the board. It stands in the way of your pieces, it needs defending, and the moment it advances without support it becomes the weakness. What wins is not the pawn, it is the arrangement: a working king, a rook in the right place, and a passed pawn advancing at the right moment.</p>
+<p class="enc-p">The whole idea in one line: the extra pawn is an advantage when it is passed (no enemy pawn in front of it) and supported (your king is near it). If neither holds, the extra pawn is a burden you have to defend.</p>
 </div>
+
 <div class="enc-sec">
-<h2>2. The position that shows it</h2>
-<div class="enc-board" role="img" aria-label="A white rook on g1 and pawns on f3 and g3, a white king on g2, against a black king on g8 and a pawn on g7.">
+<h2>2. Trade pieces, not pawns</h2>
+<p class="enc-p">The first decision after winning a pawn is what to do with the pieces. The rule is simple: every piece trade brings you closer to the win, and every pawn trade brings you closer to the draw.</p>
+<p class="enc-p">When you trade a piece, the opponent has fewer pieces to defend with, and the extra pawn becomes a larger share of the material left. When you trade pawns, you are the one removing the material you win with.</p>
+<p class="enc-p">That is why in a rook endgame you keep the rooks on until you reach a winning version, and you do not trade pawns unless the trade opens a road for you or creates a passed pawn.</p>
+</div>
+
+<div class="enc-sec">
+<h2>3. The distant passed pawn</h2>
+<p class="enc-p">Say you are a pawn up, your majority is all on the queenside (two pawns against none), and the opponent's majority is on the kingside (three against two).</p>
+<p class="enc-p">The plan is not to push the pawns. The plan is to create a distant passed pawn, meaning passed and far from the other pawns. A distant passed pawn pulls the enemy king away, and the rest of your pawns then find the other wing empty in front of them. This is not a small detail: it is the difference between an extra pawn that has to be defended and an extra pawn that wins.</p>
+<p class="enc-p">The order: bring the king closer, trade pawns on the wing you do not need, leave one passed pawn on the far wing, then walk your king towards the other pawn.</p>
+</div>
+
+<div class="enc-sec">
+<h2>4. The rook behind the passed pawn</h2>
+<p class="enc-p">Tarrasch's rule: the rook goes behind the passed pawn, not in front of it. The rule holds for both sides.</p>
+<p class="enc-p">If the pawn is yours: the rook behind it supports it from a distance, lets the pawn advance without the rook being exposed, and covers the promotion square along the file. If the pawn is the opponent's: the rook behind it is the only place that stops the pawn without walking into checks.</p>
+<p class="enc-p">The mistake that repeats: putting the rook in front of the pawn to "protect" it. The pawn is then blocked, the rook becomes a target, and the opponent is comfortable.</p>
+</div>
+
+<div class="enc-sec">
+<h2>5. The king leads</h2>
+<p class="enc-p">In the endgame the king is not a piece to hide, the king is the worker. A pawn that advances without the king is stopped, and a king that advances first opens the road for the pawn.</p>
+<p class="enc-p">The practical rule: bring your king before you push the pawn. Let the king reach the squares in front of the pawn, and then the pawn walks on its own.</p>
+</div>
+
+<div class="enc-sec">
+<h2>6. From pawn to promotion: building the bridge</h2>
+<p class="enc-p">This is the Lucena position: your pawn is on the seventh rank, your king is in front of it, and the enemy rook checks from behind. It is the most famous position in rook endgames, and it is a win for White whoever is to move.</p>
+<p class="enc-p">The shape: your pawn has reached the seventh, your king stands in front of it, and the opponent's rook checks from a distance. The moment your king steps out to promote, the check sends it back.</p>
+<div class="enc-board" role="img" aria-label="The Lucena position: the pawn is on the seventh, the king is in front of it, and the enemy rook checks from behind. White builds a bridge with the rook on the fourth rank.">
 <div class="enc-lbl">8</div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
+<div class="enc-sq d"><span class="wp">K</span></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="bp">k</span></div>
+<div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
 <div class="enc-lbl">7</div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
+<div class="enc-sq l"><span class="wp">P</span></div>
 <div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="bp">p</span></div>
+<div class="enc-sq l"><span class="bp">K</span></div>
+<div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-lbl">6</div>
 <div class="enc-sq l"></div>
@@ -258,8 +289,8 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="wp">P</span></div>
-<div class="enc-sq d"><span class="wp">P</span></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-lbl">2</div>
 <div class="enc-sq l"></div>
@@ -268,16 +299,16 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="wp">K</span></div>
+<div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
 <div class="enc-lbl">1</div>
+<div class="enc-sq d"><span class="bp">R</span></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"><span class="wp">R</span></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="wp">R</span></div>
 <div class="enc-sq l"></div>
 <div class="enc-lbl"></div>
 <div class="enc-lbl">a</div>
@@ -288,31 +319,46 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <div class="enc-lbl">f</div>
 <div class="enc-lbl">g</div>
 <div class="enc-lbl">h</div>
+<div class="enc-lbl"></div></div>
+<p class="enc-cap">The Lucena position: the pawn is on the seventh, the king is in front of it, and the enemy rook checks from behind. White builds a bridge with the rook on the fourth rank.</p>
+<p class="enc-p">The solution is not to run with the pawn, it is to build a bridge: the rook goes up to the fourth rank and stands beside your king so the king can hide behind it from the checks. In this position the order starts 1.Rd1+ Ke7 and then 2.Rd4, with the rook climbing to the fourth rank along the d-file.</p>
+<p class="enc-p">Then the king walks: 3.Kc7, and every time the opponent checks, the king steps forward, until the rook arrives beside it on the same fourth rank (7.Rb4) and closes the line of checks. The pawn then promotes with no check to stop it.</p>
+<p class="enc-p">The method is guaranteed with any pawn except an edge pawn (a or h). An edge pawn sometimes wins the same way and often draws, so if your pawn is on the edge, prepare for a draw.</p>
 </div>
-<p class="enc-cap">White is a pawn up on the kingside. The rook on <bdi dir="ltr" class="mv">g1</bdi> guards the pawn and the king on <bdi dir="ltr" class="mv">g2</bdi> is ready to come up. Black has his king on <bdi dir="ltr" class="mv">g8</bdi> and his pawn on <bdi dir="ltr" class="mv">g7</bdi>.</p>
-</div>
+
 <div class="enc-sec">
-<h2>3. The right order</h2>
-<ul class="enc-list"><li>Bring your king first, not the pawns.</li><li>Put the rook behind the passed pawn, or on an open file.</li><li>Open a second file so the rook can attack from two sides.</li></ul>
+<h2>7. When the opponent closes the door: the fortress</h2>
+<p class="enc-p">Not every extra pawn wins. If the opponent seals the position, the extra pawn stands still and the fifty-move rule works for him.</p>
+<p class="enc-p">The best-known shape: a pawn on the edge file (a or h) with the enemy king in front of it in the corner. The king cannot be driven out of the corner, the pawn cannot move, and the result is a draw whatever you try. In rook endgames there is another shape called the Philidor position: the enemy king on the promotion square and his rook on the third rank, a guaranteed draw if he plays correctly.</p>
+<p class="enc-p">So when you meet a fortress, change the plan: open the other wing, sacrifice a pawn to open a line, or turn the passed pawn into a pawn on another file instead of the edge. A fortress you do not touch becomes a draw.</p>
 </div>
+
 <div class="enc-sec">
-<h2>4. The fifty move rule</h2>
-<p class="enc-p">If nothing changes for fifty moves with no pawn move and no capture, the game is drawn. That is why you have to make progress, not wait.</p>
+<h2>8. The fifty-move rule</h2>
+<p class="enc-p">Fifty moves by each player without a pawn move and without a capture is a draw. That rule finishes off the player who waits.</p>
+<p class="enc-p">The practical meaning: every move you stand still without advancing anything is a move that brings the opponent closer to the draw. The extra pawn has to move, even slowly.</p>
 </div>
+
 <div class="enc-sec">
-<h2>5. When the opponent builds a fortress</h2>
-<p class="enc-p">If the opponent shuts the position down, change plan: open the other wing, or give a pawn to break a line. A fortress nobody touches turns into a draw.</p>
+<h2>Common beginner mistakes</h2>
+<p class="enc-p">1. Pushing the pawns quickly before the king works, which produces doubled pawns and weak squares.</p>
+<p class="enc-p">2. Putting the rook in front of the pawn instead of behind it.</p>
+<p class="enc-p">3. Trading every pawn to "simplify", and losing the material that wins.</p>
+<p class="enc-p">4. Forgetting the king in the corner and trying to win with the rook alone.</p>
+<p class="enc-p">5. Checking with the rook from a distance instead of bringing the king closer; a check on its own is not a plan.</p>
+<p class="enc-p">6. Waiting while the opponent closes the position, instead of opening the other wing.</p>
 </div>
+
 <div class="enc-sec">
-<h2>6. Common mistake</h2>
-<p class="enc-p">The mistake is pushing the pawns fast and creating doubled pawns or weak squares. A pawn that moves without support becomes a weakness, not a strength.</p>
+<h2>Exercises</h2>
+<details class="enc-q"><summary>You are a pawn up on the kingside and the enemy rook is far away on the other wing. What are your first three moves?</summary><p>The king first. Bring it out through f2 and e3 towards f4, and keep the rook behind the pawns on the g-file. The idea is that your king stands in front of the pawns and works while the rook stays behind them. The enemy rook is far away, which is the moment to gain space before it comes back.</p></details>
+<details class="enc-q"><summary>And if the enemy rook returns and starts checking?</summary><p>Let it check. A check on its own does not stop the pawns; what stops them is a rook standing in front of them.</p></details>
+<details class="enc-q"><summary>When does an extra pawn not win?</summary><p>When it is an edge pawn with the enemy king in front of it in the corner, when the opponent builds a closed fortress such as the Philidor position, or when fifty moves pass without progress. An extra pawn wins when it is passed, supported and moving, not when it stands still.</p></details>
+<details class="enc-q"><summary>Why is a distant passed pawn stronger than a near one?</summary><p>Because it pulls the enemy king away from the other pawns. Once the king walks after the distant pawn, the rest of your pawns find the board empty in front of them.</p></details>
+<details class="enc-q"><summary>When do you trade the rooks?</summary><p>When the trade takes you into a won king and pawn endgame, or when you are certain the king and pawn endgame you are entering is a win. Before that, keeping the rooks on gives you more chances.</p></details>
 </div>
-<div class="enc-sec">
-<h2>7. Exercises</h2>
-<details class="enc-q"><summary>You are a pawn up and the enemy king stands in front of that pawn. What do you do?</summary><p>Play on the other wing: bring your king up and open a new file. The extra pawn wins once the king can attack from two sides.</p></details>
-<details class="enc-q"><summary>When do you accept a rook trade?</summary><p>When it takes you into a winning king and pawn endgame. Before that, rooks on the board give you more chances.</p></details>
-</div>
-<div class="enc-vol"><h2>Where this chapter sits</h2><p>Volume 4: the endgame, after the chapter on deciding between a draw and a win.</p><ol><li><a href="/en/encyclopedia/convert-extra-pawn">Converting an extra pawn into a win</a><span class="enc-tag">Available</span></li></ol></div>
+
+<div class="enc-vol"><h2>Where this chapter sits</h2><p>Volume 4: endgames, after the chapter on the passed pawn and the rule of the square.</p><ol><li><a href="/en/encyclopedia/convert-extra-pawn">Turning an extra pawn into a win</a><span class="enc-tag">Available</span></li></ol></div>
 </div>
 </main>
 <script>(function(){var last=window.pageYOffset||0,t=null;
