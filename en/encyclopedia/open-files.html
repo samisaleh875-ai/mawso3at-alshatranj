@@ -195,130 +195,45 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
     </nav>
   </div>
 </header>
-<main id="main" dir="ltr">
-<div class="enc-wrap">
-<p class="enc-back"><a href="/en/encyclopedia"><svg class="arw" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Encyclopedia</span></a></p>
-<h1 class="enc-h1">Open Files and Strong Squares</h1>
-<p class="enc-lead">Once you can read the pawns, the next question is where the pieces go. In chess the answer is almost always the same: on an open file, and on a square no pawn can chase you from. This chapter is about those two places.</p>
+<main id="main" dir="ltr"><div class="enc-wrap">
+<p class="enc-back"><a href="/en/encyclopedia"><span class="arw">←</span> Back to the encyclopedia</a></p>
+<h1 class="enc-h1">Open files and strong squares</h1>
+<p class="enc-lead">An open file is a road, and the rook is the vehicle. This chapter shows how to make a file, how to use it, and why taking a file with the wrong piece wastes it.</p>
 
 <div class="enc-sec">
-<h2><bdi dir="ltr" class="mv">1.</bdi> The open file: the rook's road</h2>
-<p class="enc-p">An open file has no pawns on it. It is the rook's natural home, because a rook needs a long line to work and is strongest when nothing stands in front of it. A half-open file, where only the opponent has a pawn, is also good for a rook, because the target is clear.</p>
-<div class="enc-board" role="img" aria-label="After 6.Re1: the rook on the half-open e-file facing the e5 pawn.">
-<div class="enc-lbl">8</div>
-<div class="enc-sq l"><span class="bp">r</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="bp">b</span></div>
-<div class="enc-sq d"><span class="bp">q</span></div>
-<div class="enc-sq l"><span class="bp">k</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="bp">r</span></div>
-<div class="enc-lbl">7</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="bp">p</span></div>
-<div class="enc-sq d"><span class="bp">p</span></div>
-<div class="enc-sq l"><span class="bp">p</span></div>
-<div class="enc-sq d"><span class="bp">b</span></div>
-<div class="enc-sq l"><span class="bp">p</span></div>
-<div class="enc-sq d"><span class="bp">p</span></div>
-<div class="enc-sq l"><span class="bp">p</span></div>
-<div class="enc-lbl">6</div>
-<div class="enc-sq l"><span class="bp">p</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="bp">n</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="bp">n</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">5</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d hl"><span class="bp">p</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">4</div>
-<div class="enc-sq l"><span class="wp">B</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="wp">P</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">3</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="wp">N</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">2</div>
-<div class="enc-sq l"><span class="wp">P</span></div>
-<div class="enc-sq d"><span class="wp">P</span></div>
-<div class="enc-sq l"><span class="wp">P</span></div>
-<div class="enc-sq d"><span class="wp">P</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="wp">P</span></div>
-<div class="enc-sq l"><span class="wp">P</span></div>
-<div class="enc-sq d"><span class="wp">P</span></div>
-<div class="enc-lbl">1</div>
-<div class="enc-sq d"><span class="wp">R</span></div>
-<div class="enc-sq l"><span class="wp">N</span></div>
-<div class="enc-sq d"><span class="wp">B</span></div>
-<div class="enc-sq l"><span class="wp">Q</span></div>
-<div class="enc-sq d hl"><span class="wp">R</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="wp">K</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl"></div>
-<div class="enc-lbl">a</div>
-<div class="enc-lbl">b</div>
-<div class="enc-lbl">c</div>
-<div class="enc-lbl">d</div>
-<div class="enc-lbl">e</div>
-<div class="enc-lbl">f</div>
-<div class="enc-lbl">g</div>
-<div class="enc-lbl">h</div>
-</div>
-<p class="enc-cap">After <bdi dir="ltr" class="mv">1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Ba4 Nf6 5.O-O Be7 6.Re1</bdi>: the white rook stands on the half-open e-file with its eye on the <bdi dir="ltr" class="mv">e5</bdi> pawn.</p>
-<p class="enc-p">The practical plan: once your rook is on the file, add the second rook. Two rooks on one file are more than twice as strong as one, because the first clears the defender and the second breaks through.</p>
+<h2>1. The open file: the fast road</h2>
+<p class="enc-p">An open file has no pawns on it at all. A half open file has one pawn on it, belonging to one side only. The rook works on the first, and the queen works on the second.</p>
+<p class="enc-p">The benefit is not that the rook can move. The benefit is that the rook reaches the enemy back rank. A rook on an open file presses on the squares at the end of it, and that pulls the enemy pieces into defence.</p>
+<p class="enc-p">And the rule: do not take a file if the opponent can take it with a stronger piece. A rook alone on an open file is no advantage if the queen is standing in front of it.</p>
 </div>
 
 <div class="enc-sec">
-<h2><bdi dir="ltr" class="mv">2.</bdi> The strong square: a piece that cannot be chased</h2>
-<p class="enc-p">A strong square is one no enemy pawn can attack you on. A piece standing there, especially a knight, is worth more than its normal value, because no pawn move can push it away.</p>
-<div class="enc-board" role="img" aria-label="After 7...Ne4: a black knight on the strong square e4.">
+<h2>2. How to open a file</h2>
+<div class="enc-board" role="img" aria-label="A Queen's Gambit position: the c and d files still hold pawns, and the plan is to trade one of them to open a road for the rooks.">
 <div class="enc-lbl">8</div>
-<div class="enc-sq l"><span class="bp">r</span></div>
-<div class="enc-sq d"><span class="bp">n</span></div>
+<div class="enc-sq l"><span class="bp">R</span></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"><span class="bp">B</span></div>
+<div class="enc-sq d"><span class="bp">Q</span></div>
 <div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="bp">q</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="bp">r</span></div>
-<div class="enc-sq l"><span class="bp">k</span></div>
+<div class="enc-sq d"><span class="bp">R</span></div>
+<div class="enc-sq l"><span class="bp">K</span></div>
 <div class="enc-sq d"></div>
 <div class="enc-lbl">7</div>
-<div class="enc-sq d"><span class="bp">p</span></div>
-<div class="enc-sq l"><span class="bp">b</span></div>
-<div class="enc-sq d"><span class="bp">p</span></div>
-<div class="enc-sq l"><span class="bp">p</span></div>
-<div class="enc-sq d"><span class="bp">b</span></div>
-<div class="enc-sq l"><span class="bp">p</span></div>
-<div class="enc-sq d"><span class="bp">p</span></div>
-<div class="enc-sq l"><span class="bp">p</span></div>
-<div class="enc-lbl">6</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="bp">p</span></div>
+<div class="enc-sq d"><span class="bp">P</span></div>
+<div class="enc-sq l"><span class="bp">P</span></div>
+<div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="bp">p</span></div>
+<div class="enc-sq l"><span class="bp">P</span></div>
+<div class="enc-sq d"><span class="bp">P</span></div>
+<div class="enc-sq l"><span class="bp">P</span></div>
+<div class="enc-lbl">6</div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"><span class="bp">P</span></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"><span class="bp">P</span></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
@@ -326,7 +241,7 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
+<div class="enc-sq l"><span class="bp">P</span></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
@@ -336,27 +251,27 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <div class="enc-sq d"></div>
 <div class="enc-sq l"><span class="wp">P</span></div>
 <div class="enc-sq d"><span class="wp">P</span></div>
-<div class="enc-sq l hl"><span class="bp">n</span></div>
+<div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
 <div class="enc-lbl">3</div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="wp">N</span></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"><span class="wp">P</span></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="wp">N</span></div>
-<div class="enc-sq d"><span class="wp">P</span></div>
 <div class="enc-sq l"></div>
 <div class="enc-lbl">2</div>
 <div class="enc-sq l"><span class="wp">P</span></div>
 <div class="enc-sq d"><span class="wp">P</span></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="wp">P</span></div>
+<div class="enc-sq l"></div>
 <div class="enc-sq d"><span class="wp">P</span></div>
-<div class="enc-sq l"><span class="wp">B</span></div>
+<div class="enc-sq l"><span class="wp">P</span></div>
 <div class="enc-sq d"><span class="wp">P</span></div>
 <div class="enc-lbl">1</div>
 <div class="enc-sq d"><span class="wp">R</span></div>
@@ -376,36 +291,97 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <div class="enc-lbl">f</div>
 <div class="enc-lbl">g</div>
 <div class="enc-lbl">h</div>
-</div>
-<p class="enc-cap">After <bdi dir="ltr" class="mv">1.d4 Nf6 2.c4 e6 3.Nf3 b6 4.g3 Bb7 5.Bg2 Be7 6.O-O O-O 7.Nc3 Ne4</bdi>: the black knight on <bdi dir="ltr" class="mv">e4</bdi> stands where no white pawn can attack it.</p>
-<p class="enc-p">Note the condition: it is not enough for the square to be empty, it has to be in a useful part of the board. A knight on the rim does nothing, however safe it is.</p>
+<div class="enc-lbl"></div></div>
+<p class="enc-cap">A Queen's Gambit position: the c and d files still hold pawns, and the plan is to trade one of them to open a road for the rooks.</p>
+<p class="enc-p">A file is opened by trading pawns. In this position both the c file and the d file hold pawns, and the plan turns on trading one of them to open a line for the rooks.</p>
+<p class="enc-p">The choice of file is not random. You open the file that leads to the opponent's weakest square. If his king is on the kingside, the file next to it matters more than any other file.</p>
+<p class="enc-p">Notice that there is no open file yet. The position is closed, and the plan is to force a pawn trade to open one. That is the difference between the player who waits for a file to open itself and the player who builds it.</p>
 </div>
 
 <div class="enc-sec">
-<h2><bdi dir="ltr" class="mv">3.</bdi> How to create a strong square</h2>
+<h2>3. The rook on the seventh rank</h2>
+<p class="enc-p">The seventh rank holds the opponent's main pawns. A rook that reaches it attacks the pawns from behind, cuts the king off, and disconnects his pieces from each other.</p>
+<p class="enc-p">Two rooks on the seventh rank are worth more than their weight: they attack the whole rank, the opponent usually has to spend material defending, and one of them falls in the end.</p>
+<p class="enc-p">Reaching the seventh needs an open file or a weak square in the enemy camp. Without either, the rook waits on the first rank.</p>
+</div>
+
+<div class="enc-sec">
+<h2>4. The strong square: no file needed</h2>
+<p class="enc-p">A strong square is a square in the enemy camp that no pawn can chase you from. A piece standing there stays there, and the opponent has to spend pieces to remove it.</p>
+<p class="enc-p">The knight is the natural piece for these squares, because it needs no open lines. A bishop needs a diagonal and a rook needs a file, but a knight finds a place on any square.</p>
+</div>
+
+<div class="enc-sec">
+<h2>5. Turning a file into an advantage</h2>
+<p class="enc-p">Many players take an open file and then stop. Control of the file is not the advantage, the advantage is what you do with it: bring the rook into the enemy camp, press a weak pawn, or threaten the king.</p>
+<p class="enc-p">If the opponent blocks the file with a piece, your job changes: trade the blocking piece, use the second file, or move the pressure to another wing.</p>
+<p class="enc-p">The working rule: a file is a means, not a goal. If it does not lead anywhere, the rook is in the wrong place.</p>
+</div>
+
+<div class="enc-sec">
+<h2>6. Common mistakes on files</h2>
+<p class="enc-p">The first mistake: taking the file with a minor piece, and the opponent drives it away in one move. A minor piece does not get the use of a file that a rook does.</p>
+<p class="enc-p">The second mistake: letting the opponent take the file with a stronger piece, so you have to trade or retreat. Before you occupy, make sure you will not be chased off.</p>
+</div>
+
+<div class="enc-sec">
+<h2>7. Open file and half open file</h2>
+<p class="enc-p">An open file has no pawns on it at all, and a half open file has one pawn on it. Both are playable, but in different ways.</p>
+<p class="enc-p">An open file gives the rook a road with nothing in the way, so the plan is to take it first. A half open file needs one extra step: trade the pawn on it, and then it is an open file for you. That is why a half open file only counts as an advantage if you are the one who will open it, not your opponent.</p>
+</div>
+
+<div class="enc-sec">
+<h2>8. When the seventh rank rook is really strong</h2>
+<p class="enc-p">A rook on the seventh rank is not strong because it is far away. It is strong when it attacks the enemy pawns from behind and has no safe square to be driven back to. A rook on the seventh with no way back becomes a trapped piece.</p>
+<p class="enc-p">The best known use is two rooks on the seventh rank, which stop the king moving and force him to wait. But that shape does not win by itself: a third piece has to come and deliver mate, or the opponent brings a piece and drives the rooks away.</p>
 <ul class="enc-list">
-<li><b>Trade the pawn that guards the square</b>, and it is left without a defender.</li>
-<li><b>Pin the pawn that could chase you</b>, and it cannot move.</li>
-<li><b>Push your own pawn to stop his</b> from advancing, and the square stays safe.</li>
-<li><b>Do not occupy the square before you can defend it</b>, or it becomes a weakness instead of a strength.</li>
+<li>A rook on the seventh works best when the enemy pawns are on that rank or the one in front.</li>
+<li>Two rooks on the seventh with no third piece is a draw in many cases.</li>
+<li>If the opponent has a bishop, the rooks on the seventh are in danger, because the bishop covers their way back.</li>
 </ul>
 </div>
 
 <div class="enc-sec">
-<details class="enc-q"><summary>What is the difference between an open and a half-open file?</summary><p>An open file has no pawns from either side. A half-open file has only the opponent's pawn, which makes it the best place for a rook because it has a clear target.</p></details>
-<details class="enc-q"><summary>Are strong squares useful for a bishop too?</summary><p>Yes, but a knight gains more, because the knight is the piece that needs a stable square. A bishop works along long diagonals and does not need one square.</p></details>
-<details class="enc-q"><summary>When is an open file useless?</summary><p>When your opponent can keep your rook out with a piece guarding the entry square. The file has no value until that piece is removed.</p></details>
+<h2>9. The strong square for a minor piece</h2>
+<p class="enc-p">A strong square for a bishop or a knight is a square in the centre or in the enemy half, with no pawn able to attack it, and with support. A knight on such a square is sometimes stronger than a rook, because it covers squares no other piece reaches.</p>
+<p class="enc-p">The difference between a strong square and a temporary one is that a strong square cannot be chased. If the opponent has one pawn that can push the piece away, the square is not strong, however good it looks now.</p>
 </div>
 
 <div class="enc-sec">
-<h2>Next</h2>
-<p class="enc-p">Next lesson: attacking the king and defending him, meaning how to organise a real attack instead of scattered moves.</p>
-<p class="enc-p"><a class="enc-cta" href="/en/encyclopedia/king-attack">Attacking the king and defending him</a></p>
+<h2>10. Turning file control into a real advantage</h2>
+<p class="enc-p">Occupying a file is not an advantage, it is a method. The advantage arrives in one of three ways: a breakthrough to the seventh rank, switching the rook to another file after the first is blocked, or pressing a weak pawn on that file until it falls.</p>
+<p class="enc-p">If the file is blocked by an enemy piece, you have two answers: trade the blocking piece, or open a second file. What you must not do is leave the rook on a blocked file and call it control.</p>
+<ul class="enc-list">
+<li>Two rooks on one file win when there is a point of entry.</li>
+<li>With no point of entry, the second rook belongs on another file.</li>
+<li>Pressing a weak pawn works only if the opponent cannot defend it with an extra piece.</li>
+<li>If he defends with a piece, you have won moves from him rather than a pawn, and that is still a gain.</li>
+</ul>
 </div>
 
-<p class="enc-by">Prepared by Sami Saleh — Shatranj Encyclopedia. Original content written for this site, all rights reserved.</p>
+<div class="enc-sec">
+<h2>11. Mistakes that repeat every day</h2>
+<p class="enc-p">The first: putting a minor piece on the open file before the rook. A knight or bishop on the file blocks the road for the rook coming behind it, and the rule is that the rook takes the file.</p>
+<p class="enc-p">The second: opening a file towards your own king. If the file you open leads to your own king, the opponent is the one who benefits. The third: taking a file before you have finished developing, so you lose moves in the middlegame.</p>
 </div>
 
+<div class="enc-sec">
+<h2>Common beginner mistakes</h2>
+<p class="enc-p">1. Taking the file with a minor piece. The open file belongs to the rooks. A knight or bishop there is easily driven away, and the rook uses the whole file.</p>
+<p class="enc-p">2. Controlling with no plan. A rook on an open file must reach something: the seventh rank, a weak pawn, or the king. Otherwise it is just standing there.</p>
+<p class="enc-p">3. Opening a file towards your own king. Before you open a file, check that your king is not on it. An open file is a weapon in both directions.</p>
+</div>
+
+<div class="enc-sec">
+<h2>Exercises</h2>
+<details class="enc-q"><summary>There is an open file and both sides can take it. Who takes it?</summary><p>The side that can take it and stay there. If your rook would be chased by a stronger piece, take the file only after you remove that piece.</p></details>
+<details class="enc-q"><summary>Your rook is on the seventh rank but the opponent has a bishop. What is the risk?</summary><p>The bishop covers the squares the rook needs to come back through. A rook with no way back is a trapped piece, not a winning one.</p></details>
+<details class="enc-q"><summary>What makes a square strong for a knight?</summary><p>It is in the enemy half, no pawn can attack it, and you can guard the piece with a pawn. Anything else is a visit.</p></details>
+<details class="enc-q"><summary>The opponent blocks your file with a piece. What do you do?</summary><p>Trade the blocking piece, or open a second file. Do not leave the rook on a blocked file and call it control.</p></details>
+</div>
+
+<div class="enc-vol"><h2>Where this chapter sits</h2><p>Volume 3: the middlegame, after the chapter on pawns and structure.</p><ol><li><a href="/en/encyclopedia/open-files">Open files and strong squares</a><span class="enc-tag">Available</span></li></ol></div>
+</div>
 </main>
 <script>(function(){var last=window.pageYOffset||0,t=null;
 document.body.classList.add('enc-hide');
