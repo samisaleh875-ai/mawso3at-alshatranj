@@ -195,19 +195,27 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
     </nav>
   </div>
 </header>
-<main id="main" dir="ltr">
-<div class="enc-wrap">
+<main id="main" dir="ltr"><div class="enc-wrap">
 <p class="enc-back"><a href="/en/encyclopedia"><span class="arw">←</span> Back to the encyclopedia</a></p>
-<h1 class="enc-h1">Rook endgames: the king, the rook, the pawn</h1>
-<p class="enc-lead">The rook endgame is the most common endgame in chess, and the one that turns wins into draws through a single move. This chapter gives you the three ideas that decide it.</p>
+<h1 class="enc-h1">Rook endgames: bringing the king and cutting off</h1>
+<p class="enc-lead">The rook endgame is the most common endgame in real games, and one saying follows it everywhere: "all rook endgames are drawn". That saying is half true and half loses games. This chapter explains the difference between a player who knows the technique and one who plays on hope.</p>
+
 <div class="enc-sec">
-<h2>1. First rule: the king works</h2>
-<p class="enc-p">In the endgame the rook is a tool and the king decides. A king parked in the corner cancels every advantage you have, and a king that walks up wins games.</p>
-<p class="enc-p">In the position below both kings are near the pawn, White to move, and the whole idea is to bring the king up before the pawn moves.</p>
+<h2>1. Why this endgame matters</h2>
+<p class="enc-p">Rook endgames occur in roughly eight to ten percent of all games, the highest of any endgame type. That means you will reach them often, and if you do not know them you will lose half a point that was in your hand or let go of a draw you could have won.</p>
+<p class="enc-p">And the saying "all rook endgames are drawn" is wrong if you take it as a law. What actually happens: rook endgames are drawn when the defender plays correctly, and won when the attacker knows the order. Technique is the difference, not luck.</p>
 </div>
+
 <div class="enc-sec">
-<h2>2. The correct shape</h2>
-<div class="enc-board" role="img" aria-label="White rook on e1, white king on e3, white pawn on e2, black king on e6.">
+<h2>2. The big rule: who reaches the promotion square</h2>
+<p class="enc-p">Before any calculation there is one question that decides most positions: can the enemy king reach the promotion square?</p>
+<p class="enc-p">If the enemy king can reach the promotion square, the result is a draw in most cases. If it is far away and cannot get back, the result is a win for the pawn owner, unless the pawn is on the edge file (a or h), where the calculation is different.</p>
+<p class="enc-p">All the work you do afterwards is to achieve one of two things: cut off the king's road, or bring your own king closer.</p>
+</div>
+
+<div class="enc-sec">
+<h2>3. Cutting off</h2>
+<div class="enc-board" role="img" aria-label="The white rook on a4 controls the whole fourth rank, and the black king on f6 cannot come below the fourth rank.">
 <div class="enc-lbl">8</div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
@@ -216,7 +224,7 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
+<div class="enc-sq d"><span class="bp">R</span></div>
 <div class="enc-lbl">7</div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
@@ -231,8 +239,8 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="bp">k</span></div>
-<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"><span class="bp">K</span></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
 <div class="enc-lbl">5</div>
@@ -245,10 +253,10 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-lbl">4</div>
-<div class="enc-sq l"></div>
+<div class="enc-sq l"><span class="wp">R</span></div>
 <div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
+<div class="enc-sq l"><span class="wp">K</span></div>
+<div class="enc-sq d"><span class="wp">P</span></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
@@ -258,7 +266,7 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="wp">K</span></div>
+<div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
@@ -267,7 +275,7 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="wp">P</span></div>
+<div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
@@ -276,7 +284,7 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="wp">R</span></div>
+<div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
@@ -289,30 +297,61 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <div class="enc-lbl">f</div>
 <div class="enc-lbl">g</div>
 <div class="enc-lbl">h</div>
+<div class="enc-lbl"></div></div>
+<p class="enc-cap">The white rook on a4 controls the whole fourth rank, and the black king on f6 cannot come below the fourth rank.</p>
+<p class="enc-p">Your most important tool is the rook, and its first job is not to check, it is to cut off the king's road. A rook on a4 controls the whole fourth rank, and a black king on f6 cannot come below the fourth rank, which means it cannot stand in front of the pawn or take hold of it.</p>
+<p class="enc-p">There are two kinds of cut-off. A complete cut-off: the pawn is on the same rank as the cut-off king, so the king cannot touch the pawn at all. A partial cut-off: the king is one rank in front of the pawn, so it may find a route around.</p>
+<p class="enc-p">A complete cut-off makes the job much simpler. A partial one gives the defender chances, and that is where the rule of five comes in.</p>
 </div>
-<p class="enc-cap">The white king on <bdi dir="ltr" class="mv">e3</bdi> supports the pawn on <bdi dir="ltr" class="mv">e2</bdi>, and the rook on <bdi dir="ltr" class="mv">e1</bdi> sits behind the pawn. That is the right shape for a rook endgame.</p>
-</div>
+
 <div class="enc-sec">
-<h2>3. The rook goes behind the pawn</h2>
-<p class="enc-p">In a pawn endgame the rook belongs behind the pawn, yours or the opponent's. Behind your own pawn it protects it as it advances, behind the enemy pawn it stops it from advancing.</p>
-<div class="enc-note">Remember it this way: rook behind the pawn, king in front of it. The reverse loses endgames.</div>
+<h2>4. Bringing the king</h2>
+<p class="enc-p">Cutting off alone is not enough. The pawn will not walk by itself, and your king is what has to escort it.</p>
+<p class="enc-p">The order: the rook cuts off, the king comes closer, and the pawn moves last. Not the other way round. A king that stands behind the pawn and never moves turns the win into a draw, because the opponent finds time to bring his rook round and check from behind.</p>
+<p class="enc-p">One thing is forgotten in this endgame: an active rook is worth more than a pawn. A rook that works, checks and cuts off is better than a rook that stands still guarding a pawn. If you are offered a choice between an extra pawn and an active rook, think twice.</p>
 </div>
+
 <div class="enc-sec">
-<h2>4. Cutting the king off</h2>
-<p class="enc-p">If you cannot reach the enemy king, cut it off with the rook on a rank or file. The king cannot cross the line, and your own king is free to work on the other wing.</p>
-<p class="enc-p">This idea turns drawn endgames into wins, because it buys you the moves you need.</p>
+<h2>5. The rule of five</h2>
+<p class="enc-p">There is a counting rule that summarises the partial cut-off positions: add the rank of the pawn to the number of files the enemy king is cut off by. If the total is more than five, the position is usually won. If it is five or less, it is usually drawn.</p>
+<p class="enc-p">Example: a pawn on the fourth rank and the cut-off king two files away gives 4 + 2 = 6, more than five, so usually a win.</p>
+<p class="enc-p">Take it as a guide, not a law. The rule saves you long calculation in most positions, and it has many exceptions. What settles the position in the end is calculation, but the rule tells you where to start.</p>
 </div>
+
 <div class="enc-sec">
-<h2>5. The move that turns a win into a draw</h2>
-<p class="enc-p">The classic error is pushing the pawn instead of bringing the king. The pawn arrives alone in front of the enemy king, your king is still far away, and the game becomes the draw you were holding.</p>
-<ul class="enc-list"><li>King before pawn.</li><li>Never leave the rook away from the pawn.</li><li>Never let the enemy king stand in front of the pawn with the move.</li></ul>
+<h2>6. The drawing shape: the Philidor position</h2>
+<p class="enc-p">This is the Philidor position: the defending king on the promotion square (e1), and his rook on his third rank (a3), stopping the enemy king from coming down to the third rank.</p>
+<p class="enc-p">It is the most famous drawing shape in rook endgames, and the sources call it the third-rank defence. If you are the defender, this shape is your target: your king on or beside the pawn's promotion square, your rook on your third rank preventing the enemy king from coming down, and the pawn not yet on your third rank.</p>
+<p class="enc-p">The plan is to leave the rook on the third rank until the pawn advances, and then start checking from behind.</p>
 </div>
+
 <div class="enc-sec">
-<h2>6. Exercises</h2>
-<details class="enc-q"><summary>You have a rook and a pawn, your king is far away, and the enemy king stands in front of the pawn. What do you do?</summary><p>Bring your king first. A lone pawn does not win against a king in front of it, so your king has to reach a square in front of the pawn to drive the defender away.</p></details>
-<details class="enc-q"><summary>When do you use the cut-off?</summary><p>When the enemy king is far from your pawn and you have a second pawn on the other wing. The rook cuts the king off and your king eats the enemy pawns.</p></details>
+<h2>7. The edge pawn</h2>
+<p class="enc-p">The edge pawn (a or h) is a special case, and it usually draws when the enemy king stands in front of it in the corner. The reason is that the king cannot be driven out of the corner, and there is no space on the other side to walk around.</p>
+<p class="enc-p">And if the edge pawn is yours, know that the road is harder, and that there is a shape called the last-rank defence: the enemy king stands in front of the pawn and his rook on the first rank, so the pawn stops and there is no progress.</p>
 </div>
-<div class="enc-vol"><h2>Where this chapter sits</h2><p>Volume 4: the endgame, after the chapter on rook and pawn.</p><ol><li><a href="/en/encyclopedia/rook-endgames">Rook endgames: the king, the rook, the pawn</a><span class="enc-tag">Available</span></li></ol></div>
+
+<div class="enc-sec">
+<h2>Common beginner mistakes</h2>
+<p class="enc-p">1. Pinning the rook: leaving it standing to guard a pawn and forgetting it is the most important piece in the endgame.</p>
+<p class="enc-p">2. Leaving the promotion square: the moment your king steps away from it, the defender finds the draw.</p>
+<p class="enc-p">3. Trading rooks at the wrong time: the trade turns the game into a king and pawn endgame, and a player who does not know its result loses it.</p>
+<p class="enc-p">4. Chasing checks instead of bringing the king: a check on its own is not a plan.</p>
+<p class="enc-p">5. Walking the king to the wrong wing: the king walks towards the pawn, not away from it.</p>
+<p class="enc-p">6. Moving the pawn before the king has come closer.</p>
+<p class="enc-p">And finally, this endgame improves with repetition. Play it ten times from both sides and you will find yourself knowing at a glance whether the position is won or drawn, which saves you minutes in a game.</p>
+</div>
+
+<div class="enc-sec">
+<h2>Exercises</h2>
+<details class="enc-q"><summary>In the position above (your king on c4, rook on a4, pawn on d4; the enemy king on f6 and rook on h8), what are your first three moves?</summary><p>Bring the king first: the king goes to d5 while the rook stays on the fourth rank cutting off. Then the king settles beside the pawn, and the pawn moves once the king is in front of it.</p></details>
+<details class="enc-q"><summary>Does the rook leave the fourth rank?</summary><p>Not until the opponent forces it, because the rook is what holds the cut-off. If the opponent tries to break the cut-off with his rook, you take it or move and cut off again. What matters is that the king does not stop.</p></details>
+<details class="enc-q"><summary>When is a rook endgame drawn?</summary><p>When the defender brings his king to the promotion square, builds the Philidor position, or has an edge pawn with his king in front of it in the corner. The draw is not luck, it is an arrangement.</p></details>
+<details class="enc-q"><summary>Why does the rook cut off instead of checking?</summary><p>Because a check lets the king move, and a cut-off blocks its road. The cut-off stops the king from standing in front of the pawn, and that is what wins.</p></details>
+<details class="enc-q"><summary>When do you trade rooks?</summary><p>When the trade leads to a king and pawn endgame you know is won, or when you are the defender and the trade leads to a guaranteed draw. Otherwise keep the rooks on the board.</p></details>
+</div>
+
+<div class="enc-vol"><h2>Where this chapter sits</h2><p>Volume 4: endgames, after the chapter on rook and pawn.</p><ol><li><a href="/en/encyclopedia/rook-endgames">Rook endgames: bringing the king and cutting off</a><span class="enc-tag">Available</span></li></ol></div>
 </div>
 </main>
 <script>(function(){var last=window.pageYOffset||0,t=null;
