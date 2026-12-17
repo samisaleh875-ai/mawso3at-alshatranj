@@ -1270,3 +1270,18 @@ html[data-hc="1"] #bkCount{color:#fff}
 .sform{display:flex;gap:8px;flex-wrap:wrap;align-items:center;max-width:100%}
 .sform input{flex:1 1 10rem;min-width:0;max-width:100%;box-sizing:border-box}
 .sform button{flex:0 0 auto;max-width:100%}
+
+/* شبكة مواقع سامي + مبدّل اللغة بلينكات حقيقية (الزاحف يشوفها) */
+.sami-net{display:flex;flex-wrap:wrap;gap:.45rem .85rem;justify-content:center;align-items:center;margin:16px auto 8px;max-width:920px;font-size:14px;line-height:1.9}
+.sami-net-t{font-weight:700;opacity:.85;margin-inline-end:.35rem}
+.sami-net a{text-decoration:none;border-bottom:1px dotted currentColor;padding-bottom:1px;opacity:.95}
+.sami-net a:hover{opacity:.75}
+.sami-net .cur{font-weight:700;border-bottom:2px solid currentColor;padding-bottom:1px;opacity:1}
+.langlinks{display:flex;flex-wrap:wrap;gap:.5rem 1rem;justify-content:center;align-items:center;margin:6px auto 10px;max-width:920px;font-size:14px;line-height:1.8}
+.langlinks a{text-decoration:none;border-bottom:1px dotted currentColor}
+.langlinks .cur{font-weight:700;border-bottom:2px solid currentColor}
+
+/* فهرس الموسوعة في الرئيسية — يوصل لكل الأقسام بكليك واحدة */
+.idxgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px 14px}
+.idxgrid a{display:block;padding:9px 12px;border:1px solid rgba(224,181,82,.35);border-radius:10px;text-decoration:none;font-size:15px;line-height:1.6}
+.idxgrid a:hover{border-color:#e0b552}
