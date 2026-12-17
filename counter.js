@@ -102,17 +102,19 @@
 
   var state = { v: DEF.v, t: DEF.t, dl: DEF.dl };
 
+  var FRESH = 10 * 60 * 1000;   /* الرقم المعروض يتجدد كل ١٠ دقايق بدل ما يقف طول اليوم */
   function cacheGet() {
     try {
       var raw = localStorage.getItem(LS);
       if (!raw) return null;
       var o = JSON.parse(raw);
       if (!o || o.d !== day()) return null;
+      if (!o.at || (Date.now() - Number(o.at)) > FRESH) return null;
       return o;
     } catch (e) { return null; }
   }
   function cacheSet() {
-    try { localStorage.setItem(LS, JSON.stringify({ d: day(), v: state.v, t: state.t, dl: state.dl })); } catch (e) {}
+    try { localStorage.setItem(LS, JSON.stringify({ d: day(), at: Date.now(), v: state.v, t: state.t, dl: state.dl })); } catch (e) {}
   }
 
   function getJSON(url) {
