@@ -195,43 +195,42 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
     </nav>
   </div>
 </header>
-<main id="main" dir="ltr">
-
-<div class="enc-wrap">
-<p class="enc-back"><a href="/en/encyclopedia"><svg class="arw" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M20 12H5M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Encyclopedia</span></a></p>
-<h1 class="enc-h1">Lesson 3: draws and the rules of a game</h1>
-<p class="enc-lead">Not every position ends with a winner. Chess has specific cases that end in a draw, and others that end in a loss with nothing to do with the board, such as running out of time. This lesson gathers them all.</p>
+<main id="main" dir="ltr"><div class="enc-wrap">
+<p class="enc-back"><a href="/en/encyclopedia"><span class="arw">←</span> Back to the encyclopedia</a></p>
+<h1 class="enc-h1">Draws and the rules of play</h1>
+<p class="enc-lead">A game does not end only by checkmate. There are five ways to draw, and most beginners drop points because of them: one produces stalemate while winning, and another lets the opponent repeat the position three times without noticing. This chapter explains the five cases and the rules of play you need before your first serious game.</p>
 
 <div class="enc-sec">
-<h2><bdi dir="ltr" class="mv">1.</bdi> Stalemate: a draw on the edge of victory</h2>
-<p class="enc-p">Stalemate is when it is a player's turn, his king is not in check, and he has no legal move at all. The result is a draw, not a win for the opponent, however many pieces he has left.</p>
-<div class="enc-board" role="img" aria-label="Black king on a8, white queen on b6, white king on c6.">
+<h2>1. Stalemate: the draw that costs you a certain win</h2>
+<p class="enc-p">Stalemate means it is the player to move's turn, his king is not in check, and he has no legal move at all. The result is an immediate draw, whatever pieces are left on the board.</p>
+<p class="enc-p">This is the most dangerous draw for a beginner, because it happens at the moment you are winning. You have an extra queen, the king is boxed into the corner, and you play a move that closes his last square without giving check: stalemate, and a draw.</p>
+<div class="enc-board" role="img" aria-label="The queen on f7 and the king on g6. Qg7 would be mate. But putting the queen on a square that blocks without checking is stalemate.">
 <div class="enc-lbl">8</div>
-<div class="enc-sq l hl"><span class="bp">k</span></div>
-<div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"><span class="bp">K</span></div>
 <div class="enc-lbl">7</div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
+<div class="enc-sq l"><span class="wp">Q</span></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-lbl">6</div>
 <div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="wp">Q</span></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
 <div class="enc-sq l"><span class="wp">K</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
 <div class="enc-lbl">5</div>
 <div class="enc-sq d"></div>
@@ -287,78 +286,78 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <div class="enc-lbl">f</div>
 <div class="enc-lbl">g</div>
 <div class="enc-lbl">h</div>
-</div>
-<p class="enc-cap">It is Black's turn: his king on <bdi dir="ltr" class="mv">a8</bdi> is not in check, and every square is covered by the white queen and king. There is no legal move, so the game is drawn.</p>
-<p class="enc-p">This is the most common way a beginner throws away a certain win: he drives the opponent into the corner and then blocks every square without giving check, so the game is drawn while he thinks he is winning. The practical rule: if the opponent has nothing but a king, leave him one square, and take it only with check.</p>
-</div>
-
-<div class="enc-sec">
-<h2><bdi dir="ltr" class="mv">2.</bdi> Draw by agreement</h2>
-<p class="enc-p">The players may agree a draw at any moment, and it is recorded on the scoresheet. The position does not have to be drawn in fact; the agreement is a decision by both sides.</p>
+<div class="enc-lbl"></div></div>
+<p class="enc-cap">The queen on f7 and the king on g6. Qg7 would be mate. But putting the queen on a square that blocks without checking is stalemate.</p>
+<p class="enc-p">The preventive rule: before any move in the endgame, ask yourself two questions. Is the enemy king in check after the move? And does he still have a legal move? If the answer to both is no, it is not mate, it is stalemate.</p>
+<p class="enc-p">The easiest way to avoid stalemate: leave the opponent at least one square as long as you are not giving check, and reduce the material slowly. The mate will come; there is no need to hurry.</p>
 </div>
 
 <div class="enc-sec">
-<h2><bdi dir="ltr" class="mv">3.</bdi> Threefold repetition</h2>
-<p class="enc-p">If the same position occurs three times, with the same player to move each time, a player may claim a draw. Repetition is not just repeated moves: it is the whole position, meaning where every piece stands, who is to move, the castling rights and any promotion possibilities.</p>
-<p class="enc-p">This appears often in endgames, when the weaker side repeats moves to avoid losing, and when the stronger side repeats to gain time.</p>
+<h2>2. Threefold repetition</h2>
+<p class="enc-p">If the same position occurs three times in a game (same piece placement, same side to move, same castling rights and en passant rights), either player may claim a draw. The game does not end automatically; someone has to claim.</p>
+<p class="enc-p">This happens often when the weaker side wants the draw: he repeats checks or returns the king to its square until the position repeats. And when the stronger side is not paying attention, he accepts the draw without noticing.</p>
+<p class="enc-p">The repetition has to be the exact same position. If a pawn moves in between, the position has changed and the count starts again.</p>
 </div>
 
 <div class="enc-sec">
-<h2><bdi dir="ltr" class="mv">4.</bdi> The fifty-move rule</h2>
-<p class="enc-p">If fifty moves by each side pass with no capture and no pawn move, a player may claim a draw. The reason is that such a position makes no progress, so there is no point in playing on forever.</p>
+<h2>3. The fifty-move rule</h2>
+<p class="enc-p">If fifty full moves pass (fifty for White and fifty for Black, which is a hundred single moves) without a pawn moving and without any capture, either player may claim a draw.</p>
+<p class="enc-p">The rule protects the defending side in a hard endgame: if the opponent cannot win in a hundred moves without moving a pawn or capturing, the position is practically drawn.</p>
 </div>
 
 <div class="enc-sec">
-<h2><bdi dir="ltr" class="mv">5.</bdi> Insufficient material</h2>
-<p class="enc-p">If neither side has enough material to deliver mate, the game is drawn at once, with no claim needed. The clearest cases are king against king, king and bishop against king, and king and knight against king.</p>
-<p class="enc-p">King and two bishops against king, and king, bishop and knight against king, can both mate, so those games are not drawn merely because that is all that is left.</p>
+<h2>4. Insufficient material</h2>
+<p class="enc-p">Some positions make mate impossible in any number of moves, so they become an automatic draw: king against king; king and bishop against king, because the bishop works on one colour and cannot cover all the escape squares; king and knight against king, for the same reason; and king and bishop against king and bishop on the same colour, which is a draw in most cases.</p>
+<p class="enc-p">Be careful: king and bishop against king and knight is not an automatic draw, and king and two bishops against king is a win. The rule covers positions where there is no mathematical hope of mate.</p>
 </div>
 
 <div class="enc-sec">
-<h2><bdi dir="ltr" class="mv">6.</bdi> The practical rules of play</h2>
-<ul class="enc-list">
-<li><strong>The clock:</strong> if your time runs out you lose, even if your position is completely winning. Time is part of the game, not an addition to it.</li>
-<li><strong>Touching a piece:</strong> if you touch one of your own pieces you must move it if the move is legal, and if you touch an opponent's piece you must take it if the capture is legal.</li>
-<li><strong>An illegal move:</strong> if you play an illegal move and notice before the opponent moves, you must correct it. The penalty after the opponent has moved differs between rule sets.</li>
-<li><strong>Resignation:</strong> you may resign at any time, and the opponent wins.</li>
-<li><strong>Offering a draw:</strong> by word or gesture, and it may not be repeated in a way that disturbs the opponent.</li>
-</ul>
+<h2>5. Draw by agreement</h2>
+<p class="enc-p">Either player may offer a draw at any time, and the opponent accepts or declines. The offer is not repeated often, and you do not have to explain your reasons.</p>
+<p class="enc-p">When do you offer? When you are worse and cannot win, when you are short of time and the position is equal, and when the position is closed with no progress for either side. When do you decline? When you are better or have a clear plan, or when the opponent is short of time.</p>
 </div>
 
 <div class="enc-sec">
-<h2>How a draw is claimed in practice</h2>
-<p class="enc-p">Threefold repetition and the fifty move rule do not end the game by themselves. In a real game you stop the clock and claim the draw, and you have to be able to show it: the position has appeared three times with the same side to move, or fifty moves have passed with no capture and no pawn move.</p>
-<p class="enc-p">That is why players write their moves down. Without the scoresheet the claim is your word against his, and the arbiter will not guess. And if you are winning, keep an eye on the fifty move count yourself: a long manoeuvre that makes no progress can turn a win into a draw without anyone noticing.</p>
-</div>
-<div class="enc-sec">
-<h2><bdi dir="ltr" class="mv">7.</bdi> The clock, the touch rule and illegal moves</h2>
-<p class="enc-p">A real game has rules beyond the pieces. The clock is the first: each player has a fixed time, and if it runs out the game is lost, even with a queen on the board. That is why time is part of the position, not something outside it.</p>
-<p class="enc-p">The touch rule is the second: if you touch a piece on your turn, you must move it if a legal move exists. If you touch one of his pieces, you must capture it if you can. Say adjust or j'adoube before touching a piece only to straighten it, and only when it is your turn.</p>
-<p class="enc-p">The third is the illegal move. If you make one and it is noticed before your opponent replies, you must take it back and play a legal move. In serious tournaments there is a penalty, and in some formats a second illegal move loses the game. That is why the habit of checking your move before you take your hand off the piece matters more than it looks.</p>
-</div>
-<div class="enc-sec">
-<h2><bdi dir="ltr" class="mv">8.</bdi> A practical note</h2>
-<p class="enc-p">A draw is not a failure. In a losing position a draw is a good result worth working for, and sometimes getting it matters more than chasing an impossible win that costs you the game.</p>
+<h2>6. The rules of play you need to know</h2>
+<p class="enc-p">Some rules are not about the pieces, but they decide games in tournaments.</p>
+<p class="enc-p">Touch: if you touch one of your pieces intending to move it, you must move it. If you touch an opponent's piece, you must take it. "I was adjusting it" has to be said before you touch.</p>
+<p class="enc-p">An illegal move: if you play a move that is not allowed, you must take it back and play a legal one, and in tournaments there is a time penalty.</p>
+<p class="enc-p">The clock: you press the button after your move, not before. And if your time runs out you lose, even with an extra queen on the board.</p>
+<p class="enc-p">Check: you may not leave your own king in check. If you play a move that leaves your king in check, the move is illegal and goes back.</p>
+<p class="enc-p">Quiet: talking or distracting your opponent while he is playing exposes you to a penalty. A serious game is silent.</p>
 </div>
 
 <div class="enc-sec">
-<h2><bdi dir="ltr" class="mv">9.</bdi> Test yourself</h2>
-<details class="enc-q"><summary>The opponent is not in check and has no legal move: what is the result?</summary><p>A draw by stalemate, no matter how many more pieces you have.</p></details>
-<details class="enc-q"><summary>You have king and bishop against a lone king: can you win?</summary><p>No. That game is drawn through insufficient material, because one bishop cannot mate.</p></details>
-<details class="enc-q"><summary>Your time runs out while your position is winning: who wins?</summary><p>The opponent. Running out of time is a loss, even one move before mate.</p></details>
-<details class="enc-q"><summary>The same position occurs three times: does the game end automatically?</summary><p>No, it does not end automatically; a player is entitled to claim the draw.</p></details>
-<details class="enc-q"><summary>You touch your knight intending to move it, then change your mind: may you move another piece?</summary><p>No. Touching one of your own pieces obliges you to move it if the move is legal.</p></details>
+<h2>7. A worked position: the stalemate that threw away a win</h2>
+<p class="enc-p">Look at the position in the first section: the white king on g6, the white queen on f7, the black king on h8, and Black to move.</p>
+<p class="enc-p">The black king is not in check: the queen on f7 covers g8, g7 and h7, but it does not attack h8. And the black king has no square: g8 is attacked by the queen, g7 by the queen and the king, and h7 by the king. So the position is stalemate, a draw, with White a queen up.</p>
+<p class="enc-p">Had White played Qg7# instead of leaving the queen on f7, it would have been mate: the queen on g7 attacks h8, is protected by the king on g6, and the black king has no square. The right move was there; White simply did not calculate it.</p>
+<p class="enc-p">The practical lesson: in the endgame, every move has to check two things. Is the king in check? And does he still have a legal move? If the answer to both is no, you have made stalemate, not mate.</p>
 </div>
 
 <div class="enc-sec">
-<h2>Next</h2>
-<p class="enc-p">Next lesson: notation and reading games, meaning how to write down a game and read someone else's.</p>
-<p class="enc-p"><a class="enc-cta" href="/en/encyclopedia">Back to the map</a></p>
+<h2>8. Beginner mistakes about the draw rules</h2>
+<p class="enc-p">The most common mistake: resigning when a stalemate or a repetition draw was available, or the opposite, playing on for a win in a lost position and exhausting yourself instead of looking for a draw.</p>
+<p class="enc-p">The second: thinking "fifty moves" means fifty turns for each side. Correct is fifty moves by each side without a capture or a pawn move, and the counter restarts with any capture or pawn move.</p>
+<p class="enc-p">The third: counting pieces in a possible mate and thinking more pieces prevent mate. More pieces sometimes block their own king's escape squares, and one open file is enough.</p>
 </div>
 
-<p class="enc-by">Prepared by Sami Saleh — Shatranj Encyclopedia. Original content written for this site, all rights reserved.</p>
+<div class="enc-sec">
+<h2>9. A quick summary</h2>
+<p class="enc-p">Stalemate: no legal move and the king is not in check, and the result is a draw. Threefold repetition: the same position three times. The fifty-move rule: fifty moves by each side without a capture or a pawn move. Agreement: a draw by both sides, common in long games when the position is clearly equal.</p>
 </div>
 
+<div class="enc-sec">
+<h2>Exercises</h2>
+<details class="enc-q"><summary>What exactly is stalemate?</summary><p>The side to move is not in check and has no legal move. The result is an immediate draw, whatever the material.</p></details>
+<details class="enc-q"><summary>Does the game end automatically after a threefold repetition?</summary><p>No. Either player must claim the draw, and the repetition has to be the exact same position.</p></details>
+<details class="enc-q"><summary>What does the fifty-move rule count?</summary><p>Fifty moves by each side without a pawn move and without a capture. Any capture or pawn move restarts the count.</p></details>
+<details class="enc-q"><summary>Is king and bishop against king and knight a draw?</summary><p>Not automatically. Mate is impossible with king and bishop against king, and with king and knight against king, but bishop against knight is a playable position.</p></details>
+<details class="enc-q"><summary>What two questions do you ask before any endgame move?</summary><p>Is the enemy king in check after the move, and does he still have a legal move. If both answers are no, it is stalemate.</p></details>
+</div>
+
+<div class="enc-vol"><h2>Where this chapter sits</h2><p>Volume 1: the basics, after the chapter on check, mate, castling and promotion.</p><ol><li><a href="/en/encyclopedia/draws-and-rules">Draws and the rules of play</a><span class="enc-tag">Available</span></li></ol></div>
+</div>
 </main>
 <script>(function(){var last=window.pageYOffset||0,t=null;
 document.body.classList.add('enc-hide');
