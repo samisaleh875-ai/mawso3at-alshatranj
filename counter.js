@@ -14,7 +14,7 @@
   var BASE = 'https://sami-counters.samisaleh875.workers.dev/api/count';
   var VURL = BASE + '?site=' + SITE;
   var DURL = BASE + '?site=' + SITE + '-dl';
-  var DEF = { v: 1, t: 0, dl: 0 };          /* النسخة الستاتيك — تتحدث مع كل نشر */
+  var DEF = { v: 16, t: 12, dl: 0 };          /* النسخة الستاتيك — تتحدث مع كل نشر */
   var LS = 'sc_counts_v1';
   var KEY = 'sc_internal';
 
@@ -102,14 +102,19 @@
 
   var state = { v: DEF.v, t: DEF.t, dl: DEF.dl };
 
-  var FRESH = 10 * 60 * 1000;   /* الرقم المعروض يتجدد كل ١٠ دقايق بدل ما يقف طول اليوم */
-  function cacheGet() {
+  /* الرقم المعروض بيتجدد كل ١٠ دقايق. الطلب نفسه مش أكتر من واحد كل ٥ دقايق
+     لكل متصفح، ولو الأرقام المحفوظة قديمة بنعرضها زي ما هي بدل ما نرجع للستاتيك. */
+  var FRESH = 10 * 60 * 1000;
+  var TRY_WINDOW = 5 * 60 * 1000;
+
+  function cacheRead() {
     try {
       var raw = localStorage.getItem(LS);
       if (!raw) return null;
       var o = JSON.parse(raw);
       if (!o || o.d !== day()) return null;
-      if (!o.at || (Date.now() - Number(o.at)) > FRESH) return null;
+      if (typeof o.v !== 'number' || typeof o.t !== 'number') return null;
+      o.stale = !o.at || (Date.now() - Number(o.at)) > FRESH;
       return o;
     } catch (e) { return null; }
   }
@@ -132,17 +137,43 @@
 
   var TRY = 'sc_try_v1';
   function recentTry() {
-    try { var t = Number(localStorage.getItem(TRY) || 0); return (Date.now() - t) < 1800000; } catch (e) { return false; }
+    try { var t = Number(localStorage.getItem(TRY) || 0); return (Date.now() - t) < TRY_WINDOW; } catch (e) { return false; }
   }
   function markTry() { try { localStorage.setItem(TRY, String(Date.now())); } catch (e) {} }
 
+  function isBot() {
+    var ua = navigator.userAgent || '';
+    if (!ua || ua.length < 20) return true;
+    if (navigator.webdriver) return true;
+    return BOT.test(ua);
+  }
+
+  function refreshDownloads(internal) {
+    getJSON(DURL + (internal ? '&internal=1' : '')).then(function (d) {
+      if (d && !d.error) {
+        var n = (typeof d.downloads === 'number') ? d.downloads : (typeof d.total === 'number' ? d.total : null);
+        if (n !== null) { state.dl = n; paint(state); cacheSet(); }
+      }
+    }, function () {});
+  }
+
   function run() {
     paint(state);
-    var c = cacheGet();
-    if (c) { state = { v: c.v, t: c.t, dl: c.dl }; paint(state); return; }
-    var ua = navigator.userAgent || '';
-    if (!ua || ua.length < 20 || navigator.webdriver || BOT.test(ua)) return;
-    if (recentTry()) return;
+    var c = cacheRead();
+    if (c) {
+      state = { v: c.v, t: c.t, dl: c.dl };
+      paint(state);
+      if (!c.stale) return;
+      if (isBot() || recentTry()) return;
+      markTry();
+      var int2 = hasFlag();
+      getJSON(VURL + (int2 ? '&internal=1' : '')).then(function (d) {
+        applyVisits(d); paint(state); cacheSet();
+      }, function () {});
+      refreshDownloads(int2);
+      return;
+    }
+    if (isBot() || recentTry()) return;
     markTry();
 
     var internal = hasFlag();
