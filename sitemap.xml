@@ -431,4 +431,10 @@
   <url><loc>https://mawso3at-alshatranj.pages.dev/es/champions/play</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://mawso3at-alshatranj.pages.dev/es/quiz</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://mawso3at-alshatranj.pages.dev/es/rights</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/speed</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/lobby</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/mystats</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/news</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/games</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/feedback</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
 </urlset>
