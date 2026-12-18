@@ -82,14 +82,18 @@
     var total = res.length;
     res = res.slice(0, 25);
     empty.hidden = total > 0;
-    meta.textContent = total ? ('عدد النتايج: ' + total + (total > 25 ? ' — بأول ٢٥' : '')) : '';
+    var _en = (document.documentElement.getAttribute('lang') || 'ar').toLowerCase().indexOf('en') === 0;
+    meta.textContent = total ? (_en
+      ? (total + (total > 25 ? ' — first 25' : '') + ' results')
+      : ('عدد النتايج: ' + total + (total > 25 ? ' — بأول ٢٥' : ''))) : '';
     var html = '';
     for (var k = 0; k < res.length; k++) {
       var d = res[k][1];
       html += '<li><a href="' + d.u + '">' + esc(d.h || d.t || d.u) + '</a><p>' + snippet(d, toks) + '</p></li>';
     }
     out.innerHTML = html;
-    try { history.replaceState(null, '', raw ? ('/search?q=' + encodeURIComponent(raw)) : '/search'); } catch (e) {}
+    var _sp = _en ? '/en/search' : '/search';
+    try { history.replaceState(null, '', raw ? (_sp + '?q=' + encodeURIComponent(raw)) : _sp); } catch (e) {}
   }
 
   var timer = null;
