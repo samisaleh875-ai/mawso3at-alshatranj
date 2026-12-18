@@ -384,4 +384,14 @@
   <url><loc>https://mawso3at-alshatranj.pages.dev/es/daily</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://mawso3at-alshatranj.pages.dev/es/learn</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://mawso3at-alshatranj.pages.dev/es/openings</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/rules/bishop</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/rules/castling</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/rules/check</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/rules/checkmate</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/rules/king</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/rules/knight</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/rules/pawn</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/rules/promotion</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/rules/queen</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/rules/rook</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>
