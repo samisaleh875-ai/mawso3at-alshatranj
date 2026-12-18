@@ -433,14 +433,14 @@
 <script src="/dailymove.js?v=2"></script>
 <script src="/play.js?v=9"></script>
 <script id="scPlayWatchdog">
-/* لو play.js ما اشتغلتش لأي سبب، سطر «جارٍ تحميل المحرك…» ما يفضلش واقف للأبد */
+/* لو play.js ما اشتغلتش لأي سبب، سطر «جارٍ Descargar المحرك…» ما يفضلش واقف للأبد */
 setTimeout(function () {
   try {
     if (window.__play) return;
     var el = document.getElementById('playStatus');
     if (!el) return;
     el.textContent = (document.documentElement.lang || 'ar').slice(0, 2) === 'ar'
-      ? 'الصفحة محتاجة تحديث عشان اللعبة تشتغل. اضغط «حدّث دلوقتي» تحت، أو أعد تحميل الصفحة.'
+      ? 'الصفحة محتاجة تحديث عشان اللعبة تشتغل. اضغط «حدّث دلوقتي» تحت، أو أعد Descargar الصفحة.'
       : 'This page needs updating before you can play. Use "Update now" below, or reload the page.';
   } catch (e) {}
 }, 6000);
