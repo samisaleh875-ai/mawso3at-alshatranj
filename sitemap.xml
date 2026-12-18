@@ -400,4 +400,14 @@
   <url><loc>https://mawso3at-alshatranj.pages.dev/es/history/islamic</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://mawso3at-alshatranj.pages.dev/es/history/modern</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://mawso3at-alshatranj.pages.dev/es/history/persia</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/offline</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/player</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/account</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/leaderboard</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/game-review</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/level</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/opening-quiz</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/opening-tree</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/legends</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/wallpapers</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
 </urlset>
