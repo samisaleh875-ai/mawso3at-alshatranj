@@ -3,10 +3,10 @@
    page both read from this file. The APK itself lives at download/<file>.apk
    and /download/latest.apk redirects to it (see _redirects). */
 window.RELEASE = {
-  version: '1.28.0',
+  version: '1.28.1',
   bytes: 4275248,
   date: '2026-12-06',
-  filename: 'ShatranjPro-1.28.0.apk',
+  filename: 'ShatranjPro-1.28.1.apk',
   sha256: '27beacc4cb032a4231b4811d33113cb7e444707749e54533568009672d736a9e',
   url: '/download/latest.apk'
 };

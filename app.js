@@ -572,8 +572,8 @@
 })();
 
 /* ---------- in-app update check ----------
- * The installed app sends its build in the user agent (ShatranjProApp/1.28.0)
- * or as ?appv=1.28.0. The site compares it with /version.json and, if the
+ * The installed app sends its build in the user agent (ShatranjProApp/1.28.1)
+ * or as ?appv=1.28.1. The site compares it with /version.json and, if the
  * build is older, shows a full-width bar at the top that installs the new APK
  * over the old one. Nothing is shown in a normal browser.
  */
