@@ -20,25 +20,26 @@
   ];
 
   var LEVELS = [
-    { min: 0, name: 'مبتدئ', about: 'لسه في البداية — وده وقت ممتاز. ركّز على قواعد اللعب وشكل القطع وحركتها قبل أي حاجة تانية.',
+    { min: 0, name: 'مبتدئ', elo: [400, 800], about: 'لسه في البداية — وده وقت ممتاز. ركّز على قواعد اللعب وشكل القطع وحركتها قبل أي حاجة تانية.',
       path: [['/rules', 'قواعد الشطرنج'], ['/coords', 'تدريب على المربعات'], ['/puzzles', 'ألغاز سهلة'], ['/glossary', 'مصطلحات']] },
-    { min: 3, name: 'مبتدئ متقدم', about: 'عرفت الأساسيات. الخطوة الجاية: متخسروش قطع مجانًا وتشوف الكش في نقلة واحدة.',
+    { min: 2, name: 'مبتدئ متقدم', elo: [800, 1100], about: 'عرفت الأساسيات. الخطوة الجاية: متخسروش قطع مجانًا وتشوف الكش في نقلة واحدة.',
       path: [['/puzzles', 'ألغاز'], ['/tactics', 'التكتيك'], ['/rush', 'تحدي الدقيقة'], ['/mistakes', 'أشهر الأخطاء']] },
-    { min: 5, name: 'متوسط', about: 'مستوى حلو. وقت إنك تتعلم الافتتاحيات الأساسية وتقرأ مواقف كاملة.',
+    { min: 4, name: 'متوسط', elo: [1100, 1400], about: 'مستوى حلو. وقت إنك تتعلم الافتتاحيات الأساسية وتقرأ مواقف كاملة.',
       path: [['/openings', 'الافتتاحيات'], ['/legends', 'أدوار أسطورية'], ['/analyze', 'تحليل مبارياتك'], ['/coach', 'المدرّب العربي']] },
-    { min: 8, name: 'متقدم', about: 'قوي. هتركّز على الخطط في وسط اللعب والنهايات الدقيقة.',
+    { min: 5, name: 'متقدم', elo: [1400, 1700], about: 'قوي. هتركّز على الخطط في وسط اللعب والنهايات الدقيقة.',
       path: [['/opening-tree', 'شجرة الافتتاحيات'], ['/mate3', 'مات في 3'], ['/replay', 'عارض PGN'], ['/analyze', 'تحليل']] },
-    { min: 10, name: 'خبير', about: 'ممتاز. بقى عندك أساس متين — راجع مبارياتك بالتحليل واشتغل على النهايات.',
+    { min: 6, name: 'خبير', elo: [1700, 2000], about: 'ممتاز. بقى عندك أساس متين — راجع مبارياتك بالتحليل واشتغل على النهايات.',
       path: [['/analyze', 'تحليل'], ['/mate3', 'مات في 3'], ['/legends', 'أدوار أساطير'], ['/books', 'المكتبة']] }
   ];
 
-  var picks = [], idx = 0, score = 0, answered = false;
+  var picks = [], idx = 0, score = 0, wScore = 0, wTotal = 0, answered = false;
 
   function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 
   function start() {
     picks = shuffle(Q.slice()).slice(0, 6);
-    idx = 0; score = 0;
+    idx = 0; score = 0; wScore = 0;
+    wTotal = picks.reduce(function (a, q) { return a + (q.d || 1); }, 0);
     render();
   }
 
@@ -64,7 +65,7 @@
     answered = true;
     var q = picks[idx];
     var right = i === q.c;
-    if (right) score++;
+    if (right) { score++; wScore += (q.d || 1); }
     root.querySelectorAll('.lv-opt').forEach(function (b, k) {
       b.disabled = true;
       if (k === q.c) b.classList.add('ok');
@@ -79,12 +80,18 @@
   function result() {
     var lv = LEVELS[0];
     for (var i = 0; i < LEVELS.length; i++) if (score >= LEVELS[i].min) lv = LEVELS[i];
-    try { localStorage.setItem('sc_level', JSON.stringify({ score: score, level: lv.name, at: Date.now() })); } catch (e) {}
+    var pct = wTotal ? wScore / wTotal : 0;
+    var lo = lv.elo[0], hi = lv.elo[1];
+    var est = Math.round((lo + (hi - lo) * pct) / 25) * 25;
+    try { localStorage.setItem('sc_level', JSON.stringify({ score: score, level: lv.name, elo: est, at: Date.now() })); } catch (e) {}
     var links = lv.path.map(function (p) { return '<a class="btn btn-ghost" href="' + p[0] + '">' + p[1] + '</a>'; }).join(' ');
     root.innerHTML = '<div class="lv-res"><p class="small muted">نتيجتك: ' + score + ' من ' + picks.length + '</p>' +
-      '<h2>مستواك التقريبي: ' + lv.name + '</h2><p>' + lv.about + '</p>' +
-      '<p class="small muted">ده تقدير تقريبي من 6 أسئلة، مش تقييم رسمي.</p>' +
+      '<h2>مستواك التقريبي: ' + lv.name + '</h2>' +
+      '<p class="lv-elo" style="font-size:1.2rem;margin:10px 0 4px">تقديرك التقريبي: حوالي <b>' + est + '</b> <span class="small muted">(مدى مستواك: ' + lo + '–' + hi + ')</span></p>' +
+      '<p>' + lv.about + '</p>' +
+      '<p class="small muted">الرقم ده تقدير من 6 أسئلة على معلوماتك، مش تقييم رسمي ومش من الاتحاد الدولي. لو عايز رقم أدق، العب مباريات على الموقع والتحليل هيوريك مستواك الحقيقي.</p>' +
       '<p style="margin-top:16px">' + links + '</p>' +
+      '<p style="margin-top:16px"><a class="btn btn-primary" href="/plan">اعمل خطة دراسة على مقاسك</a></p>' +
       '<p style="margin-top:18px"><button class="btn btn-primary" type="button" id="lvAgain">جرّب تاني بأسئلة تانية</button></p></div>';
     document.getElementById('lvAgain').addEventListener('click', start);
   }
