@@ -374,4 +374,14 @@
 <url><loc>https://mawso3at-alshatranj.pages.dev/en/encyclopedia/outpost</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://mawso3at-alshatranj.pages.dev/en/encyclopedia/full-game</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://mawso3at-alshatranj.pages.dev/en/encyclopedia/live-tv</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/puzzles</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/download</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/vip</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/about</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/search</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/glossary</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/daily</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/learn</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/openings</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>
