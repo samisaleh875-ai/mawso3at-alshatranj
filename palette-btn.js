@@ -24,15 +24,25 @@
     var v = root.getAttribute('data-jqt');
     return v && P.some(function (p) { return p[0] === v; }) ? v : '';
   }
+  /* الاختيار بيتكتب في المخزن، وبعدها بنبلّغ لوحة إمكانية الوصول بنفس الطريقة
+     اللي بتفهمها (حدث storage) عشان هي اللي بتحط data-jqt وتشيله. من غير كده
+     مراقبها بيمسح أي قيمة أنا بكتبها بإيدي. */
   function apply(key, save) {
-    if (key) root.setAttribute('data-jqt', key);
-    else root.removeAttribute('data-jqt');
     if (save) {
       var o = read();
       o.palette = key || null;
-      try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {}
+      var json = '';
+      try { json = JSON.stringify(o); localStorage.setItem(KEY, json); } catch (e) {}
+      try { window.dispatchEvent(new StorageEvent('storage', { key: KEY, newValue: json })); } catch (e) {}
     }
-    paintState();
+    var set = function () {
+      if (key) root.setAttribute('data-jqt', key);
+      else root.removeAttribute('data-jqt');
+      paintState();
+    };
+    set();
+    setTimeout(set, 0);
+    setTimeout(set, 120);
   }
 
   var btn, menu, wrap;
