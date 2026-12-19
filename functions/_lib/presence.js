@@ -13,12 +13,16 @@ function fresh(list, now) {
   });
 }
 
-export async function touch(env, cid, name) {
+export async function touch(env, cid, name, opts) {
   if (!cid) return 0;
   const now = Date.now();
   const list = fresh(await getJson(env, KEY, []), now);
-  const item = { cid: String(cid), n: String(name || '').slice(0, 24), at: now };
-  const i = list.findIndex(function (r) { return r.cid === item.cid; });
+  const i0 = list.findIndex(function (r) { return r.cid === String(cid); });
+  const wasQueued = i0 >= 0 && !!list[i0].q;
+  const queued = (opts && typeof opts.queued === 'boolean') ? opts.queued : wasQueued;
+  const prevName = i0 >= 0 ? (list[i0].n || '') : '';
+  const item = { cid: String(cid), n: String(name || prevName || '').slice(0, 24), at: now, q: queued ? 1 : 0 };
+  const i = i0;
   if (i >= 0) list[i] = item; else list.unshift(item);
   const out = list.slice(0, CAP);
   await putJson(env, KEY, out, { ttl: 3600 });
@@ -28,4 +32,9 @@ export async function touch(env, cid, name) {
 export async function count(env) {
   const now = Date.now();
   return fresh(await getJson(env, KEY, []), now).length;
+}
+
+export async function queuedCount(env) {
+  const now = Date.now();
+  return fresh(await getJson(env, KEY, []), now).filter(function (r) { return !!r.q; }).length;
 }

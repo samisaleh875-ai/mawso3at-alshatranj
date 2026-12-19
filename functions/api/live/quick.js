@@ -2,6 +2,7 @@ import { json, fail, readJson, clean, int } from '../../_lib/util.js';
 import { getJson, putJson } from '../../_lib/store.js';
 import { newRoom, saveRoom, indexUpdate, newCode, newToken, roomKey } from '../../_lib/live.js';
 import { session } from '../../_lib/auth.js';
+import { touch } from '../../_lib/presence.js';
 
 const WAIT = 90 * 1000;
 
@@ -57,11 +58,14 @@ export const onRequest = async function (ctx) {
     room.last = Date.now();
     await saveRoom(env, room);
     await indexUpdate(env, room);
+    await touch(env, other.cid, other.name, { queued: false });
+    await touch(env, cid, meName, { queued: false });
     await putJson(env, 'match:' + other.cid, { code: code, color: 'w', token: room.wt, at: Date.now() }, { ttl: 900 });
     await putJson(env, 'match:' + cid, { code: code, color: 'b', token: room.bt, at: Date.now() }, { ttl: 900 });
     return json({ ok: true, matched: true, code: code, color: 'b', token: room.bt });
   }
 
+  await touch(env, cid, meName, { queued: true });
   queue.push({ cid: cid, name: meName, k: meKey, at: Date.now() });
   await putJson(env, key, queue.slice(-50), { ttl: 3600 });
   return json({ ok: true, matched: false, code: 'Q' + newCode() });

@@ -1,5 +1,6 @@
 import { json, fail, readJson, clean } from '../../../_lib/util.js';
 import { getJson, putJson, del } from '../../../_lib/store.js';
+import { touch } from '../../../_lib/presence.js';
 
 export const onRequest = async function (ctx) {
   const { request, env } = ctx;
@@ -15,6 +16,7 @@ export const onRequest = async function (ctx) {
     const rest = list.filter(function (q) { return q.cid !== cid; });
     if (rest.length !== list.length) await putJson(env, tries[i], rest, { ttl: 3600 });
   }
+  await touch(env, cid, '', { queued: false });
   await del(env, 'match:' + cid);
   return json({ ok: true });
 };
