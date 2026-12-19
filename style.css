@@ -521,7 +521,10 @@ html[data-theme="light"] .sq-track{background:#e8e2d3}
 .ac-field input[type=text],.ac-field input[type=email],.ac-field input[type=password],.ac-field select,.ac-card select{width:100%;font:inherit;font-size:1.15rem;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:inherit;box-sizing:border-box}
 .ac-field input:focus,.ac-field select:focus{border-color:var(--gold);outline:none}
 .ac-inp{position:relative}
-.ac-eye{position:absolute;inset-inline-end:8px;top:50%;transform:translateY(-50%);font:inherit;font-size:.9rem;padding:6px 10px;border-radius:8px;border:0;background:rgba(255,255,255,.1);color:inherit;cursor:pointer}
+.ac-eye{position:absolute;inset-inline-end:6px;top:50%;transform:translateY(-50%);width:44px;height:44px;display:flex;align-items:center;justify-content:center;padding:0;border-radius:10px;border:0;background:transparent;color:var(--muted);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ac-eye:hover,.ac-eye:focus-visible{background:rgba(255,255,255,.12);color:var(--ink)}
+.ac-eye:active{background:rgba(255,255,255,.18)}
+.ac-field input.ac-pw{padding-inline-end:56px}
 .ac-field input[type=password]{padding-inline-end:74px}
 .ac-tabs{display:flex;gap:8px;margin-bottom:14px}
 .ac-tab{flex:1;font:inherit;font-size:1.1rem;padding:12px;border-radius:12px;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer}

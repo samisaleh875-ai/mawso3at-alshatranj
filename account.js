@@ -5,6 +5,9 @@
   var root = document.getElementById('acRoot');
   if (!SC || !root) return;
 
+  var AR = (document.documentElement.lang || 'ar').slice(0, 2) === 'ar';
+  var LBL = AR ? { show: 'إظهار كلمة السر', hide: 'إخفاء كلمة السر' }
+               : { show: 'Show password', hide: 'Hide password' };
   var pendingCode = false; // كود استرجاع ظاهر ولسه المستخدم ما أكّدش إنه حفظه
   window.addEventListener('beforeunload', function (e) {
     if (pendingCode) { e.preventDefault(); e.returnValue = ''; return ''; }
@@ -24,9 +27,25 @@
     wrap.appendChild(l); wrap.appendChild(iw);
     if (opts.hint) wrap.appendChild($('p', 'small muted', opts.hint));
     if (type === 'password') {
-      var t = $('button', 'ac-eye', 'إظهار'); t.type = 'button';
-      t.setAttribute('aria-label', 'إظهار أو إخفاء كلمة السر');
-      t.addEventListener('click', function () { var s = i.type === 'password'; i.type = s ? 'text' : 'password'; t.textContent = s ? 'إخفاء' : 'إظهار'; });
+      i.className = 'ac-pw';
+      var EYE_ON = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M1.6 12S5.1 5.6 12 5.6 22.4 12 22.4 12 18.9 18.4 12 18.4 1.6 12 1.6 12Z"/><circle cx="12" cy="12" r="3.1"/></svg>';
+      var EYE_OFF = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.2 2.2 21.8 21.8"/><path d="M6.9 7.1C3.7 9 1.6 12 1.6 12s3.5 6.4 10.4 6.4c1.6 0 3-.4 4.2-1"/><path d="M10 5.9c.6-.1 1.3-.2 2-.2 6.9 0 10.4 6.3 10.4 6.3a19.5 19.5 0 0 1-2.5 3.2"/><path d="M9.8 9.8a3.1 3.1 0 0 0 4.3 4.3"/></svg>';
+      var t = $('button', 'ac-eye');
+      t.type = 'button';
+      t.innerHTML = EYE_ON;
+      t.setAttribute('aria-label', LBL.show);
+      t.setAttribute('title', LBL.show);
+      t.setAttribute('aria-pressed', 'false');
+      t.addEventListener('click', function () {
+        var hidden = i.type === 'password';
+        i.type = hidden ? 'text' : 'password';
+        t.innerHTML = hidden ? EYE_OFF : EYE_ON;
+        var lbl = hidden ? LBL.hide : LBL.show;
+        t.setAttribute('aria-label', lbl);
+        t.setAttribute('title', lbl);
+        t.setAttribute('aria-pressed', String(hidden));
+        i.focus();
+      });
       iw.appendChild(t);
     }
     return wrap;
