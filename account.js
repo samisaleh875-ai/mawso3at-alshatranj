@@ -226,6 +226,20 @@
     // إعدادات
     var set = $('section', 'card ac-card');
     set.appendChild($('h2', null, 'إعدادات الحساب'));
+    var f3 = $('form'); f3.noValidate = true; f3.id = 'acRecForm';
+    f3.appendChild($('h3', 'ac-h3', 'كود الاسترجاع'));
+    f3.appendChild($('p', 'small muted', 'الكود محفوظ عندنا مشفّر، فمش بنقدر نعرضه زي ما هو. دوس الزرار وهنولّد كود جديد ونعرضه لك مرة واحدة — احفظه في مكان آمن، والكود القديم بيبطل فورًا.'));
+    f3.appendChild(field('كلمة السر', 'password', 'acRecPw', { auto: 'current-password', max: 128 }));
+    var m3 = msgBox(); var b3 = $('button', 'btn btn-primary', 'اعرض كود الاسترجاع'); b3.type = 'submit'; f3.appendChild(m3); f3.appendChild(b3);
+    f3.addEventListener('submit', function (e) {
+      e.preventDefault(); busy(b3, true, 'اعرض كود الاسترجاع');
+      SC.api('/api/recovery-code', 'POST', { password: val('acRecPw') }).then(function (r) {
+        busy(b3, false, 'اعرض كود الاسترجاع');
+        if (r.ok) showCode(r.recovery_code, render, 'كود الاسترجاع الجديد'); else setMsg(m3, r.message);
+      });
+    });
+    set.appendChild(f3);
+
     var f1 = $('form'); f1.noValidate = true;
     f1.appendChild($('h3', 'ac-h3', 'الصورة والبلد'));
     var cw = $('div', 'ac-field'); var cl = $('label', null, 'البلد'); cl.setAttribute('for', 'acCountry'); cw.appendChild(cl); cw.appendChild(countrySelect('acCountry', u.country)); f1.appendChild(cw);
@@ -256,19 +270,7 @@
     });
     set.appendChild(f2);
 
-    var f3 = $('form'); f3.noValidate = true;
-    f3.appendChild($('h3', 'ac-h3', 'كود استرجاع جديد'));
-    f3.appendChild($('p', 'small muted', 'لو ضاع منك الكود القديم أو اتعرض لحد، اطلب كود جديد. القديم هيبطل يشتغل.'));
-    f3.appendChild(field('كلمة السر', 'password', 'acRecPw', { auto: 'current-password', max: 128 }));
-    var m3 = msgBox(); var b3 = $('button', 'btn btn-ghost', 'اطلب كود جديد'); b3.type = 'submit'; f3.appendChild(m3); f3.appendChild(b3);
-    f3.addEventListener('submit', function (e) {
-      e.preventDefault(); busy(b3, true, 'اطلب كود جديد');
-      SC.api('/api/recovery-code', 'POST', { password: val('acRecPw') }).then(function (r) {
-        busy(b3, false, 'اطلب كود جديد');
-        if (r.ok) showCode(r.recovery_code, render, 'كود الاسترجاع الجديد'); else setMsg(m3, r.message);
-      });
-    });
-    set.appendChild(f3);
+
     root.appendChild(set);
 
     var out = $('section', 'card ac-card');
