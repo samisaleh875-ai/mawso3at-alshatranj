@@ -56,7 +56,7 @@
       'border:1px solid var(--line,#2a4550);background:transparent;color:inherit;cursor:pointer;padding:0;flex:0 0 auto}',
       '.pbtn:hover{background:rgba(128,128,128,.14)}',
       '.pbtn[aria-expanded="true"]{border-color:var(--gold,#e0b552)}',
-      '.pmenu{position:absolute;z-index:9999;min-width:190px;background:var(--panel,#0e2129);color:var(--ink,#eef6f8);',
+      '.pmenu{position:fixed;z-index:9999;min-width:190px;background:var(--panel,#0e2129);color:var(--ink,#eef6f8);',
       'border:1px solid var(--line,#2a4550);border-radius:14px;padding:8px;box-shadow:0 14px 34px rgba(0,0,0,.45)}',
       '.pmenu[hidden]{display:none}',
       '.pmenu button{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:8px 10px;border:0;',
@@ -137,13 +137,16 @@
 
   function place() {
     if (!wrap) return;
+    /* الإحداثيات نسبة للشاشة (fixed) — القايمة جوّه span فيه position:relative،
+       فأي إحداثيات صفحة كانت هتتحسب مرتين وتطلع بعيد عن الزرار. */
     var r = btn.getBoundingClientRect();
-    menu.style.top = (r.bottom + window.scrollY + 8) + 'px';
-    var w = 210;
-    var left = r.right + window.scrollX - w;
-    var maxLeft = window.scrollX + document.documentElement.clientWidth - w - 8;
-    menu.style.left = Math.max(8 + window.scrollX, Math.min(left, maxLeft)) + 'px';
+    var w = Math.min(210, Math.max(180, document.documentElement.clientWidth - 24));
+    var left = r.right - w;
+    if (left < 8) left = 8;
+    if (left + w > document.documentElement.clientWidth - 8) left = document.documentElement.clientWidth - w - 8;
     menu.style.minWidth = w + 'px';
+    menu.style.left = left + 'px';
+    menu.style.top = (r.bottom + 8) + 'px';
   }
   function toggle(open) {
     menu.hidden = !open;
