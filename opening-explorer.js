@@ -71,7 +71,7 @@
       else {
         nx.innerHTML = '<p class="small muted" style="margin:0 0 6px">' + (prefix ? 'الامتدادات من الموضع ده:' : 'أشهر بدايات الافتتاحيات:') + '</p>'
           + deeper.slice(0, 8).map(function (o) {
-            return '<a class="o-row" href="#" data-uci="' + esc(o[2]) + '"><b>' + arName(o[1]) + '</b><span class="small muted">' + o[0] + '</span></a>';
+            return '<a class="o-row" href="#" data-uci="' + esc(o[2]) + '"><b>' + esc(arName(o[1])) + '</b><span class="small muted latin-num" dir="ltr">' + esc(o[0]) + '</span></a>';
           }).join('');
       }
     }
@@ -150,7 +150,7 @@
         if (O[i][1].toLowerCase().indexOf(v) >= 0 || O[i][0].toLowerCase() === v) hits.push(O[i]);
       }
       res.innerHTML = hits.length
-        ? hits.map(function (o) { return '<a class="o-row" href="#" data-uci="' + esc(o[2]) + '"><b>' + arName(o[1]) + '</b><span class="small muted">' + o[0] + '</span></a>'; }).join('')
+        ? hits.map(function (o) { return '<a class="o-row" href="#" data-uci="' + esc(o[2]) + '"><b>' + esc(arName(o[1])) + '</b><span class="small muted latin-num" dir="ltr">' + esc(o[0]) + '</span></a>'; }).join('')
         : '<p class="small muted">مفيش افتتاحية بالاسم ده.</p>';
     });
     if (res) res.addEventListener('click', function (e) {
