@@ -22,7 +22,8 @@ export const onRequest = guard(async function (ctx) {
 
   if (ctx.request.method === 'PUT') {
     /* استرجاع مفاتيح اتحذفت بالغلط: بنكتب القيمة الخام زي ما كانت بالحرف. */
-    const items = Array.isArray(b.items) ? b.items.slice(0, 200) : [];
+    const pb = await readJson(ctx.request);
+    const items = Array.isArray(pb.items) ? pb.items.slice(0, 200) : [];
     if (!items.length) return fail('items', 'مفيش عناصر.', 400);
     let n = 0;
     const failed = [];
