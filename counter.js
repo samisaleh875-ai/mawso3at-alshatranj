@@ -11,6 +11,8 @@
   'use strict';
 
   var SITE = 'shatranj';
+  /* العدّاد الرسمي اللي الداشبورد بيقراه: /api/count?type=download على نفس الموقع */
+  var LURL = '/api/count?type=download';
   var BASE = 'https://sami-counters.samisaleh875.workers.dev/api/count';
   var VURL = BASE + '?site=' + SITE;
   var DURL = BASE + '?site=' + SITE + '-dl';
@@ -149,10 +151,13 @@
   }
 
   function refreshDownloads(internal) {
+    getJSON(LURL).then(function (d) {
+      if (d && !d.error && typeof d.total === 'number') { state.dl = d.total; paint(state); cacheSet(); }
+    }, function () {});
     getJSON(DURL + (internal ? '&internal=1' : '')).then(function (d) {
       if (d && !d.error) {
         var n = (typeof d.downloads === 'number') ? d.downloads : (typeof d.total === 'number' ? d.total : null);
-        if (n !== null) { state.dl = n; paint(state); cacheSet(); }
+        if (n !== null && n > 0) { state.dl = Math.max(Number(state.dl) || 0, n); paint(state); cacheSet(); }
       }
     }, function () {});
   }
@@ -203,6 +208,15 @@
     try { if (sessionStorage.getItem('sc_dl_' + f) === '1') return; sessionStorage.setItem('sc_dl_' + f, '1'); } catch (e) {}
     state.dl = (Number(state.dl) || 0) + 1;
     paint(state);
+    /* ١) العدّاد الرسمي على نفس الموقع — POST، مش بيرجّع التنزيل لو وقع */
+    try {
+      if (navigator.sendBeacon) navigator.sendBeacon(LURL);
+      else fetch(LURL, { method: 'POST', keepalive: true, cache: 'no-store' });
+    } catch (e) {}
+    getJSON(LURL).then(function (d) {
+      if (d && typeof d.total === 'number') { state.dl = d.total; paint(state); cacheSet(); }
+    }, function () {});
+    /* ٢) عدّاد العامل الخارجي — زي ما كان، للاحتياط */
     try {
       var q = DURL + '&hit=1&type=download&f=' + encodeURIComponent(f);
       if (navigator.sendBeacon) navigator.sendBeacon(q); else fetch(q, { mode: 'cors', cache: 'no-store', keepalive: true });
