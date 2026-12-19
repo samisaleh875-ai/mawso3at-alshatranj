@@ -18,7 +18,7 @@
     en: { t: 'Site colours', def: 'Default', n: { gold: 'Gold', emerald: 'Emerald', bronze: 'Bronze', sky: 'Sky' } },
     es: { t: 'Colores del sitio', def: 'Original', n: { gold: 'Dorado', emerald: 'Esmeralda', bronze: 'Bronce', sky: 'Cielo' } }
   };
-  function lang() {
+  function uiLang() {
     var l = (document.documentElement.getAttribute('lang') || 'ar').slice(0, 2).toLowerCase();
     return L[l] ? l : 'ar';
   }
@@ -87,7 +87,7 @@
     btn.type = 'button';
     btn.id = 'palette-btn';
     btn.className = 'pbtn';
-    btn.setAttribute('aria-label', L[lang()].t);
+    btn.setAttribute('aria-label', L[uiLang()].t);
     btn.setAttribute('aria-haspopup', 'true');
     btn.setAttribute('aria-expanded', 'false');
     btn.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">'
@@ -101,9 +101,9 @@
     menu.className = 'pmenu';
     menu.id = 'palette-menu';
     menu.setAttribute('role', 'menu');
-    menu.setAttribute('aria-label', L[lang()].t);
+    menu.setAttribute('aria-label', L[uiLang()].t);
     menu.hidden = true;
-    var T = L[lang()];
+    var T = L[uiLang()];
     var html = P.map(function (p) {
       return '<button type="button" role="menuitemradio" data-k="' + p[0] + '" aria-pressed="false">'
         + '<span class="sw" style="background:' + p[1] + '"></span><span class="t">' + T.n[p[0]] + '</span></button>';
