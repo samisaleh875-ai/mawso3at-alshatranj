@@ -99,7 +99,6 @@
 
   function render() {
     var st = { lvl: $('plLevel').value, mins: +$('plMins').value, days: +$('plDays').value };
-    saveState(st);
     var plan = build(st);
     var w = LEVELS[st.lvl].w;
     var html = '';
@@ -143,7 +142,11 @@
     $('plPrint').hidden = false;
   }
 
-  function userChange() { fromTest = false; render(); }
+  function userChange() {
+    fromTest = false;
+    render();
+    saveState({ lvl: $('plLevel').value, mins: +$('plMins').value, days: +$('plDays').value });
+  }
   $('plLevel').addEventListener('change', userChange);
   $('plMins').addEventListener('change', userChange);
   $('plDays').addEventListener('change', userChange);
