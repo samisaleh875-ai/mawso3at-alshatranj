@@ -53,6 +53,7 @@
   function start(list) {
     if (!player) {
       player = new window.Chess.PuzzlePlayer(root, list);
+      window.__ptr = player;
       var orig = player.setStatus.bind(player);
       player.setStatus = function (key, kind, suffix) {
         orig(key, kind, suffix);
