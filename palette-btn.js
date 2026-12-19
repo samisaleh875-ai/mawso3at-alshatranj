@@ -1,0 +1,162 @@
+/* زرار الألوان — أربع لوحات ألوان في الهيدر، والاختيار بيتحفظ على الجهاز.
+   الأيقونة: بالِت فيه أربع نقط بالألوان الأربعة نفسها (مش لوجو الموقع).
+   الاختيار بيتكتب في نفس المخزن اللي بيقراه sami-a11y.js (sami.a11y.v2) عشان
+   لوحة إمكانية الوصول والزرار يفضلوا متطابقين، والسكربت اللي في <head> بيطبّقه
+   قبل أول رسم فالصفحة ما بتومضش. */
+(function () {
+  'use strict';
+  var KEY = 'sami.a11y.v2';
+  var P = [
+    ['gold', 'ذهبي', '#b3893f'],
+    ['emerald', 'زمردي', '#0d6b52'],
+    ['bronze', 'برونزي', '#a8763f'],
+    ['sky', 'سماوي', '#1b6d8c']
+  ];
+  var root = document.documentElement;
+
+  function read() {
+    try {
+      var o = JSON.parse(localStorage.getItem(KEY) || '{}') || {};
+      return o && typeof o === 'object' ? o : {};
+    } catch (e) { return {}; }
+  }
+  function current() {
+    var v = root.getAttribute('data-jqt');
+    return v && P.some(function (p) { return p[0] === v; }) ? v : '';
+  }
+  function apply(key, save) {
+    if (key) root.setAttribute('data-jqt', key);
+    else root.removeAttribute('data-jqt');
+    if (save) {
+      var o = read();
+      o.palette = key || null;
+      try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {}
+    }
+    paintState();
+  }
+
+  var btn, menu, wrap;
+  function build() {
+    var bar = document.querySelector('header.site .bar') || document.querySelector('header.site .wrap');
+    if (!bar || document.getElementById('palette-btn')) return false;
+
+    var st = document.createElement('style');
+    st.textContent = [
+      '.pbtn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;',
+      'border:1px solid var(--line,#2a4550);background:transparent;color:inherit;cursor:pointer;padding:0;flex:0 0 auto}',
+      '.pbtn:hover{background:rgba(128,128,128,.14)}',
+      '.pbtn[aria-expanded="true"]{border-color:var(--gold,#e0b552)}',
+      '.pmenu{position:absolute;z-index:9999;min-width:190px;background:var(--panel,#0e2129);color:var(--ink,#eef6f8);',
+      'border:1px solid var(--line,#2a4550);border-radius:14px;padding:8px;box-shadow:0 14px 34px rgba(0,0,0,.45)}',
+      '.pmenu[hidden]{display:none}',
+      '.pmenu button{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:8px 10px;border:0;',
+      'border-radius:10px;background:transparent;color:inherit;font:inherit;font-size:16px;cursor:pointer;text-align:start}',
+      '.pmenu button:hover{background:rgba(128,128,128,.16)}',
+      '.pmenu button[aria-pressed="true"]{outline:2px solid var(--gold,#e0b552);outline-offset:-2px}',
+      '.pmenu .sw{width:22px;height:22px;border-radius:50%;flex:0 0 auto;border:1px solid rgba(255,255,255,.35)}',
+      '.pmenu .sw.def{background:linear-gradient(135deg,#0a171d 50%,#1b8a6b 50%)}',
+      '.pmenu .t{flex:1}'
+    ].join('');
+    (document.head || root).appendChild(st);
+
+    wrap = document.createElement('span');
+    wrap.className = 'pwrap';
+    wrap.style.cssText = 'position:relative;display:inline-flex';
+
+    btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'palette-btn';
+    btn.className = 'pbtn';
+    btn.setAttribute('aria-label', 'ألوان الموقع');
+    btn.setAttribute('aria-haspopup', 'true');
+    btn.setAttribute('aria-expanded', 'false');
+    btn.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">'
+      + '<path d="M12 3.2c-4.9 0-8.8 3.1-8.8 7.1 0 3.4 2.8 5.6 6.2 5.6h1.1c.9 0 1.5.7 1.5 1.4 0 .9-.7 1.3-.7 2.2 0 1 .8 1.7 1.9 1.7 4.5 0 7.6-3.6 7.6-8.2 0-5.5-4-9.8-8.8-9.8Z" '
+      + 'fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>'
+      + '<circle cx="8.1" cy="9.4" r="1.5" fill="#b3893f"/><circle cx="12" cy="7.6" r="1.5" fill="#0d6b52"/>'
+      + '<circle cx="15.9" cy="9.4" r="1.5" fill="#a8763f"/><circle cx="7.9" cy="13.4" r="1.5" fill="#1b6d8c"/>'
+      + '</svg>';
+
+    menu = document.createElement('div');
+    menu.className = 'pmenu';
+    menu.id = 'palette-menu';
+    menu.setAttribute('role', 'menu');
+    menu.setAttribute('aria-label', 'ألوان الموقع');
+    menu.hidden = true;
+    var html = P.map(function (p) {
+      return '<button type="button" role="menuitemradio" data-k="' + p[0] + '" aria-pressed="false">'
+        + '<span class="sw" style="background:' + p[2] + '"></span><span class="t">' + p[1] + '</span></button>';
+    }).join('');
+    html += '<button type="button" role="menuitemradio" data-k="" aria-pressed="false">'
+      + '<span class="sw def"></span><span class="t">الأصلي</span></button>';
+    menu.innerHTML = html;
+
+    wrap.appendChild(btn); wrap.appendChild(menu);
+    var slot = document.getElementById('accessibility-slot');
+    if (slot && slot.parentNode === bar) bar.insertBefore(wrap, slot);
+    else {
+      var lang = document.getElementById('lang');
+      if (lang && lang.parentNode === bar) bar.insertBefore(wrap, lang);
+      else bar.appendChild(wrap);
+    }
+
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      toggle(menu.hidden);
+    });
+    menu.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-k]') : null;
+      if (!b) return;
+      apply(b.getAttribute('data-k'), true);
+      toggle(false);
+      btn.focus();
+    });
+    document.addEventListener('click', function (e) {
+      if (!menu.hidden && !wrap.contains(e.target)) toggle(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !menu.hidden) { toggle(false); btn.focus(); }
+    });
+    window.addEventListener('storage', function (e) {
+      if (e.key === KEY || e.key === null) paintState();
+    });
+    new MutationObserver(paintState).observe(root, { attributes: true, attributeFilter: ['data-jqt'] });
+    paintState();
+    return true;
+  }
+
+  function place() {
+    if (!wrap) return;
+    var r = btn.getBoundingClientRect();
+    menu.style.top = (r.bottom + window.scrollY + 8) + 'px';
+    var w = 210;
+    var left = r.right + window.scrollX - w;
+    var maxLeft = window.scrollX + document.documentElement.clientWidth - w - 8;
+    menu.style.left = Math.max(8 + window.scrollX, Math.min(left, maxLeft)) + 'px';
+    menu.style.minWidth = w + 'px';
+  }
+  function toggle(open) {
+    menu.hidden = !open;
+    btn.setAttribute('aria-expanded', String(open));
+    if (open) place();
+  }
+  function paintState() {
+    if (!menu) return;
+    var cur = current();
+    var bs = menu.querySelectorAll('[data-k]');
+    for (var i = 0; i < bs.length; i++) {
+      bs[i].setAttribute('aria-pressed', String(bs[i].getAttribute('data-k') === cur));
+    }
+  }
+
+  function boot() {
+    if (!build()) {
+      var n = 0, t = setInterval(function () {
+        if (build() || ++n > 40) clearInterval(t);
+      }, 100);
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+  window.addEventListener('resize', function () { if (menu && !menu.hidden) place(); });
+})();
