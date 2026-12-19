@@ -122,6 +122,14 @@
     </nav>
   </div>
 </header>
+<section class="band timefirst" id="timeFirst">
+  <div class="wrap">
+    <h2 class="tf-h">Empieza una partida</h2>
+    <p class="tf-note small muted">Elige el tiempo — la partida empieza al instante</p>
+    <div class="timegrid" id="playTimes" role="group" aria-label="Tiempo"></div>
+  </div>
+</section>
+
 
 
   <section class="intro">
@@ -190,7 +198,6 @@
     <div class="wrap">
       <h2 class="sr-only" data-i18n="play_t">Jugar</h2>
       <div class="launch">
-        <div class="timegrid" id="playTimes" role="group" aria-label="Tiempo"></div>
         <div class="launch-side">
         <button class="btn btn-primary btn-xl launch-btn" type="button" id="playNow"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg><span data-i18n="play_now">Jugar ahora</span></button>
         <p class="small muted launch-note" data-i18n="play_honest">Juega en el navegador sin descargar nada. Elige el tiempo y juega contra el ordenador o contra una persona en línea; los mismos tiempos valen para los dos.</p>
@@ -430,7 +437,7 @@
 <script src="/daily.js"></script>
 <script src="/dailymove-data.js"></script>
 <script src="/dailymove.js?v=2"></script>
-<script src="/play.js?v=9"></script>
+<script src="/play.js?v=10"></script>
 <script id="scPlayWatchdog">
 /* لو play.js ما اشتغلتش لأي سبب، سطر «جارٍ تحميل المحرك…» ما يفضلش واقف للأبد */
 setTimeout(function () {

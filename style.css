@@ -1290,3 +1290,8 @@ html[data-hc="1"] #bkCount{color:#fff}
 .idxgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px 14px}
 .idxgrid a{display:block;padding:9px 12px;border:1px solid rgba(224,181,82,.35);border-radius:10px;text-decoration:none;font-size:15px;line-height:1.6}
 .idxgrid a:hover{border-color:#e0b552}
+
+/* شبكة الأوقات أول حاجة في الرئيسية */
+.timefirst{padding:14px 0 6px}
+.timefirst .tf-h{font-size:1.15rem;margin:0 0 4px;color:var(--gold,#e0b552);text-align:center}
+.timefirst .tf-note{margin:0 0 12px;text-align:center}

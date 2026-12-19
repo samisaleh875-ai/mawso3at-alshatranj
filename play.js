@@ -656,4 +656,22 @@
     }).catch(function () { onMsg('مش قادرين نوصل للسيرفر.', 'bad'); });
   });
 
+
+  /* لينك مباشر: /?tc=1+0&play=1 — يختار الوقت ويبدأ لعبة فعلية على طول */
+  try {
+    var _q = new URLSearchParams(location.search);
+    var _tc = _q.get('tc');
+    if (_tc) {
+      var _p = _tc.split('+'), _m = parseInt(_p[0], 10), _i = parseInt(_p[1], 10) || 0;
+      if (_m > 0) {
+        S.tc = [_m, _i]; S.times = { w: _m * 60, b: _m * 60 };
+        try { renderTimes(); } catch (e) {}
+        if (_q.get('play') === '1') {
+          try { newGame(); } catch (e) {}
+          try { scrollBoard(); } catch (e) {}
+        }
+      }
+    }
+  } catch (e) {}
+
 })();

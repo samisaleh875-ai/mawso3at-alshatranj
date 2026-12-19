@@ -44,6 +44,12 @@
 .enc-play-c span{font-size:.95rem;color:var(--muted,#a9b7bc);display:block}
 .enc-play-c bdi{direction:ltr;unicode-bidi:isolate}
 .enc-play-c:hover{border-color:var(--gold,#e0b552)}
+.enc-play-note{margin:0 0 10px;color:var(--muted,#a9b7bc);font-size:1rem}
+.enc-tg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.enc-tc{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:84px;padding:10px 6px;border-radius:16px;border:2px solid var(--line,#2a3f47);background:var(--panel,#0e1a20);text-decoration:none}
+.enc-tc b{font-size:1.4rem;color:var(--ink,#f2ede2)}
+.enc-tc span{font-size:.95rem;color:var(--muted,#a9b7bc)}
+.enc-tc:hover{border-color:var(--gold,#e0b552)}
 
 .enc-wrap{max-width:820px;margin:0 auto;padding:0 16px 200px}
 .enc-h1{font-size:1.85rem;line-height:1.5;margin:18px 0 10px;color:#f6ecd0}
@@ -230,15 +236,9 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <div class="enc-wrap">
 <h1 class="enc-h1">موسوعة الشطرنج</h1>
 <section class="enc-play" aria-labelledby="encPlayH">
-<h2 id="encPlayH" class="enc-play-h">أنواع اللعب</h2>
-<div class="enc-play-grid">
-<a class="enc-play-c" href="/#play"><b>التقليدي</b><span><bdi dir="ltr">30+0 · 30+20</bdi></span></a>
-<a class="enc-play-c" href="/#play"><b>الرصاصة</b><span><bdi dir="ltr">1+0 · 2+1</bdi></span></a>
-<a class="enc-play-c" href="/#play"><b>السريع</b><span><bdi dir="ltr">10+0 · 10+5 · 15+0 · 15+10</bdi></span></a>
-<a class="enc-play-c" href="/#play"><b>الخاطف</b><span><bdi dir="ltr">3+0 · 3+2 · 5+0 · 5+3</bdi></span></a>
-<a class="enc-play-c" href="/puzzles"><b>الألغاز</b><span>تكتيكات وتمارين</span></a>
-<a class="enc-play-c" href="/lobby"><b>اللعب أونلاين</b><span>مع لاعب حقيقي</span></a>
-</div>
+<h2 id="encPlayH" class="enc-play-h">العب دلوقتي</h2>
+<p class="enc-play-note">اختار الوقت — اللعبة بتبدأ على طول.</p>
+<div class="enc-tg"><a class="enc-tc" href="/?tc=1%2B0&amp;play=1#play"><b dir="ltr">1+0</b><span>رصاصة</span></a><a class="enc-tc" href="/?tc=2%2B1&amp;play=1#play"><b dir="ltr">2+1</b><span>رصاصة</span></a><a class="enc-tc" href="/?tc=3%2B0&amp;play=1#play"><b dir="ltr">3+0</b><span>خاطف</span></a><a class="enc-tc" href="/?tc=3%2B2&amp;play=1#play"><b dir="ltr">3+2</b><span>خاطف</span></a><a class="enc-tc" href="/?tc=5%2B0&amp;play=1#play"><b dir="ltr">5+0</b><span>خاطف</span></a><a class="enc-tc" href="/?tc=5%2B3&amp;play=1#play"><b dir="ltr">5+3</b><span>خاطف</span></a><a class="enc-tc" href="/?tc=10%2B0&amp;play=1#play"><b dir="ltr">10+0</b><span>سريع</span></a><a class="enc-tc" href="/?tc=10%2B5&amp;play=1#play"><b dir="ltr">10+5</b><span>سريع</span></a><a class="enc-tc" href="/?tc=15%2B0&amp;play=1#play"><b dir="ltr">15+0</b><span>سريع</span></a><a class="enc-tc" href="/?tc=15%2B10&amp;play=1#play"><b dir="ltr">15+10</b><span>سريع</span></a><a class="enc-tc" href="/?tc=30%2B0&amp;play=1#play"><b dir="ltr">30+0</b><span>تقليدي</span></a><a class="enc-tc" href="/?tc=30%2B20&amp;play=1#play"><b dir="ltr">30+20</b><span>تقليدي</span></a></div>
 </section>
 
 <p class="enc-lead">دروس عربية أصلية بترتيب واضح: من الرقعة والقطع لحد النهايات والاحتراف. خمس مجلدات، كل درس بمواقف مشروحة وتمارين بإجابات.</p>
