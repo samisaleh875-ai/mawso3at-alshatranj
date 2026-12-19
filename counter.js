@@ -16,7 +16,6 @@
   var BASE = 'https://sami-counters.samisaleh875.workers.dev/api/count';
   var VURL = BASE + '?site=' + SITE;
   var DURL = BASE + '?site=' + SITE + '-dl';
-  var DEF = { v: 16, t: 12, dl: 0 };          /* النسخة الستاتيك — تتحدث مع كل نشر */
   var LS = 'sc_counts_v1';
   var KEY = 'sc_internal';
 
@@ -79,13 +78,22 @@
     return host;
   }
 
+  /* الأرقام بتترسم بس لما تيجي حقيقية من الشبكة أو من كاش اليوم.
+     مفيش أي رقم مكتوب جوه الملف: لو الطلب فشل أو إحنا بوت، الشريط يختفي تمامًا.
+     رقم غلط أسوأ من مفيش رقم. */
   function paint(d) {
     var el = box();
     if (!el) return;
+    var v = (d && typeof d.v === 'number') ? d.v : null;
+    var t = (d && typeof d.t === 'number') ? d.t : null;
+    var dl = (d && typeof d.dl === 'number') ? d.dl : null;
+    if (v === null && t === null && dl === null) {
+      el.hidden = true;
+      if (el.textContent) el.textContent = '';
+      return;
+    }
     var L = T[lang()];
-    var v = (d && typeof d.v === 'number') ? d.v : DEF.v;
-    var t = (d && typeof d.t === 'number') ? d.t : DEF.t;
-    var dl = (d && typeof d.dl === 'number') ? d.dl : DEF.dl;
+    el.hidden = false;
     el.innerHTML = '';
     function part(label, val, first) {
       if (!first) {
@@ -96,13 +104,14 @@
       var b = document.createElement('b'); b.textContent = num(val);
       el.appendChild(l); el.appendChild(b);
     }
-    part(L.v, v, true);
-    part(L.t, t, false);
-    part(L.dl, dl, false);
+    var first = true;
+    if (v !== null) { part(L.v, v, first); first = false; }
+    if (t !== null) { part(L.t, t, first); first = false; }
+    if (dl !== null) { part(L.dl, dl, first); first = false; }
     el.setAttribute('dir', lang() === 'en' ? 'ltr' : 'rtl');
   }
 
-  var state = { v: DEF.v, t: DEF.t, dl: DEF.dl };
+  var state = { v: null, t: null, dl: null };
 
   /* الرقم المعروض بيتجدد كل ١٠ دقايق. الطلب نفسه مش أكتر من واحد كل ٥ دقايق
      لكل متصفح، ولو الأرقام المحفوظة قديمة بنعرضها زي ما هي بدل ما نرجع للستاتيك. */
@@ -206,8 +215,7 @@
     var f = h.split('?')[0].split('#')[0].split('/').pop() || 'file';
     f = f.toLowerCase().replace(/[^a-z0-9._-]/g, '').slice(0, 40);
     try { if (sessionStorage.getItem('sc_dl_' + f) === '1') return; sessionStorage.setItem('sc_dl_' + f, '1'); } catch (e) {}
-    state.dl = (Number(state.dl) || 0) + 1;
-    paint(state);
+    if (typeof state.dl === 'number') { state.dl = state.dl + 1; paint(state); }
     /* ١) العدّاد الرسمي على نفس الموقع — POST، مش بيرجّع التنزيل لو وقع */
     try {
       if (navigator.sendBeacon) navigator.sendBeacon(LURL);
