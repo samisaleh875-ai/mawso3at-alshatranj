@@ -32,7 +32,10 @@ export async function backup(db, env) {
   const sha = await sha256hex(json);
   const key = 'backup:' + new Date().toISOString().replace(/[:.]/g, '-');
   const bytes = json.length;
-  if (bytes > 900000) return { ok: false, error: 'too_big', bytes: bytes, sha: sha };
+  /* السقف القديم (900 كيلو) كان بيوقف النسخة الاحتياطية كلها لما البيانات كبرت.
+     KV بيقبل قيمة واحدة لحد 25 ميجا، فالسقف بقى 20 ميجا — وأي حجم أكبر بيتسحب
+     من /api/admin/dump بدل ما يقف. */
+  if (bytes > 20000000) return { ok: false, error: 'too_big', bytes: bytes, sha: sha };
   await putJson(env, key, { at: Date.now(), sha: sha, bytes: bytes, data: d.data });
   const idx = await getJson(env, 'backup:list', []);
   const arr = Array.isArray(idx) ? idx : [];
