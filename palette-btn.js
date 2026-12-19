@@ -7,11 +7,21 @@
   'use strict';
   var KEY = 'sami.a11y.v2';
   var P = [
-    ['gold', 'ذهبي', '#b3893f'],
-    ['emerald', 'زمردي', '#0d6b52'],
-    ['bronze', 'برونزي', '#a8763f'],
-    ['sky', 'سماوي', '#1b6d8c']
+    ['gold', '#b3893f'],
+    ['emerald', '#0d6b52'],
+    ['bronze', '#a8763f'],
+    ['sky', '#1b6d8c']
   ];
+  /* اللغات: الصفحات الإنجليزية والإسبانية بتاخد نفس الزرار بأسماء لغتها */
+  var L = {
+    ar: { t: 'ألوان الموقع', def: 'الأصلي', n: { gold: 'ذهبي', emerald: 'زمردي', bronze: 'برونزي', sky: 'سماوي' } },
+    en: { t: 'Site colours', def: 'Default', n: { gold: 'Gold', emerald: 'Emerald', bronze: 'Bronze', sky: 'Sky' } },
+    es: { t: 'Colores del sitio', def: 'Original', n: { gold: 'Dorado', emerald: 'Esmeralda', bronze: 'Bronce', sky: 'Cielo' } }
+  };
+  function lang() {
+    var l = (document.documentElement.getAttribute('lang') || 'ar').slice(0, 2).toLowerCase();
+    return L[l] ? l : 'ar';
+  }
   var root = document.documentElement;
 
   function read() {
@@ -77,7 +87,7 @@
     btn.type = 'button';
     btn.id = 'palette-btn';
     btn.className = 'pbtn';
-    btn.setAttribute('aria-label', 'ألوان الموقع');
+    btn.setAttribute('aria-label', L[lang()].t);
     btn.setAttribute('aria-haspopup', 'true');
     btn.setAttribute('aria-expanded', 'false');
     btn.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">'
@@ -91,14 +101,15 @@
     menu.className = 'pmenu';
     menu.id = 'palette-menu';
     menu.setAttribute('role', 'menu');
-    menu.setAttribute('aria-label', 'ألوان الموقع');
+    menu.setAttribute('aria-label', L[lang()].t);
     menu.hidden = true;
+    var T = L[lang()];
     var html = P.map(function (p) {
       return '<button type="button" role="menuitemradio" data-k="' + p[0] + '" aria-pressed="false">'
-        + '<span class="sw" style="background:' + p[2] + '"></span><span class="t">' + p[1] + '</span></button>';
+        + '<span class="sw" style="background:' + p[1] + '"></span><span class="t">' + T.n[p[0]] + '</span></button>';
     }).join('');
     html += '<button type="button" role="menuitemradio" data-k="" aria-pressed="false">'
-      + '<span class="sw def"></span><span class="t">الأصلي</span></button>';
+      + '<span class="sw def"></span><span class="t">' + T.def + '</span></button>';
     menu.innerHTML = html;
 
     wrap.appendChild(btn); wrap.appendChild(menu);
