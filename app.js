@@ -539,7 +539,7 @@
     b.addEventListener('click', act);
     /* أيقونة التثبيت في الهيدر: نفس السلوك في كل الصفحات */
     var bar = document.querySelector('header.site .bar');
-    if (bar && !document.getElementById('installHdr')) {
+    if (bar && !document.getElementById('installHdr') && !document.getElementById('apkHdr')) {
       var h = document.createElement('a');
       h.id = 'installHdr'; h.className = 'themebtn'; h.href = '/download/latest.apk';
       h.setAttribute('download', '');

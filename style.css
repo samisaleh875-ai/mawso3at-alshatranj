@@ -1297,3 +1297,14 @@ html[data-hc="1"] #bkCount{color:#fff}
 .timefirst .timegrid{max-width:none}
 .timefirst .tf-h{font-size:1.15rem;margin:0 0 4px;color:var(--gold,#e0b552);text-align:center}
 .timefirst .tf-note{margin:0 0 12px;text-align:center}
+
+/* زرار تحميل التطبيق: رابط حقيقي في الهيدر وفي الصفحة، بالإصدار والحجم */
+.apk-hdr{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 12px;height:44px;min-width:44px;text-decoration:none}
+.apk-hdr-t{font-size:15px;font-weight:700;white-space:nowrap}
+@media(max-width:520px){.apk-hdr-t{display:none}.apk-hdr{padding:0 8px}}
+.apk-hero{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:12px 0 6px}
+.apk-btn{font-size:18px;padding:14px 22px;border-radius:14px;font-weight:800}
+.apk-meta{font-size:15px;line-height:1.6}
+.apk-strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 18px;background:var(--panel,#0e2129);border:1px solid var(--line,#2a4550);border-radius:16px;padding:16px 18px}
+.apk-h2{margin:0 0 4px;font-size:20px}
+.apk-strip .apk-meta{margin:0}
