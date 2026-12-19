@@ -517,15 +517,21 @@
     var strip = document.createElement('div');
     strip.className = 'wrap install-strip'; strip.id = 'installStrip';
     strip.appendChild(p);
-    var apk = document.createElement('a');
-    apk.id = 'apkBtn'; apk.className = 'btn btn-primary'; apk.href = '/download/latest.apk';
-    apk.setAttribute('download', ''); apk.setAttribute('data-i18n', 'apk_btn');
-    apk.textContent = tt('apk_btn', 'تحميل التطبيق (APK)');
-    apk.style.marginInlineEnd = '10px';
-    p.insertBefore(apk, b);
-    footer.parentNode.insertBefore(strip, footer);
+    /* زرار التحميل بقى لينك حقيقي في الـHTML (#apkHdr). لو موجود، مش بنبني
+       نسخة تانية بكود — زرارين تحميل ورا بعض في نفس الصفحة غلط. */
+    if (!document.getElementById('apkHdr')) {
+      var apk = document.createElement('a');
+      apk.id = 'apkBtn'; apk.className = 'btn btn-primary'; apk.href = '/download/latest.apk';
+      apk.setAttribute('download', ''); apk.setAttribute('data-i18n', 'apk_btn');
+      apk.textContent = tt('apk_btn', 'تحميل التطبيق (APK)');
+      apk.style.marginInlineEnd = '10px';
+      p.insertBefore(apk, b);
+    }
     b.hidden = !(ios || deferred);
     if (b.hidden) b.style.display = 'none';
+    var hasApk = !!p.querySelector('#apkBtn');
+    if (!hasApk && b.hidden) return;
+    footer.parentNode.insertBefore(strip, footer);
     function act() {
       if (deferred) { deferred.prompt(); deferred.userChoice.then(function () { deferred = null; hideAll(); }); }
       else {
