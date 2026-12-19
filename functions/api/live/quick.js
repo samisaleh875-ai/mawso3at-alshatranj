@@ -13,7 +13,7 @@ export const onRequest = async function (ctx) {
     if (!cid) return json({ ok: true, matched: false });
     const m = await getJson(env, 'match:' + cid, null);
     if (m && Date.now() - (m.at || 0) < 10 * 60 * 1000) {
-      return json({ ok: true, matched: true, code: m.code, color: m.color });
+      return json({ ok: true, matched: true, code: m.code, color: m.color, token: m.token || '' });
     }
     return json({ ok: true, matched: false });
   }
@@ -31,7 +31,7 @@ export const onRequest = async function (ctx) {
 
   const already = await getJson(env, 'match:' + cid, null);
   if (already && Date.now() - (already.at || 0) < 10 * 60 * 1000) {
-    return json({ ok: true, matched: true, code: already.code, color: already.color });
+    return json({ ok: true, matched: true, code: already.code, color: already.color, token: already.token || '' });
   }
 
   const list = await getJson(env, key, []);
@@ -57,9 +57,9 @@ export const onRequest = async function (ctx) {
     room.last = Date.now();
     await saveRoom(env, room);
     await indexUpdate(env, room);
-    await putJson(env, 'match:' + other.cid, { code: code, color: 'w', at: Date.now() }, { ttl: 900 });
-    await putJson(env, 'match:' + cid, { code: code, color: 'b', at: Date.now() }, { ttl: 900 });
-    return json({ ok: true, matched: true, code: code, color: 'b' });
+    await putJson(env, 'match:' + other.cid, { code: code, color: 'w', token: room.wt, at: Date.now() }, { ttl: 900 });
+    await putJson(env, 'match:' + cid, { code: code, color: 'b', token: room.bt, at: Date.now() }, { ttl: 900 });
+    return json({ ok: true, matched: true, code: code, color: 'b', token: room.bt });
   }
 
   queue.push({ cid: cid, name: meName, k: meKey, at: Date.now() });
