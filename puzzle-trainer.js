@@ -18,7 +18,7 @@
   function save() { try { localStorage.setItem(LS, JSON.stringify(st)); } catch (e) {} }
   function paintR() {
     if (elR) elR.textContent = String(Math.round(st.r));
-    var sv = document.getElementById('solved');
+    var sv = document.getElementById('ptrSolved');
     if (sv) sv.textContent = String(st.n);
   }
   paintR();
