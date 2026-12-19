@@ -160,7 +160,13 @@
     });
     paint();
     var _m = (location.search.match(/[?&]m=([^&]*)/) || [])[1];
-    if (_m) { try { apply(decodeURIComponent(_m).replace(/[^a-z0-9 ]/gi, '').trim()); } catch (e) {} }
+    if (_m) {
+      try {
+        var _s = decodeURIComponent(_m).replace(/[^a-z0-9 ]/gi, '').trim();
+        if (_s && _s.indexOf(' ') < 0 && _s.length > 4) _s = _s.replace(/(.{4})/g, '$1 ').trim();
+        if (_s) apply(_s);
+      } catch (e) {}
+    }
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
