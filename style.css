@@ -479,6 +479,7 @@ html[data-theme="light"] .sq-track{background:#e8e2d3}
 .tcard span{font-size:.95rem;opacity:.75}
 .tcard:hover{background:var(--panel2)}
 .tcard[aria-pressed="true"]{background:#1b8a6b;border:0;color:#fff}
+.tcard[aria-pressed="true"] b{color:#fff}
 .launch .btn-xl{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px auto 0;text-decoration:none}
 .launch .launch-btn{max-width:560px}
 .launch .launch-note{margin:12px auto 6px}
