@@ -1031,10 +1031,11 @@ html[data-theme="light"] .quick-links a:hover,html[data-theme="light"] .quick-li
   header.site .bar>.sh-hdr{order:10}
   header.site .bar>#installHdr{order:11}
   header.site .bar>.ac-hdr{order:12}
-  header.site .bar>.langsel{order:13}
-  header.site .bar>#fsBtn{order:14}
-  header.site .bar>#soundBtn{order:15}
-  header.site .bar>#themeBtn{order:16}
+  header.site .bar>#accessibility-slot{order:13}
+  header.site .bar>.langsel{order:14}
+  header.site .bar>#fsBtn{order:15}
+  header.site .bar>#soundBtn{order:16}
+  header.site .bar>#themeBtn{order:17}
   header.site .bar>.live-chip{order:20}
   header.site .bar>.navtoggle{order:21}
 }
@@ -1065,12 +1066,13 @@ header.site .wrap{max-width:1040px}
   header.site .bar>#themeBtn{order:5}
   header.site .bar>.langsel{order:6}
   header.site .bar>.langquick{order:6}
-  header.site .bar>#installHdr{order:7}
-  header.site .bar>.ac-hdr{order:8}
-  header.site .bar>.sh-hdr{order:9}
-  header.site .bar>.devbadge.hdr{order:10}
-  header.site .bar>.spacer{order:11;flex:0 0 0;min-width:0}
-  header.site .bar>.live-chip{order:12}
+  header.site .bar>.ac-hdr{order:9}
+  header.site .bar>#accessibility-slot{order:9}
+  header.site .bar>#installHdr{order:8}
+  header.site .bar>.sh-hdr{order:10}
+  header.site .bar>.devbadge.hdr{order:11}
+  header.site .bar>.spacer{order:12;flex:0 0 0;min-width:0}
+  header.site .bar>.live-chip{order:13}
 }
 /* 6. عمود كارت البطولة يبدأ من فوق، فزر التفاصيل يبقى على نفس سطر اللوحة مش طايح في النص */
 @media(min-width:820px){
