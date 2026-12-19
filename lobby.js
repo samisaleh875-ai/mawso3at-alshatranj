@@ -50,7 +50,78 @@
       })
       .catch(function () {});
   }
+  /* ---------- البحث عن خصم من أي مكان في العالم ---------- */
+  var qBtn = document.getElementById('lbQuick');
+  var qBox = document.getElementById('lbQuickBox');
+  var qTxt = document.getElementById('lbQuickTxt');
+  var qCancel = document.getElementById('lbQuickCancel');
+  var qTimer = null;
+
+  function cid() {
+    try {
+      var v = localStorage.getItem('live_cid');
+      if (!v) { v = 'c' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36); localStorage.setItem('live_cid', v); }
+      return v;
+    } catch (e) { return ''; }
+  }
+  function tc() {
+    var sel = document.getElementById('lbTc');
+    var v = (sel && sel.value) || '5+0';
+    var parts = v.split('+');
+    return { minutes: parseInt(parts[0], 10) || 5, inc: parseInt(parts[1], 10) || 0 };
+  }
+  function stopSearch(msg, kind) {
+    if (qTimer) { clearInterval(qTimer); qTimer = null; }
+    if (qBtn) qBtn.disabled = false;
+    if (qBox) qBox.hidden = true;
+    if (msg) msg(msg, kind || 'info');
+  }
+  function matched(code, token, color) {
+    if (qTimer) { clearInterval(qTimer); qTimer = null; }
+    if (qTxt) qTxt.textContent = 'لقينا خصم، بنفتح اللوحة…';
+    location.href = '/encyclopedia/live?code=' + encodeURIComponent(code) + '&t=' + encodeURIComponent(token || '') + '&c=' + (color || 'w');
+  }
+  function poll() {
+    fetch('/api/live/quick?cid=' + encodeURIComponent(cid()), { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (d && d.matched && d.code && d.token) matched(d.code, d.token, d.color);
+      })
+      .catch(function () {});
+  }
+  function search() {
+    var c = cid();
+    if (!c) { msg('المتصفح مش مسموح له بالتخزين، افتح الصفحة في وضع عادي.', 'bad'); return; }
+    var t = tc();
+    if (qBtn) qBtn.disabled = true;
+    if (qBox) qBox.hidden = false;
+    if (qTxt) qTxt.textContent = 'بندوّر على خصم بنفس الوقت… سيب الصفحة مفتوحة.';
+    fetch('/api/live/quick', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'x-requested-with': 'sc' },
+      body: JSON.stringify({ cid: c, minutes: t.minutes, inc: t.inc, name: playerName() })
+    }).then(function (r) { return r.json(); }).then(function (d) {
+      if (!d || !d.ok) { stopSearch((d && d.message) || 'مش قادرين نبدأ البحث.', 'bad'); return; }
+      if (d.matched && d.code && d.token) { matched(d.code, d.token, d.color); return; }
+      if (qTimer) clearInterval(qTimer);
+      qTimer = setInterval(poll, 2000);
+      poll();
+    }).catch(function () { stopSearch('مش قادرين نوصل للسيرفر.', 'bad'); });
+  }
+  function cancel() {
+    var c = cid();
+    fetch('/api/live/quick/cancel', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'x-requested-with': 'sc' },
+      body: JSON.stringify({ cid: c })
+    }).catch(function () {});
+    stopSearch('اتلغى البحث.', 'info');
+  }
+  if (qBtn) qBtn.addEventListener('click', search);
+  if (qCancel) qCancel.addEventListener('click', cancel);
+
   load();
   timer = setInterval(load, 5000);
+  if (/[?&]quick=1/.test(location.search)) setTimeout(search, 400);
   document.addEventListener('visibilitychange', function () { if (document.hidden) { clearInterval(timer); timer = null; } else if (!timer) { load(); timer = setInterval(load, 5000); } });
 })();

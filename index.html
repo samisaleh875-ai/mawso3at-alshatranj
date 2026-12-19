@@ -129,7 +129,7 @@
       <h1 data-i18n="home_h1">موسوعة الشطرنج: من أول نقلة لحد الاحتراف</h1>
       <p class="muted" data-i18n="home_lead">دروس عربية أصلية بترتيب واضح: الأساسيات، الافتتاحيات، وسط المباراة، النهايات، وطريق الاحتراف. ومعاها قسم اللعب «شطرنج برو» في المتصفح.</p>
       <p class="hero-cta"><a class="btn btn-primary btn-xl" href="/encyclopedia" data-i18n="hero_enc">افتح الموسوعة</a> <a class="btn btn-ghost btn-xl" id="heroPlay" href="#play" data-i18n="hero_play">العب شطرنج برو</a></p>
-      <p class="hero-live"><a href="/lobby">🎯 العب مع صاحبك بكود — لوبي اللعب الحي</a></p>
+      <p class="hero-live"><a href="/lobby?quick=1" id="heroQuick">🎯 العب مع حد دلوقتي من أي مكان في العالم</a> <span class="small muted" id="heroOnline" hidden></span></p>
       <p class="dl-meta">
         <span class="mi"><a href="/puzzles" data-i18n="cta_puzzle">جرّب لغزًا الآن</a></span>
         <span class="mi"><span class="sep">•</span> <a href="/download" data-i18n="cta_download">حمّل التطبيق</a></span>
@@ -431,6 +431,11 @@
 <script src="dailymove-data.js"></script>
 <script src="dailymove.js?v=2"></script>
 <script src="play.js?v=9"></script>
+<script src="/presence.js"></script>
+<script>
+/* عدّاد المتصلين على الرئيسية: رقم حقيقي من نبضة الحضور، ومش بيظهر لو لسه مفيش */
+(function(){try{window.addEventListener("sc:presence",function(e){var el=document.getElementById("heroOnline");if(!el)return;var n=e.detail&&e.detail.online;if(typeof n!=="number")return;el.textContent="· "+n+" متصل دلوقتي";el.hidden=false;});}catch(e){}})();
+</script>
 <script id="scPlayWatchdog">
 /* لو play.js ما اشتغلتش لأي سبب، سطر «جارٍ تحميل المحرك…» ما يفضلش واقف للأبد */
 setTimeout(function () {

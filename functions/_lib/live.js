@@ -156,7 +156,8 @@ export async function indexUpdate(env, room) {
     minutes: room.minutes,
     inc: room.inc,
     status: room.status,
-    at: room.created || Date.now()
+    at: room.created || Date.now(),
+    last: room.last || Date.now()
   };
   const i = list.findIndex(function (r) { return r.code === room.code; });
   if (i >= 0) list[i] = item; else list.unshift(item);
