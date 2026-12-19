@@ -475,7 +475,7 @@ html[data-theme="light"] .sq-track{background:#e8e2d3}
 
 .timegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin:0 auto 18px;max-width:560px;background:var(--line);border-radius:0;overflow:hidden}
 .tcard{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:88px;padding:12px 6px;border:0;border-radius:0;background:var(--panel);color:var(--ink);cursor:pointer;box-shadow:none}
-.tcard b{font-size:1.7rem;line-height:1.1;font-weight:800;color:#fff}
+.tcard b{font-size:1.7rem;line-height:1.1;font-weight:800;color:var(--ink,#fff)}
 .tcard span{font-size:.95rem;opacity:.75}
 .tcard:hover{background:var(--panel2)}
 .tcard[aria-pressed="true"]{background:#1b8a6b;border:0;color:#fff}
