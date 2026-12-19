@@ -51,17 +51,26 @@
     return arNum(n) + ' دقيقة';
   }
 
+  // نتيجة اختبار المستوى (level.js) بتغذّي الخطة: أعلى مستوى بياخد الأحدث بين الاختبار والاختيار اليدوي.
+  var TEST_LVL = { '\u0645\u0628\u062a\u062f\u0626': 'beginner', '\u0645\u0628\u062a\u062f\u0626 \u0645\u062a\u0642\u062f\u0645': 'mid', '\u0645\u062a\u0648\u0633\u0637': 'mid', '\u0645\u062a\u0642\u062f\u0645': 'adv', '\u062e\u0628\u064a\u0631': 'adv' };
+
   function readState() {
-    var lvl = 'mid', mins = 30, days = 4;
+    var lvl = 'mid', mins = 30, days = 4, fromTest = false;
     try {
       var s = JSON.parse(localStorage.getItem('sc_plan') || 'null');
       if (s) { lvl = s.lvl || lvl; mins = s.mins || mins; days = s.days || days; }
+      var t = JSON.parse(localStorage.getItem('sc_level') || 'null');
+      if (t && t.level && TEST_LVL[t.level]) {
+        var tAt = +t.at || 0;
+        var sAt = s ? (+s.at || 0) : -1;
+        if (tAt > sAt) { lvl = TEST_LVL[t.level]; fromTest = true; }
+      }
     } catch (e) {}
-    return { lvl: lvl, mins: mins, days: days };
+    return { lvl: lvl, mins: mins, days: days, fromTest: fromTest };
   }
 
   function saveState(st) {
-    try { localStorage.setItem('sc_plan', JSON.stringify(st)); } catch (e) {}
+    try { localStorage.setItem('sc_plan', JSON.stringify({ lvl: st.lvl, mins: st.mins, days: st.days, at: Date.now() })); } catch (e) {}
   }
 
   function round5(v) { return Math.max(10, Math.round(v / 5) * 5); }
@@ -103,6 +112,11 @@
         ' في الأسبوع، حوالي <b>' + minWord(plan.total) + '</b> تدريب، منها <b>' + minWord(plan.play) +
         '</b> لعب حقيقي.</p>';
     }
+    if (fromTest) {
+      html += '<p class="small muted pl-fromtest">' + (EN
+        ? 'Your level test set this plan (' + LEVELS[st.lvl].en + '). Change it from the list above whenever you like.'
+        : 'الخطة دي متظبطة على نتيجة اختبار المستوى: <b>' + LEVELS[st.lvl].ar + '</b>. غيّرها من القائمة فوق وقت ما تحب.') + '</p>';
+    }
     html += '<div class="pl-grid">';
     for (var i = 0; i < plan.rows.length; i++) {
       var r = plan.rows[i];
@@ -129,12 +143,14 @@
     $('plPrint').hidden = false;
   }
 
-  $('plLevel').addEventListener('change', render);
-  $('plMins').addEventListener('change', render);
-  $('plDays').addEventListener('change', render);
+  function userChange() { fromTest = false; render(); }
+  $('plLevel').addEventListener('change', userChange);
+  $('plMins').addEventListener('change', userChange);
+  $('plDays').addEventListener('change', userChange);
   $('plPrint').addEventListener('click', function () { window.print(); });
 
   var st = readState();
+  var fromTest = st.fromTest;
   $('plLevel').value = st.lvl;
   $('plMins').value = String(st.mins);
   $('plDays').value = String(st.days);
