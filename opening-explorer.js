@@ -8,28 +8,6 @@
   function esc(x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   /* الأسماء العربية في ملف مشترك: openings-ar.js */
   function arName(en) { return (window.arOpeningName || function (x) { return x; })(en); }
-  /* الأسماء العربية: بنجرّب الاسم الكامل، وبعده الجزء الأخص (بعد آخر نقطتين)،
-     وبعده الأساس قبل الفاصلة، وأخيرًا عائلة الافتتاحية قبل أول نقطتين.
-     الباقي بيفضل إنجليزي زي ما هو — مفيش ترجمة حرفية لأي اسم. */
-  function arName(en) {
-    if (AR[en]) return AR[en];
-    var ci = en.indexOf(',');
-    if (ci > 0) {
-      var base = en.slice(0, ci);
-      if (AR[base]) return AR[base] + en.slice(ci);
-    }
-    var li = en.lastIndexOf(':');
-    if (li > 0) {
-      var seg = en.slice(li + 1).replace(/^\s+/, '');
-      var c2 = seg.indexOf(',');
-      var head = c2 > 0 ? seg.slice(0, c2) : seg;
-      if (AR[head]) return AR[head] + seg.slice(head.length);
-    }
-    var fi = en.indexOf(':');
-    if (fi > 0 && AR[en.slice(0, fi)]) return AR[en.slice(0, fi)] + en.slice(fi);
-    return en;
-  }
-
   var pos, line, board, sel, targets, last;
 
   function uciOf(m) { return C.sqName(m.from) + C.sqName(m.to) + (m.promo ? m.promo : ''); }
