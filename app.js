@@ -481,7 +481,24 @@
 /* تثبيت التطبيق (PWA): تسجيل الـservice worker وزرار «ثبّت التطبيق» */
 (function () {
   if ('serviceWorker' in navigator && location.protocol === 'https:') {
-    window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(function () {}); });
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('/sw.js', { scope: '/', updateViaCache: 'none' }).then(function (reg) {
+        try { reg.update(); } catch (e) {}
+        try {
+          reg.addEventListener('updatefound', function () {
+            var nw = reg.installing;
+            if (!nw) return;
+            nw.addEventListener('statechange', function () {
+              if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+                try {
+                  if (!sessionStorage.getItem('sc_sw_reload')) { sessionStorage.setItem('sc_sw_reload', '1'); location.reload(); }
+                } catch (e) {}
+              }
+            });
+          });
+        } catch (e) {}
+      }).catch(function () {});
+    });
   }
   var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone;
   /* التحميل المباشر (APK) مش بيعتمد على أي حاجة من PWA، فمفيش return هنا */

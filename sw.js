@@ -1,7 +1,7 @@
 /* sw.js — شطرنج برو: تثبيت + قشرة تعمل من غير إنترنت.
    النت أولًا (عشان التحديثات توصل فورًا)، ولو النت وقع أو بطئ جدًا بنرجع للنسخة المحفوظة.
    مفيش حاجة من /api بتتخزن أبدًا. */
-var VERSION = 'sc-v301';
+var VERSION = 'sc-v302';
 var SHELL = ['/', '/offline', '/style.css', '/app.js', '/pagelang.js', '/engine.js', '/ai.js', '/engine-worker.js', '/play.js', '/games.js', '/speed.js', '/duel.js', '/news.js', '/legends.js', '/rush.js', '/impossible.js', '/impossible-data.js', '/level.js', '/opening-quiz.js', '/update.js', '/version.json', '/counter.js', '/navbtns.js', '/legends-data.js', '/pgnlib.js', '/gamereview.js', '/openings.js', '/auth.js', '/release.js', '/share.js', '/install-app.js', '/install-app.css', '/stats.js', '/openings-lite.js', '/coach-motifs.js', '/coach-audio.js', '/live2026-data.js', '/home-live.js', '/navgroups.js', '/navgroups.css', '/ar-numerals.js',
   '/daily.js', '/dailymove.js', '/dailymove-data.js', '/puzzles-data.js', '/pz.js', '/pzr/index.json', '/lang/ar.json', '/brand/shatranj-v1/icon-192.png'];
 
@@ -32,8 +32,10 @@ self.addEventListener('fetch', function (e) {
   if (url.pathname.indexOf('/download/') === 0) return; // ملفات التطبيق الكبيرة (APK) مش بتتخزن
 
   var isNav = req.mode === 'navigate';
+  var netReq = req;
+  if (isNav) { try { netReq = new Request(req.url, { cache: 'no-store', credentials: 'same-origin' }); } catch (e) { netReq = req; } }
   e.respondWith(
-    Promise.race([fetch(req), timeout(isNav ? 6000 : 8000)]).then(function (res) {
+    Promise.race([fetch(netReq), timeout(isNav ? 15000 : 8000)]).then(function (res) {
       if (res && res.ok && res.type === 'basic') {
         var copy = res.clone();
         caches.open(VERSION).then(function (c) { c.put(req, copy); });
