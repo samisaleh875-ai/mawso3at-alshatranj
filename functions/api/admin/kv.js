@@ -4,7 +4,7 @@
    الغرض: مسح أثر أي حساب تجريبي فورًا بدل انتظار انتهاء صلاحية المفاتيح. */
 import { json, fail, readJson } from '../../_lib/util.js';
 import { guard, audit } from '../../_lib/admin.js';
-import { del } from '../../_lib/store.js';
+import { del, setRaw } from '../../_lib/store.js';
 
 export const onRequest = guard(async function (ctx) {
   const env = ctx.env;
@@ -20,7 +20,23 @@ export const onRequest = guard(async function (ctx) {
     return json({ ok: true, prefix: prefix, count: rows.length, keys: rows.map(function (x) { return x.k; }) });
   }
 
-  if (ctx.request.method !== 'POST') return fail('method', 'GET أو POST بس.', 405);
+  if (ctx.request.method === 'PUT') {
+    /* استرجاع مفاتيح اتحذفت بالغلط: بنكتب القيمة الخام زي ما كانت بالحرف. */
+    const items = Array.isArray(b.items) ? b.items.slice(0, 200) : [];
+    if (!items.length) return fail('items', 'مفيش عناصر.', 400);
+    let n = 0;
+    const failed = [];
+    for (let i = 0; i < items.length; i++) {
+      const k = String(items[i] && items[i].k || '');
+      const v = items[i] && items[i].v;
+      if (!k || typeof v !== 'string') { failed.push(k); continue; }
+      try { await setRaw(env, k, v, Number(items[i].ttl) || 0); n++; } catch (e) { failed.push(k); }
+    }
+    await audit(env, ctx.request, 'kv_restore', 'استرجاع ' + n + ' مفتاح (أولهم: ' + items.slice(0, 3).map(function (x) { return x.k; }).join(', ') + ')');
+    return json({ ok: true, written: n, failed: failed });
+  }
+
+  if (ctx.request.method !== 'POST') return fail('method', 'GET أو POST أو PUT بس.', 405);
   const b = await readJson(ctx.request);
   const keys = Array.isArray(b.keys) ? b.keys.slice(0, 200) : [];
   if (!keys.length) return fail('keys', 'مفيش مفاتيح.', 400);
