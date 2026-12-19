@@ -70,6 +70,9 @@ export function stateOf(room) {
     bLeft: Math.round(bl),
     result: room.result || null,
     reason: room.reason || null,
+    minutes: room.minutes || 0,
+    inc: room.inc || 0,
+    plies: (room.moves || []).length,
     rated: !!room.rated,
     rating: room.rating || null,
     chat: (room.chat || []).slice(-20)

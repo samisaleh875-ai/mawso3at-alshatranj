@@ -62,6 +62,7 @@
       var res = st.result === 'draw' ? L('تعادل','Draw') : (st.result === mine ? L('كسبت!','You won!') : L('خسرت','You lost'));
       var why = ({ mate: L('كش مات','checkmate'), resign: L('استسلام','resignation'), timeout: L('الوقت خلص','time out'), stalemate: L('جمود','stalemate'), material: L('قطع غير كافية','insufficient material'), repetition: L('تكرار','repetition'), fifty: L('قاعدة الـ50','fifty-move rule') })[st.reason] || '';
       msg('liveStatus', res + (why ? ' — ' + why : ''), st.result === mine ? 'good' : 'bad');
+      showOver(st, mine);
       if (st.rated && !S.ratedShown) {
         S.ratedShown = true;
         var el = $('liveStatus');
@@ -96,6 +97,48 @@
         box.scrollTop = box.scrollHeight;
       }
     }
+  }
+
+  function esc(t) {
+    return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c];
+    });
+  }
+
+  function showOver(st, mine) {
+    var box = $('liveOver');
+    if (!box || S.overShown) return;
+    S.overShown = true;
+    var iWon = st.result === mine;
+    var draw = st.result === 'draw';
+    var title = draw ? L('تعادل', 'Draw') : (iWon ? L('كسبت', 'You won') : L('خسرت', 'You lost'));
+    var why = ({ mate: L('كش مات', 'checkmate'), resign: L('استسلام', 'resignation'), timeout: L('الوقت خلص', 'time out'), stalemate: L('جمود', 'stalemate'), material: L('قطع غير كافية', 'insufficient material'), repetition: L('تكرار', 'repetition'), fifty: L('قاعدة الـ٥٠', 'fifty-move rule') })[st.reason] || '';
+    var wName = st.white || L('أبيض', 'White');
+    var bName = st.black || L('أسود', 'Black');
+    var tc = st.minutes ? (st.minutes + '+' + (st.inc || 0)) : '';
+    var ratingLine = '';
+    if (st.rated && st.rating) {
+      var side = mine === 'w' ? st.rating.w : st.rating.b;
+      if (side && side.before != null && side.after != null) {
+        var d = (side.delta != null) ? side.delta : (side.after - side.before);
+        ratingLine = '<p class="small" style="margin:8px 0 0">' + L('تقييمك: ', 'Your rating: ') + side.before + ' ← ' + side.after + ' (' + (d > 0 ? '+' : '') + d + ')</p>';
+      }
+    }
+    var share = location.origin + '/result?code=' + encodeURIComponent(CODE);
+    box.hidden = false;
+    box.innerHTML =
+      '<div class="card" style="margin-top:12px;text-align:center">' +
+      '<p class="small muted" style="margin:0">' + (tc ? L('مباراة ', 'Game ') + tc : L('المباراة خلصت', 'Game over')) + '</p>' +
+      '<h2 style="margin:6px 0 4px;font-size:1.5rem">' + title + '</h2>' +
+      (why ? '<p class="small muted" style="margin:0">' + why + '</p>' : '') +
+      '<p style="margin:10px 0 0"><b>' + esc(wName) + '</b> <span class="small muted">' + L('أبيض', 'White') + '</span> · <b>' + esc(bName) + '</b> <span class="small muted">' + L('أسود', 'Black') + '</span></p>' +
+      (st.plies ? '<p class="small muted" style="margin:4px 0 0">' + st.plies + L(' نقلة', ' moves') + '</p>' : '') +
+      ratingLine +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px">' +
+      '<a class="btn btn-primary" href="/lobby?quick=1">' + L('مباراة تانية', 'Play again') + '</a>' +
+      '<a class="btn btn-ghost" href="' + share + '">' + L('شارك النتيجة', 'Share the result') + '</a>' +
+      '<a class="btn btn-ghost" href="/lobby">' + L('اللوبي', 'Lobby') + '</a>' +
+      '</div></div>';
   }
 
   function poll() {
