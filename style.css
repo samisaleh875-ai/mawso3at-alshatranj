@@ -473,12 +473,12 @@ html[data-theme="light"] .sq-track{background:#e8e2d3}
 .intro .muted{margin:0 0 6px}
 @media(max-width:760px){.launch .tab{min-width:56px;padding:8px 10px}.intro h1{font-size:1.2rem}}
 
-.timegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 auto 18px;max-width:560px}
-.tcard{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:84px;padding:10px 6px;border-radius:16px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;font-family:inherit}
-.tcard b{font-size:1.5rem;line-height:1.1}
-.tcard span{font-size:1rem;opacity:.85}
-.tcard:hover{border-color:var(--green)}
-.tcard[aria-pressed="true"]{background:var(--green2);border-color:var(--green);color:#fff}
+.timegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin:0 auto 18px;max-width:560px;background:var(--line);border-radius:0;overflow:hidden}
+.tcard{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:88px;padding:12px 6px;border:0;border-radius:0;background:var(--panel);color:var(--ink);cursor:pointer;box-shadow:none}
+.tcard b{font-size:1.7rem;line-height:1.1;font-weight:800;color:#fff}
+.tcard span{font-size:.95rem;opacity:.75}
+.tcard:hover{background:var(--panel2)}
+.tcard[aria-pressed="true"]{background:#1b8a6b;border:0;color:#fff}
 .launch .btn-xl{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px auto 0;text-decoration:none}
 .launch .launch-btn{max-width:560px}
 .launch .launch-note{margin:12px auto 6px}
@@ -1293,5 +1293,6 @@ html[data-hc="1"] #bkCount{color:#fff}
 
 /* شبكة الأوقات أول حاجة في الرئيسية */
 .timefirst{padding:14px 0 6px}
+.timefirst .timegrid{max-width:none}
 .timefirst .tf-h{font-size:1.15rem;margin:0 0 4px;color:var(--gold,#e0b552);text-align:center}
 .timefirst .tf-note{margin:0 0 12px;text-align:center}
