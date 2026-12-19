@@ -102,6 +102,15 @@ html[data-theme="light"] .enc-pgn .pgn-pl{color:#4b4636}
 html[data-theme="light"] .enc-cap{color:#4b4636}
 html[data-theme="light"] .enc-by{color:#4b4636}
 html[data-theme="light"] .enc-list{color:#22303a}
+.enc-tg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line,#2a3f47);border-radius:0;overflow:hidden;margin:8px 0 22px}
+.enc-tc{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:88px;padding:12px 6px;border:0;border-radius:0;background:var(--panel,#0e1a20);text-decoration:none;color:var(--ink,#f2ede2)}
+.enc-tc b{font-size:1.7rem;line-height:1.1;font-weight:800;color:inherit}
+.enc-tc span{font-size:.95rem;color:inherit;opacity:.75}
+.enc-tc:hover{background:var(--panel2,#14242b)}
+.enc-play-h{font-size:1.35rem;margin:14px 0 4px;color:#f0c96a}
+.enc-play-note{margin:0 0 6px;color:#b9c7c2;font-size:1.05rem}
+html[data-theme="light"] .enc-play-h{color:#8a5a00}
+html[data-theme="light"] .enc-play-note{color:#4b5b62}
 </style>
 
 <script>(function(){try{var l=localStorage.getItem('sc_lang');var p=location.pathname;
@@ -198,6 +207,12 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <div class="enc-wrap">
 <h1 class="enc-h1">The Chess Encyclopedia</h1>
 <p class="enc-lead">From your first piece on the board to analysing your own games: original lessons, in order.</p>
+<section class="enc-play" aria-labelledby="encPlayH">
+<h2 id="encPlayH" class="enc-play-h">Start a game</h2>
+<p class="enc-play-note">Pick the time — the game starts at once.</p>
+<div class="enc-tg"><a class="enc-tc" href="/en/?tc=1%2B0&amp;play=1#play"><b dir="ltr">1+0</b><span>Bullet</span></a><a class="enc-tc" href="/en/?tc=2%2B1&amp;play=1#play"><b dir="ltr">2+1</b><span>Bullet</span></a><a class="enc-tc" href="/en/?tc=3%2B0&amp;play=1#play"><b dir="ltr">3+0</b><span>Blitz</span></a><a class="enc-tc" href="/en/?tc=3%2B2&amp;play=1#play"><b dir="ltr">3+2</b><span>Blitz</span></a><a class="enc-tc" href="/en/?tc=5%2B0&amp;play=1#play"><b dir="ltr">5+0</b><span>Blitz</span></a><a class="enc-tc" href="/en/?tc=5%2B3&amp;play=1#play"><b dir="ltr">5+3</b><span>Blitz</span></a><a class="enc-tc" href="/en/?tc=10%2B0&amp;play=1#play"><b dir="ltr">10+0</b><span>Rapid</span></a><a class="enc-tc" href="/en/?tc=10%2B5&amp;play=1#play"><b dir="ltr">10+5</b><span>Rapid</span></a><a class="enc-tc" href="/en/?tc=15%2B0&amp;play=1#play"><b dir="ltr">15+0</b><span>Rapid</span></a><a class="enc-tc" href="/en/?tc=15%2B10&amp;play=1#play"><b dir="ltr">15+10</b><span>Rapid</span></a><a class="enc-tc" href="/en/?tc=30%2B0&amp;play=1#play"><b dir="ltr">30+0</b><span>Classical</span></a><a class="enc-tc" href="/en/?tc=30%2B20&amp;play=1#play"><b dir="ltr">30+20</b><span>Classical</span></a></div>
+</section>
+
 <div class="enc-jump">
 <a class="enc-jump-a live" href="/en/encyclopedia/live">Championship Live — this round's stream and board</a>
 <a class="enc-jump-a" href="/en/encyclopedia/world-championship-2026">World Championship 2026: score, games and the title maths</a>

@@ -5,16 +5,9 @@
   var LANGS = [
     { code: 'ar', name: 'العربية', dir: 'rtl' },
     { code: 'en', name: 'English', dir: 'ltr' },
-    { code: 'fr', name: 'Français', dir: 'ltr' },
-    { code: 'es', name: 'Español', dir: 'ltr' },
-    { code: 'de', name: 'Deutsch', dir: 'ltr' },
-    { code: 'tr', name: 'Türkçe', dir: 'ltr' },
-    { code: 'ur', name: 'اردو', dir: 'rtl' },
-    { code: 'id', name: 'Indonesian', dir: 'ltr' },
-    { code: 'ru', name: 'Русский', dir: 'ltr' },
-    { code: 'zh', name: '中文', dir: 'ltr' }
+    { code: 'es', name: 'Español', dir: 'ltr' }
   ];
-  /* صفحات ملهاش نسخة إنجليزية بتعلّم نفسها data-no-en، فبنشيل خيار English من قائمة اللغات */
+  /* اللغات اللي ليها صفحات فعلية بس. أي لغة جديدة تتضاف هنا لما صفحاتها تبقى جاهزة. */
   var NO_EN = false;
   try { NO_EN = document.documentElement.getAttribute('data-no-en') === '1'; } catch (e) {}
   var SHOWN = LANGS.filter(function (l) { return !(NO_EN && l.code === 'en'); });
