@@ -19,13 +19,12 @@
     "King's Gambit Declined": "غامبيت الملك المرفوض",
     "King's Gambit": "غامبيت الملك",
     "King's Indian Defense": "الدفاع الهندي الملكي",
-    "King's Indian Attack": "هجوم الملك الهندي",
+    "King's Indian Attack": "الهجوم الهندي الملكي",
     "Caro-Kann Defense": "الدفاع كارو-كان",
     "Nimzo-Indian Defense": "الدفاع نيمزوفيتش الهندي",
     "Queen's Pawn Game": "افتتاحية بيدق الوزير",
     "King's Pawn Game": "افتتاحية بيدق الملك",
     "King's Knight Opening": "افتتاحية فرس الملك",
-    "Queen's Knight Opening": "افتتاحية فرس الوزير",
     "Semi-Slav Defense": "الدفاع السلافي النصفي",
     "Slav Defense": "الدفاع السلافي",
     "Dutch Defense": "الدفاع الهولندي",
@@ -58,7 +57,6 @@
     "Tarrasch Defense": "دفاع تاراش",
     "Semi-Tarrasch Defense": "دفاع تاراش النصفي",
     "Polish Opening": "الافتتاحية البولندية",
-    "Sokolsky Opening": "افتتاحية سوكولسكي",
     "Blackmar-Diemer Gambit": "غامبيت بلاكمار-ديمر",
     "Blackmar-Diemer Gambit Accepted": "غامبيت بلاكمار-ديمر المقبول",
     "Grob Opening": "افتتاحية جروب",
@@ -76,12 +74,11 @@
     "Anderssen's Opening": "افتتاحية أندرسن",
     "Barnes Opening": "افتتاحية بارنز",
     "Clemenz Opening": "افتتاحية كليمنز",
-    "Larsen Opening": "افتتاحية لارسن",
     "Budapest Gambit": "غامبيت بودابست",
     "Albin Countergambit": "غامبيت ألبين المضاد",
     "Evans Gambit": "غامبيت إيفانز",
     "Danish Gambit": "الغامبيت الدنماركي",
-    "Giuoco Piano": "البيانو الهادئ",
+    "Giuoco Piano": "جوكو بيانو",
     "Marshall Attack": "هجوم مارشال",
     "Colle System": "نظام كول",
     "London System": "نظام لندن",
@@ -92,13 +89,40 @@
     "Owen Defense": "دفاع أوين",
     "St. George Defense": "دفاع القديس جورج",
     "Ware Opening": "افتتاحية وير",
+    "Blumenfeld Countergambit": "غامبيت بلومينفيلد",
+    "Elephant Gambit": "غامبيت الفيل",
+    "Three Knights Opening": "افتتاحية الفرسان الثلاثة",
+    "Danish Gambit Accepted": "الغامبيت الدنماركي المقبول",
+    "Englund Gambit Declined": "غامبيت إنغلوند المرفوض",
+    "Semi-Slav Defense Accepted": "الدفاع السلافي النصفي المقبول",
+    "Richter-Veresov Attack": "هجوم ريختر-فيريسوف",
+    "King's Pawn Opening": "افتتاحية بيدق الملك",
+    "Polish Defense": "الدفاع البولندي",
+    "Mikenas Defense": "دفاع ميكيناس",
+    "Saragossa Opening": "افتتاحية ساراغوسا",
+    "Portuguese Opening": "الافتتاحية البرتغالية",
+    "Valencia Opening": "افتتاحية فالنسيا",
     "Mieses Opening": "افتتاحية ميزس",
-    "King's Indian": "الدفاع الهندي الملكي"
   };
+  /* الأسماء العربية: بنجرّب الاسم الكامل، وبعده الجزء الأخص (بعد آخر نقطتين)،
+     وبعده الأساس قبل الفاصلة، وأخيرًا عائلة الافتتاحية قبل أول نقطتين.
+     الباقي بيفضل إنجليزي زي ما هو — مفيش ترجمة حرفية لأي اسم. */
   function arName(en) {
     if (AR[en]) return AR[en];
-    var i = en.indexOf(':');
-    if (i > 0 && AR[en.slice(0, i)]) return AR[en.slice(0, i)] + en.slice(i);
+    var ci = en.indexOf(',');
+    if (ci > 0) {
+      var base = en.slice(0, ci);
+      if (AR[base]) return AR[base] + en.slice(ci);
+    }
+    var li = en.lastIndexOf(':');
+    if (li > 0) {
+      var seg = en.slice(li + 1).replace(/^\s+/, '');
+      var c2 = seg.indexOf(',');
+      var head = c2 > 0 ? seg.slice(0, c2) : seg;
+      if (AR[head]) return AR[head] + seg.slice(head.length);
+    }
+    var fi = en.indexOf(':');
+    if (fi > 0 && AR[en.slice(0, fi)]) return AR[en.slice(0, fi)] + en.slice(fi);
     return en;
   }
 
