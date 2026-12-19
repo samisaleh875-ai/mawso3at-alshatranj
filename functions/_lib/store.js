@@ -10,6 +10,16 @@ function d1(env) {
   return (env && env.DB && typeof env.DB.prepare === 'function') ? env.DB : null;
 }
 
+/* كل نشرة معاينة بتكتب في مساحة أسماء خاصة بيها، عشان تجارب المعاينة
+   ما تظهرش أبدا في أرقام الإنتاج (العدادات، اللوبي، الغرف). */
+function ns(env) {
+  try {
+    const b = env && env.CF_PAGES_BRANCH;
+    if (b && String(b) !== 'main') return 'pv:' + String(b).slice(0, 32) + ':';
+  } catch (e) {}
+  return '';
+}
+
 async function ensure(db) {
   if (!ready) {
     ready = db.prepare('CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT, exp INTEGER)').run()
@@ -26,11 +36,11 @@ export async function getRaw(env, key) {
   const db = d1(env);
   if (db) {
     await ensure(db);
-    const row = await db.prepare('SELECT v FROM kv WHERE k = ?1').bind(key).first();
+    const row = await db.prepare('SELECT v FROM kv WHERE k = ?1').bind(ns(env) + key).first();
     return row ? row.v : null;
   }
   const k = kv(env);
-  if (k) return await k.get(key);
+  if (k) return await k.get(ns(env) + key);
   return null;
 }
 
@@ -40,14 +50,14 @@ export async function setRaw(env, key, val, ttlSeconds) {
   if (db) {
     await ensure(db);
     await db.prepare('INSERT INTO kv (k, v, exp) VALUES (?1, ?2, ?3) ON CONFLICT(k) DO UPDATE SET v = ?2, exp = ?3')
-      .bind(key, String(val), exp).run();
+      .bind(ns(env) + key, String(val), exp).run();
     return;
   }
   const k = kv(env);
   if (k) {
     const o = {};
     if (ttlSeconds) o.expirationTtl = Math.max(60, ttlSeconds);
-    await k.put(key, String(val), o);
+    await k.put(ns(env) + key, String(val), o);
   }
 }
 
@@ -55,7 +65,7 @@ export async function delRaw(env, key) {
   const db = d1(env);
   if (db) {
     await ensure(db);
-    await db.prepare('DELETE FROM kv WHERE k = ?1').bind(key).run();
+    await db.prepare('DELETE FROM kv WHERE k = ?1').bind(ns(env) + key).run();
     return;
   }
   const k = kv(env);
@@ -123,8 +133,9 @@ export async function getJsonMany(env, keys) {
     await ensure(db);
     const ph = keys.map(function (_, i) { return '?' + (i + 1); }).join(',');
     try {
-      const res = await db.prepare('SELECT k, v FROM kv WHERE k IN (' + ph + ')').bind.apply(null, keys).all();
-      (res.results || []).forEach(function (r) { out[r.k] = r.v; });
+      const pre = ns(env);
+      const res = await db.prepare('SELECT k, v FROM kv WHERE k IN (' + ph + ')').bind.apply(null, keys.map(function (k) { return pre + k; })).all();
+      (res.results || []).forEach(function (r) { out[r.k.slice(pre.length)] = r.v; });
       return out;
     } catch (e) { /* fall back to one read at a time */ }
   }

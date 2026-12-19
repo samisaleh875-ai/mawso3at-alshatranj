@@ -78,6 +78,7 @@
   }
   function matched(code, token, color) {
     if (qTimer) { clearInterval(qTimer); qTimer = null; }
+    if (qDeadline) { clearTimeout(qDeadline); qDeadline = null; }
     if (qTxt) qTxt.textContent = 'لقينا خصم، بنفتح اللوحة…';
     location.href = '/encyclopedia/live?code=' + encodeURIComponent(code) + '&t=' + encodeURIComponent(token || '') + '&c=' + (color || 'w');
   }
@@ -88,6 +89,24 @@
         if (d && d.matched && d.code && d.token) matched(d.code, d.token, d.color);
       })
       .catch(function () {});
+  }
+  var qDeadline = null;
+  function noOpponent() {
+    fetch('/api/live/quick/cancel', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'x-requested-with': 'sc' },
+      body: JSON.stringify({ cid: cid() })
+    }).catch(function () {});
+    stopSearch('', 'info');
+    if (qBox) {
+      qBox.hidden = false;
+      qBox.innerHTML = '<p class="status info" style="margin:0 0 10px">مفيش حد في الطابور دلوقتي على الوقت ده. مش محتاج تستنى: العب ضد الحاسب، أو اعمل غرفة وابعت الكود لصاحبك.</p>' +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn btn-primary" href="/#play">العب ضد الحاسب</a>' +
+        '<a class="btn btn-ghost" href="/encyclopedia/live">اعمل غرفة وابعت الكود</a>' +
+        '<button class="btn btn-ghost" type="button" id="lbQuickRetry">دوّر تاني</button></div>';
+      var r = document.getElementById('lbQuickRetry');
+      if (r) r.addEventListener('click', function () { location.href = '/lobby'; });
+    }
   }
   function search() {
     var c = cid();
@@ -106,6 +125,8 @@
       if (qTimer) clearInterval(qTimer);
       qTimer = setInterval(poll, 2000);
       poll();
+      if (qDeadline) clearTimeout(qDeadline);
+      qDeadline = setTimeout(noOpponent, 45000);
     }).catch(function () { stopSearch('مش قادرين نوصل للسيرفر.', 'bad'); });
   }
   function cancel() {

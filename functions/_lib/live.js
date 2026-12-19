@@ -148,6 +148,14 @@ export async function indexRead(env) {
   });
 }
 
+/* يشيل من الفهرس الغرف اللي خلصت أو اللي مبقى فيهاش نشاط، عشان الأرقام تفضل صادقة */
+export async function indexClean(env, keepFn) {
+  const list = await indexRead(env);
+  const keep = list.filter(keepFn);
+  if (keep.length !== list.length) await putJson(env, INDEX_KEY, keep, { ttl: INDEX_TTL });
+  return keep;
+}
+
 export async function indexUpdate(env, room) {
   const list = await indexRead(env);
   const item = {
