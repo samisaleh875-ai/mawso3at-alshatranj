@@ -49,7 +49,7 @@ export function upcoming(ts, n) {
   const out = [];
   let cur = slotInfo(ts);
   out.push(cur);
-  for (let i = 1; i < (n || 4); i++) out.push(slotInfo(cur.end + 1000));
+  for (let i = 1; i < (n || 4); i++) { cur = slotInfo(cur.end + 1000); out.push(cur); }
   return out;
 }
 
