@@ -45,7 +45,7 @@
 .codeinput{letter-spacing:.12em;font-family:ui-monospace,Menlo,Consolas,monospace;text-transform:uppercase;text-align:center}
 </style>
 <link rel="stylesheet" href="/navgroups.css">
-<script>try{var _k='sami.a11y.v1';if(!localStorage.getItem(_k)){var f=parseInt(localStorage.getItem('sc_fs')||'0',10)||0;var c=localStorage.getItem('sc_hc')==='1';if(f||c){localStorage.setItem(_k,JSON.stringify({index:Math.min(6,f+1),contrast:c}));}}var _t=localStorage.getItem('sc_theme');if((_t==='light'||_t==='dark')&&!localStorage.getItem('sh_theme')){localStorage.setItem('sh_theme',JSON.stringify(_t));}}catch(e){}</script><script defer src="/sami-a11y.js?v=2.5" data-mount="accessibility-slot" data-side="start"></script><script defer src="/palette-btn.js?v=2"></script>
+<script>try{var _k='sami.a11y.v1';if(!localStorage.getItem(_k)){var f=parseInt(localStorage.getItem('sc_fs')||'0',10)||0;var c=localStorage.getItem('sc_hc')==='1';if(f||c){localStorage.setItem(_k,JSON.stringify({index:Math.min(6,f+1),contrast:c}));}}var _t=localStorage.getItem('sc_theme');if((_t==='light'||_t==='dark')&&!localStorage.getItem('sh_theme')){localStorage.setItem('sh_theme',JSON.stringify(_t));}}catch(e){}</script><script defer src="/sami-a11y.js?v=2.8" data-mount="accessibility-slot" data-side="start"></script><script defer src="/palette-btn.js?v=2"></script>
 <link rel="alternate" hreflang="ar" href="https://mawso3at-alshatranj.pages.dev/vip"><link rel="alternate" hreflang="en" href="https://mawso3at-alshatranj.pages.dev/en/vip"><link rel="alternate" hreflang="es" href="https://mawso3at-alshatranj.pages.dev/es/vip"><link rel="alternate" hreflang="x-default" href="https://mawso3at-alshatranj.pages.dev/vip">
 </head>
 <body data-page="vip">
@@ -134,20 +134,47 @@
   <section class="band">
     <div class="wrap">
       <h1 data-i18n="vip_h1">VIP membership</h1>
-      <p class="lead" data-i18n="vip_lead">Shatranj Encyclopedia is free to use. The paid subscription is optional: unlimited puzzles and hints, stronger computer levels, and deeper analysis.</p>
+      <p class="lead" data-i18n="vip_lead">The site and the app are free. The paid plan is optional and raises one limit only: puzzles and hints.</p>
 
-      <div class="card" id="vipSoon" style="margin-top:22px;border-color:var(--gold)">
-        <h2 style="margin-top:0">Payment and activation</h2>
-        <p class="small muted" style="margin-top:0">Payment is by Vodafone Cash, and activation is done manually after the transfer is verified. Prices in Egyptian pounds: 50 EGP monthly, 399 EGP yearly.</p>
+      <div class="card" id="vipOffer" style="margin-top:22px;border-color:var(--gold)">
+        <h2 style="margin-top:0">Price</h2>
+        <ul class="checks" style="margin-bottom:10px">
+          <li><b>Month:</b> <span class="latin-num" dir="ltr">50</span> EGP — 30 days from activation.</li>
+          <li><b>Year:</b> <span class="latin-num" dir="ltr">399</span> EGP — 365 days from activation.</li>
+        </ul>
+        <p style="margin:0">No auto-renewal and no automatic charges. You pay once and the plan ends by itself.</p>
       </div>
 
-      <h2 style="margin-top:34px" data-i18n="vip_features_t">What VIP gives you</h2>
+      <h2 style="margin-top:34px" id="howTo">How to become VIP in two minutes</h2>
+      <ol class="checks" style="margin-bottom:14px">
+        <li><b>Send the money</b> by Vodafone Cash to <b class="latin-num" dir="ltr" style="font-size:1.1em">01015484014</b> — name: <b>Sami Saleh</b>.</li>
+        <li><b>Copy the transaction number</b> from the Vodafone Cash message you get.</li>
+        <li><b>Send the request</b> with the form below: your number, the plan, the transaction number, and a screenshot if you can.</li>
+        <li><b>Wait for activation</b> — we check requests every hour and usually activate within an hour or two of the request arriving. As soon as it is active your account opens by itself; you do not need to do anything.</li>
+      </ol>
+
+      <div class="card" id="vipFormCard">
+        <h3 style="margin-top:0">Send the membership request</h3>
+        <form id="vipPay" autocomplete="off">
+          <p><label for="vpPhone">The phone number you paid from</label>
+            <input id="vpPhone" type="tel" inputmode="numeric" maxlength="14" dir="ltr" placeholder="01xxxxxxxxx" required></p>
+          <p><label for="vpPlan">Plan</label>
+            <select id="vpPlan"><option value="month">Month — 50 EGP</option><option value="year">Year — 399 EGP</option></select></p>
+          <p><label for="vpRef">Transaction number</label>
+            <input id="vpRef" type="text" dir="ltr" maxlength="40" placeholder="from the Vodafone Cash message" required></p>
+          <p><label for="vpProof">Payment screenshot (optional, speeds up review)</label>
+            <input id="vpProof" type="file" accept="image/png,image/jpeg,image/webp"></p>
+          <p><button class="btn btn-primary" type="submit" id="vpSend">Send request</button></p>
+          <p id="vpResult" class="status info" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <h2 style="margin-top:34px" data-i18n="vip_features_t">What VIP gives you today</h2>
       <ul class="checks">
-        <li data-i18n="vip_f1">Unlimited puzzles and hints.</li>
-        <li data-i18n="vip_f2">The strongest computer levels.</li>
-        <li data-i18n="vip_f3">Detailed analysis of your games.</li>
-        <li><span data-i18n="vip_f4">Premium boards and pieces</span></li>
+        <li data-i18n="vip_f1">Unlimited puzzles — free is 10 a day.</li>
+        <li data-i18n="vip_f2">Unlimited hints — free is 3 a day.</li>
       </ul>
+      <p class="small muted">No promises for anything that is not built. A new VIP feature appears here the day it works and is tested.</p>
 
           </div>
   </section>
@@ -188,7 +215,8 @@
 </footer>
 
 <script src="/release.js"></script>
-<script src="/app.js?v=54"></script><script src="/pagelang.js?v=21"></script>
+<script src="/busy.js?v=2"></script>
+<script src="/app.js?v=56"></script><script src="/pagelang.js?v=21"></script>
 <script src="/vip.js?v=9" defer></script>
 <script src="/histnav.js?v=2" defer></script>
 
@@ -196,7 +224,7 @@
 <script src="/counter.js?v=12" defer></script>
 <script src="/share.js" defer></script>
 <script>window.SAMI_INSTALL={name:'Shatranj Encyclopedia',apk:'/download/latest.apk',manifest:'/manifest.webmanifest',sw:'/sw.js'};</script>
-<script src="/install-app.js?v=54" defer></script>
+<script src="/install-app.js?v=56" defer></script>
 <script>window.addEventListener('load',function(){if(window.SamiInstall){SamiInstall.auto();}});</script>
 <script src="/navgroups.js" defer></script>
 <script src="/update.js?v=298" defer></script>

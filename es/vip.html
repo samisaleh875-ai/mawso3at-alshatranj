@@ -45,7 +45,7 @@
 .codeinput{letter-spacing:.12em;font-family:ui-monospace,Menlo,Consolas,monospace;text-transform:uppercase;text-align:center}
 </style>
 <link rel="stylesheet" href="/navgroups.css">
-<script>try{var _k='sami.a11y.v1';if(!localStorage.getItem(_k)){var f=parseInt(localStorage.getItem('sc_fs')||'0',10)||0;var c=localStorage.getItem('sc_hc')==='1';if(f||c){localStorage.setItem(_k,JSON.stringify({index:Math.min(6,f+1),contrast:c}));}}var _t=localStorage.getItem('sc_theme');if((_t==='light'||_t==='dark')&&!localStorage.getItem('sh_theme')){localStorage.setItem('sh_theme',JSON.stringify(_t));}}catch(e){}</script><script defer src="/sami-a11y.js?v=2.5" data-mount="accessibility-slot" data-side="start"></script><script defer src="/palette-btn.js?v=2"></script>
+<script>try{var _k='sami.a11y.v1';if(!localStorage.getItem(_k)){var f=parseInt(localStorage.getItem('sc_fs')||'0',10)||0;var c=localStorage.getItem('sc_hc')==='1';if(f||c){localStorage.setItem(_k,JSON.stringify({index:Math.min(6,f+1),contrast:c}));}}var _t=localStorage.getItem('sc_theme');if((_t==='light'||_t==='dark')&&!localStorage.getItem('sh_theme')){localStorage.setItem('sh_theme',JSON.stringify(_t));}}catch(e){}</script><script defer src="/sami-a11y.js?v=2.8" data-mount="accessibility-slot" data-side="start"></script><script defer src="/palette-btn.js?v=2"></script>
 <link rel="alternate" hreflang="ar" href="https://mawso3at-alshatranj.pages.dev/vip"><link rel="alternate" hreflang="en" href="https://mawso3at-alshatranj.pages.dev/en/vip"><link rel="alternate" hreflang="es" href="https://mawso3at-alshatranj.pages.dev/es/vip"><link rel="alternate" hreflang="x-default" href="https://mawso3at-alshatranj.pages.dev/vip">
 </head>
 <body data-page="vip">
@@ -137,20 +137,47 @@
   <section class="band">
     <div class="wrap">
       <h1 data-i18n="vip_h1">Suscripción VIP</h1>
-      <p class="lead" data-i18n="vip_lead">El sitio y la app son totalmente gratis. La suscripción de pago es opcional: problemas y pistas sin límite, niveles de ordenador más fuertes y análisis más profundo.</p>
+      <p class="lead" data-i18n="vip_lead">El sitio y la app son gratis. La suscripción de pago es opcional y solo sube un límite: problemas y pistas.</p>
 
-      <div class="card" id="vipSoon" style="margin-top:22px;border-color:var(--gold)">
-        <h2 style="margin-top:0">Pago y activación</h2>
-        <p class="small muted" style="margin-top:0">Se paga por Vodafone Cash y la activación es manual tras verificar la transferencia. Precios en libras egipcias: 50 EGP al mes y 399 EGP al año.</p>
+      <div class="card" id="vipOffer" style="margin-top:22px;border-color:var(--gold)">
+        <h2 style="margin-top:0">Precio</h2>
+        <ul class="checks" style="margin-bottom:10px">
+          <li><b>Mes:</b> <span class="latin-num" dir="ltr">50</span> EGP — 30 días desde la activación.</li>
+          <li><b>Año:</b> <span class="latin-num" dir="ltr">399</span> EGP — 365 días desde la activación.</li>
+        </ul>
+        <p style="margin:0">Sin renovación automática y sin cargos automáticos. Pagas una vez y el plan termina solo.</p>
       </div>
 
-      <h2 style="margin-top:34px" data-i18n="vip_features_t">Qué incluye VIP</h2>
+      <h2 style="margin-top:34px" id="howTo">Cómo ser VIP en dos minutos</h2>
+      <ol class="checks" style="margin-bottom:14px">
+        <li><b>Envía el dinero</b> por Vodafone Cash a <b class="latin-num" dir="ltr" style="font-size:1.1em">01015484014</b> — nombre: <b>Sami Saleh</b>.</li>
+        <li><b>Copia el número de la operación</b> del mensaje que te llega de Vodafone Cash.</li>
+        <li><b>Envía la solicitud</b> con el formulario de abajo: tu número, el plan, el número de la operación y una captura si puedes.</li>
+        <li><b>Espera la activación</b> — revisamos las solicitudes cada hora y normalmente activamos en una o dos horas desde que llega. En cuanto esté activa, tu cuenta se abre sola; no tienes que hacer nada.</li>
+      </ol>
+
+      <div class="card" id="vipFormCard">
+        <h3 style="margin-top:0">Envía la solicitud</h3>
+        <form id="vipPay" autocomplete="off">
+          <p><label for="vpPhone">El número desde el que pagaste</label>
+            <input id="vpPhone" type="tel" inputmode="numeric" maxlength="14" dir="ltr" placeholder="01xxxxxxxxx" required></p>
+          <p><label for="vpPlan">Plan</label>
+            <select id="vpPlan"><option value="month">Mes — 50 EGP</option><option value="year">Año — 399 EGP</option></select></p>
+          <p><label for="vpRef">Número de la operación</label>
+            <input id="vpRef" type="text" dir="ltr" maxlength="40" placeholder="del mensaje de Vodafone Cash" required></p>
+          <p><label for="vpProof">Captura del pago (opcional, acelera la revisión)</label>
+            <input id="vpProof" type="file" accept="image/png,image/jpeg,image/webp"></p>
+          <p><button class="btn btn-primary" type="submit" id="vpSend">Enviar solicitud</button></p>
+          <p id="vpResult" class="status info" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <h2 style="margin-top:34px" data-i18n="vip_features_t">Qué incluye VIP hoy</h2>
       <ul class="checks">
-        <li data-i18n="vip_f1">Problemas y pistas sin límite.</li>
-        <li data-i18n="vip_f2">Niveles de ordenador más fuertes.</li>
-        <li data-i18n="vip_f3">Análisis detallado de la partida.</li>
-        <li><span data-i18n="vip_f4">Tableros y piezas exclusivos</span></li>
+        <li data-i18n="vip_f1">Problemas sin límite diario — gratis son 10 al día.</li>
+        <li data-i18n="vip_f2">Pistas sin límite diario — gratis son 3 al día.</li>
       </ul>
+      <p class="small muted">Sin promesas de nada que no esté hecho. Una función VIP nueva aparece aquí el día que funciona y se prueba.</p>
     </div>
   </section>
 
@@ -193,7 +220,8 @@
 </footer>
 
 <script src="/release.js"></script>
-<script src="/app.js?v=54"></script><script src="/pagelang.js?v=21"></script>
+<script src="/busy.js?v=2"></script>
+<script src="/app.js?v=56"></script><script src="/pagelang.js?v=21"></script>
 <script src="/vip.js?v=9" defer></script>
 <script src="/histnav.js?v=2" defer></script>
 
@@ -201,7 +229,7 @@
 <script src="/counter.js?v=12" defer></script>
 <script src="/share.js" defer></script>
 <script>window.SAMI_INSTALL={name:'Enciclopedia de Ajedrez',apk:'/download/latest.apk',manifest:'/manifest.webmanifest',sw:'/sw.js'};</script>
-<script src="/install-app.js?v=54" defer></script>
+<script src="/install-app.js?v=56" defer></script>
 <script>window.addEventListener('load',function(){if(window.SamiInstall){SamiInstall.auto();}});</script>
 <script src="/navgroups.js" defer></script>
 <script src="/update.js?v=298" defer></script>
