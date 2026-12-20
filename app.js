@@ -175,7 +175,8 @@
     a.setAttribute('data-page', 'search');
     a.className = 'navsearch';
     a.setAttribute('data-i18n', 'nav_search');
-    a.textContent = 'بحث';
+    var lc = document.documentElement.lang || 'ar';
+    a.textContent = lc === 'en' ? 'Search' : (lc === 'es' ? 'Buscar' : 'بحث');
     var home = nav.querySelector('a[data-page="index"]');
     if (home && home.nextSibling) nav.insertBefore(a, home.nextSibling);
     else nav.insertBefore(a, nav.firstChild);
