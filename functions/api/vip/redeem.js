@@ -12,6 +12,8 @@ const MSG = {
 export const onRequest = async function (ctx) {
   const { request, env } = ctx;
   if (request.method !== 'POST') return fail('method', 'POST only', 405);
+  /* مقفول مع طلبات الاشتراك: مفيش تفعيل لحد ما الحاجز المدفوع يشتغل. */
+  return json({ ok: false, error: 'closed', message: 'تفعيل الاشتراك مش مفتوح دلوقتي.' }, 503);
   const b = await readJson(request);
   const phone = String(b.phone || '').replace(/[^\d]/g, '');
   const code = String(b.code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');

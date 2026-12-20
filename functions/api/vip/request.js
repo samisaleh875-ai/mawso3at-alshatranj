@@ -4,6 +4,9 @@ import { getJson, putJson, bump } from '../../_lib/store.js';
 export const onRequest = async function (ctx) {
   const { request, env } = ctx;
   if (request.method !== 'POST') return fail('method', 'POST only', 405);
+  /* مقفول بقرار ٢٠ ديسمبر: مفيش دفع ولا طلب تفعيل لحد ما الميزات المدفوعة تتبني وتتجرّب.
+     الرد مقفول من السيرفر كمان، مش من الصفحة بس، عشان محدش يبعت طلب مباشرة. */
+  return json({ ok: false, error: 'closed', message: 'الاشتراك مش مفتوح دلوقتي. الموقع كله مجاني لحد ما ميزات VIP تخلص.' }, 503);
   const b = await readJson(request);
   const phone = String(b.phone || '').replace(/[^\d]/g, '');
   if (!/^01[0125]\d{8}$/.test(phone)) return fail('phone', 'اكتب رقم موبايل مصري صحيح (11 رقم).');
