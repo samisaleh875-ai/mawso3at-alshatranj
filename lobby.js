@@ -123,7 +123,7 @@
       if (!d || !d.ok) { stopSearch((d && d.message) || 'مش قادرين نبدأ البحث.', 'bad'); return; }
       if (d.matched && d.code && d.token) { matched(d.code, d.token, d.color); return; }
       if (qTimer) clearInterval(qTimer);
-      qTimer = setInterval(poll, 2000);
+      qTimer = setInterval(poll, 3000);
       poll();
       if (qDeadline) clearTimeout(qDeadline);
       qDeadline = setTimeout(noOpponent, 45000);
@@ -142,7 +142,7 @@
   if (qCancel) qCancel.addEventListener('click', cancel);
 
   load();
-  timer = setInterval(load, 5000);
+  timer = setInterval(load, 15000);
   if (/[?&]quick=1/.test(location.search)) setTimeout(search, 400);
-  document.addEventListener('visibilitychange', function () { if (document.hidden) { clearInterval(timer); timer = null; } else if (!timer) { load(); timer = setInterval(load, 5000); } });
+  document.addEventListener('visibilitychange', function () { if (document.hidden) { clearInterval(timer); timer = null; } else if (!timer) { load(); timer = setInterval(load, 15000); } });
 })();

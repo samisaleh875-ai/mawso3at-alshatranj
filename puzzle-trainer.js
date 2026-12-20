@@ -50,6 +50,29 @@
     if (m) { m.appendChild(d); setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 4000); }
   }
 
+  /* الحاجز اليومي: كل لغز بياخد تصريح من السيرفر الأول. لو الحد خلص، بنقول
+     للزائر بالعربي وصل لحد فين — مش بنرمي خطأ. ولو الشبكة وقعت، بنسيب اللعب
+     يكمل (الحد قاعدة تجارية مش حماية أمنية). */
+  var gateBusy = false;
+  function ticket(cb) {
+    if (gateBusy) return;
+    gateBusy = true;
+    var done = function (d) { gateBusy = false; cb(d || { allowed: true, offline: true }); };
+    try {
+      fetch('/api/puzzle/ticket', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' })
+        .then(function (r) { return r.json(); })
+        .then(done, function () { done({ allowed: true, offline: true }); });
+    } catch (e) { done({ allowed: true, offline: true }); }
+  }
+  function limitMsg(d) {
+    var el = document.getElementById('status');
+    if (!el) return;
+    el.className = 'status info';
+    el.innerHTML = 'وصلت لحد ألغاز النهاردة (' + (d.limit || 10) + ' لغز). '
+      + 'بيرجع من الأول بعد نص الليل بتوقيت القاهرة. '
+      + '<b>مع VIP بتلعب ألغاز بلا حد يومي</b> — <a href="/vip">اشترك من هنا — ٥٠ جنيه في الشهر</a>.';
+  }
+
   function start(list) {
     if (!player) {
       player = new window.Chess.PuzzlePlayer(root, list);
@@ -79,7 +102,15 @@
   }
 
   function boot() {
-    if (window.RATED_PUZZLES && window.RATED_PUZZLES.length) { start(window.RATED_PUZZLES); return; }
+    var first = function (d) {
+      if (d && d.allowed === false) { limitMsg(d); return; }
+      if (window.RATED_PUZZLES && window.RATED_PUZZLES.length) { start(window.RATED_PUZZLES); return; }
+      loadData();
+    };
+    ticket(first);
+    return;
+  }
+  function loadData() {
     var s = document.createElement('script');
     s.src = DATA_SRC;
     s.async = true;
@@ -93,7 +124,34 @@
 
   if (elNext) elNext.addEventListener('click', function () {
     if (!done && cur) { var before = st.r; score(false); show(Math.round(st.r - before)); done = true; }
-    if (window.RATED_PUZZLES) start(window.RATED_PUZZLES);
+    ticket(function (d) {
+      if (d && d.allowed === false) { limitMsg(d); return; }
+      if (window.RATED_PUZZLES) start(window.RATED_PUZZLES);
+    });
+  });
+
+  /* التلميح: بياخد تصريح من السيرفر الأول (٣ في اليوم مجانًا)، وبعدها بيوري
+     القطعة اللي محتاجة تتحرك من غير ما يقول النقلة. */
+  var elHint = document.getElementById('ptrHint');
+  var elHintInfo = document.getElementById('ptrHintInfo');
+  function hintInfo(txt) { if (elHintInfo) elHintInfo.textContent = txt || ''; }
+  if (elHint) elHint.addEventListener('click', function () {
+    if (!player || done) { hintInfo('ابدأ لغز الأول.'); return; }
+    fetch('/api/puzzle/hint', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (d && d.allowed === false) {
+          if (elHintInfo) {
+            elHintInfo.innerHTML = 'وصلت لحد تلميحات النهاردة (' + (d.limit || 3) + '). '
+              + 'بيرجع من الأول بعد نص الليل بتوقيت القاهرة. '
+              + '<b>مع VIP التلميحات بلا حد</b> — <a href="/vip">اشترك من هنا — ٥٠ جنيه في الشهر</a>.';
+          }
+          return;
+        }
+        hintInfo(d && d.vip ? 'تلميح — VIP بلا حدود.' : 'تلميح ' + (d.used || '') + ' من ' + (d.limit || 3) + ' النهاردة.');
+        if (player && player.hint) player.hint();
+      })
+      .catch(function () { if (player && player.hint) player.hint(); });
   });
 
   if (document.readyState === 'complete') setTimeout(boot, 60);

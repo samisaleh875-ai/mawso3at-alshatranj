@@ -31,7 +31,16 @@
 
     var d = new Date();
     var day = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
-    fetch('/dm/' + (day % N) + '.json').then(function (r) { return r.json(); }).then(function (item) { run(item, root, C, d); }).catch(function () { var s = root.closest('section'); if (s) s.hidden = true; });
+    /* بنقرا قايمة الملفات اللي موجودة فعلاً الأول، عشان مانطلبش ملف مش موجود
+       (طلب فاشل = 404 صامت + وقت ضايع على شبكة ضعيفة). */
+    fetch('/dm/index.json', { cache: 'force-cache' }).then(function (r) { return r.json(); }).then(function (m) {
+      var list = (m && m.files) || [];
+      if (!list.length) throw new Error('empty');
+      return fetch('/dm/' + list[day % list.length] + '.json').then(function (r) {
+        if (!r.ok) throw new Error('missing');
+        return r.json();
+      }).then(function (item) { run(item, root, C, d); });
+    }).catch(function () { var s = root.closest('section'); if (s) s.hidden = true; });
   }
 
   function run(item, root, C, d) {

@@ -2,8 +2,19 @@
 (function () {
   'use strict';
   var SC = window.SCAuth, root = document.getElementById('lbRoot');
+  /* كاش ٦٠ ثانية في المتصفح: الصفحة العامة مبتسألش السيرفر كل مرة. */
+  function cachedJson(url, ttl) {
+    var key = 'cj:' + url, now = Date.now(), hit = null;
+    try { hit = JSON.parse(sessionStorage.getItem(key) || 'null'); } catch (e) {}
+    if (hit && hit.t && now - hit.t < (ttl || 60000) && hit.d) return Promise.resolve(hit.d);
+    return fetch(url, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+      try { sessionStorage.setItem(key, JSON.stringify({ t: now, d: d })); } catch (e) {}
+      return d;
+    });
+  }
+
   if (!SC || !root) return;
-  SC.api('/api/leaderboard').then(function (r) {
+  cachedJson('/api/leaderboard', 60000).then(function (r) {
     root.innerHTML = '';
     if (!r.players) { root.textContent = r.message || 'مش قادر أحمّل اللوحة دلوقتي.'; return; }
     if (!r.players.length) {

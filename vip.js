@@ -180,4 +180,66 @@ var VIP_PRICES = { month: 50, year: 399 };
     if (rPhone && !rPhone.value) rPhone.value = savedPh;
     check(savedPh);
   }
+
+  /* فورم طلب الاشتراك: رقم + خطة + رقم العملية + صورة الإثبات. */
+  var pay = document.getElementById('vipPay');
+  if (pay) {
+    var vpRes = document.getElementById('vpResult');
+    var vpSend = document.getElementById('vpSend');
+    var LNG = (document.documentElement.lang || 'ar').slice(0, 2);
+    var MSG = {
+      ar: { badPhone: 'اكتب رقم موبايل مصري صح (١١ رقم).', badRef: 'اكتب رقم عملية التحويل من رسالة فودافون كاش.',
+            sending: 'بنبعت الطلب…', big: 'الصورة كبيرة. صوّرها بجودة أقل وجرب تاني.',
+            ok: 'وصل طلبك. رقمه ', okTail: ' — بنراجعه ونفعّل، وهتلاقي حسابك اتفتح لوحده أول ما نخلص.',
+            fail: 'مش قادرين نبعت الطلب دلوقتي. جرّب تاني بعد شوية.', net: 'مش قادرين نوصل للسيرفر. جرّب تاني.' },
+      en: { badPhone: 'Enter a valid Egyptian mobile number (11 digits).', badRef: 'Enter the transaction number from the Vodafone Cash message.',
+            sending: 'Sending…', big: 'The image is too large. Take a lower-quality photo and try again.',
+            ok: 'Request received. Your reference is ', okTail: ' — we review it and activate; your account opens by itself once we are done.',
+            fail: 'We could not send the request right now. Please try again shortly.', net: 'We could not reach the server. Please try again.' },
+      es: { badPhone: 'Escribe un número móvil egipcio válido (11 dígitos).', badRef: 'Escribe el número de la operación del mensaje de Vodafone Cash.',
+            sending: 'Enviando…', big: 'La imagen es muy grande. Haz una foto de menor calidad e inténtalo otra vez.',
+            ok: 'Solicitud recibida. Tu referencia es ', okTail: ' — la revisamos y activamos; tu cuenta se abre sola cuando terminemos.',
+            fail: 'No pudimos enviar la solicitud ahora. Inténtalo de nuevo en un momento.', net: 'No pudimos conectar con el servidor. Inténtalo otra vez.' }
+    };
+    var M = MSG[LNG] || MSG.ar;
+    function say(txt, cls) { if (vpRes) { vpRes.textContent = txt; vpRes.className = 'status ' + (cls || 'info'); } }
+    function readProof(file) {
+      return new Promise(function (res) {
+        if (!file) return res('');
+        if (file.size > 300000) return res('big');
+        var fr = new FileReader();
+        fr.onload = function () { res(String(fr.result || '')); };
+        fr.onerror = function () { res(''); };
+        fr.readAsDataURL(file);
+      });
+    }
+    pay.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var phone = (document.getElementById('vpPhone').value || '').replace(/[^\d]/g, '');
+      var plan = document.getElementById('vpPlan').value === 'year' ? 'year' : 'month';
+      var ref = (document.getElementById('vpRef').value || '').replace(/[^0-9A-Za-z]/g, '');
+      var f = document.getElementById('vpProof');
+      if (!/^01[0125]\d{8}$/.test(phone)) { say(M.badPhone, 'bad'); return; }
+      if (ref.length < 3) { say(M.badRef, 'bad'); return; }
+      if (vpSend) { vpSend.disabled = true; }
+      say(M.sending);
+      readProof(f && f.files && f.files[0]).then(function (proof) {
+        if (proof === 'big') { say(M.big, 'bad'); if (vpSend) vpSend.disabled = false; return; }
+        return fetch('/api/vip/request', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ phone: phone, plan: plan, ref: ref, proof: proof })
+        }).then(function (r) { return r.json().then(function (d) { return { s: r.status, d: d }; }); }).then(function (x) {
+          if (x.d && x.d.ok) {
+            say(M.ok + x.d.id + M.okTail, 'good');
+            pay.reset();
+          } else {
+            say((x.d && x.d.message) || M.fail, 'bad');
+          }
+        });
+      }).catch(function () { say(M.net, 'bad'); })
+        .then(function () { if (vpSend) vpSend.disabled = false; });
+    });
+  }
+
 })();
