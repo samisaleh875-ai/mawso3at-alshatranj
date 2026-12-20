@@ -9,13 +9,13 @@
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#0a171d">
 <link rel="manifest" href="/manifest.webmanifest?v=3">
-<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/brand/shatranj-v1/apple-touch-icon.png?v=2">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Chess">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f5c4a'/%3E%3Crect x='6' y='6' width='9' height='9' rx='1' fill='%23e0b552'/%3E%3Crect x='17' y='17' width='9' height='9' rx='1' fill='%23e0b552'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="/style.css?v=80"><link rel="stylesheet" href="/palette.css?v=1">
+<link rel="icon" href="/brand/shatranj-v1/favicon.ico?v=2" sizes="16x16 32x32 48x48 64x64"><link rel="icon" type="image/png" sizes="192x192" href="/brand/shatranj-v1/icon-192.png?v=2">
+<link rel="stylesheet" href="/style.css?v=81"><link rel="stylesheet" href="/palette.css?v=1">
 <link rel="stylesheet" href="/install-app.css">
 <!--seo-->
 <link rel="canonical" href="https://mawso3at-alshatranj.pages.dev/en/encyclopedia/endgame-plans">
@@ -33,9 +33,6 @@
 <meta name="twitter:description" content="The fifth and last chapter of volume four: the active king, the outside passed pawn, drawn endings, and a practical method for any endgame.">
 <meta name="twitter:image" content="https://mawso3at-alshatranj.pages.dev/og-image.png">
 <!--/seo-->
-<link rel="alternate" hreflang="ar" href="https://mawso3at-alshatranj.pages.dev/encyclopedia/endgame-plans">
-<link rel="alternate" hreflang="en" href="https://mawso3at-alshatranj.pages.dev/en/encyclopedia/endgame-plans">
-<link rel="alternate" hreflang="x-default" href="https://mawso3at-alshatranj.pages.dev/encyclopedia/endgame-plans">
 <link rel="stylesheet" href="/navgroups.css">
 
 <style>
@@ -112,7 +109,8 @@ var onEn=(p==='/en'||p.indexOf('/en/')===0);
 if(l==='en'&&!onEn&&p.indexOf('/encyclopedia')===0){location.replace('/en'+p);return;}
 if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.replace(/^\/en/,'')+'?lang='+l);}
 }catch(e){}})();</script>
-<script>try{var _k='sami.a11y.v1';if(!localStorage.getItem(_k)){var f=parseInt(localStorage.getItem('sc_fs')||'0',10)||0;var c=localStorage.getItem('sc_hc')==='1';if(f||c){localStorage.setItem(_k,JSON.stringify({index:Math.min(6,f+1),contrast:c}));}}var _t=localStorage.getItem('sc_theme');if((_t==='light'||_t==='dark')&&!localStorage.getItem('sh_theme')){localStorage.setItem('sh_theme',JSON.stringify(_t));}}catch(e){}</script><script defer src="/sami-a11y.js?v=2.3" data-mount="accessibility-slot" data-side="start"></script>
+<script>try{var _k='sami.a11y.v1';if(!localStorage.getItem(_k)){var f=parseInt(localStorage.getItem('sc_fs')||'0',10)||0;var c=localStorage.getItem('sc_hc')==='1';if(f||c){localStorage.setItem(_k,JSON.stringify({index:Math.min(6,f+1),contrast:c}));}}var _t=localStorage.getItem('sc_theme');if((_t==='light'||_t==='dark')&&!localStorage.getItem('sh_theme')){localStorage.setItem('sh_theme',JSON.stringify(_t));}}catch(e){}</script><script defer src="/sami-a11y.js?v=2.5" data-mount="accessibility-slot" data-side="start"></script><script defer src="/palette-btn.js?v=2"></script>
+<link rel="alternate" hreflang="ar" href="https://mawso3at-alshatranj.pages.dev/encyclopedia/endgame-plans"><link rel="alternate" hreflang="en" href="https://mawso3at-alshatranj.pages.dev/en/encyclopedia/endgame-plans"><link rel="alternate" hreflang="x-default" href="https://mawso3at-alshatranj.pages.dev/encyclopedia/endgame-plans">
 </head>
 <body data-page="encyclopedia">
 <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
@@ -121,23 +119,23 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
   <div class="wrap">
     <div class="bar">
       <a class="brand" href="/en/">
-        <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0f5c4a"/><rect x="6" y="6" width="9" height="9" rx="1" fill="#e0b552"/><rect x="17" y="17" width="9" height="9" rx="1" fill="#e0b552"/><rect x="17" y="6" width="9" height="9" rx="1" fill="#1b8a6b"/><rect x="6" y="17" width="9" height="9" rx="1" fill="#1b8a6b"/></svg>
+        <img class="logo" src="/brand/shatranj-v1/header.webp" alt="" width="34" height="34" decoding="async">
         <span data-i18n="brand">Shatranj Encyclopedia</span>
       </a>
-      <span class="devbadge hdr" data-i18n="dev_badge">Under development</span>
-      <span id="accessibility-slot"></span><div class="spacer"></div>
-      <a class="themebtn ac-hdr" href="https://shatranj-pro.pages.dev/en/account" data-i18n-aria="nav_account" aria-label="My account"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c.9-3.6 4-5.5 7.5-5.5s6.6 1.9 7.5 5.5"/></svg></a>
-      <select id="lang" class="langsel" data-i18n-aria="lang_aria" aria-label="Change language"></select>
+      <div class="spacer"></div>
+      <a class="themebtn apk-hdr" id="apkHdr" href="/download/latest.apk" download data-i18n-aria="apk_btn" aria-label="تحميل التطبيق (APK)" title="تحميل التطبيق (APK) — الإصدار 1.28.1 · 3.8 ميجا"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"/><path d="M8 11l4 4 4-4"/><path d="M5 19h14"/></svg><span class="apk-hdr-t">تحميل</span></a><a class="themebtn ac-hdr" href="/en/account" data-i18n-aria="nav_account" aria-label="My account"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c.9-3.6 4-5.5 7.5-5.5s6.6 1.9 7.5 5.5"/></svg></a>
+      <span id="accessibility-slot"></span><select id="lang" class="langsel" data-i18n-aria="lang_aria" aria-label="Change language"></select>
     </div>
     <nav class="main" data-i18n-aria="menu" aria-label="Menu">
 <div class="navhome"><a href="/en/" data-page="index" data-i18n="nav_home">Home</a></div>
 <div class="navg" data-navgrp="play">
 <button type="button" class="navg-b" data-navg="play" data-i18n="navg_play" aria-expanded="false">Play</button>
 <div class="navg-list">
+<a href="/en/pro" data-page="pro" data-i18n="nav_pro">Pro Chess section</a>
 <a href="/en/#play" data-page="play" data-i18n="nav_play">Play now</a>
 <a href="/en/replay" data-page="replay" data-i18n="nav_replay">Game replayer</a>
-<a href="https://shatranj-pro.pages.dev/en/games" data-page="games" data-i18n="nav_games">Games</a>
-<a href="https://shatranj-pro.pages.dev/en/duel" data-page="duel" data-i18n="nav_duel">Two players</a>
+<a href="/en/games" data-page="games" data-i18n="nav_games">Games</a>
+<a href="/en/duel" data-page="duel" data-i18n="nav_duel">Two players</a>
 <a href="/en/speed" data-page="speed" data-i18n="nav_speed">Speed run</a>
 <a href="/en/rush" data-page="rush" data-i18n="nav_rush">Puzzle Rush</a>
 <a href="/en/impossible" data-page="impossible" data-i18n="nav_impossible">Impossible Position</a>
@@ -183,34 +181,33 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <a href="/en/wallpapers" data-page="wallpapers" data-i18n="nav_wallpapers">Wallpapers</a>
 <a href="/en/analyze" data-page="analyze" data-i18n="nav_analyze">Analysis</a>
 <a href="/en/game-review" data-page="game-review" data-i18n="nav_review">Game review</a>
-<a href="https://shatranj-pro.pages.dev/en/leaderboard" data-page="leaderboard" data-i18n="nav_leaderboard">Leaderboard</a>
+<a href="/en/leaderboard" data-page="leaderboard" data-i18n="nav_leaderboard">Leaderboard</a>
 <a href="/en/download" data-page="download" data-i18n="nav_download">Download the app</a>
 </div></div>
 <div class="navg" data-navgrp="account">
 <button type="button" class="navg-b" data-navg="account" data-i18n="navg_account" aria-expanded="false">Account</button>
 <div class="navg-list">
-<a href="https://shatranj-pro.pages.dev/en/account" data-page="account" data-i18n="nav_account">My account</a>
+<a href="/en/account" data-page="account" data-i18n="nav_account">My account</a>
 <a href="/en/vip" data-page="vip" data-i18n="nav_vip">VIP</a>
 </div></div>
     </nav>
   </div>
 </header>
-<main id="main" dir="ltr">
-<div class="enc-wrap">
-<p class="enc-back"><a href="/en/encyclopedia"><svg class="arw" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Encyclopedia</span></a></p>
+<main id="main" dir="ltr"><div class="enc-wrap">
+<p class="enc-back"><a href="/en/encyclopedia"><span class="arw">←</span> Back to the encyclopedia</a></p>
 <h1 class="enc-h1">Practical endgame plans</h1>
-<p class="enc-lead">Every lesson before this one was about a position. This one is about method: how do you handle an ending you have never seen? In the middlegame a plan can be an attack on the king; in the ending there is no king to attack, so the plan becomes the whole question.</p>
+<p class="enc-lead">Every chapter before this one was about a specific position; this one is about the method. How do you handle an endgame you have not memorised? In the middlegame you find a plan by attacking the king. In the endgame there is no king to attack, so the plan becomes the whole question.</p>
 
 <div class="enc-sec">
-<h2><bdi dir="ltr" class="mv">1.</bdi> Endings are not stored moves, they are ideas</h2>
-<p class="enc-p">A player who memorises endings as moves is lost at the first slightly different position. A player who understands the ideas finds a road: the active king, the passed pawn, the square that stops the opponent advancing. Three ideas cover most of what you will meet.</p>
-<p class="enc-p">And the first rule of every ending: look at your king before your pawn. An active king in the middle of the board is worth a pawn in most endings, and a passive king loses a pawn you already had.</p>
+<h2>1. In the endgame there are no memorised moves, only ideas</h2>
+<p class="enc-p">A player who memorises endgames as moves is lost at the first slightly different position. A player who understands the ideas finds his way: the active king, the passed pawn, and the square that stops the opponent advancing. Those three ideas cover most of what you will meet.</p>
+<p class="enc-p">The first rule in every endgame: look for your king first, not your pawn. An active king in the centre is worth a full pawn in most endgames, and a retreating king loses a pawn that was in his hand.</p>
+<p class="enc-p">That is the biggest difference between an average player and a strong one: the first counts pawns, the second counts the distance his king has to travel to reach the important square.</p>
 </div>
 
 <div class="enc-sec">
-<h2><bdi dir="ltr" class="mv">2.</bdi> The active king wins</h2>
-<p class="enc-p">Look at this position: two pawns facing each other on the same file, and the kings at roughly equal distance. The only difference is that the white king is nearer Black's pawn than the black king is to White's, and that difference alone settles the ending.</p>
-<div class="enc-board" role="img" aria-label="White king d5, pawn c4, black king e7, black pawn c5: White wins.">
+<h2>2. The active king wins</h2>
+<div class="enc-board" role="img" aria-label="Two pawns facing each other on the c-file, a white king on d5 and a black king on e7: the white king is closer to the enemy pawn, and that alone decides the endgame.">
 <div class="enc-lbl">8</div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
@@ -225,7 +222,7 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
-<div class="enc-sq d hl"><span class="bp">k</span></div>
+<div class="enc-sq d"><span class="bp">K</span></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
@@ -241,8 +238,8 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <div class="enc-lbl">5</div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
-<div class="enc-sq d hl"><span class="bp">p</span></div>
-<div class="enc-sq l hl"><span class="wp">K</span></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"><span class="wp">K</span></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
@@ -250,7 +247,7 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <div class="enc-lbl">4</div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
-<div class="enc-sq l hl"><span class="wp">P</span></div>
+<div class="enc-sq l"><span class="wp">P</span></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
@@ -259,7 +256,7 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <div class="enc-lbl">3</div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
+<div class="enc-sq d"><span class="bp">P</span></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
@@ -292,15 +289,22 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <div class="enc-lbl">f</div>
 <div class="enc-lbl">g</div>
 <div class="enc-lbl">h</div>
-</div>
-<p class="enc-cap">White king <bdi dir="ltr" class="mv">d5</bdi>, white pawn <bdi dir="ltr" class="mv">c4</bdi>, black king <bdi dir="ltr" class="mv">e7</bdi>, black pawn <bdi dir="ltr" class="mv">c5</bdi>: White wins, because his king reaches the pawn first.</p>
-<p class="enc-p">That is why endings are not counted in pawns alone but in who arrives first. Before you trade into an ending, ask one question: where will my king be when it starts?</p>
+<div class="enc-lbl"></div></div>
+<p class="enc-cap">Two pawns facing each other on the c-file, a white king on d5 and a black king on e7: the white king is closer to the enemy pawn, and that alone decides the endgame.</p>
+<p class="enc-p">Look at this position: two pawns facing each other on the same file, and the kings at roughly the same distance. The only difference is that the white king is closer to the enemy pawn than his own king is to his pawn, and that difference alone decides the endgame.</p>
+<p class="enc-p">So endgames are not measured by the number of pawns alone, but by who arrives first. And before you trade into an endgame, ask yourself one question: where will my king be when the endgame starts?</p>
 </div>
 
 <div class="enc-sec">
-<h2><bdi dir="ltr" class="mv">3.</bdi> The outside passed pawn: turning it into a win</h2>
-<p class="enc-p">A passed pawn on the edge is worth more than its value, because it forces the enemy king away from the other wing. Once that king walks across, the owner of the passed pawn finds a road to the remaining pawns.</p>
-<div class="enc-board" role="img" aria-label="White king b5 with pawns a5 and b4, black king f6 with a pawn on h6: White wins.">
+<h2>3. The outside passed pawn: how it turns into a win</h2>
+<p class="enc-p">A passed pawn on the edge of the board is worth more than its value, because it forces the enemy king to move away from the other wing. And when that king goes away, the pawn owner finds a road to the other pawns.</p>
+<p class="enc-p">The method is always the same: push the passed pawn first, then use the enemy king's occupation with it to bring your own king into the other side. Do not try to win with the passed pawn itself if the opponent can stop it; make it a decoy that keeps the king busy.</p>
+</div>
+
+<div class="enc-sec">
+<h2>4. And when there is nothing to do</h2>
+<p class="enc-p">Not every endgame is played for a win. If the pawns face each other and are blocked, and the kings stand opposite each other, the result is a draw and there is no plan that breaks it. Knowing that is a virtue, because a player who does not know it ruins his position looking for a win that is not there.</p>
+<div class="enc-board" role="img" aria-label="White king on f3 and pawn on f4, black king on f6 and pawn on f5: a draw, the pawns are blocked and the kings balance each other.">
 <div class="enc-lbl">8</div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
@@ -325,25 +329,25 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
-<div class="enc-sq d hl"><span class="bp">k</span></div>
+<div class="enc-sq d"><span class="bp">K</span></div>
 <div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="bp">p</span></div>
+<div class="enc-sq d"></div>
 <div class="enc-lbl">5</div>
-<div class="enc-sq d hl"><span class="wp">P</span></div>
-<div class="enc-sq l hl"><span class="wp">K</span></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"><span class="bp">P</span></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-lbl">4</div>
 <div class="enc-sq l"></div>
-<div class="enc-sq d hl"><span class="wp">P</span></div>
-<div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"><span class="wp">P</span></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
 <div class="enc-lbl">3</div>
@@ -352,7 +356,7 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
+<div class="enc-sq l"><span class="wp">K</span></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-lbl">2</div>
@@ -382,133 +386,57 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <div class="enc-lbl">f</div>
 <div class="enc-lbl">g</div>
 <div class="enc-lbl">h</div>
-</div>
-<p class="enc-cap">White king <bdi dir="ltr" class="mv">b5</bdi> with pawns on <bdi dir="ltr" class="mv">a5</bdi> and <bdi dir="ltr" class="mv">b4</bdi>, black king <bdi dir="ltr" class="mv">f6</bdi> with a pawn on <bdi dir="ltr" class="mv">h6</bdi>: White wins, because the outside pawn pulls the black king away.</p>
-<p class="enc-p">The method never changes: push the outside pawn first, then use the enemy king's trip to walk your own king into the other side. Do not try to win with the outside pawn itself when the opponent can stop it; use it as the decoy that ties his king down.</p>
-</div>
-
-<div class="enc-sec">
-<h2><bdi dir="ltr" class="mv">4.</bdi> And when there is nothing to do</h2>
-<p class="enc-p">Not every ending is played to win. When the pawns are facing and blocked, and the kings stand opposite each other, the game is drawn and no plan breaks it. Knowing that is a virtue, because the player who does not know it ruins his own position looking for a win that is not there.</p>
-<div class="enc-board" role="img" aria-label="White king f3, pawn f4, black king f6, black pawn f5: a draw.">
-<div class="enc-lbl">8</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">7</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">6</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d hl"><span class="bp">k</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">5</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l hl"><span class="bp">p</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">4</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d hl"><span class="wp">P</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">3</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l hl"><span class="wp">K</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">2</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">1</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl"></div>
-<div class="enc-lbl">a</div>
-<div class="enc-lbl">b</div>
-<div class="enc-lbl">c</div>
-<div class="enc-lbl">d</div>
-<div class="enc-lbl">e</div>
-<div class="enc-lbl">f</div>
-<div class="enc-lbl">g</div>
-<div class="enc-lbl">h</div>
-</div>
-<p class="enc-cap">White king <bdi dir="ltr" class="mv">f3</bdi>, white pawn <bdi dir="ltr" class="mv">f4</bdi>, black king <bdi dir="ltr" class="mv">f6</bdi>, black pawn <bdi dir="ltr" class="mv">f5</bdi>: a draw, the pawns are blocked and the kings balanced.</p>
-<p class="enc-p">The practical mistake here is moving a pawn or a king for no reason. In a drawn ending every move should be either necessary or useful, or it is the move that loses half a point.</p>
+<div class="enc-lbl"></div></div>
+<p class="enc-cap">White king on f3 and pawn on f4, black king on f6 and pawn on f5: a draw, the pawns are blocked and the kings balance each other.</p>
+<p class="enc-p">The practical mistake here is moving a pawn or a king without a reason. Every move in a drawn endgame must be either necessary or useful, otherwise it is the move that loses the half point.</p>
 </div>
 
 <div class="enc-sec">
-<h2><bdi dir="ltr" class="mv">5.</bdi> A practical method for any ending</h2>
-<ul class="enc-list">
-<li><b>Ask what each king is for.</b> An active king, in the centre or near the enemy pawns, is the first thing to look for.</li>
-<li><b>Count the pawns and note their files</b>: a passed pawn, doubled pawns, a rook pawn, these are what decide.</li>
-<li><b>Look for the passed pawn</b>, and if you have none, look for the road that creates one.</li>
-<li><b>Count squares, not piece values</b>: in an ending a knight may beat a bishop or the other way round, and the squares decide which.</li>
-<li><b>Know when to stop</b>: if the position is truly drawn, a draw is a good result, not a failure.</li>
-</ul>
+<h2>5. A practical method for any endgame</h2>
+<p class="enc-p">Ask: what is each king's target? The active king in the centre or near the enemy pawns is the first thing you look for.</p>
+<p class="enc-p">Know the number of pawns and their files: a passed pawn, doubled pawns, a pawn on the edge. These are what decide.</p>
+<p class="enc-p">Look for the passed pawn, and if you do not have one, look for the road that creates one.</p>
+<p class="enc-p">Count the position of the king rather than the value of the piece: in an endgame a knight may be better than a bishop or the other way round, and the position is what decides.</p>
+<p class="enc-p">Know when to stop: if the position is truly drawn, a draw is a good result, not a failure.</p>
+<p class="enc-p">And a third idea completes the other two: the less valuable piece can be the stronger one in an endgame, because the position decides. A knight in a closed endgame is stronger than a bishop, a bishop in an open endgame is stronger than a knight, and a rook in an endgame with pawns on both wings is stronger than a minor piece.</p>
 </div>
 
 <div class="enc-sec">
-<h2><bdi dir="ltr" class="mv">6.</bdi> Summing up volume four</h2>
-<p class="enc-p">This is the last lesson of the endgame volume. It gave you five rules: the king fights like a piece, key squares decide pawn endings, a minor piece supplies the waiting moves that break a stalemate, the queen does not win alone against a pawn on the seventh, and a plan matters more than memorised moves.</p>
-<p class="enc-p">Keep those five and you know more about endings than most players do. You only have to remember them before the last trade, not after it.</p>
+<h2>6. The difference between a right trade and a wrong one</h2>
+<p class="enc-p">Most of what decides an endgame happens before the endgame: the last trade. When you trade a piece, picture the endgame you are heading into and ask: is my king better than his in that endgame?</p>
+<p class="enc-p">If the answer is no, the trade is wrong even if the material is equal. If the answer is yes, the trade is right even if you give up a quarter pawn in the evaluation.</p>
 </div>
 
 <div class="enc-sec">
-<details class="enc-q"><summary>Do endings need memory or understanding?</summary><p>Both, but understanding first. The few basic positions should be known closely; everything else is played by ideas: the active king, the passed pawn, the square that stops the opponent. A player who understands can work it out; a player who only memorises is lost at the first difference.</p></details>
-<details class="enc-q"><summary>What is the most common endgame mistake?</summary><p>Moving a pawn instead of the king. The beginner pushes his pawn and slows himself down; the strong player brings his king first and pushes the pawn once the king is on the right square. That difference alone decides hundreds of endings.</p></details>
-<details class="enc-q"><summary>How do I train endings?</summary><p>Start with the few basic positions, then play endings from positions taken out of your own games, once with the advantage and once without it. The best method is to explain to yourself what each king is trying to do before every move, because that explanation is what most players are missing.</p></details>
+<h2>7. The mistakes that repeat</h2>
+<p class="enc-p">The first mistake: moving pawns in the endgame instead of moving the king. Pawns do not come back, and every pawn move creates a permanent weakness. The king moves and repairs itself; the pawn does not.</p>
+<p class="enc-p">The second: playing for a win in a theoretically drawn position and ruining the position in the attempt. The third: accepting a draw in a clearly winning position, and giving up a full point for half.</p>
 </div>
 
 <div class="enc-sec">
-<h2>Next lesson</h2>
-<p class="enc-p">Volume four ends here. Volume five begins with the road to serious play: how to build real training, how to analyse your own games, and how to handle a tournament.</p>
-<p class="enc-p"><a class="enc-cta" href="/en/encyclopedia">Back to the encyclopedia map</a></p>
+<h2>8. How to train endgames</h2>
+<p class="enc-p">The best method is not memorising positions, it is playing them. Start with a king, a pawn and a king, play it against the computer or a friend, and try both sides: the attacker once and the defender once.</p>
+<p class="enc-p">Then repeat with a rook endgame, a queen endgame, and a minor piece endgame. Each endgame teaches you one idea, and the idea repeats in the others.</p>
+<p class="enc-p">And finally, do not forget that an endgame is played by the same principles as the middlegame: safety, activity and coordination. A safe king in the endgame is an active king, an active piece is one standing on a square where it works, and coordination means the pieces working on the same target.</p>
 </div>
 
-<p class="enc-by">Written by Sami Saleh — Shatranj Encyclopedia. Original content written for this site; all rights reserved.</p>
+<div class="enc-sec">
+<h2>9. The summary of Volume Four</h2>
+<p class="enc-p">This is the last chapter in the endgame volume. It gave you five rules: the king fights like a piece, the key squares decide pawn endgames, the minor piece gives waiting moves that break a blockade, the queen does not win alone against a pawn on the seventh rank, and the plan matters more than the moves.</p>
+<p class="enc-p">If you remember those five, you know more about endgames than most players do, and it is enough to recall them before the last trade, not after it.</p>
 </div>
 
+<div class="enc-sec">
+<h2>Exercises</h2>
+<details class="enc-q"><summary>Do endgames need memory or understanding?</summary><p>Understanding. There are three ideas: the active king, the passed pawn, and the square that stops the advance. Whoever understands them can handle positions he has never seen.</p></details>
+<details class="enc-q"><summary>What is the most repeated mistake in endgames?</summary><p>Moving pawns instead of moving the king. Pawns do not come back, and every pawn move creates a permanent weakness that cannot be repaired.</p></details>
+<details class="enc-q"><summary>How do I train endgames?</summary><p>By playing them, not memorising them. Take a simple position and play both sides, then move on to a rook endgame, then a queen endgame, then a minor piece endgame.</p></details>
+<details class="enc-q"><summary>What question do you ask before the last trade?</summary><p>Where will my king be in the endgame, and where will his be. The closer king decides the result, not the number of pawns.</p></details>
+<details class="enc-q"><summary>When is a draw a good result?</summary><p>When the position is truly drawn and there is no breakthrough. Accepting it then is a calculated decision, and forcing it further usually ruins the position.</p></details>
+</div>
+
+<div class="enc-vol"><h2>Where this chapter sits</h2><p>Volume 4: endgames, the last chapter.</p><ol><li><a href="/en/encyclopedia/endgame-plans">Practical endgame plans</a></li></ol></div>
+</div>
 </main>
 <script>(function(){var last=window.pageYOffset||0,t=null;
 document.body.classList.add('enc-hide');
@@ -555,9 +483,8 @@ upd();});
 <footer class="site">
   <div class="wrap">
     <p class="small" data-i18n="footer_tagline">Shatranj Encyclopedia — completely free</p>
-    <p class="devbadge ftr" data-i18n="dev_badge">Under development</p>
     <p class="small muted mt-note" data-i18n="mt_note"></p>
-    <a class="foot-one" href="https://sami-links.pages.dev" rel="noopener">All my links</a>
+    <a class="foot-one" href="https://rawabti.pages.dev" rel="noopener">All my links</a>
     <p class="small ftr-rights">© <span id="year">2026</span> Sami Saleh — All rights reserved.</p>
     <div class="flinks">
       <a href="/en/about" data-i18n="nav_about">About the app</a>
@@ -567,19 +494,20 @@ upd();});
       <a href="/en/contact" data-i18n="nav_contact">Contact</a>
     </div>
   </div>
-  </footer>
+  <nav class="langlinks" aria-label="Language"><a href="/" hreflang="ar" lang="ar">العربية</a><span class="cur" aria-current="page" lang="en">English</span><a href="/es/" hreflang="es" lang="es">Español</a></nav>
+</footer>
 
 <script src="/engine.js"></script>
 <script src="/release.js"></script>
 <script src="/rules.js"></script>
-<script src="/app.js?v=52"></script><script src="/pagelang.js?v=21"></script>
+<script src="/app.js?v=54"></script><script src="/pagelang.js?v=21"></script>
 <script src="/histnav.js?v=2" defer></script>
 
 <script src="/ar-numerals.js" defer></script>
-<script src="/counter.js?v=8" defer></script>
+<script src="/counter.js?v=12" defer></script>
 <script src="/share.js" defer></script>
-<script>window.SAMI_INSTALL={name:'Shatranj Pro',apk:'/download/latest.apk',manifest:'/manifest.webmanifest',sw:'/sw.js'};</script>
-<script src="/install-app.js?v=52" defer></script>
+<script>window.SAMI_INSTALL={name:'Shatranj Encyclopedia',apk:'/download/latest.apk',manifest:'/manifest.webmanifest',sw:'/sw.js'};</script>
+<script src="/install-app.js?v=54" defer></script>
 <script>window.addEventListener('load',function(){if(window.SamiInstall){SamiInstall.auto();}});</script>
 <script src="/navgroups.js" defer></script>
 <script src="/update.js?v=298" defer></script>

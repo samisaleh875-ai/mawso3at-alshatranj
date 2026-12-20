@@ -11,10 +11,11 @@
   'use strict';
 
   var SITE = 'shatranj';
+  /* العدّاد الرسمي اللي الداشبورد بيقراه: /api/count?type=download على نفس الموقع */
+  var LURL = '/api/count?type=download';
   var BASE = 'https://sami-counters.samisaleh875.workers.dev/api/count';
   var VURL = BASE + '?site=' + SITE;
   var DURL = BASE + '?site=' + SITE + '-dl';
-  var DEF = { v: 1, t: 0, dl: 0 };          /* النسخة الستاتيك — تتحدث مع كل نشر */
   var LS = 'sc_counts_v1';
   var KEY = 'sc_internal';
 
@@ -77,13 +78,22 @@
     return host;
   }
 
+  /* الأرقام بتترسم بس لما تيجي حقيقية من الشبكة أو من كاش اليوم.
+     مفيش أي رقم مكتوب جوه الملف: لو الطلب فشل أو إحنا بوت، الشريط يختفي تمامًا.
+     رقم غلط أسوأ من مفيش رقم. */
   function paint(d) {
     var el = box();
     if (!el) return;
+    var v = (d && typeof d.v === 'number') ? d.v : null;
+    var t = (d && typeof d.t === 'number') ? d.t : null;
+    var dl = (d && typeof d.dl === 'number') ? d.dl : null;
+    if (v === null && t === null && dl === null) {
+      el.hidden = true;
+      if (el.textContent) el.textContent = '';
+      return;
+    }
     var L = T[lang()];
-    var v = (d && typeof d.v === 'number') ? d.v : DEF.v;
-    var t = (d && typeof d.t === 'number') ? d.t : DEF.t;
-    var dl = (d && typeof d.dl === 'number') ? d.dl : DEF.dl;
+    el.hidden = false;
     el.innerHTML = '';
     function part(label, val, first) {
       if (!first) {
@@ -94,25 +104,33 @@
       var b = document.createElement('b'); b.textContent = num(val);
       el.appendChild(l); el.appendChild(b);
     }
-    part(L.v, v, true);
-    part(L.t, t, false);
-    part(L.dl, dl, false);
+    var first = true;
+    if (v !== null) { part(L.v, v, first); first = false; }
+    if (t !== null) { part(L.t, t, first); first = false; }
+    if (dl !== null) { part(L.dl, dl, first); first = false; }
     el.setAttribute('dir', lang() === 'en' ? 'ltr' : 'rtl');
   }
 
-  var state = { v: DEF.v, t: DEF.t, dl: DEF.dl };
+  var state = { v: null, t: null, dl: null };
 
-  function cacheGet() {
+  /* الرقم المعروض بيتجدد كل ١٠ دقايق. الطلب نفسه مش أكتر من واحد كل ٥ دقايق
+     لكل متصفح، ولو الأرقام المحفوظة قديمة بنعرضها زي ما هي بدل ما نرجع للستاتيك. */
+  var FRESH = 10 * 60 * 1000;
+  var TRY_WINDOW = 5 * 60 * 1000;
+
+  function cacheRead() {
     try {
       var raw = localStorage.getItem(LS);
       if (!raw) return null;
       var o = JSON.parse(raw);
       if (!o || o.d !== day()) return null;
+      if (typeof o.v !== 'number' || typeof o.t !== 'number') return null;
+      o.stale = !o.at || (Date.now() - Number(o.at)) > FRESH;
       return o;
     } catch (e) { return null; }
   }
   function cacheSet() {
-    try { localStorage.setItem(LS, JSON.stringify({ d: day(), v: state.v, t: state.t, dl: state.dl })); } catch (e) {}
+    try { localStorage.setItem(LS, JSON.stringify({ d: day(), at: Date.now(), v: state.v, t: state.t, dl: state.dl })); } catch (e) {}
   }
 
   function getJSON(url) {
@@ -130,17 +148,46 @@
 
   var TRY = 'sc_try_v1';
   function recentTry() {
-    try { var t = Number(localStorage.getItem(TRY) || 0); return (Date.now() - t) < 1800000; } catch (e) { return false; }
+    try { var t = Number(localStorage.getItem(TRY) || 0); return (Date.now() - t) < TRY_WINDOW; } catch (e) { return false; }
   }
   function markTry() { try { localStorage.setItem(TRY, String(Date.now())); } catch (e) {} }
 
+  function isBot() {
+    var ua = navigator.userAgent || '';
+    if (!ua || ua.length < 20) return true;
+    if (navigator.webdriver) return true;
+    return BOT.test(ua);
+  }
+
+  function refreshDownloads(internal) {
+    getJSON(LURL).then(function (d) {
+      if (d && !d.error && typeof d.total === 'number') { state.dl = d.total; paint(state); cacheSet(); }
+    }, function () {});
+    getJSON(DURL + (internal ? '&internal=1' : '')).then(function (d) {
+      if (d && !d.error) {
+        var n = (typeof d.downloads === 'number') ? d.downloads : (typeof d.total === 'number' ? d.total : null);
+        if (n !== null && n > 0) { state.dl = Math.max(Number(state.dl) || 0, n); paint(state); cacheSet(); }
+      }
+    }, function () {});
+  }
+
   function run() {
     paint(state);
-    var c = cacheGet();
-    if (c) { state = { v: c.v, t: c.t, dl: c.dl }; paint(state); return; }
-    var ua = navigator.userAgent || '';
-    if (!ua || ua.length < 20 || navigator.webdriver || BOT.test(ua)) return;
-    if (recentTry()) return;
+    var c = cacheRead();
+    if (c) {
+      state = { v: c.v, t: c.t, dl: c.dl };
+      paint(state);
+      if (!c.stale) return;
+      if (isBot() || recentTry()) return;
+      markTry();
+      var int2 = hasFlag();
+      getJSON(VURL + (int2 ? '&internal=1' : '')).then(function (d) {
+        applyVisits(d); paint(state); cacheSet();
+      }, function () {});
+      refreshDownloads(int2);
+      return;
+    }
+    if (isBot() || recentTry()) return;
     markTry();
 
     var internal = hasFlag();
@@ -168,8 +215,16 @@
     var f = h.split('?')[0].split('#')[0].split('/').pop() || 'file';
     f = f.toLowerCase().replace(/[^a-z0-9._-]/g, '').slice(0, 40);
     try { if (sessionStorage.getItem('sc_dl_' + f) === '1') return; sessionStorage.setItem('sc_dl_' + f, '1'); } catch (e) {}
-    state.dl = (Number(state.dl) || 0) + 1;
-    paint(state);
+    if (typeof state.dl === 'number') { state.dl = state.dl + 1; paint(state); }
+    /* ١) العدّاد الرسمي على نفس الموقع — POST، مش بيرجّع التنزيل لو وقع */
+    try {
+      if (navigator.sendBeacon) navigator.sendBeacon(LURL);
+      else fetch(LURL, { method: 'POST', keepalive: true, cache: 'no-store' });
+    } catch (e) {}
+    getJSON(LURL).then(function (d) {
+      if (d && typeof d.total === 'number') { state.dl = d.total; paint(state); cacheSet(); }
+    }, function () {});
+    /* ٢) عدّاد العامل الخارجي — زي ما كان، للاحتياط */
     try {
       var q = DURL + '&hit=1&type=download&f=' + encodeURIComponent(f);
       if (navigator.sendBeacon) navigator.sendBeacon(q); else fetch(q, { mode: 'cors', cache: 'no-store', keepalive: true });

@@ -18,6 +18,9 @@
 
   /* اللغة بتتحدد بعد ما الصفحة تشتغل، فبنسأل كل مرة بدل ما نجمّدها */
   function isEn() { return document.documentElement.lang === 'en'; }
+  function isEs() { return document.documentElement.lang === 'es'; }
+  /* نص واحد لكل لغة: عربي / إنجليزي / إسباني */
+  function T(ar, en, es) { return isEn() ? en : (isEs() ? (es || en) : ar); }
   var GLYPH = { k: '\u265A', q: '\u265B', r: '\u265C', b: '\u265D', n: '\u265E', p: '\u265F' };
   var ARD = { '0': '0', '1': '1', '2': '2', '3': '3', '4': '4', '5': '5', '6': '6', '7': '7', '8': '8', '9': '9' };
   function num(n) {
@@ -110,7 +113,9 @@
     var elFlagTxt = document.getElementById('liveFlagTxt');
     if (elFlagTxt) {
       var on = !!(LAST && LAST.live);
-      elFlagTxt.textContent = on ? (en ? 'Live now' : 'مباشر الآن') : (en ? 'Not on air' : 'مش شغالة دلوقتي');
+      elFlagTxt.textContent = on
+        ? T('مباشر الآن', 'Live now', 'En directo')
+        : T('مفيش جولة جارية دلوقتي', 'No round in play', 'Sin ronda en juego');
     }
   }
 
@@ -145,8 +150,8 @@
     if (onAir) { n.hidden = true; n.innerHTML = ''; return; }
     var id = d && d.id ? d.id : '';
     n.hidden = false;
-    n.innerHTML = (en ? 'The stream is not on air now. It starts with the round.'
-                      : 'البث مش شغال دلوقتي — بيبدأ مع الجولة.')
+    n.innerHTML = T('البث بيبدأ مع الجولة.', 'The stream starts with the round.',
+                     'La retransmisión empieza con la ronda.')
       + (id ? ' <a href="https://www.youtube.com/watch?v=' + id + '" rel="noopener" target="_blank">'
               + (en ? 'Last broadcast' : 'آخر بث') + '</a>' : '');
   }

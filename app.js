@@ -5,16 +5,9 @@
   var LANGS = [
     { code: 'ar', name: 'العربية', dir: 'rtl' },
     { code: 'en', name: 'English', dir: 'ltr' },
-    { code: 'fr', name: 'Français', dir: 'ltr' },
-    { code: 'es', name: 'Español', dir: 'ltr' },
-    { code: 'de', name: 'Deutsch', dir: 'ltr' },
-    { code: 'tr', name: 'Türkçe', dir: 'ltr' },
-    { code: 'ur', name: 'اردو', dir: 'rtl' },
-    { code: 'id', name: 'Indonesian', dir: 'ltr' },
-    { code: 'ru', name: 'Русский', dir: 'ltr' },
-    { code: 'zh', name: '中文', dir: 'ltr' }
+    { code: 'es', name: 'Español', dir: 'ltr' }
   ];
-  /* صفحات ملهاش نسخة إنجليزية بتعلّم نفسها data-no-en، فبنشيل خيار English من قائمة اللغات */
+  /* اللغات اللي ليها صفحات فعلية بس. أي لغة جديدة تتضاف هنا لما صفحاتها تبقى جاهزة. */
   var NO_EN = false;
   try { NO_EN = document.documentElement.getAttribute('data-no-en') === '1'; } catch (e) {}
   var SHOWN = LANGS.filter(function (l) { return !(NO_EN && l.code === 'en'); });
@@ -205,6 +198,8 @@
   }
 
   function setupLiveLink() {
+    /* مؤقتًا: مفيش جولة مجدولة، فمفيش لينك بطولة في القايمة ولا شريحة «مباشر». */
+    return;
     var nav = document.querySelector('header.site nav.main');
     if (!nav) return;
     var a = nav.querySelector('a[data-page="live"]');
@@ -479,7 +474,24 @@
 /* تثبيت التطبيق (PWA): تسجيل الـservice worker وزرار «ثبّت التطبيق» */
 (function () {
   if ('serviceWorker' in navigator && location.protocol === 'https:') {
-    window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(function () {}); });
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('/sw.js', { scope: '/', updateViaCache: 'none' }).then(function (reg) {
+        try { reg.update(); } catch (e) {}
+        try {
+          reg.addEventListener('updatefound', function () {
+            var nw = reg.installing;
+            if (!nw) return;
+            nw.addEventListener('statechange', function () {
+              if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+                try {
+                  if (!sessionStorage.getItem('sc_sw_reload')) { sessionStorage.setItem('sc_sw_reload', '1'); location.reload(); }
+                } catch (e) {}
+              }
+            });
+          });
+        } catch (e) {}
+      }).catch(function () {});
+    });
   }
   var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone;
   /* التحميل المباشر (APK) مش بيعتمد على أي حاجة من PWA، فمفيش return هنا */
@@ -505,15 +517,21 @@
     var strip = document.createElement('div');
     strip.className = 'wrap install-strip'; strip.id = 'installStrip';
     strip.appendChild(p);
-    var apk = document.createElement('a');
-    apk.id = 'apkBtn'; apk.className = 'btn btn-primary'; apk.href = '/download/latest.apk';
-    apk.setAttribute('download', ''); apk.setAttribute('data-i18n', 'apk_btn');
-    apk.textContent = tt('apk_btn', 'تحميل التطبيق (APK)');
-    apk.style.marginInlineEnd = '10px';
-    p.insertBefore(apk, b);
-    footer.parentNode.insertBefore(strip, footer);
+    /* زرار التحميل بقى لينك حقيقي في الـHTML (#apkHdr). لو موجود، مش بنبني
+       نسخة تانية بكود — زرارين تحميل ورا بعض في نفس الصفحة غلط. */
+    if (!document.getElementById('apkHdr')) {
+      var apk = document.createElement('a');
+      apk.id = 'apkBtn'; apk.className = 'btn btn-primary'; apk.href = '/download/latest.apk';
+      apk.setAttribute('download', ''); apk.setAttribute('data-i18n', 'apk_btn');
+      apk.textContent = tt('apk_btn', 'تحميل التطبيق (APK)');
+      apk.style.marginInlineEnd = '10px';
+      p.insertBefore(apk, b);
+    }
     b.hidden = !(ios || deferred);
     if (b.hidden) b.style.display = 'none';
+    var hasApk = !!p.querySelector('#apkBtn');
+    if (!hasApk && b.hidden) return;
+    footer.parentNode.insertBefore(strip, footer);
     function act() {
       if (deferred) { deferred.prompt(); deferred.userChoice.then(function () { deferred = null; hideAll(); }); }
       else {
@@ -527,7 +545,7 @@
     b.addEventListener('click', act);
     /* أيقونة التثبيت في الهيدر: نفس السلوك في كل الصفحات */
     var bar = document.querySelector('header.site .bar');
-    if (bar && !document.getElementById('installHdr')) {
+    if (bar && !document.getElementById('installHdr') && !document.getElementById('apkHdr')) {
       var h = document.createElement('a');
       h.id = 'installHdr'; h.className = 'themebtn'; h.href = '/download/latest.apk';
       h.setAttribute('download', '');
@@ -570,8 +588,8 @@
 })();
 
 /* ---------- in-app update check ----------
- * The installed app sends its build in the user agent (ShatranjProApp/1.28.0)
- * or as ?appv=1.28.0. The site compares it with /version.json and, if the
+ * The installed app sends its build in the user agent (ShatranjProApp/1.28.1)
+ * or as ?appv=1.28.1. The site compares it with /version.json and, if the
  * build is older, shows a full-width bar at the top that installs the new APK
  * over the old one. Nothing is shown in a normal browser.
  */

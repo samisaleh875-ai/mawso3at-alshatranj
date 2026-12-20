@@ -9,13 +9,13 @@
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#0a171d">
 <link rel="manifest" href="/manifest.webmanifest?v=3">
-<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/brand/shatranj-v1/apple-touch-icon.png?v=2">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Chess">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f5c4a'/%3E%3Crect x='6' y='6' width='9' height='9' rx='1' fill='%23e0b552'/%3E%3Crect x='17' y='17' width='9' height='9' rx='1' fill='%23e0b552'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="/style.css?v=80"><link rel="stylesheet" href="/palette.css?v=1">
+<link rel="icon" href="/brand/shatranj-v1/favicon.ico?v=2" sizes="16x16 32x32 48x48 64x64"><link rel="icon" type="image/png" sizes="192x192" href="/brand/shatranj-v1/icon-192.png?v=2">
+<link rel="stylesheet" href="/style.css?v=81"><link rel="stylesheet" href="/palette.css?v=1">
 <link rel="stylesheet" href="/install-app.css">
 <!--seo-->
 <link rel="canonical" href="https://mawso3at-alshatranj.pages.dev/en/encyclopedia/opening-mistakes">
@@ -33,9 +33,6 @@
 <meta name="twitter:description" content="Volume 2: the six most common opening mistakes and how to avoid them, from moving a piece twice to bringing the queen out early.">
 <meta name="twitter:image" content="https://mawso3at-alshatranj.pages.dev/og-image.png">
 <!--/seo-->
-<link rel="alternate" hreflang="ar" href="https://mawso3at-alshatranj.pages.dev/encyclopedia/opening-mistakes">
-<link rel="alternate" hreflang="en" href="https://mawso3at-alshatranj.pages.dev/en/encyclopedia/opening-mistakes">
-<link rel="alternate" hreflang="x-default" href="https://mawso3at-alshatranj.pages.dev/encyclopedia/opening-mistakes">
 <link rel="stylesheet" href="/navgroups.css">
 
 <style>
@@ -112,7 +109,8 @@ var onEn=(p==='/en'||p.indexOf('/en/')===0);
 if(l==='en'&&!onEn&&p.indexOf('/encyclopedia')===0){location.replace('/en'+p);return;}
 if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.replace(/^\/en/,'')+'?lang='+l);}
 }catch(e){}})();</script>
-<script>try{var _k='sami.a11y.v1';if(!localStorage.getItem(_k)){var f=parseInt(localStorage.getItem('sc_fs')||'0',10)||0;var c=localStorage.getItem('sc_hc')==='1';if(f||c){localStorage.setItem(_k,JSON.stringify({index:Math.min(6,f+1),contrast:c}));}}var _t=localStorage.getItem('sc_theme');if((_t==='light'||_t==='dark')&&!localStorage.getItem('sh_theme')){localStorage.setItem('sh_theme',JSON.stringify(_t));}}catch(e){}</script><script defer src="/sami-a11y.js?v=2.3" data-mount="accessibility-slot" data-side="start"></script>
+<script>try{var _k='sami.a11y.v1';if(!localStorage.getItem(_k)){var f=parseInt(localStorage.getItem('sc_fs')||'0',10)||0;var c=localStorage.getItem('sc_hc')==='1';if(f||c){localStorage.setItem(_k,JSON.stringify({index:Math.min(6,f+1),contrast:c}));}}var _t=localStorage.getItem('sc_theme');if((_t==='light'||_t==='dark')&&!localStorage.getItem('sh_theme')){localStorage.setItem('sh_theme',JSON.stringify(_t));}}catch(e){}</script><script defer src="/sami-a11y.js?v=2.5" data-mount="accessibility-slot" data-side="start"></script><script defer src="/palette-btn.js?v=2"></script>
+<link rel="alternate" hreflang="ar" href="https://mawso3at-alshatranj.pages.dev/encyclopedia/opening-mistakes"><link rel="alternate" hreflang="en" href="https://mawso3at-alshatranj.pages.dev/en/encyclopedia/opening-mistakes"><link rel="alternate" hreflang="x-default" href="https://mawso3at-alshatranj.pages.dev/encyclopedia/opening-mistakes">
 </head>
 <body data-page="encyclopedia">
 <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
@@ -121,23 +119,23 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
   <div class="wrap">
     <div class="bar">
       <a class="brand" href="/en/">
-        <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0f5c4a"/><rect x="6" y="6" width="9" height="9" rx="1" fill="#e0b552"/><rect x="17" y="17" width="9" height="9" rx="1" fill="#e0b552"/><rect x="17" y="6" width="9" height="9" rx="1" fill="#1b8a6b"/><rect x="6" y="17" width="9" height="9" rx="1" fill="#1b8a6b"/></svg>
+        <img class="logo" src="/brand/shatranj-v1/header.webp" alt="" width="34" height="34" decoding="async">
         <span data-i18n="brand">Shatranj Encyclopedia</span>
       </a>
-      <span class="devbadge hdr" data-i18n="dev_badge">Under development</span>
-      <span id="accessibility-slot"></span><div class="spacer"></div>
-      <a class="themebtn ac-hdr" href="https://shatranj-pro.pages.dev/en/account" data-i18n-aria="nav_account" aria-label="My account"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c.9-3.6 4-5.5 7.5-5.5s6.6 1.9 7.5 5.5"/></svg></a>
-      <select id="lang" class="langsel" data-i18n-aria="lang_aria" aria-label="Change language"></select>
+      <div class="spacer"></div>
+      <a class="themebtn apk-hdr" id="apkHdr" href="/download/latest.apk" download data-i18n-aria="apk_btn" aria-label="تحميل التطبيق (APK)" title="تحميل التطبيق (APK) — الإصدار 1.28.1 · 3.8 ميجا"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"/><path d="M8 11l4 4 4-4"/><path d="M5 19h14"/></svg><span class="apk-hdr-t">تحميل</span></a><a class="themebtn ac-hdr" href="/en/account" data-i18n-aria="nav_account" aria-label="My account"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c.9-3.6 4-5.5 7.5-5.5s6.6 1.9 7.5 5.5"/></svg></a>
+      <span id="accessibility-slot"></span><select id="lang" class="langsel" data-i18n-aria="lang_aria" aria-label="Change language"></select>
     </div>
     <nav class="main" data-i18n-aria="menu" aria-label="Menu">
 <div class="navhome"><a href="/en/" data-page="index" data-i18n="nav_home">Home</a></div>
 <div class="navg" data-navgrp="play">
 <button type="button" class="navg-b" data-navg="play" data-i18n="navg_play" aria-expanded="false">Play</button>
 <div class="navg-list">
+<a href="/en/pro" data-page="pro" data-i18n="nav_pro">Pro Chess section</a>
 <a href="/en/#play" data-page="play" data-i18n="nav_play">Play now</a>
 <a href="/en/replay" data-page="replay" data-i18n="nav_replay">Game replayer</a>
-<a href="https://shatranj-pro.pages.dev/en/games" data-page="games" data-i18n="nav_games">Games</a>
-<a href="https://shatranj-pro.pages.dev/en/duel" data-page="duel" data-i18n="nav_duel">Two players</a>
+<a href="/en/games" data-page="games" data-i18n="nav_games">Games</a>
+<a href="/en/duel" data-page="duel" data-i18n="nav_duel">Two players</a>
 <a href="/en/speed" data-page="speed" data-i18n="nav_speed">Speed run</a>
 <a href="/en/rush" data-page="rush" data-i18n="nav_rush">Puzzle Rush</a>
 <a href="/en/impossible" data-page="impossible" data-i18n="nav_impossible">Impossible Position</a>
@@ -183,67 +181,98 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <a href="/en/wallpapers" data-page="wallpapers" data-i18n="nav_wallpapers">Wallpapers</a>
 <a href="/en/analyze" data-page="analyze" data-i18n="nav_analyze">Analysis</a>
 <a href="/en/game-review" data-page="game-review" data-i18n="nav_review">Game review</a>
-<a href="https://shatranj-pro.pages.dev/en/leaderboard" data-page="leaderboard" data-i18n="nav_leaderboard">Leaderboard</a>
+<a href="/en/leaderboard" data-page="leaderboard" data-i18n="nav_leaderboard">Leaderboard</a>
 <a href="/en/download" data-page="download" data-i18n="nav_download">Download the app</a>
 </div></div>
 <div class="navg" data-navgrp="account">
 <button type="button" class="navg-b" data-navg="account" data-i18n="navg_account" aria-expanded="false">Account</button>
 <div class="navg-list">
-<a href="https://shatranj-pro.pages.dev/en/account" data-page="account" data-i18n="nav_account">My account</a>
+<a href="/en/account" data-page="account" data-i18n="nav_account">My account</a>
 <a href="/en/vip" data-page="vip" data-i18n="nav_vip">VIP</a>
 </div></div>
     </nav>
   </div>
 </header>
-<main id="main" dir="ltr">
-<div class="enc-wrap">
+<main id="main" dir="ltr"><div class="enc-wrap">
 <p class="enc-back"><a href="/en/encyclopedia"><span class="arw">←</span> Back to the encyclopedia</a></p>
-<h1 class="enc-h1">Common opening mistakes</h1>
-<p class="enc-lead">Most games are decided by a repeated opening mistake, not a brilliant move. This chapter collects the six most common ones and how to avoid them.</p>
+<h1 class="enc-h1">The common opening mistakes</h1>
+<p class="enc-lead">Most games you lose in the first fifteen moves are not lost because the opponent played a brilliant move, they are lost because you made one of nine known mistakes. This chapter explains them one by one, and shows how to prevent them before they happen.</p>
+
 <div class="enc-sec">
-<h2>1. Mistake one: moving the same piece twice</h2>
-<p class="enc-p">Move a piece twice in the opening and your opponent develops a new piece every move while you go round in circles. Every opening move should bring out a new piece or guard the centre.</p>
+<h2>1. The queen too early</h2>
+<p class="enc-p">The queen comes out on move two or three, the opponent drives it away with a knight or a pawn, and the player spends the whole opening running with the queen. Every chase costs you a move and gives the opponent a developing move.</p>
+<p class="enc-p">The rule: the queen comes out after the knights and bishops have taken their places, and after castling. If you need the queen on a particular square, bring it there once the minor pieces are done.</p>
+<p class="enc-p">Notice that the queen is not in real danger, it is simply driven away. The chase itself is the loss, because the move that drives it also develops a piece for the opponent.</p>
 </div>
+
 <div class="enc-sec">
-<h2>2. Mistake two: bringing the queen out early</h2>
-<p class="enc-p">The queen is the strongest piece, and that makes it the easiest target. Bring it out early and the opponent's small pieces chase it and gain time at your expense.</p>
+<h2>2. Moving the same piece twice</h2>
+<p class="enc-p">The knight goes to f3, gets driven away, comes back, and goes out again. Three moves on one piece, and the opponent has developed three pieces. The problem is not the piece, it is the moves that were lost.</p>
+<p class="enc-p">The only exception: when there is a forced reason, such as saving a piece or stopping mate. Otherwise every move in the opening should bring a new piece into play.</p>
 </div>
+
 <div class="enc-sec">
-<h2>3. The position that shows it</h2>
-<div class="enc-board" role="img" aria-label="A developed Italian: the minor pieces are out and both queens are still at home.">
+<h2>3. Pawn hunting in the opening</h2>
+<p class="enc-p">The player takes a pawn on the queenside on move six, and five moves later finds himself a pawn up with two pieces still at home and his king exposed. A pawn is not a gain if its price is delayed development.</p>
+<p class="enc-p">The test: does the pawn you are taking leave a piece hanging, or open a file onto your king? If yes, do not take it. And if you do take it, you have to know that you will be defending for a while, so do not try to attack at the same time.</p>
+</div>
+
+<div class="enc-sec">
+<h2>4. Delaying castling</h2>
+<p class="enc-p">The king in the centre is the most dangerous square on the board after the first trade. Any trade in the centre opens a file, and any open file against a king in the centre becomes a road to mate.</p>
+<p class="enc-p">The practical rule: if you can castle within the first ten moves, castle. And if you cannot because the pieces between the king and the rook have not moved, move them. Castling is not a luxury, it is insurance.</p>
+</div>
+
+<div class="enc-sec">
+<h2>5. Trading for no reason</h2>
+<p class="enc-p">The beginner trades everything he can, and reaches the middlegame without understanding what happened. A trade is a decision: it changes the pawn structure, opens files, and fixes the shape of the position.</p>
+<p class="enc-p">Trade when the trade eases your problems or fixes your advantage, and refuse when it gives the opponent comfort. The rule is simple; applying it needs judgement.</p>
+</div>
+
+<div class="enc-sec">
+<h2>6. Ignoring the centre</h2>
+<p class="enc-p">The player makes moves on the wings and leaves the centre to the opponent, and finds himself surrounded. The centre is the roads the pieces travel on, and if the opponent controls it, your pieces do not arrive.</p>
+<p class="enc-p">The rule: before any attack on a wing, make sure your centre is stable and your king is safe. An attack on a wing with the king in the centre usually fails.</p>
+</div>
+
+<div class="enc-sec">
+<h2>7. The seventh mistake: taking a defended pawn</h2>
+<p class="enc-p">The e5 pawn in an open opening is defended by the c6 knight. The beginner takes it with his knight because it looks free, the opponent recaptures, and the result is a whole piece for a pawn.</p>
+<p class="enc-p">The sign that exposes the mistake: before any capture, count the pieces defending the square. If the defenders outnumber the attackers, the capture is a loss.</p>
+<div class="enc-board" role="img" aria-label="3.Nxe5?? Nxe5: White takes a pawn and loses a knight, and the position swings to Black.">
 <div class="enc-lbl">8</div>
-<div class="enc-sq l"><span class="bp">r</span></div>
+<div class="enc-sq l"><span class="bp">R</span></div>
 <div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="bp">b</span></div>
-<div class="enc-sq d"><span class="bp">q</span></div>
-<div class="enc-sq l"><span class="bp">k</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="bp">r</span></div>
+<div class="enc-sq l"><span class="bp">B</span></div>
+<div class="enc-sq d"><span class="bp">Q</span></div>
+<div class="enc-sq l"><span class="bp">K</span></div>
+<div class="enc-sq d"><span class="bp">B</span></div>
+<div class="enc-sq l"><span class="bp">N</span></div>
+<div class="enc-sq d"><span class="bp">R</span></div>
 <div class="enc-lbl">7</div>
-<div class="enc-sq d"><span class="bp">p</span></div>
-<div class="enc-sq l"><span class="bp">p</span></div>
-<div class="enc-sq d"><span class="bp">p</span></div>
-<div class="enc-sq l"><span class="bp">p</span></div>
+<div class="enc-sq d"><span class="bp">P</span></div>
+<div class="enc-sq l"><span class="bp">P</span></div>
+<div class="enc-sq d"><span class="bp">P</span></div>
+<div class="enc-sq l"><span class="bp">P</span></div>
 <div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="bp">p</span></div>
-<div class="enc-sq d"><span class="bp">p</span></div>
-<div class="enc-sq l"><span class="bp">p</span></div>
+<div class="enc-sq l"><span class="bp">P</span></div>
+<div class="enc-sq d"><span class="bp">P</span></div>
+<div class="enc-sq l"><span class="bp">P</span></div>
 <div class="enc-lbl">6</div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="bp">n</span></div>
+<div class="enc-sq l"><span class="bp">N</span></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="bp">n</span></div>
+<div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
 <div class="enc-lbl">5</div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="bp">b</span></div>
+<div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="bp">p</span></div>
+<div class="enc-sq d"><span class="bp">P</span></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
@@ -259,7 +288,7 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <div class="enc-lbl">3</div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="wp">N</span></div>
+<div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"><span class="wp">N</span></div>
@@ -276,7 +305,7 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <div class="enc-sq d"><span class="wp">P</span></div>
 <div class="enc-lbl">1</div>
 <div class="enc-sq d"><span class="wp">R</span></div>
-<div class="enc-sq l"></div>
+<div class="enc-sq l"><span class="wp">N</span></div>
 <div class="enc-sq d"><span class="wp">B</span></div>
 <div class="enc-sq l"><span class="wp">Q</span></div>
 <div class="enc-sq d"><span class="wp">K</span></div>
@@ -292,28 +321,61 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <div class="enc-lbl">f</div>
 <div class="enc-lbl">g</div>
 <div class="enc-lbl">h</div>
+<div class="enc-lbl"></div></div>
+<p class="enc-cap">3.Nxe5?? Nxe5: White takes a pawn and loses a knight, and the position swings to Black.</p>
 </div>
-<p class="enc-cap">Look at the difference: the knights on <bdi dir="ltr" class="mv">f3</bdi> and <bdi dir="ltr" class="mv">c3</bdi>, the bishops on <bdi dir="ltr" class="mv">c4</bdi> and <bdi dir="ltr" class="mv">c5</bdi>, and both queens still on <bdi dir="ltr" class="mv">d1</bdi> and <bdi dir="ltr" class="mv">d8</bdi>. That is the right opening: minor pieces first, the queen last.</p>
-</div>
+
 <div class="enc-sec">
-<h2>4. Mistake three: pushing wing pawns</h2>
-<p class="enc-p">Wing pawns guard the king. Every pawn you push in the opening leaves a weak square behind it, and the opponent will play on it.</p>
+<h2>8. A diagnostic exercise: look at your last five games</h2>
+<p class="enc-p">Take the last five games you lost, and look only at the first ten moves. Classify the mistake: queen too early, a piece moved twice, a pawn taken without calculating, late castling, or a trade for no reason. You will usually find one mistake repeating.</p>
+<p class="enc-p">The repeated mistake is worth more than any new opening you learn. Fix it and you will win more games than you would by memorising ten moves of a new opening.</p>
 </div>
+
 <div class="enc-sec">
-<h2>5. Mistake four: ignoring the centre</h2>
-<p class="enc-p">Who controls the centre controls the game. Let your opponent plant two pawns in the middle and your pieces stay tied to the first two ranks.</p>
+<h2>9. The ninth mistake: pushing wing pawns in the opening</h2>
+<p class="enc-p">Pushing wing pawns in the first ten moves looks active, but in truth it spends moves on something that does not develop a piece, and it weakens important squares. The centre is not yet stable, and you open a second front.</p>
+<p class="enc-p">In the position below, White pushed b4, a4 and b5 on the queenside. That is not always wrong (there are plans that do it successfully), but the price is that the centre is not yet open and the pieces are not all developed.</p>
+<p class="enc-p">The rule: every pawn move in the opening has to serve a clear plan, otherwise it is a wasted move. And if you need space on a wing, take it after you have developed and castled.</p>
 </div>
+
 <div class="enc-sec">
-<h2>6. Mistakes five and six</h2>
-<ul class="enc-list"><li>Developing a piece onto a square an enemy pawn hits.</li><li>Castling late and leaving the king in the middle.</li></ul>
-<div class="enc-note">A quick rule: in the first ten moves every move either develops a piece or guards the centre. If it does neither, think again.</div>
+<h2>10. The tenth mistake: ignoring the opponent's threat</h2>
+<p class="enc-p">The player concentrates on his own plan, the opponent produces a threat, and he carries on with his plan. The result is that he gains a move in one place and loses a piece in another.</p>
+<p class="enc-p">The right habit: after every opponent's move, ask "what does it threaten?" before "what will I do?". The second question means nothing if the first has no answer.</p>
 </div>
+
 <div class="enc-sec">
-<h2>7. Exercises</h2>
-<details class="enc-q"><summary>The opponent brings the queen out to h5 early. What do you do?</summary><p>Develop normally and wait for the chance to gain time with a hit on the queen, such as a knight to f3 or a bishop to d3 with a threat.</p></details>
-<details class="enc-q"><summary>When is moving the same piece twice fine?</summary><p>When the second move wins material or removes a real threat. Otherwise, keep developing.</p></details>
+<h2>11. The checklist before move ten</h2>
+<p class="enc-p">Before you enter the middlegame, make sure of three things: all your minor pieces have left their original squares, your king is safe (castled or on the way to castling), and the centre is stable or there is a clear plan to open it.</p>
+<p class="enc-p">If one of the three is missing, take the move that completes it before any attack or trade. A middlegame attack fails if the opening is not finished.</p>
 </div>
-<div class="enc-vol"><h2>Where this chapter sits</h2><p>Volume 2: the openings, after the chapter on famous traps.</p><ol><li><a href="/en/encyclopedia/opening-mistakes">Common opening mistakes</a><span class="enc-tag">Available</span></li></ol></div>
+
+<div class="enc-sec">
+<h2>12. Summary: nine mistakes that lose the opening</h2>
+<p class="enc-p">The queen too early, a piece moved twice, pawn hunting, late castling, trading for no reason, ignoring the centre, taking a defended pawn, pushing wing pawns early, and ignoring the opponent's threat. Those nine cover most beginner losses in the first fifteen moves.</p>
+<p class="enc-p">And the solution is not memorising rules, it is one habit: before every move, ask "what helps me more, a new piece in the game, or another move with the same piece?". That answer covers all nine.</p>
+<p class="enc-p">And if you want to apply it quickly: after every game, count your moves in the first ten, and see how many of them were new development. If the share is under seventy percent, that is the most important thing to work on next week.</p>
+<p class="enc-p">And a last note: these mistakes are not a defect in you, they are the mistakes of every player in his first two years. The difference is that the player who notices them prevents them, and the one who does not repeats them a hundred times.</p>
+</div>
+
+<div class="enc-sec">
+<h2>13. An extra example: what late castling actually costs</h2>
+<p class="enc-p">Delaying castling is not a theoretical loss, it has a concrete price. The moment the central pawns are traded (e4 and e5, or d4 and d5), the file that was closed opens, and your king in the centre is standing on the very file the opponent's rooks want to enter.</p>
+<p class="enc-p">The expected result in the following moves: the opponent puts a rook on the open file, then presses with a piece on a square in front of your king, and you find yourself defending with moves that develop nothing. That is what is called gaining moves by threatening, and the side that pays is the one whose king is still in the centre.</p>
+<p class="enc-p">In another case: if you move the rook early to transfer it to a particular file, you have lost the right to castle with that rook forever, and your king has to walk to another square at extra cost, usually while the opponent finishes his development.</p>
+<p class="enc-p">The practical summary: take the castling decision within the first ten moves, and if you cannot, move the pieces blocking the way in the next moves. Postponing is acceptable only when there is a clear reason, such as a fast counter-attack or a completely closed centre.</p>
+</div>
+
+<div class="enc-sec">
+<h2>Exercises</h2>
+<details class="enc-q"><summary>Why is bringing the queen out early a mistake even when it is not lost?</summary><p>Because the moves that chase it develop the opponent's pieces while your own pieces stay at home, so the cost is measured in lost moves, not in material.</p></details>
+<details class="enc-q"><summary>How do you know a pawn capture is a loss?</summary><p>Count the defenders of the square. If the defenders outnumber the attackers, the capture loses material. Also check whether the capture opens a file onto your king.</p></details>
+<details class="enc-q"><summary>What are the three checks before move ten?</summary><p>All minor pieces developed, the king safe or on the way to castling, and the centre stable or with a clear plan to open it.</p></details>
+<details class="enc-q"><summary>What is the one habit that prevents all nine mistakes?</summary><p>Before every move ask whether a new piece in the game helps more than another move with the same piece.</p></details>
+<details class="enc-q"><summary>What does late castling cost in practice?</summary><p>When the central pawns trade, the file opens and the king in the centre becomes the target, and the opponent gains moves by threatening it.</p></details>
+</div>
+
+<div class="enc-vol"><h2>Where this chapter sits</h2><p>Volume 2: openings, before the chapter on building a repertoire.</p><ol><li><a href="/en/encyclopedia/opening-mistakes">The common opening mistakes</a></li></ol></div>
 </div>
 </main>
 <script>(function(){var last=window.pageYOffset||0,t=null;
@@ -361,9 +423,8 @@ upd();});
 <footer class="site">
   <div class="wrap">
     <p class="small" data-i18n="footer_tagline">Shatranj Encyclopedia — completely free</p>
-    <p class="devbadge ftr" data-i18n="dev_badge">Under development</p>
     <p class="small muted mt-note" data-i18n="mt_note"></p>
-    <a class="foot-one" href="https://sami-links.pages.dev" rel="noopener">All my links</a>
+    <a class="foot-one" href="https://rawabti.pages.dev" rel="noopener">All my links</a>
     <p class="small ftr-rights">© <span id="year">2026</span> Sami Saleh — All rights reserved.</p>
     <div class="flinks">
       <a href="/en/about" data-i18n="nav_about">About the app</a>
@@ -373,19 +434,20 @@ upd();});
       <a href="/en/contact" data-i18n="nav_contact">Contact</a>
     </div>
   </div>
-  </footer>
+  <nav class="langlinks" aria-label="Language"><a href="/" hreflang="ar" lang="ar">العربية</a><span class="cur" aria-current="page" lang="en">English</span><a href="/es/" hreflang="es" lang="es">Español</a></nav>
+</footer>
 
 <script src="/engine.js"></script>
 <script src="/release.js"></script>
 <script src="/rules.js"></script>
-<script src="/app.js?v=52"></script><script src="/pagelang.js?v=21"></script>
+<script src="/app.js?v=54"></script><script src="/pagelang.js?v=21"></script>
 <script src="/histnav.js?v=2" defer></script>
 
 <script src="/ar-numerals.js" defer></script>
-<script src="/counter.js?v=8" defer></script>
+<script src="/counter.js?v=12" defer></script>
 <script src="/share.js" defer></script>
-<script>window.SAMI_INSTALL={name:'Shatranj Pro',apk:'/download/latest.apk',manifest:'/manifest.webmanifest',sw:'/sw.js'};</script>
-<script src="/install-app.js?v=52" defer></script>
+<script>window.SAMI_INSTALL={name:'Shatranj Encyclopedia',apk:'/download/latest.apk',manifest:'/manifest.webmanifest',sw:'/sw.js'};</script>
+<script src="/install-app.js?v=54" defer></script>
 <script>window.addEventListener('load',function(){if(window.SamiInstall){SamiInstall.auto();}});</script>
 <script src="/navgroups.js" defer></script>
 <script src="/update.js?v=298" defer></script>

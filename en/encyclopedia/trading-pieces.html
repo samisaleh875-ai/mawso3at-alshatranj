@@ -9,13 +9,13 @@
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#0a171d">
 <link rel="manifest" href="/manifest.webmanifest?v=3">
-<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/brand/shatranj-v1/apple-touch-icon.png?v=2">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Chess">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f5c4a'/%3E%3Crect x='6' y='6' width='9' height='9' rx='1' fill='%23e0b552'/%3E%3Crect x='17' y='17' width='9' height='9' rx='1' fill='%23e0b552'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="/style.css?v=80"><link rel="stylesheet" href="/palette.css?v=1">
+<link rel="icon" href="/brand/shatranj-v1/favicon.ico?v=2" sizes="16x16 32x32 48x48 64x64"><link rel="icon" type="image/png" sizes="192x192" href="/brand/shatranj-v1/icon-192.png?v=2">
+<link rel="stylesheet" href="/style.css?v=81"><link rel="stylesheet" href="/palette.css?v=1">
 <link rel="stylesheet" href="/install-app.css">
 <!--seo-->
 <link rel="canonical" href="https://mawso3at-alshatranj.pages.dev/en/encyclopedia/trading-pieces">
@@ -33,9 +33,6 @@
 <meta name="twitter:description" content="Volume 1: when a trade helps you and when it costs you, and the one question to ask before any swap.">
 <meta name="twitter:image" content="https://mawso3at-alshatranj.pages.dev/og-image.png">
 <!--/seo-->
-<link rel="alternate" hreflang="ar" href="https://mawso3at-alshatranj.pages.dev/encyclopedia/trading-pieces">
-<link rel="alternate" hreflang="en" href="https://mawso3at-alshatranj.pages.dev/en/encyclopedia/trading-pieces">
-<link rel="alternate" hreflang="x-default" href="https://mawso3at-alshatranj.pages.dev/encyclopedia/trading-pieces">
 <link rel="stylesheet" href="/navgroups.css">
 
 <style>
@@ -112,7 +109,8 @@ var onEn=(p==='/en'||p.indexOf('/en/')===0);
 if(l==='en'&&!onEn&&p.indexOf('/encyclopedia')===0){location.replace('/en'+p);return;}
 if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.replace(/^\/en/,'')+'?lang='+l);}
 }catch(e){}})();</script>
-<script>try{var _k='sami.a11y.v1';if(!localStorage.getItem(_k)){var f=parseInt(localStorage.getItem('sc_fs')||'0',10)||0;var c=localStorage.getItem('sc_hc')==='1';if(f||c){localStorage.setItem(_k,JSON.stringify({index:Math.min(6,f+1),contrast:c}));}}var _t=localStorage.getItem('sc_theme');if((_t==='light'||_t==='dark')&&!localStorage.getItem('sh_theme')){localStorage.setItem('sh_theme',JSON.stringify(_t));}}catch(e){}</script><script defer src="/sami-a11y.js?v=2.3" data-mount="accessibility-slot" data-side="start"></script>
+<script>try{var _k='sami.a11y.v1';if(!localStorage.getItem(_k)){var f=parseInt(localStorage.getItem('sc_fs')||'0',10)||0;var c=localStorage.getItem('sc_hc')==='1';if(f||c){localStorage.setItem(_k,JSON.stringify({index:Math.min(6,f+1),contrast:c}));}}var _t=localStorage.getItem('sc_theme');if((_t==='light'||_t==='dark')&&!localStorage.getItem('sh_theme')){localStorage.setItem('sh_theme',JSON.stringify(_t));}}catch(e){}</script><script defer src="/sami-a11y.js?v=2.5" data-mount="accessibility-slot" data-side="start"></script><script defer src="/palette-btn.js?v=2"></script>
+<link rel="alternate" hreflang="ar" href="https://mawso3at-alshatranj.pages.dev/encyclopedia/trading-pieces"><link rel="alternate" hreflang="en" href="https://mawso3at-alshatranj.pages.dev/en/encyclopedia/trading-pieces"><link rel="alternate" hreflang="x-default" href="https://mawso3at-alshatranj.pages.dev/encyclopedia/trading-pieces">
 </head>
 <body data-page="encyclopedia">
 <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
@@ -121,23 +119,23 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
   <div class="wrap">
     <div class="bar">
       <a class="brand" href="/en/">
-        <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0f5c4a"/><rect x="6" y="6" width="9" height="9" rx="1" fill="#e0b552"/><rect x="17" y="17" width="9" height="9" rx="1" fill="#e0b552"/><rect x="17" y="6" width="9" height="9" rx="1" fill="#1b8a6b"/><rect x="6" y="17" width="9" height="9" rx="1" fill="#1b8a6b"/></svg>
+        <img class="logo" src="/brand/shatranj-v1/header.webp" alt="" width="34" height="34" decoding="async">
         <span data-i18n="brand">Shatranj Encyclopedia</span>
       </a>
-      <span class="devbadge hdr" data-i18n="dev_badge">Under development</span>
-      <span id="accessibility-slot"></span><div class="spacer"></div>
-      <a class="themebtn ac-hdr" href="https://shatranj-pro.pages.dev/en/account" data-i18n-aria="nav_account" aria-label="My account"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c.9-3.6 4-5.5 7.5-5.5s6.6 1.9 7.5 5.5"/></svg></a>
-      <select id="lang" class="langsel" data-i18n-aria="lang_aria" aria-label="Change language"></select>
+      <div class="spacer"></div>
+      <a class="themebtn apk-hdr" id="apkHdr" href="/download/latest.apk" download data-i18n-aria="apk_btn" aria-label="تحميل التطبيق (APK)" title="تحميل التطبيق (APK) — الإصدار 1.28.1 · 3.8 ميجا"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"/><path d="M8 11l4 4 4-4"/><path d="M5 19h14"/></svg><span class="apk-hdr-t">تحميل</span></a><a class="themebtn ac-hdr" href="/en/account" data-i18n-aria="nav_account" aria-label="My account"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c.9-3.6 4-5.5 7.5-5.5s6.6 1.9 7.5 5.5"/></svg></a>
+      <span id="accessibility-slot"></span><select id="lang" class="langsel" data-i18n-aria="lang_aria" aria-label="Change language"></select>
     </div>
     <nav class="main" data-i18n-aria="menu" aria-label="Menu">
 <div class="navhome"><a href="/en/" data-page="index" data-i18n="nav_home">Home</a></div>
 <div class="navg" data-navgrp="play">
 <button type="button" class="navg-b" data-navg="play" data-i18n="navg_play" aria-expanded="false">Play</button>
 <div class="navg-list">
+<a href="/en/pro" data-page="pro" data-i18n="nav_pro">Pro Chess section</a>
 <a href="/en/#play" data-page="play" data-i18n="nav_play">Play now</a>
 <a href="/en/replay" data-page="replay" data-i18n="nav_replay">Game replayer</a>
-<a href="https://shatranj-pro.pages.dev/en/games" data-page="games" data-i18n="nav_games">Games</a>
-<a href="https://shatranj-pro.pages.dev/en/duel" data-page="duel" data-i18n="nav_duel">Two players</a>
+<a href="/en/games" data-page="games" data-i18n="nav_games">Games</a>
+<a href="/en/duel" data-page="duel" data-i18n="nav_duel">Two players</a>
 <a href="/en/speed" data-page="speed" data-i18n="nav_speed">Speed run</a>
 <a href="/en/rush" data-page="rush" data-i18n="nav_rush">Puzzle Rush</a>
 <a href="/en/impossible" data-page="impossible" data-i18n="nav_impossible">Impossible Position</a>
@@ -183,63 +181,92 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <a href="/en/wallpapers" data-page="wallpapers" data-i18n="nav_wallpapers">Wallpapers</a>
 <a href="/en/analyze" data-page="analyze" data-i18n="nav_analyze">Analysis</a>
 <a href="/en/game-review" data-page="game-review" data-i18n="nav_review">Game review</a>
-<a href="https://shatranj-pro.pages.dev/en/leaderboard" data-page="leaderboard" data-i18n="nav_leaderboard">Leaderboard</a>
+<a href="/en/leaderboard" data-page="leaderboard" data-i18n="nav_leaderboard">Leaderboard</a>
 <a href="/en/download" data-page="download" data-i18n="nav_download">Download the app</a>
 </div></div>
 <div class="navg" data-navgrp="account">
 <button type="button" class="navg-b" data-navg="account" data-i18n="navg_account" aria-expanded="false">Account</button>
 <div class="navg-list">
-<a href="https://shatranj-pro.pages.dev/en/account" data-page="account" data-i18n="nav_account">My account</a>
+<a href="/en/account" data-page="account" data-i18n="nav_account">My account</a>
 <a href="/en/vip" data-page="vip" data-i18n="nav_vip">VIP</a>
 </div></div>
     </nav>
   </div>
 </header>
-<main id="main" dir="ltr">
-<div class="enc-wrap">
+<main id="main" dir="ltr"><div class="enc-wrap">
 <p class="enc-back"><a href="/en/encyclopedia"><span class="arw">←</span> Back to the encyclopedia</a></p>
 <h1 class="enc-h1">Trading pieces: when to swap and when to keep</h1>
-<p class="enc-lead">A trade is not an ordinary move, it is a decision that changes the shape of the position. This chapter shows when a trade helps you and when it costs you.</p>
+<p class="enc-lead">A trade happens dozens of times in every game, and most players make it without thinking. This chapter changes the question from am I winning this trade to does this trade leave me in a better position.</p>
+
 <div class="enc-sec">
-<h2>1. The question to think with</h2>
-<p class="enc-p">Before any trade ask one question: who comes out of it better? If the piece you get is better than the one you give, trade. If it is the other way round, keep it.</p>
+<h2>1. A trade is not only arithmetic</h2>
+<p class="enc-p">Counting tells you who won material. But a trade changes the whole shape of the position: it opens files, it changes the pawn structure, it brings the endgame closer, and it stops or starts an attack.</p>
+<p class="enc-p">So before any trade, ask three questions. Who is better after it? What changes in the pawn structure? And does it move me towards a position I know and can play?</p>
+<p class="enc-p">That third question is the one players skip, and it costs them games. A trade that is equal on the board can still be bad for you, because it takes you into a type of position you do not understand.</p>
 </div>
+
 <div class="enc-sec">
-<h2>2. The position that shows it</h2>
-<div class="enc-board" role="img" aria-label="Italian opening: a white pawn on e4, a black pawn on e5, a white knight on f3 and a black knight on c6.">
+<h2>2. When to trade</h2>
+<p class="enc-p">There are cases where a trade is a clear gain even when the values are equal.</p>
+<ul class="enc-list">
+<li>When you are ahead in material: every trade brings the endgame closer, and in the endgame the extra piece is clearer. The rule: if you are ahead, trade pieces, not pawns.</li>
+<li>When your position is cramped: a trade opens space for your pieces. A player whose pieces are boxed in needs to trade one or two of them to breathe.</li>
+<li>When you want to blunt an attack: if he is attacking on a wing, trading one attacking piece, such as the bishop aimed at your king, stops the attack.</li>
+<li>When you have the better piece of the same kind: trading bishop for bishop leaves your better bishop on the board.</li>
+<li>When it improves your pawn structure: if the trade lets you recapture towards the centre instead of the edge, the trade is a gain.</li>
+</ul>
+</div>
+
+<div class="enc-sec">
+<h2>3. When to refuse a trade</h2>
+<p class="enc-p">These cases deserve a refusal even when the count is equal.</p>
+<ul class="enc-list">
+<li>When he is cramped: a trade helps him. Leave him boxed in and add pressure.</li>
+<li>When you have the bishop pair in an open position: a trade throws away a real advantage.</li>
+<li>When the trade hands him a passed pawn: a passed pawn in the endgame is worth more than a piece.</li>
+<li>When you are the attacker: every attacking piece needs to stay. Trading it stops your attack.</li>
+</ul>
+</div>
+
+<div class="enc-sec">
+<h2>4. Trading queens: the biggest decision</h2>
+<p class="enc-p">Trading queens changes the character of the game completely. If you are ahead in material, trading queens is usually good: it reduces his chances of an attack and brings the endgame you are winning.</p>
+<p class="enc-p">If you are behind, trading queens is usually bad, because it gives you fewer chances to create problems. The same logic holds if you need to attack: the queen is the strongest attacking piece, and trading it stops your plan.</p>
+<p class="enc-p">In balanced positions the decision comes back to the nature of the position. If your pawn structure is weak, trading queens protects you. If you have a space advantage, keep the queen on the board.</p>
+<div class="enc-board" role="img" aria-label="A balanced position. The trade question here is simply: who is better after the queens come off?">
 <div class="enc-lbl">8</div>
-<div class="enc-sq l"><span class="bp">r</span></div>
+<div class="enc-sq l"><span class="bp">R</span></div>
 <div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="bp">b</span></div>
-<div class="enc-sq d"><span class="bp">q</span></div>
-<div class="enc-sq l"><span class="bp">k</span></div>
-<div class="enc-sq d"><span class="bp">b</span></div>
-<div class="enc-sq l"><span class="bp">n</span></div>
-<div class="enc-sq d"><span class="bp">r</span></div>
+<div class="enc-sq l"><span class="bp">B</span></div>
+<div class="enc-sq d"><span class="bp">Q</span></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"><span class="bp">R</span></div>
+<div class="enc-sq l"><span class="bp">K</span></div>
+<div class="enc-sq d"></div>
 <div class="enc-lbl">7</div>
-<div class="enc-sq d"><span class="bp">p</span></div>
-<div class="enc-sq l"><span class="bp">p</span></div>
-<div class="enc-sq d"><span class="bp">p</span></div>
-<div class="enc-sq l"><span class="bp">p</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="bp">p</span></div>
-<div class="enc-sq d"><span class="bp">p</span></div>
-<div class="enc-sq l"><span class="bp">p</span></div>
+<div class="enc-sq d"><span class="bp">P</span></div>
+<div class="enc-sq l"><span class="bp">P</span></div>
+<div class="enc-sq d"><span class="bp">P</span></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"><span class="bp">B</span></div>
+<div class="enc-sq l"><span class="bp">P</span></div>
+<div class="enc-sq d"><span class="bp">P</span></div>
+<div class="enc-sq l"><span class="bp">P</span></div>
 <div class="enc-lbl">6</div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="bp">n</span></div>
+<div class="enc-sq l"><span class="bp">N</span></div>
 <div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
+<div class="enc-sq l"><span class="bp">P</span></div>
+<div class="enc-sq d"><span class="bp">N</span></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
 <div class="enc-lbl">5</div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="bp">p</span></div>
+<div class="enc-sq l"><span class="bp">P</span></div>
+<div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
@@ -247,32 +274,32 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="wp">P</span></div>
+<div class="enc-sq d"><span class="wp">P</span></div>
+<div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
 <div class="enc-lbl">3</div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
+<div class="enc-sq d"><span class="wp">N</span></div>
 <div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
+<div class="enc-sq d"><span class="wp">P</span></div>
 <div class="enc-sq l"><span class="wp">N</span></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-lbl">2</div>
 <div class="enc-sq l"><span class="wp">P</span></div>
 <div class="enc-sq d"><span class="wp">P</span></div>
-<div class="enc-sq l"><span class="wp">P</span></div>
-<div class="enc-sq d"><span class="wp">P</span></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"><span class="wp">P</span></div>
 <div class="enc-sq l"><span class="wp">P</span></div>
 <div class="enc-sq d"><span class="wp">P</span></div>
 <div class="enc-lbl">1</div>
 <div class="enc-sq d"><span class="wp">R</span></div>
-<div class="enc-sq l"><span class="wp">N</span></div>
+<div class="enc-sq l"></div>
 <div class="enc-sq d"><span class="wp">B</span></div>
 <div class="enc-sq l"><span class="wp">Q</span></div>
 <div class="enc-sq d"><span class="wp">K</span></div>
@@ -288,32 +315,58 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <div class="enc-lbl">f</div>
 <div class="enc-lbl">g</div>
 <div class="enc-lbl">h</div>
+<div class="enc-lbl"></div></div>
+<p class="enc-cap">A balanced position. The trade question here is simply: who is better after the queens come off?</p>
 </div>
-<p class="enc-cap">White has a knight on <bdi dir="ltr" class="mv">f3</bdi> and Black has one on <bdi dir="ltr" class="mv">c6</bdi>. The trade asks one clear question: which knight stands better afterwards?</p>
-</div>
+
 <div class="enc-sec">
-<h2>3. When a trade helps you</h2>
-<ul class="enc-list"><li>When you are under pressure and want fewer attacking pieces around.</li><li>When you are ahead in material and can steer into a winning endgame.</li><li>When the opponent has one very strong piece and the trade removes it.</li></ul>
+<h2>5. Trading pawns: a different rule</h2>
+<p class="enc-p">Pawns are not like pieces. They do not come back, and every pawn move changes your structure for good. That is why trading pawns needs longer thought than trading pieces.</p>
+<p class="enc-p">The practical rules: trade pawns to open a file for your rook, to damage his centre, or to give yourself a passed pawn. Do not trade pawns if the trade leaves you with doubled or isolated pawns and no clear compensation.</p>
+<p class="enc-p">And remember that pawn trades decide which files open. Two files can look equally good until a pawn trade makes one of them the file the whole game is played on.</p>
 </div>
+
 <div class="enc-sec">
-<h2>4. When you refuse it</h2>
-<p class="enc-p">If you have more space, better bishops, or an attack running, trading weakens you. Keep the pieces and let the opponent come out of the squeeze.</p>
-<div class="enc-note">Pieces are not numbers. A knight on a strong square beats a bishop on a bad one, even when the material adds up the same.</div>
+<h2>6. A worked example: the trade that changes the game</h2>
+<p class="enc-p">In the position above both sides are roughly equally developed, and the centre is fairly blocked. The question is not who wins the trade, it is who is better after the pieces come off.</p>
+<p class="enc-p">If White trades queens here, the game goes into an endgame with pawns on both wings. The side with more space or the better pawn structure wins that endgame. And if the side with the weaker pieces trades, the trade protects him from the attack.</p>
+<p class="enc-p">The rule that covers this case: trade when the trade eases your problems or fixes your advantage, and refuse when the trade gives him relief.</p>
 </div>
+
 <div class="enc-sec">
-<h2>5. The good trade in the opening</h2>
-<p class="enc-p">In the opening, the best trade is the one that develops a piece for free. If the trade brings a new piece to a good square, take it.</p>
+<h2>7. Trading minor pieces: knight and bishop</h2>
+<p class="enc-p">Trading bishop for knight is one of the most common middlegame decisions. If the position is open with pawns on both wings, two bishops together are stronger than bishop and knight. If the position is closed with pawns locked in the centre, the knight finds strong squares and the bishop gets shut in.</p>
+<p class="enc-p">And when you trade a bishop for a knight, look at the colour of your squares. If you give up the bishop that covers one colour, the squares of that colour are weak for ever, and he puts his pieces on them.</p>
+<p class="enc-p">One practical rule: do not trade your last bishop while there are still pawns on both wings. The bishop helps to escort your own pawns and to stop his.</p>
 </div>
+
 <div class="enc-sec">
-<h2>6. Common mistake</h2>
-<p class="enc-p">The mistake is trading just to calm the position down. A trade with no reason leaves weak squares and no piece guarding them.</p>
+<h2>8. Pawn trades: the most important of all</h2>
+<p class="enc-p">Pawn trades draw the map of the position. Every pawn that leaves the board leaves an empty square or an open file, and open files are the roads pieces travel to reach the king.</p>
+<p class="enc-p">If you are defending, trade pawns on the files where he is pressing. That shortens your defensive line and reduces the squares he can use. If you are attacking, open a file towards his king and refuse the pawn trades that would close it.</p>
 </div>
+
 <div class="enc-sec">
-<h2>7. Exercises</h2>
-<details class="enc-q"><summary>You are under pressure on the kingside and the opponent has a queen and two rooks. Trade queens?</summary><p>Yes. The trade removes the strongest attacking piece and the pressure lifts at once.</p></details>
-<details class="enc-q"><summary>You have the bishop pair and the opponent wants to trade one of them. Agree?</summary><p>No. The bishop pair is an asset in open positions, and giving one up brings the opponent back into the game.</p></details>
+<h2>9. Summary</h2>
+<p class="enc-p">Trade when the trade eases your problems or fixes your advantage, and refuse when it gives him relief. Count the values, then count activity and structure. And above all: a trade is a strategic decision, not a reaction to a threat.</p>
 </div>
-<div class="enc-vol"><h2>Where this chapter sits</h2><p>Volume 1: the basics, after the checklist chapter.</p><ol><li><a href="/en/encyclopedia/trading-pieces">Trading pieces: when to swap and when to keep</a><span class="enc-tag">Available</span></li></ol></div>
+
+<div class="enc-sec">
+<h2>Common beginner mistakes</h2>
+<p class="enc-p">1. Trading everything to feel comfortable. Comfort is not the goal. The goal is a better position. The player who trades everything reaches an endgame he does not know how to play, against someone who does.</p>
+<p class="enc-p">2. Trading bishop for knight for no reason. The bishop pair is a real advantage in open positions. Trading one bishop for a knight when you do not have to throws that advantage away.</p>
+<p class="enc-p">3. Trading queens when you need to attack. If your plan is an attack on the king, the queen is the piece that delivers the mate. Trading it leaves you with pieces that cannot finish the job.</p>
+</div>
+
+<div class="enc-sec">
+<h2>Exercises</h2>
+<details class="enc-q"><summary>You are a piece up. Should you trade pieces or pawns?</summary><p>Pieces. Every piece trade brings the endgame closer, and in the endgame the extra piece is clearer. Trading pawns can leave him drawing chances.</p></details>
+<details class="enc-q"><summary>Your opponent is cramped. He offers a trade. Do you accept?</summary><p>Usually no. The trade gives him the space he does not have. Keep the position closed and add pressure instead.</p></details>
+<details class="enc-q"><summary>When is trading bishop for knight a mistake?</summary><p>When the position is open with pawns on both wings, or when you give up your last bishop. Then you lose control of a colour for the rest of the game.</p></details>
+<details class="enc-q"><summary>What is the first question before trading queens?</summary><p>Who is better in the endgame that follows. If the answer is you, trade. If the answer is him, keep the queen on the board.</p></details>
+</div>
+
+<div class="enc-vol"><h2>Where this chapter sits</h2><p>Volume 1: the basics, after the chapter on piece values and exchanges.</p><ol><li><a href="/en/encyclopedia/trading-pieces">Trading pieces: when to swap and when to keep</a></li></ol></div>
 </div>
 </main>
 <script>(function(){var last=window.pageYOffset||0,t=null;
@@ -361,9 +414,8 @@ upd();});
 <footer class="site">
   <div class="wrap">
     <p class="small" data-i18n="footer_tagline">Shatranj Encyclopedia — completely free</p>
-    <p class="devbadge ftr" data-i18n="dev_badge">Under development</p>
     <p class="small muted mt-note" data-i18n="mt_note"></p>
-    <a class="foot-one" href="https://sami-links.pages.dev" rel="noopener">All my links</a>
+    <a class="foot-one" href="https://rawabti.pages.dev" rel="noopener">All my links</a>
     <p class="small ftr-rights">© <span id="year">2026</span> Sami Saleh — All rights reserved.</p>
     <div class="flinks">
       <a href="/en/about" data-i18n="nav_about">About the app</a>
@@ -373,19 +425,20 @@ upd();});
       <a href="/en/contact" data-i18n="nav_contact">Contact</a>
     </div>
   </div>
-  </footer>
+  <nav class="langlinks" aria-label="Language"><a href="/" hreflang="ar" lang="ar">العربية</a><span class="cur" aria-current="page" lang="en">English</span><a href="/es/" hreflang="es" lang="es">Español</a></nav>
+</footer>
 
 <script src="/engine.js"></script>
 <script src="/release.js"></script>
 <script src="/rules.js"></script>
-<script src="/app.js?v=52"></script><script src="/pagelang.js?v=21"></script>
+<script src="/app.js?v=54"></script><script src="/pagelang.js?v=21"></script>
 <script src="/histnav.js?v=2" defer></script>
 
 <script src="/ar-numerals.js" defer></script>
-<script src="/counter.js?v=8" defer></script>
+<script src="/counter.js?v=12" defer></script>
 <script src="/share.js" defer></script>
-<script>window.SAMI_INSTALL={name:'Shatranj Pro',apk:'/download/latest.apk',manifest:'/manifest.webmanifest',sw:'/sw.js'};</script>
-<script src="/install-app.js?v=52" defer></script>
+<script>window.SAMI_INSTALL={name:'Shatranj Encyclopedia',apk:'/download/latest.apk',manifest:'/manifest.webmanifest',sw:'/sw.js'};</script>
+<script src="/install-app.js?v=54" defer></script>
 <script>window.addEventListener('load',function(){if(window.SamiInstall){SamiInstall.auto();}});</script>
 <script src="/navgroups.js" defer></script>
 <script src="/update.js?v=298" defer></script>

@@ -9,13 +9,13 @@
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#0a171d">
 <link rel="manifest" href="/manifest.webmanifest?v=3">
-<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/brand/shatranj-v1/apple-touch-icon.png?v=2">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Chess">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f5c4a'/%3E%3Crect x='6' y='6' width='9' height='9' rx='1' fill='%23e0b552'/%3E%3Crect x='17' y='17' width='9' height='9' rx='1' fill='%23e0b552'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="/style.css?v=80"><link rel="stylesheet" href="/palette.css?v=1">
+<link rel="icon" href="/brand/shatranj-v1/favicon.ico?v=2" sizes="16x16 32x32 48x48 64x64"><link rel="icon" type="image/png" sizes="192x192" href="/brand/shatranj-v1/icon-192.png?v=2">
+<link rel="stylesheet" href="/style.css?v=81"><link rel="stylesheet" href="/palette.css?v=1">
 <link rel="stylesheet" href="/install-app.css">
 <!--seo-->
 <link rel="canonical" href="https://mawso3at-alshatranj.pages.dev/en/encyclopedia/open-games">
@@ -33,9 +33,6 @@
 <meta name="twitter:description" content="The second chapter of volume two: the Italian with 3.Bc4 and the two knights attack, the Spanish with 3.Bb5, the plans of each and their common mistakes.">
 <meta name="twitter:image" content="https://mawso3at-alshatranj.pages.dev/og-image.png">
 <!--/seo-->
-<link rel="alternate" hreflang="ar" href="https://mawso3at-alshatranj.pages.dev/encyclopedia/open-games">
-<link rel="alternate" hreflang="en" href="https://mawso3at-alshatranj.pages.dev/en/encyclopedia/open-games">
-<link rel="alternate" hreflang="x-default" href="https://mawso3at-alshatranj.pages.dev/encyclopedia/open-games">
 <link rel="stylesheet" href="/navgroups.css">
 
 <style>
@@ -112,7 +109,8 @@ var onEn=(p==='/en'||p.indexOf('/en/')===0);
 if(l==='en'&&!onEn&&p.indexOf('/encyclopedia')===0){location.replace('/en'+p);return;}
 if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.replace(/^\/en/,'')+'?lang='+l);}
 }catch(e){}})();</script>
-<script>try{var _k='sami.a11y.v1';if(!localStorage.getItem(_k)){var f=parseInt(localStorage.getItem('sc_fs')||'0',10)||0;var c=localStorage.getItem('sc_hc')==='1';if(f||c){localStorage.setItem(_k,JSON.stringify({index:Math.min(6,f+1),contrast:c}));}}var _t=localStorage.getItem('sc_theme');if((_t==='light'||_t==='dark')&&!localStorage.getItem('sh_theme')){localStorage.setItem('sh_theme',JSON.stringify(_t));}}catch(e){}</script><script defer src="/sami-a11y.js?v=2.3" data-mount="accessibility-slot" data-side="start"></script>
+<script>try{var _k='sami.a11y.v1';if(!localStorage.getItem(_k)){var f=parseInt(localStorage.getItem('sc_fs')||'0',10)||0;var c=localStorage.getItem('sc_hc')==='1';if(f||c){localStorage.setItem(_k,JSON.stringify({index:Math.min(6,f+1),contrast:c}));}}var _t=localStorage.getItem('sc_theme');if((_t==='light'||_t==='dark')&&!localStorage.getItem('sh_theme')){localStorage.setItem('sh_theme',JSON.stringify(_t));}}catch(e){}</script><script defer src="/sami-a11y.js?v=2.5" data-mount="accessibility-slot" data-side="start"></script><script defer src="/palette-btn.js?v=2"></script>
+<link rel="alternate" hreflang="ar" href="https://mawso3at-alshatranj.pages.dev/encyclopedia/open-games"><link rel="alternate" hreflang="en" href="https://mawso3at-alshatranj.pages.dev/en/encyclopedia/open-games"><link rel="alternate" hreflang="x-default" href="https://mawso3at-alshatranj.pages.dev/encyclopedia/open-games">
 </head>
 <body data-page="encyclopedia">
 <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
@@ -121,23 +119,23 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
   <div class="wrap">
     <div class="bar">
       <a class="brand" href="/en/">
-        <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0f5c4a"/><rect x="6" y="6" width="9" height="9" rx="1" fill="#e0b552"/><rect x="17" y="17" width="9" height="9" rx="1" fill="#e0b552"/><rect x="17" y="6" width="9" height="9" rx="1" fill="#1b8a6b"/><rect x="6" y="17" width="9" height="9" rx="1" fill="#1b8a6b"/></svg>
+        <img class="logo" src="/brand/shatranj-v1/header.webp" alt="" width="34" height="34" decoding="async">
         <span data-i18n="brand">Shatranj Encyclopedia</span>
       </a>
-      <span class="devbadge hdr" data-i18n="dev_badge">Under development</span>
-      <span id="accessibility-slot"></span><div class="spacer"></div>
-      <a class="themebtn ac-hdr" href="https://shatranj-pro.pages.dev/en/account" data-i18n-aria="nav_account" aria-label="My account"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c.9-3.6 4-5.5 7.5-5.5s6.6 1.9 7.5 5.5"/></svg></a>
-      <select id="lang" class="langsel" data-i18n-aria="lang_aria" aria-label="Change language"></select>
+      <div class="spacer"></div>
+      <a class="themebtn apk-hdr" id="apkHdr" href="/download/latest.apk" download data-i18n-aria="apk_btn" aria-label="تحميل التطبيق (APK)" title="تحميل التطبيق (APK) — الإصدار 1.28.1 · 3.8 ميجا"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"/><path d="M8 11l4 4 4-4"/><path d="M5 19h14"/></svg><span class="apk-hdr-t">تحميل</span></a><a class="themebtn ac-hdr" href="/en/account" data-i18n-aria="nav_account" aria-label="My account"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c.9-3.6 4-5.5 7.5-5.5s6.6 1.9 7.5 5.5"/></svg></a>
+      <span id="accessibility-slot"></span><select id="lang" class="langsel" data-i18n-aria="lang_aria" aria-label="Change language"></select>
     </div>
     <nav class="main" data-i18n-aria="menu" aria-label="Menu">
 <div class="navhome"><a href="/en/" data-page="index" data-i18n="nav_home">Home</a></div>
 <div class="navg" data-navgrp="play">
 <button type="button" class="navg-b" data-navg="play" data-i18n="navg_play" aria-expanded="false">Play</button>
 <div class="navg-list">
+<a href="/en/pro" data-page="pro" data-i18n="nav_pro">Pro Chess section</a>
 <a href="/en/#play" data-page="play" data-i18n="nav_play">Play now</a>
 <a href="/en/replay" data-page="replay" data-i18n="nav_replay">Game replayer</a>
-<a href="https://shatranj-pro.pages.dev/en/games" data-page="games" data-i18n="nav_games">Games</a>
-<a href="https://shatranj-pro.pages.dev/en/duel" data-page="duel" data-i18n="nav_duel">Two players</a>
+<a href="/en/games" data-page="games" data-i18n="nav_games">Games</a>
+<a href="/en/duel" data-page="duel" data-i18n="nav_duel">Two players</a>
 <a href="/en/speed" data-page="speed" data-i18n="nav_speed">Speed run</a>
 <a href="/en/rush" data-page="rush" data-i18n="nav_rush">Puzzle Rush</a>
 <a href="/en/impossible" data-page="impossible" data-i18n="nav_impossible">Impossible Position</a>
@@ -183,68 +181,68 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <a href="/en/wallpapers" data-page="wallpapers" data-i18n="nav_wallpapers">Wallpapers</a>
 <a href="/en/analyze" data-page="analyze" data-i18n="nav_analyze">Analysis</a>
 <a href="/en/game-review" data-page="game-review" data-i18n="nav_review">Game review</a>
-<a href="https://shatranj-pro.pages.dev/en/leaderboard" data-page="leaderboard" data-i18n="nav_leaderboard">Leaderboard</a>
+<a href="/en/leaderboard" data-page="leaderboard" data-i18n="nav_leaderboard">Leaderboard</a>
 <a href="/en/download" data-page="download" data-i18n="nav_download">Download the app</a>
 </div></div>
 <div class="navg" data-navgrp="account">
 <button type="button" class="navg-b" data-navg="account" data-i18n="navg_account" aria-expanded="false">Account</button>
 <div class="navg-list">
-<a href="https://shatranj-pro.pages.dev/en/account" data-page="account" data-i18n="nav_account">My account</a>
+<a href="/en/account" data-page="account" data-i18n="nav_account">My account</a>
 <a href="/en/vip" data-page="vip" data-i18n="nav_vip">VIP</a>
 </div></div>
     </nav>
   </div>
 </header>
-<main id="main" dir="ltr">
-<div class="enc-wrap">
-<p class="enc-back"><a href="/en/encyclopedia"><svg class="arw" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M20 12H5M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Encyclopedia</span></a></p>
-<h1 class="enc-h1">Open games: the Italian and the Spanish</h1>
-<p class="enc-lead">An open game is one where <bdi dir="ltr" class="mv">1.e4</bdi> is met by <bdi dir="ltr" class="mv">1...e5</bdi>. They are called open because the pawn exchange in the centre opens files and diagonals quickly, so the pieces are in touch with each other from the first move. This chapter takes the two best known: the Italian and the Spanish.</p>
+<main id="main" dir="ltr"><div class="enc-wrap">
+<p class="enc-back"><a href="/en/encyclopedia"><span class="arw">←</span> Back to the encyclopedia</a></p>
+<h1 class="enc-h1">The open games: the Italian and the Spanish</h1>
+<p class="enc-lead">Open games are the ones that start 1.e4 e5: both sides put a pawn in the centre, the files open quickly, and the pieces find squares. This chapter explains the Italian and the Spanish, the two most famous openings in history, and what separates them in plan rather than in moves.</p>
 
 <div class="enc-sec">
-<h2><bdi dir="ltr" class="mv">1.</bdi> Why play <bdi dir="ltr" class="mv">1...e5?</bdi></h2>
-<p class="enc-p">When you play <bdi dir="ltr" class="mv">1.e4</bdi> you put a pawn in the centre and open the road for your queen and bishop. The simplest answer is to put a pawn in the centre facing it: <bdi dir="ltr" class="mv">1...e5</bdi>. That stops the white pawn from advancing to <bdi dir="ltr" class="mv">e5</bdi>, and it opens your own pieces' roads too.</p>
-<p class="enc-p">The result is a balanced position: each side has a pawn in the centre, the files are closed at first but they open with the first exchange. That is why these are called open games: the fight starts early.</p>
+<h2>1. What "open" means</h2>
+<p class="enc-p">An open opening is one that starts 1.e4 e5. The name does not come from the final shape, it comes from the nature of the play: the centre pawns are traded quickly, the files open, and the pieces work from a distance. The result is a game full of tactics from the first ten moves.</p>
+<p class="enc-p">By contrast, semi-open openings (like the Sicilian, 1...c5) start with an asymmetrical answer, and closed openings (like 1.d4 d5) stay shut for longer. That difference decides the kind of game you are going to play: fast tactics, or slow building.</p>
 </div>
 
 <div class="enc-sec">
-<h2><bdi dir="ltr" class="mv">2.</bdi> The Italian: bishop to <bdi dir="ltr" class="mv">c4</bdi></h2>
-<p class="enc-p">The Italian starts <bdi dir="ltr" class="mv">1.e4 e5 2.Nf3 Nc6 3.Bc4</bdi>. The whole idea is in the third move: the bishop sits on the diagonal that ends at <bdi dir="ltr" class="mv">f7</bdi>, the square the black king alone defends at the start.</p>
-<p class="enc-p">That does not mean <bdi dir="ltr" class="mv">f7</bdi> falls in the next few moves. The opponent can defend it with one move, but being busy defending gives you time to finish developing. That is the idea of pressure in the opening: you do not win a piece, you make the opponent spend moves where you choose.</p>
-<div class="enc-board" role="img" aria-label="After 1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.c3 Nf6 5.d3: the quiet Italian.">
+<h2>2. The Italian: the oldest opening in history</h2>
+<p class="enc-p">The Italian starts 1.e4 e5 2.Nf3 Nc6 3.Bc4. The bishop on c4 hits the f7 square, the weakest square in Black's camp, because the f7 pawn is the only pawn defending the king without another piece helping it. Pressure on f7 is the core idea of the Italian.</p>
+<p class="enc-p">Black usually answers 3...Bc5 by the same logic (pressure on f2), and then 4.c3 prepares the d4 push that opens the centre. The old Italian name for this line was "the quiet game", because both sides move slowly and prepare the centre before opening it.</p>
+<p class="enc-p">In the modern branch, 4.c3 has become the main move: White wants a strong centre, and a strong centre gives an advantage in the middlegame. Black answers 4...Nf6 and hits e4, and White supports it with 5.d3.</p>
+<div class="enc-board" role="img" aria-label="The Italian in its basic shape: the bishops on c4 and c5, and the centre ready to be opened with d4.">
 <div class="enc-lbl">8</div>
-<div class="enc-sq l"><span class="bp">r</span></div>
+<div class="enc-sq l"><span class="bp">R</span></div>
 <div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="bp">b</span></div>
-<div class="enc-sq d"><span class="bp">q</span></div>
-<div class="enc-sq l"><span class="bp">k</span></div>
+<div class="enc-sq l"><span class="bp">B</span></div>
+<div class="enc-sq d"><span class="bp">Q</span></div>
+<div class="enc-sq l"><span class="bp">K</span></div>
 <div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="bp">r</span></div>
+<div class="enc-sq l"><span class="bp">N</span></div>
+<div class="enc-sq d"><span class="bp">R</span></div>
 <div class="enc-lbl">7</div>
-<div class="enc-sq d"><span class="bp">p</span></div>
-<div class="enc-sq l"><span class="bp">p</span></div>
-<div class="enc-sq d"><span class="bp">p</span></div>
-<div class="enc-sq l"><span class="bp">p</span></div>
+<div class="enc-sq d"><span class="bp">P</span></div>
+<div class="enc-sq l"><span class="bp">P</span></div>
+<div class="enc-sq d"><span class="bp">P</span></div>
+<div class="enc-sq l"><span class="bp">P</span></div>
 <div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="bp">p</span></div>
-<div class="enc-sq d"><span class="bp">p</span></div>
-<div class="enc-sq l"><span class="bp">p</span></div>
+<div class="enc-sq l"><span class="bp">P</span></div>
+<div class="enc-sq d"><span class="bp">P</span></div>
+<div class="enc-sq l"><span class="bp">P</span></div>
 <div class="enc-lbl">6</div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="bp">n</span></div>
+<div class="enc-sq l"><span class="bp">N</span></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="bp">n</span></div>
+<div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
 <div class="enc-lbl">5</div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="bp">b</span></div>
+<div class="enc-sq d"><span class="bp">B</span></div>
 <div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="bp">p</span></div>
+<div class="enc-sq d"><span class="bp">P</span></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
@@ -260,100 +258,10 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <div class="enc-lbl">3</div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="wp">P</span></div>
-<div class="enc-sq l"><span class="wp">P</span></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"><span class="wp">N</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">2</div>
-<div class="enc-sq l"><span class="wp">P</span></div>
-<div class="enc-sq d"><span class="wp">P</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="wp">P</span></div>
-<div class="enc-sq l"><span class="wp">P</span></div>
-<div class="enc-sq d"><span class="wp">P</span></div>
-<div class="enc-lbl">1</div>
-<div class="enc-sq d"><span class="wp">R</span></div>
-<div class="enc-sq l"><span class="wp">N</span></div>
-<div class="enc-sq d"><span class="wp">B</span></div>
-<div class="enc-sq l"><span class="wp">Q</span></div>
-<div class="enc-sq d"><span class="wp">K</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="wp">R</span></div>
-<div class="enc-lbl"></div>
-<div class="enc-lbl">a</div>
-<div class="enc-lbl">b</div>
-<div class="enc-lbl">c</div>
-<div class="enc-lbl">d</div>
-<div class="enc-lbl">e</div>
-<div class="enc-lbl">f</div>
-<div class="enc-lbl">g</div>
-<div class="enc-lbl">h</div>
-</div>
-<p class="enc-cap">After <bdi dir="ltr" class="mv">1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.c3 Nf6 5.d3</bdi>: the quiet Italian. The bishops on <bdi dir="ltr" class="mv">c4</bdi> and <bdi dir="ltr" class="mv">c5</bdi> look at opposite wings, and White has prepared <bdi dir="ltr" class="mv">d4</bdi> or <bdi dir="ltr" class="mv">b4</bdi> to expand in the centre.</p>
-<p class="enc-p">White's typical plan is three moves long: <bdi dir="ltr" class="mv">c3</bdi> to prepare <bdi dir="ltr" class="mv">d4</bdi>, then castling, then the push <bdi dir="ltr" class="mv">d4</bdi> at the right moment. If Black never allows <bdi dir="ltr" class="mv">d4</bdi>, the position stays quiet and the struggle turns into a long manoeuvring fight on the wings.</p>
-</div>
-
-<div class="enc-sec">
-<h2><bdi dir="ltr" class="mv">3.</bdi> The two knights attack: pretty but sharp</h2>
-<p class="enc-p">If Black plays <bdi dir="ltr" class="mv">3...Nf6</bdi> instead of <bdi dir="ltr" class="mv">3...Bc5</bdi>, White can play <bdi dir="ltr" class="mv">4.Ng5</bdi>, hitting <bdi dir="ltr" class="mv">f7</bdi> again with the knight. This is the two knights attack, one of the sharpest openings in chess.</p>
-<div class="enc-board" role="img" aria-label="After 1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 4.Ng5 d5 5.exd5 Nxd5: the two knights attack.">
-<div class="enc-lbl">8</div>
-<div class="enc-sq l"><span class="bp">r</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="bp">b</span></div>
-<div class="enc-sq d"><span class="bp">q</span></div>
-<div class="enc-sq l"><span class="bp">k</span></div>
-<div class="enc-sq d"><span class="bp">b</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="bp">r</span></div>
-<div class="enc-lbl">7</div>
-<div class="enc-sq d"><span class="bp">p</span></div>
-<div class="enc-sq l"><span class="bp">p</span></div>
-<div class="enc-sq d"><span class="bp">p</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="bp">p</span></div>
-<div class="enc-sq d"><span class="bp">p</span></div>
-<div class="enc-sq l"><span class="bp">p</span></div>
-<div class="enc-lbl">6</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="bp">n</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">5</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="bp">n</span></div>
-<div class="enc-sq d"><span class="bp">p</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="wp">N</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">4</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="wp">B</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">3</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-lbl">2</div>
@@ -383,138 +291,64 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <div class="enc-lbl">f</div>
 <div class="enc-lbl">g</div>
 <div class="enc-lbl">h</div>
-</div>
-<p class="enc-cap">After <bdi dir="ltr" class="mv">1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 4.Ng5 d5 5.exd5 Nxd5</bdi>: the position is on fire after five moves. Black has given a pawn for a strong centre and activity, and White has to know exactly what to do.</p>
-<p class="enc-p">My advice to a beginner is blunt: do not enter this line before you know its main moves. It contains sacrifices and famous traps, and one mistake loses the game inside ten moves. The quiet Italian teaches you the principles without that risk.</p>
-</div>
-
-<div class="enc-sec">
-<h2><bdi dir="ltr" class="mv">4.</bdi> The Spanish: bishop to <bdi dir="ltr" class="mv">b5</bdi></h2>
-<p class="enc-p">The Spanish, also called the Ruy Lopez, starts <bdi dir="ltr" class="mv">1.e4 e5 2.Nf3 Nc6 3.Bb5</bdi>. Here the bishop does not look at <bdi dir="ltr" class="mv">f7</bdi>; it pressures the knight that defends the <bdi dir="ltr" class="mv">e5</bdi> pawn. The idea is strategic rather than tactical: make Black's defence of <bdi dir="ltr" class="mv">e5</bdi> expensive, then win the pawn or win the time he spends defending it.</p>
-<div class="enc-board" role="img" aria-label="After 1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Ba4 Nf6 5.O-O: the classic Spanish.">
-<div class="enc-lbl">8</div>
-<div class="enc-sq l"><span class="bp">r</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="bp">b</span></div>
-<div class="enc-sq d"><span class="bp">q</span></div>
-<div class="enc-sq l"><span class="bp">k</span></div>
-<div class="enc-sq d"><span class="bp">b</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="bp">r</span></div>
-<div class="enc-lbl">7</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="bp">p</span></div>
-<div class="enc-sq d"><span class="bp">p</span></div>
-<div class="enc-sq l"><span class="bp">p</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="bp">p</span></div>
-<div class="enc-sq d"><span class="bp">p</span></div>
-<div class="enc-sq l"><span class="bp">p</span></div>
-<div class="enc-lbl">6</div>
-<div class="enc-sq l"><span class="bp">p</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="bp">n</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="bp">n</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">5</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="bp">p</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">4</div>
-<div class="enc-sq l"><span class="wp">B</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="wp">P</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">3</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="wp">N</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">2</div>
-<div class="enc-sq l"><span class="wp">P</span></div>
-<div class="enc-sq d"><span class="wp">P</span></div>
-<div class="enc-sq l"><span class="wp">P</span></div>
-<div class="enc-sq d"><span class="wp">P</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="wp">P</span></div>
-<div class="enc-sq l"><span class="wp">P</span></div>
-<div class="enc-sq d"><span class="wp">P</span></div>
-<div class="enc-lbl">1</div>
-<div class="enc-sq d"><span class="wp">R</span></div>
-<div class="enc-sq l"><span class="wp">N</span></div>
-<div class="enc-sq d"><span class="wp">B</span></div>
-<div class="enc-sq l"><span class="wp">Q</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="wp">R</span></div>
-<div class="enc-sq d"><span class="wp">K</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl"></div>
-<div class="enc-lbl">a</div>
-<div class="enc-lbl">b</div>
-<div class="enc-lbl">c</div>
-<div class="enc-lbl">d</div>
-<div class="enc-lbl">e</div>
-<div class="enc-lbl">f</div>
-<div class="enc-lbl">g</div>
-<div class="enc-lbl">h</div>
-</div>
-<p class="enc-cap">After <bdi dir="ltr" class="mv">1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Ba4 Nf6 5.O-O</bdi>: the Spanish in its classic shape. White has developed and castled, and Black has pushed <bdi dir="ltr" class="mv">a6</bdi> to drive the bishop, which retreated to <bdi dir="ltr" class="mv">a4</bdi> and kept the pressure.</p>
-<p class="enc-p">The typical plan: castle early, then push <bdi dir="ltr" class="mv">d4</bdi> once it is prepared, then press on the open file. It is quieter than the Italian and takes a longer breath, which makes it a good choice for someone who wants to understand chess rather than memorise it.</p>
+<div class="enc-lbl"></div></div>
+<p class="enc-cap">The Italian in its basic shape: the bishops on c4 and c5, and the centre ready to be opened with d4.</p>
+<p class="enc-p">Notice that both sides have done almost the same thing. The Italian is one of the openings that teaches symmetry: understand White's plan and you understand Black's, because both are preparing the same thing from opposite sides.</p>
+<p class="enc-p">The common mistake in the Italian is pushing d4 too early, before c3 and d3, after which the pawn is driven away and the centre opens while you are not ready. The order is: c3 first, then d3, then d4.</p>
 </div>
 
 <div class="enc-sec">
-<h2><bdi dir="ltr" class="mv">5.</bdi> Which one should I play?</h2>
-<ul class="enc-list">
-<li><b>The Italian</b> is simpler and the shortest road to a position you understand: active bishop, small centre, castling, then a plan on the wing. Good for a beginner.</li>
-<li><b>The Spanish</b> is deeper and longer: a fight over the <bdi dir="ltr" class="mv">e5</bdi> pawn, open files and manoeuvring. Good once you understand the principles and want positions that teach patience.</li>
-<li>Do not mix them inside one game: pick one, play it for twenty games, until you know its plans from the first move.</li>
-</ul>
+<h2>3. The Spanish: long-term pressure</h2>
+<p class="enc-p">The Spanish starts 1.e4 e5 2.Nf3 Nc6 3.Bb5. The bishop attacks the c6 knight, and that knight is what defends the e5 pawn. So the bishop is not attacking directly; it is pressing on the defender.</p>
+<p class="enc-p">Black usually answers 3...a6, a move known as Morphy's defence: it asks the bishop to decide. If the bishop drops to a4 with 4.Ba4 (the main answer), Black plays 4...Nf6 and hits e4. White castles with 5.O-O, and the plan after that is Re1 to support e4, then c3 and d4 to open the centre.</p>
+<p class="enc-p">The difference between the Spanish and the Italian is one of character: the Italian opens the centre faster and leans towards direct tactics, while the Spanish is long-term pressure on the centre and leans towards manoeuvring. Both are sound, and the choice depends on the player's style.</p>
 </div>
 
 <div class="enc-sec">
-<h2><bdi dir="ltr" class="mv">6.</bdi> Common mistakes in open games</h2>
-<ul class="enc-list">
-<li>Grabbing the <bdi dir="ltr" class="mv">e5</bdi> pawn without preparation, then losing a piece on the open diagonal.</li>
-<li>Pushing <bdi dir="ltr" class="mv">d4</bdi> far too early, before castling, so the centre opens on your own king.</li>
-<li>Leaving the bishop on <bdi dir="ltr" class="mv">c4</bdi> undefended and forgetting it, when it can be taken in one move in many positions.</li>
-<li>Entering the two knights attack without knowing it, then leaving it a piece down.</li>
-</ul>
+<h2>4. The hanging bishop: the sharpest branch of the open games</h2>
+<p class="enc-p">If Black plays 3...Nf6 in the Italian instead of 3...Bc5, White has 4.Ng5, which attacks f7 directly. If Black defends with 4...d5, White takes 5.exd5, and after 5...Nxd5 plays 6.Nxf7, the famous sacrifice known as the Fried Liver Attack.</p>
+<p class="enc-p">After 6...Kxf7 and 7.Qf3+, Black's king has left its square, and White has a check and a piece down in exchange for the attack. The line is sharp and needs calculation, and if Black has not calculated it, he plays 5...Na5 instead of 5...Nxd5 and steps out of every tactic safely.</p>
+<p class="enc-p">The lesson from this branch is not to memorise it; it is that an attack on f7 becomes dangerous when the pieces work together. The bishop on c4 and the knight on g5 both work on the same square, and that is what makes the sacrifice possible.</p>
 </div>
 
 <div class="enc-sec">
-<h2><bdi dir="ltr" class="mv">7.</bdi> Test yourself</h2>
-<details class="enc-q"><summary>Why does the bishop go to <bdi dir="ltr" class="mv">c4</bdi> in the Italian?</summary><p>Because the <bdi dir="ltr" class="mv">c4</bdi> diagonal ends at <bdi dir="ltr" class="mv">f7</bdi>, the square the king alone defends at the start, so the opponent is forced to defend it.</p></details>
-<details class="enc-q"><summary>What separates the Italian plan from the Spanish plan?</summary><p>The Italian attacks <bdi dir="ltr" class="mv">f7</bdi> directly, castles quickly and then pushes <bdi dir="ltr" class="mv">d4</bdi>. The Spanish pressures the <bdi dir="ltr" class="mv">e5</bdi> pawn strategically and stretches Black's defence of it.</p></details>
-<details class="enc-q"><summary>When do I push <bdi dir="ltr" class="mv">d4</bdi> in an open game?</summary><p>After castling and after preparing the push with a move such as <bdi dir="ltr" class="mv">c3</bdi>, so the centre does not open on your king while he sits in the middle.</p></details>
-<details class="enc-q"><summary>Is the two knights attack better than the quiet Italian?</summary><p>Neither better nor worse, but it is sharp and needs memorisation. A beginner learns more from quiet positions where the principles apply.</p></details>
-<details class="enc-q"><summary>Why are these openings called open?</summary><p>Because <bdi dir="ltr" class="mv">1...e5</bdi> leads to a quick exchange in the centre, which opens files and diagonals and connects the pieces early.</p></details>
+<h2>5. How to choose between the Italian and the Spanish</h2>
+<p class="enc-p">If you like positions with fast tactics and early exchanges, the Italian suits you. If you like building long pressure and manoeuvring, the Spanish suits you. Neither is better than the other; what matters is that you know your plan in both.</p>
+<p class="enc-p">And more important: choose one and play it for a long time. A player who changes his opening every week learns neither of them. The choice does not have to be perfect, it has to be stable.</p>
 </div>
 
 <div class="enc-sec">
-<h2>Next</h2>
-<p class="enc-p">Next lesson: the Sicilian and the semi-open defences, meaning what happens when Black answers <bdi dir="ltr" class="mv">1.e4</bdi> with something other than <bdi dir="ltr" class="mv">1...e5</bdi>.</p>
-<p class="enc-p"><a class="enc-cta" href="/en/encyclopedia">Back to the map</a></p>
+<h2>6. The difference between an opening and a plan</h2>
+<p class="enc-p">Many beginners learn ten moves of an opening and then stop, not knowing what to play. The reason is that they learned moves without a plan. An opening asks you one question after every move: what is missing in my development, and what is my opponent threatening?</p>
+<p class="enc-p">In the Italian, the plan after development is to open the centre with d4. In the Spanish, the plan is to press on the centre and prevent ...d5. In both, once development is finished you must have a clear target in the centre or on a wing.</p>
+<p class="enc-p">And when your opponent plays something you did not expect, do not try to recall "the theoretical answer". Ask: what does this move do? Does it open a file? Does it weaken a pawn? Does it leave a piece hanging? The right answer comes from that question, not from memory.</p>
 </div>
 
-<p class="enc-by">Prepared by Sami Saleh — Shatranj Encyclopedia. Original content written for this site, all rights reserved.</p>
+<div class="enc-sec">
+<h2>7. Summary of the open games</h2>
+<p class="enc-p">The Italian: a bishop on c4 pressing f7, and White's plan is d4 after c3 and d3. The Spanish: a bishop on b5 pressing c6, and White's plan is Re1, c3 and d4. Both ask you to know the plan, not to memorise the moves.</p>
+<p class="enc-p">And if your opponent leaves the line, go back to the principles: has he developed, has he castled, is his centre safe? The answer comes out of those questions.</p>
 </div>
 
+<div class="enc-sec">
+<h2>Common beginner mistakes</h2>
+<p class="enc-p">1. Pushing d4 early in the Italian. If you push d4 before c3, the pawn is driven away with ...exd4 or ...Bb6 and ...Nxe4. The order is c3, then d3, then d4.</p>
+<p class="enc-p">2. Taking the pawn in the Fried Liver without calculating. 6.Nxf7 is dangerous, and taking the piece without working out the attack that follows leaves you under a series of checks. Black should choose 5...Na5 instead of 5...Nxd5 if he has not calculated.</p>
+<p class="enc-p">3. Moving the bishop twice in the Spanish. The bishop on b5 drops to a4 and returns to b3 in some lines, which is two moves wasted. If you are going to a4, keep it there and work on another plan.</p>
+</div>
+
+<div class="enc-sec">
+<h2>Exercises</h2>
+<details class="enc-q"><summary>Why does the bishop on c4 in the Italian attack f7 in particular?</summary><p>Because f7 is the only pawn defending the king without another piece helping it. Any pressure on f7 forces Black into defensive answers, and if the pressure is repeated with a knight on g5 as well, the square is no longer defended well enough.</p></details>
+<details class="enc-q"><summary>What is the point of 3.Bb5 in the Spanish if the bishop attacks nothing?</summary><p>It pins the c6 knight against the king, indirectly: the c6 knight is the defender of e5, and pressing on it reduces Black's control of the centre and makes ...d5 harder to play. Indirect pressure is stronger than an immediate threat in many openings.</p></details>
+<details class="enc-q"><summary>In the Fried Liver branch, what should Black have played instead of 5...Nxd5?</summary><p>5...Na5: the knight steps away from the attack and keeps the piece, and White is left with a strong bishop on c4 but no sacrifice. That answer takes Black out of every tactic safely.</p></details>
+<details class="enc-q"><summary>What is White's main plan after castling in the Spanish?</summary><p>Re1 to support the e4 pawn, then c3 and d4 to open the centre. If Black closes the centre with ...d6, the plan turns into pressure on the queenside or a knight manoeuvre through c3-e2-g3.</p></details>
+<details class="enc-q"><summary>Why does an open opening demand more calculation than a closed one?</summary><p>Because the files open quickly and the pieces face each other. Any wrong move leaves a piece hanging or a square weak, and the opponent sees it at once because there are no pawn barriers to hide it.</p></details>
+<details class="enc-q"><summary>In the position after 3...Nf6 in the Italian, what is White's strongest move and why?</summary><p>4.Ng5, because it puts a second attacker on f7, so the square is now hit twice. Black's safe answer is 4...d5 with 5...Na5; playing 5...Nxd5 walks into the sacrifice on f7.</p></details>
+</div>
+
+<div class="enc-vol"><h2>Where this chapter sits</h2><p>Volume 2: openings, after the chapter on opening principles.</p><ol><li><a href="/en/encyclopedia/open-games">The open games: the Italian and the Spanish</a></li></ol></div>
+</div>
 </main>
 <script>(function(){var last=window.pageYOffset||0,t=null;
 document.body.classList.add('enc-hide');
@@ -561,9 +395,8 @@ upd();});
 <footer class="site">
   <div class="wrap">
     <p class="small" data-i18n="footer_tagline">Shatranj Encyclopedia — completely free</p>
-    <p class="devbadge ftr" data-i18n="dev_badge">Under development</p>
     <p class="small muted mt-note" data-i18n="mt_note"></p>
-    <a class="foot-one" href="https://sami-links.pages.dev" rel="noopener">All my links</a>
+    <a class="foot-one" href="https://rawabti.pages.dev" rel="noopener">All my links</a>
     <p class="small ftr-rights">© <span id="year">2026</span> Sami Saleh — All rights reserved.</p>
     <div class="flinks">
       <a href="/en/about" data-i18n="nav_about">About the app</a>
@@ -573,19 +406,20 @@ upd();});
       <a href="/en/contact" data-i18n="nav_contact">Contact</a>
     </div>
   </div>
-  </footer>
+  <nav class="langlinks" aria-label="Language"><a href="/" hreflang="ar" lang="ar">العربية</a><span class="cur" aria-current="page" lang="en">English</span><a href="/es/" hreflang="es" lang="es">Español</a></nav>
+</footer>
 
 <script src="/engine.js"></script>
 <script src="/release.js"></script>
 <script src="/rules.js"></script>
-<script src="/app.js?v=52"></script><script src="/pagelang.js?v=21"></script>
+<script src="/app.js?v=54"></script><script src="/pagelang.js?v=21"></script>
 <script src="/histnav.js?v=2" defer></script>
 
 <script src="/ar-numerals.js" defer></script>
-<script src="/counter.js?v=8" defer></script>
+<script src="/counter.js?v=12" defer></script>
 <script src="/share.js" defer></script>
-<script>window.SAMI_INSTALL={name:'Shatranj Pro',apk:'/download/latest.apk',manifest:'/manifest.webmanifest',sw:'/sw.js'};</script>
-<script src="/install-app.js?v=52" defer></script>
+<script>window.SAMI_INSTALL={name:'Shatranj Encyclopedia',apk:'/download/latest.apk',manifest:'/manifest.webmanifest',sw:'/sw.js'};</script>
+<script src="/install-app.js?v=54" defer></script>
 <script>window.addEventListener('load',function(){if(window.SamiInstall){SamiInstall.auto();}});</script>
 <script src="/navgroups.js" defer></script>
 <script src="/update.js?v=298" defer></script>

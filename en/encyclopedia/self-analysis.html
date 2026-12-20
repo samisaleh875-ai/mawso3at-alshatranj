@@ -9,13 +9,13 @@
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#0a171d">
 <link rel="manifest" href="/manifest.webmanifest?v=3">
-<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/brand/shatranj-v1/apple-touch-icon.png?v=2">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Chess">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f5c4a'/%3E%3Crect x='6' y='6' width='9' height='9' rx='1' fill='%23e0b552'/%3E%3Crect x='17' y='17' width='9' height='9' rx='1' fill='%23e0b552'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="/style.css?v=80"><link rel="stylesheet" href="/palette.css?v=1">
+<link rel="icon" href="/brand/shatranj-v1/favicon.ico?v=2" sizes="16x16 32x32 48x48 64x64"><link rel="icon" type="image/png" sizes="192x192" href="/brand/shatranj-v1/icon-192.png?v=2">
+<link rel="stylesheet" href="/style.css?v=81"><link rel="stylesheet" href="/palette.css?v=1">
 <link rel="stylesheet" href="/install-app.css">
 <!--seo-->
 <link rel="canonical" href="https://mawso3at-alshatranj.pages.dev/en/encyclopedia/self-analysis">
@@ -33,9 +33,6 @@
 <meta name="twitter:description" content="A practical guide to reviewing your games: finding your own mistakes, sorting them, and turning them into a training plan.">
 <meta name="twitter:image" content="https://mawso3at-alshatranj.pages.dev/og-image.png">
 <!--/seo-->
-<link rel="alternate" hreflang="ar" href="https://mawso3at-alshatranj.pages.dev/encyclopedia/self-analysis">
-<link rel="alternate" hreflang="en" href="https://mawso3at-alshatranj.pages.dev/en/encyclopedia/self-analysis">
-<link rel="alternate" hreflang="x-default" href="https://mawso3at-alshatranj.pages.dev/encyclopedia/self-analysis">
 <link rel="stylesheet" href="/navgroups.css">
 
 <style>
@@ -112,7 +109,8 @@ var onEn=(p==='/en'||p.indexOf('/en/')===0);
 if(l==='en'&&!onEn&&p.indexOf('/encyclopedia')===0){location.replace('/en'+p);return;}
 if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.replace(/^\/en/,'')+'?lang='+l);}
 }catch(e){}})();</script>
-<script>try{var _k='sami.a11y.v1';if(!localStorage.getItem(_k)){var f=parseInt(localStorage.getItem('sc_fs')||'0',10)||0;var c=localStorage.getItem('sc_hc')==='1';if(f||c){localStorage.setItem(_k,JSON.stringify({index:Math.min(6,f+1),contrast:c}));}}var _t=localStorage.getItem('sc_theme');if((_t==='light'||_t==='dark')&&!localStorage.getItem('sh_theme')){localStorage.setItem('sh_theme',JSON.stringify(_t));}}catch(e){}</script><script defer src="/sami-a11y.js?v=2.3" data-mount="accessibility-slot" data-side="start"></script>
+<script>try{var _k='sami.a11y.v1';if(!localStorage.getItem(_k)){var f=parseInt(localStorage.getItem('sc_fs')||'0',10)||0;var c=localStorage.getItem('sc_hc')==='1';if(f||c){localStorage.setItem(_k,JSON.stringify({index:Math.min(6,f+1),contrast:c}));}}var _t=localStorage.getItem('sc_theme');if((_t==='light'||_t==='dark')&&!localStorage.getItem('sh_theme')){localStorage.setItem('sh_theme',JSON.stringify(_t));}}catch(e){}</script><script defer src="/sami-a11y.js?v=2.5" data-mount="accessibility-slot" data-side="start"></script><script defer src="/palette-btn.js?v=2"></script>
+<link rel="alternate" hreflang="ar" href="https://mawso3at-alshatranj.pages.dev/encyclopedia/self-analysis"><link rel="alternate" hreflang="en" href="https://mawso3at-alshatranj.pages.dev/en/encyclopedia/self-analysis"><link rel="alternate" hreflang="x-default" href="https://mawso3at-alshatranj.pages.dev/encyclopedia/self-analysis">
 </head>
 <body data-page="encyclopedia">
 <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
@@ -121,23 +119,23 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
   <div class="wrap">
     <div class="bar">
       <a class="brand" href="/en/">
-        <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0f5c4a"/><rect x="6" y="6" width="9" height="9" rx="1" fill="#e0b552"/><rect x="17" y="17" width="9" height="9" rx="1" fill="#e0b552"/><rect x="17" y="6" width="9" height="9" rx="1" fill="#1b8a6b"/><rect x="6" y="17" width="9" height="9" rx="1" fill="#1b8a6b"/></svg>
+        <img class="logo" src="/brand/shatranj-v1/header.webp" alt="" width="34" height="34" decoding="async">
         <span data-i18n="brand">Shatranj Encyclopedia</span>
       </a>
-      <span class="devbadge hdr" data-i18n="dev_badge">Under development</span>
-      <span id="accessibility-slot"></span><div class="spacer"></div>
-      <a class="themebtn ac-hdr" href="https://shatranj-pro.pages.dev/en/account" data-i18n-aria="nav_account" aria-label="My account"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c.9-3.6 4-5.5 7.5-5.5s6.6 1.9 7.5 5.5"/></svg></a>
-      <select id="lang" class="langsel" data-i18n-aria="lang_aria" aria-label="Change language"></select>
+      <div class="spacer"></div>
+      <a class="themebtn apk-hdr" id="apkHdr" href="/download/latest.apk" download data-i18n-aria="apk_btn" aria-label="تحميل التطبيق (APK)" title="تحميل التطبيق (APK) — الإصدار 1.28.1 · 3.8 ميجا"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"/><path d="M8 11l4 4 4-4"/><path d="M5 19h14"/></svg><span class="apk-hdr-t">تحميل</span></a><a class="themebtn ac-hdr" href="/en/account" data-i18n-aria="nav_account" aria-label="My account"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c.9-3.6 4-5.5 7.5-5.5s6.6 1.9 7.5 5.5"/></svg></a>
+      <span id="accessibility-slot"></span><select id="lang" class="langsel" data-i18n-aria="lang_aria" aria-label="Change language"></select>
     </div>
     <nav class="main" data-i18n-aria="menu" aria-label="Menu">
 <div class="navhome"><a href="/en/" data-page="index" data-i18n="nav_home">Home</a></div>
 <div class="navg" data-navgrp="play">
 <button type="button" class="navg-b" data-navg="play" data-i18n="navg_play" aria-expanded="false">Play</button>
 <div class="navg-list">
+<a href="/en/pro" data-page="pro" data-i18n="nav_pro">Pro Chess section</a>
 <a href="/en/#play" data-page="play" data-i18n="nav_play">Play now</a>
 <a href="/en/replay" data-page="replay" data-i18n="nav_replay">Game replayer</a>
-<a href="https://shatranj-pro.pages.dev/en/games" data-page="games" data-i18n="nav_games">Games</a>
-<a href="https://shatranj-pro.pages.dev/en/duel" data-page="duel" data-i18n="nav_duel">Two players</a>
+<a href="/en/games" data-page="games" data-i18n="nav_games">Games</a>
+<a href="/en/duel" data-page="duel" data-i18n="nav_duel">Two players</a>
 <a href="/en/speed" data-page="speed" data-i18n="nav_speed">Speed run</a>
 <a href="/en/rush" data-page="rush" data-i18n="nav_rush">Puzzle Rush</a>
 <a href="/en/impossible" data-page="impossible" data-i18n="nav_impossible">Impossible Position</a>
@@ -183,85 +181,106 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <a href="/en/wallpapers" data-page="wallpapers" data-i18n="nav_wallpapers">Wallpapers</a>
 <a href="/en/analyze" data-page="analyze" data-i18n="nav_analyze">Analysis</a>
 <a href="/en/game-review" data-page="game-review" data-i18n="nav_review">Game review</a>
-<a href="https://shatranj-pro.pages.dev/en/leaderboard" data-page="leaderboard" data-i18n="nav_leaderboard">Leaderboard</a>
+<a href="/en/leaderboard" data-page="leaderboard" data-i18n="nav_leaderboard">Leaderboard</a>
 <a href="/en/download" data-page="download" data-i18n="nav_download">Download the app</a>
 </div></div>
 <div class="navg" data-navgrp="account">
 <button type="button" class="navg-b" data-navg="account" data-i18n="navg_account" aria-expanded="false">Account</button>
 <div class="navg-list">
-<a href="https://shatranj-pro.pages.dev/en/account" data-page="account" data-i18n="nav_account">My account</a>
+<a href="/en/account" data-page="account" data-i18n="nav_account">My account</a>
 <a href="/en/vip" data-page="vip" data-i18n="nav_vip">VIP</a>
 </div></div>
     </nav>
   </div>
 </header>
-<main id="main" dir="ltr">
-<div class="enc-wrap">
-<p class="enc-back"><a href="/en/encyclopedia"><svg class="arw" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Encyclopedia</span></a></p>
+<main id="main" dir="ltr"><div class="enc-wrap">
+<p class="enc-back"><a href="/en/encyclopedia"><span class="arw">←</span> Back to the encyclopedia</a></p>
 <h1 class="enc-h1">Analysing your own games</h1>
-<p class="enc-lead">The player who plays a lot and never analyses repeats his mistakes with more confidence. Analysis is not finding out who won: it is finding out where you understood something wrongly and where you understood nothing at all. This lesson is about the method that reveals your real mistakes, not the engine's.</p>
+<p class="enc-lead">A player who plays a lot and never analyses repeats his mistakes with more confidence. Analysis is not about finding out who won, it is about finding out where you misunderstood and where you understood nothing. This chapter is about the method that reveals your real mistakes, not the engine's.</p>
 
 <div class="enc-sec">
-<h2><bdi dir="ltr" class="mv">1.</bdi> Why analysis matters more than playing</h2>
-<p class="enc-p">In a game you make decisions under time pressure and you do not know the result of most of them. In analysis you take the same decisions again without pressure, and you see what you were thinking and what you missed. A player who plays ten games and analyses none improves more slowly than one who plays three and analyses each.</p>
-<p class="enc-p">The reason is simple: a mistake you never see stays with you, and a mistake you see once rarely comes back in the same shape. Analysis is the only place where a loss turns into training.</p>
-</div>
-
-<div class="enc-sec">
-<h2><bdi dir="ltr" class="mv">2.</bdi> Analyse without the engine first</h2>
-<p class="enc-p">The most important step is to start before switching the engine on. Read your game as if you were playing it now, and write beside every important move: what was I thinking? What was I afraid of? Which alternative did I reject, and why?</p>
-<p class="enc-p">That writing is the real material. The engine will tell you a move was a mistake by a number; it will never tell you that you chose it because you were afraid of an attack that did not exist, or because you did not trust your own calculation.</p>
-<p class="enc-note">A sign of a move worth analysing: any move where you remember hesitating. Start there, not with the move where you lost a piece.</p>
+<h2>1. Why analysis matters more than playing</h2>
+<p class="enc-p">In a game you make decisions under time pressure without knowing the result of most of them. In analysis you return to the same decisions without pressure, so you see what you were thinking and what escaped you. A player who plays ten games and analyses none improves more slowly than one who plays three and analyses each.</p>
+<p class="enc-p">The reason is simple: a mistake you do not see stays with you, and a mistake you have seen once rarely returns in the same shape. Analysis is the only place where a loss turns into training.</p>
 </div>
 
 <div class="enc-sec">
-<h2><bdi dir="ltr" class="mv">3.</bdi> Three questions are enough</h2>
-<ul class="enc-list">
-<li><b>Did I leave the opening with a position I understand?</b> If not, your problem is the opening, not the middlegame.</li>
-<li><b>Where did I lose the plan?</b> Look for the move after which you had no clear aim; that is usually where the slide began.</li>
-<li><b>Which move did I not understand?</b> The opponent's move that surprised you is your next lesson, not his mistake.</li>
-</ul>
-<p class="enc-p">These three questions reveal more than a full engine report, because they describe your thinking rather than only the evaluation of the position.</p>
+<h2>2. Analyse without an engine first</h2>
+<p class="enc-p">The most important step is to start before you switch the engine on. Read your game as if you were playing it now, and write at every important move: what was I thinking? What was I afraid of? What alternative did I reject, and why?</p>
+<p class="enc-p">That writing is the real material. The engine will tell you the move is wrong with a number, and it will not tell you that you chose it because you were afraid of an attack that did not exist, or because you did not trust your calculation.</p>
+<p class="enc-p">The sign of a move worth analysing: every move where you remember hesitating. Start there, not with the move where you lost the piece.</p>
 </div>
 
 <div class="enc-sec">
-<h2><bdi dir="ltr" class="mv">4.</bdi> Use the engine as a teacher, not a judge</h2>
-<p class="enc-p">After you have written your own analysis, switch the engine on. Do not look at the number first; ask it a specific question: what idea did I miss on this move? Then look at the alternative it suggests and try to understand why it is better, rather than memorising it.</p>
-<p class="enc-p">There is a big difference between writing "mistake" beside a move and writing "I did not see that this lets him occupy a strong square". The first stores a report; the second teaches a rule you can use in other games.</p>
+<h2>3. Three questions are enough</h2>
+<p class="enc-p">Did I come out of the opening with a position I understand? If the answer is no, your problem is in the opening, not the middlegame.</p>
+<p class="enc-p">Where did the plan get lost? Look for the move after which you had no clear target; that is usually where the slide began.</p>
+<p class="enc-p">Which move did I not understand? The opponent's move that surprised you is your next lesson, not his mistake.</p>
+<p class="enc-p">Those three questions reveal more than a full engine report, because they describe your way of thinking, not only the result of the position.</p>
 </div>
 
 <div class="enc-sec">
-<h2><bdi dir="ltr" class="mv">5.</bdi> Keep a classified list of your mistakes</h2>
-<p class="enc-p">Open one file and write your mistakes in categories: opening, tactics, endgame, time, concentration. After a month one column will be longer than the rest, and that column is your training plan, not whatever you enjoy training.</p>
-<p class="enc-p">Over time you will notice that most of your mistakes are not the kind you assumed. Many players believe their problem is tactics, then find that half their losses come from being short of time or from an opening they do not understand.</p>
+<h2>4. Use the engine as a teacher, not a judge</h2>
+<p class="enc-p">After you have written your analysis, switch the engine on. Do not look at the first number; ask it a specific question: what is the idea I did not see in this move? Then look at the alternative it suggests and try to understand why it is better, not to memorise it.</p>
+<p class="enc-p">There is a big difference between writing "wrong" next to a move and writing "I did not see that this allows entry to a strong square". The first memorises a report, the second learns a rule that helps in other games.</p>
 </div>
 
 <div class="enc-sec">
-<h2><bdi dir="ltr" class="mv">6.</bdi> What to remember from this lesson</h2>
-<ul class="enc-list">
-<li><b>Analyse before the next game</b>: repetition without analysis fixes the mistake in place.</li>
-<li><b>Write your own view before the engine</b>, because what you thought is what needs fixing.</li>
-<li><b>Start with the moves you hesitated on</b>, not only with the one where you lost material.</li>
-<li><b>Ask the engine for the idea, not the number</b>.</li>
-<li><b>Classify your mistakes</b> and let the numbers choose your training subject.</li>
-</ul>
+<h2>5. Record your mistakes by category</h2>
+<p class="enc-p">Open one file and write your mistakes in it, sorted: opening, tactics, endgame, time, concentration. After a month you will see one column longer than the rest, and that column is your training plan, not the one you like training.</p>
+<p class="enc-p">Over time you will notice that most of your mistakes are not the kind you assumed. Many players believe their problem is tactical, then find that half their losses come from time trouble or from an opening they do not understand.</p>
 </div>
 
 <div class="enc-sec">
-<details class="enc-q"><summary>How many games should I analyse?</summary><p>One at a time, but properly. One game analysed deeply is worth more than ten analysed quickly. And prefer the games you lost or did not understand over the ones you won easily.</p></details>
-<details class="enc-q"><summary>Do I need a coach to analyse?</summary><p>No, but a coach shortens the road because he sees what you cannot. Without one, write your analysis clearly and ask a stronger player about the moves you did not understand; a specific question is worth more than general advice.</p></details>
-<details class="enc-q"><summary>What if the engine disagrees with everything I thought?</summary><p>That usually means your understanding of the position is incomplete, not that you cannot play. Take one position from the game, work out why the other move is preferred, then look for the general rule behind it. The rule is what travels with you into the next game.</p></details>
+<h2>6. Analysis on paper, not on a screen</h2>
+<p class="enc-p">Analysing on a screen makes you give up quickly: you move the piece, look at the evaluation, and carry on. Analysing on paper forces you to write your idea before you see the result, and that writing is what reveals the understanding.</p>
+<p class="enc-p">And if you do not like paper, write in a text file before you open the engine. Any method that saves your opinion before you see the engine's opinion works, and the method that makes you look at the evaluation first is the one that does not.</p>
 </div>
 
 <div class="enc-sec">
-<h2>Next lesson</h2>
-<p class="enc-p">The last lesson of this volume puts it all together: how to build a realistic weekly training plan you will actually keep, rather than a perfect one you abandon after a week.</p>
-<p class="enc-p"><a class="enc-cta" href="/en/encyclopedia">Back to the encyclopedia map</a></p>
+<h2>7. Analyse positions, not only games</h2>
+<p class="enc-p">Analysis does not have to be a whole game. If one position puzzles you, take it and analyse it alone: what is the plan? Who is better? What makes the position hard? Analysis focused on a single position reveals more than a whole game read quickly.</p>
+<p class="enc-p">The method: take the position, write three possible plans, and compare them without an engine. Once you have chosen, switch the engine on and see what it chose. The difference between your choice and its choice is the lesson.</p>
 </div>
 
-<p class="enc-by">Written by Sami Saleh — Shatranj Encyclopedia. Original content written for this site; all rights reserved.</p>
+<div class="enc-sec">
+<h2>8. How to write a note that is still useful in a month</h2>
+<p class="enc-p">A useful note is not "I played badly on move 23", it is "on move 23 I was afraid of an attack on the kingside, so I gave up a strong centre, and the attack did not exist". The first tells you something you already know, the second tells you the cause of the mistake.</p>
+<p class="enc-p">Every good note has three things: the position you were in, what you were afraid of, and the decision you took. When you come back to it after a month you will see a pattern, and the pattern is what gets fixed.</p>
 </div>
 
+<div class="enc-sec">
+<h2>9. Analyse your winning games too</h2>
+<p class="enc-p">People analyse only their losses, and that is half the work. A game you won contains good decisions worth knowing, so you can repeat them. And when you find you played a plan correctly, write it in your own words, because what you write turns into a habit.</p>
+<p class="enc-p">In winning games you will find something else: moments when the opponent was close to equalising and you did not notice. Those moments are what separates a player who wins by luck from one who wins by understanding.</p>
+</div>
+
+<div class="enc-sec">
+<h2>10. Analysing with a coach or a friend</h2>
+<p class="enc-p">If you have someone who plays better than you, analyse with him once a month. The benefit is not that he tells you the right move, it is that you hear him asking questions you were not asking. The question that stops you is the most valuable thing you take from the session.</p>
+<p class="enc-p">And if there is no one, analyse out loud. Explaining out loud reveals the gaps in your understanding faster than any other method, because you will find yourself saying "I don't know why" in positions you thought were clear.</p>
+</div>
+
+<div class="enc-sec">
+<h2>11. What to remember from this chapter</h2>
+<p class="enc-p">Analyse before you play the next game; repetition without analysis fixes the mistake in place.</p>
+<p class="enc-p">Write your opinion before the engine, because what you were thinking is what has to be fixed.</p>
+<p class="enc-p">Start with the moves you hesitated on, not only the move where you lost.</p>
+<p class="enc-p">Ask the engine about the idea, not the number.</p>
+<p class="enc-p">Categorise your mistakes, and let the numbers choose your training topic.</p>
+</div>
+
+<div class="enc-sec">
+<h2>Exercises</h2>
+<details class="enc-q"><summary>How many games should I analyse?</summary><p>One at a time, but with focus. One game analysed deeply is more useful than ten analysed quickly. Better still, analyse the games you lost or did not understand, not the ones you won easily.</p></details>
+<details class="enc-q"><summary>Do I need a coach to analyse?</summary><p>No, but a coach shortens the road because he sees what you do not. Without one, write your analysis clearly and ask a stronger player about the moves you did not understand; a specific question is more useful than general advice.</p></details>
+<details class="enc-q"><summary>What if the engine contradicts everything I thought?</summary><p>That usually means your understanding of the position is incomplete, not that you cannot play chess. Start with one position from the game and try to understand why the second move is better, then look for the general rule behind it. That rule is what carries into your next game.</p></details>
+<details class="enc-q"><summary>What makes a note useful a month later?</summary><p>Three things: the position you were in, what you were afraid of, and the decision you took. That turns a note into a pattern you can fix.</p></details>
+<details class="enc-q"><summary>Why analyse winning games?</summary><p>Because they contain good decisions worth repeating, and moments where the opponent was close to equalising that you did not notice.</p></details>
+</div>
+
+<div class="enc-vol"><h2>Where this chapter sits</h2><p>Volume 5: the road to mastery, after the chapter on time management.</p><ol><li><a href="/en/encyclopedia/self-analysis">Analysing your own games</a></li></ol></div>
+</div>
 </main>
 <script>(function(){var last=window.pageYOffset||0,t=null;
 document.body.classList.add('enc-hide');
@@ -308,9 +327,8 @@ upd();});
 <footer class="site">
   <div class="wrap">
     <p class="small" data-i18n="footer_tagline">Shatranj Encyclopedia — completely free</p>
-    <p class="devbadge ftr" data-i18n="dev_badge">Under development</p>
     <p class="small muted mt-note" data-i18n="mt_note"></p>
-    <a class="foot-one" href="https://sami-links.pages.dev" rel="noopener">All my links</a>
+    <a class="foot-one" href="https://rawabti.pages.dev" rel="noopener">All my links</a>
     <p class="small ftr-rights">© <span id="year">2026</span> Sami Saleh — All rights reserved.</p>
     <div class="flinks">
       <a href="/en/about" data-i18n="nav_about">About the app</a>
@@ -320,19 +338,20 @@ upd();});
       <a href="/en/contact" data-i18n="nav_contact">Contact</a>
     </div>
   </div>
-  </footer>
+  <nav class="langlinks" aria-label="Language"><a href="/" hreflang="ar" lang="ar">العربية</a><span class="cur" aria-current="page" lang="en">English</span><a href="/es/" hreflang="es" lang="es">Español</a></nav>
+</footer>
 
 <script src="/engine.js"></script>
 <script src="/release.js"></script>
 <script src="/rules.js"></script>
-<script src="/app.js?v=52"></script><script src="/pagelang.js?v=21"></script>
+<script src="/app.js?v=54"></script><script src="/pagelang.js?v=21"></script>
 <script src="/histnav.js?v=2" defer></script>
 
 <script src="/ar-numerals.js" defer></script>
-<script src="/counter.js?v=8" defer></script>
+<script src="/counter.js?v=12" defer></script>
 <script src="/share.js" defer></script>
-<script>window.SAMI_INSTALL={name:'Shatranj Pro',apk:'/download/latest.apk',manifest:'/manifest.webmanifest',sw:'/sw.js'};</script>
-<script src="/install-app.js?v=52" defer></script>
+<script>window.SAMI_INSTALL={name:'Shatranj Encyclopedia',apk:'/download/latest.apk',manifest:'/manifest.webmanifest',sw:'/sw.js'};</script>
+<script src="/install-app.js?v=54" defer></script>
 <script>window.addEventListener('load',function(){if(window.SamiInstall){SamiInstall.auto();}});</script>
 <script src="/navgroups.js" defer></script>
 <script src="/update.js?v=298" defer></script>

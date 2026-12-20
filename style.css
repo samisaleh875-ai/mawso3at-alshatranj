@@ -82,7 +82,7 @@ nav.main a.navsearch{padding:8px 12px;border:1px solid var(--line);border-radius
   width:100%;max-width:430px;font-size:1.18rem;font-weight:700;padding:16px 26px;min-height:62px
 }
 .dl-hero{margin-top:20px}
-.dl-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 0;font-size:.98rem;color:var(--muted)}
+.dl-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 0;font-size:1.05rem;color:var(--muted)}
 .dl-meta b{color:var(--ink);font-weight:700}
 .dl-meta .sep{color:var(--line)}
 .dl-meta .mi{white-space:nowrap}
@@ -473,12 +473,13 @@ html[data-theme="light"] .sq-track{background:#e8e2d3}
 .intro .muted{margin:0 0 6px}
 @media(max-width:760px){.launch .tab{min-width:56px;padding:8px 10px}.intro h1{font-size:1.2rem}}
 
-.timegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 auto 18px;max-width:560px}
-.tcard{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:84px;padding:10px 6px;border-radius:16px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;font-family:inherit}
-.tcard b{font-size:1.5rem;line-height:1.1}
-.tcard span{font-size:1rem;opacity:.85}
-.tcard:hover{border-color:var(--green)}
-.tcard[aria-pressed="true"]{background:var(--green2);border-color:var(--green);color:#fff}
+.timegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin:0 auto 18px;max-width:560px;background:var(--line);border-radius:0;overflow:hidden}
+.tcard{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:88px;padding:12px 6px;border:0;border-radius:0;background:var(--panel);color:var(--ink);cursor:pointer;box-shadow:none}
+.tcard b{font-size:1.7rem;line-height:1.1;font-weight:800;color:var(--ink,#fff)}
+.tcard span{font-size:.95rem;opacity:.75}
+.tcard:hover{background:var(--panel2)}
+.tcard[aria-pressed="true"]{background:#1b8a6b;border:0;color:#fff}
+.tcard[aria-pressed="true"] b{color:#fff}
 .launch .btn-xl{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px auto 0;text-decoration:none}
 .launch .launch-btn{max-width:560px}
 .launch .launch-note{margin:12px auto 6px}
@@ -521,7 +522,10 @@ html[data-theme="light"] .sq-track{background:#e8e2d3}
 .ac-field input[type=text],.ac-field input[type=email],.ac-field input[type=password],.ac-field select,.ac-card select{width:100%;font:inherit;font-size:1.15rem;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:inherit;box-sizing:border-box}
 .ac-field input:focus,.ac-field select:focus{border-color:var(--gold);outline:none}
 .ac-inp{position:relative}
-.ac-eye{position:absolute;inset-inline-end:8px;top:50%;transform:translateY(-50%);font:inherit;font-size:.9rem;padding:6px 10px;border-radius:8px;border:0;background:rgba(255,255,255,.1);color:inherit;cursor:pointer}
+.ac-eye{position:absolute;inset-inline-end:6px;top:50%;transform:translateY(-50%);width:44px;height:44px;display:flex;align-items:center;justify-content:center;padding:0;border-radius:10px;border:0;background:transparent;color:var(--muted);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ac-eye:hover,.ac-eye:focus-visible{background:rgba(255,255,255,.12);color:var(--ink)}
+.ac-eye:active{background:rgba(255,255,255,.18)}
+.ac-field input.ac-pw{padding-inline-end:56px}
 .ac-field input[type=password]{padding-inline-end:74px}
 .ac-tabs{display:flex;gap:8px;margin-bottom:14px}
 .ac-tab{flex:1;font:inherit;font-size:1.1rem;padding:12px;border-radius:12px;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer}
@@ -588,7 +592,7 @@ html[data-theme="light"] .rg-t{background:rgba(0,0,0,.06)}
 .devbadge .en{font-weight:600;opacity:.85}
 html[data-theme="light"] .devbadge{background:rgba(181,138,27,.12);color:#8a6410;border-color:rgba(181,138,27,.5)}
 
-.devbadge.hdr{font-size:.7rem;padding:2px 9px;margin:0 8px 0 0;vertical-align:middle;white-space:nowrap}
+.devbadge.hdr{font-size:.8rem;padding:2px 9px;margin:0 8px 0 0;vertical-align:middle;white-space:nowrap}
 .devbadge.ftr{margin:10px 0 0;font-size:.8rem}
 @media (max-width:760px){
   .bar{flex-wrap:nowrap}
@@ -1028,10 +1032,11 @@ html[data-theme="light"] .quick-links a:hover,html[data-theme="light"] .quick-li
   header.site .bar>.sh-hdr{order:10}
   header.site .bar>#installHdr{order:11}
   header.site .bar>.ac-hdr{order:12}
-  header.site .bar>.langsel{order:13}
-  header.site .bar>#fsBtn{order:14}
-  header.site .bar>#soundBtn{order:15}
-  header.site .bar>#themeBtn{order:16}
+  header.site .bar>#accessibility-slot{order:13}
+  header.site .bar>.langsel{order:14}
+  header.site .bar>#fsBtn{order:15}
+  header.site .bar>#soundBtn{order:16}
+  header.site .bar>#themeBtn{order:17}
   header.site .bar>.live-chip{order:20}
   header.site .bar>.navtoggle{order:21}
 }
@@ -1062,12 +1067,13 @@ header.site .wrap{max-width:1040px}
   header.site .bar>#themeBtn{order:5}
   header.site .bar>.langsel{order:6}
   header.site .bar>.langquick{order:6}
-  header.site .bar>#installHdr{order:7}
-  header.site .bar>.ac-hdr{order:8}
-  header.site .bar>.sh-hdr{order:9}
-  header.site .bar>.devbadge.hdr{order:10}
-  header.site .bar>.spacer{order:11;flex:0 0 0;min-width:0}
-  header.site .bar>.live-chip{order:12}
+  header.site .bar>.ac-hdr{order:9}
+  header.site .bar>#accessibility-slot{order:9}
+  header.site .bar>#installHdr{order:8}
+  header.site .bar>.sh-hdr{order:10}
+  header.site .bar>.devbadge.hdr{order:11}
+  header.site .bar>.spacer{order:12;flex:0 0 0;min-width:0}
+  header.site .bar>.live-chip{order:13}
 }
 /* 6. عمود كارت البطولة يبدأ من فوق، فزر التفاصيل يبقى على نفس سطر اللوحة مش طايح في النص */
 @media(min-width:820px){
@@ -1262,3 +1268,43 @@ html[data-hc="1"] #bkCount{color:#fff}
 @media (max-width:640px){
   .coords{font-size:11px;opacity:.85;font-weight:800}
 }
+
+/* الموبايل: سطر الروابط الصغير تحت الأزرار لازم يتقرأ — الحروف العربية الصغيرة بتفقد نقطها */
+@media(max-width:430px){.dl-meta{font-size:1.1rem;line-height:1.7}.devbadge.hdr{font-size:.82rem}.devbadge.ftr{font-size:.86rem}.langquick{font-size:.88rem}.badge{font-size:.9rem}.navg-b{font-size:.95rem}.card p,.card li,.cards p,.cards li{font-size:.95rem}.small{font-size:.95rem}}
+
+/* نموذج البحث: ما يتعداش عرض الشاشة على الموبايل */
+.sform{display:flex;gap:8px;flex-wrap:wrap;align-items:center;max-width:100%}
+.sform input{flex:1 1 10rem;min-width:0;max-width:100%;box-sizing:border-box}
+.sform button{flex:0 0 auto;max-width:100%}
+
+/* شبكة مواقع سامي + مبدّل اللغة بلينكات حقيقية (الزاحف يشوفها) */
+.sami-net{display:flex;flex-wrap:wrap;gap:.45rem .85rem;justify-content:center;align-items:center;margin:16px auto 8px;max-width:920px;font-size:14px;line-height:1.9}
+.sami-net-t{font-weight:700;opacity:.85;margin-inline-end:.35rem}
+.sami-net a{text-decoration:none;border-bottom:1px dotted currentColor;padding-bottom:1px;opacity:.95}
+.sami-net a:hover{opacity:.75}
+.sami-net .cur{font-weight:700;border-bottom:2px solid currentColor;padding-bottom:1px;opacity:1}
+.langlinks{display:flex;flex-wrap:wrap;gap:.5rem 1rem;justify-content:center;align-items:center;margin:6px auto 10px;max-width:920px;font-size:14px;line-height:1.8}
+.langlinks a{text-decoration:none;border-bottom:1px dotted currentColor}
+.langlinks .cur{font-weight:700;border-bottom:2px solid currentColor}
+
+/* فهرس الموسوعة في الرئيسية — يوصل لكل الأقسام بكليك واحدة */
+.idxgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px 14px}
+.idxgrid a{display:block;padding:9px 12px;border:1px solid rgba(224,181,82,.35);border-radius:10px;text-decoration:none;font-size:15px;line-height:1.6}
+.idxgrid a:hover{border-color:#e0b552}
+
+/* شبكة الأوقات أول حاجة في الرئيسية */
+.timefirst{padding:14px 0 6px}
+.timefirst .timegrid{max-width:none}
+.timefirst .tf-h{font-size:1.15rem;margin:0 0 4px;color:var(--gold,#e0b552);text-align:center}
+.timefirst .tf-note{margin:0 0 12px;text-align:center}
+
+/* زرار تحميل التطبيق: رابط حقيقي في الهيدر وفي الصفحة، بالإصدار والحجم */
+.apk-hdr{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 12px;height:44px;min-width:44px;text-decoration:none}
+.apk-hdr-t{font-size:15px;font-weight:700;white-space:nowrap}
+@media(max-width:520px){.apk-hdr-t{display:none}.apk-hdr{padding:0 8px}}
+.apk-hero{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:12px 0 6px}
+.apk-btn{font-size:18px;padding:14px 22px;border-radius:14px;font-weight:800}
+.apk-meta{font-size:15px;line-height:1.6}
+.apk-strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 18px;background:var(--panel,#0e2129);border:1px solid var(--line,#2a4550);border-radius:16px;padding:16px 18px}
+.apk-h2{margin:0 0 4px;font-size:20px}
+.apk-strip .apk-meta{margin:0}

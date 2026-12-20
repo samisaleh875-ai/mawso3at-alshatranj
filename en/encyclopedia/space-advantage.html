@@ -9,13 +9,13 @@
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#0a171d">
 <link rel="manifest" href="/manifest.webmanifest?v=3">
-<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/brand/shatranj-v1/apple-touch-icon.png?v=2">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Chess">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f5c4a'/%3E%3Crect x='6' y='6' width='9' height='9' rx='1' fill='%23e0b552'/%3E%3Crect x='17' y='17' width='9' height='9' rx='1' fill='%23e0b552'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="/style.css?v=80"><link rel="stylesheet" href="/palette.css?v=1">
+<link rel="icon" href="/brand/shatranj-v1/favicon.ico?v=2" sizes="16x16 32x32 48x48 64x64"><link rel="icon" type="image/png" sizes="192x192" href="/brand/shatranj-v1/icon-192.png?v=2">
+<link rel="stylesheet" href="/style.css?v=81"><link rel="stylesheet" href="/palette.css?v=1">
 <link rel="stylesheet" href="/install-app.css">
 <!--seo-->
 <link rel="canonical" href="https://mawso3at-alshatranj.pages.dev/en/encyclopedia/space-advantage">
@@ -33,9 +33,6 @@
 <meta name="twitter:description" content="Volume 3: how to use space, the squares that weaken behind advanced pawns, and how to defend with less room.">
 <meta name="twitter:image" content="https://mawso3at-alshatranj.pages.dev/og-image.png">
 <!--/seo-->
-<link rel="alternate" hreflang="ar" href="https://mawso3at-alshatranj.pages.dev/encyclopedia/space-advantage">
-<link rel="alternate" hreflang="en" href="https://mawso3at-alshatranj.pages.dev/en/encyclopedia/space-advantage">
-<link rel="alternate" hreflang="x-default" href="https://mawso3at-alshatranj.pages.dev/encyclopedia/space-advantage">
 <link rel="stylesheet" href="/navgroups.css">
 
 <style>
@@ -112,7 +109,8 @@ var onEn=(p==='/en'||p.indexOf('/en/')===0);
 if(l==='en'&&!onEn&&p.indexOf('/encyclopedia')===0){location.replace('/en'+p);return;}
 if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.replace(/^\/en/,'')+'?lang='+l);}
 }catch(e){}})();</script>
-<script>try{var _k='sami.a11y.v1';if(!localStorage.getItem(_k)){var f=parseInt(localStorage.getItem('sc_fs')||'0',10)||0;var c=localStorage.getItem('sc_hc')==='1';if(f||c){localStorage.setItem(_k,JSON.stringify({index:Math.min(6,f+1),contrast:c}));}}var _t=localStorage.getItem('sc_theme');if((_t==='light'||_t==='dark')&&!localStorage.getItem('sh_theme')){localStorage.setItem('sh_theme',JSON.stringify(_t));}}catch(e){}</script><script defer src="/sami-a11y.js?v=2.3" data-mount="accessibility-slot" data-side="start"></script>
+<script>try{var _k='sami.a11y.v1';if(!localStorage.getItem(_k)){var f=parseInt(localStorage.getItem('sc_fs')||'0',10)||0;var c=localStorage.getItem('sc_hc')==='1';if(f||c){localStorage.setItem(_k,JSON.stringify({index:Math.min(6,f+1),contrast:c}));}}var _t=localStorage.getItem('sc_theme');if((_t==='light'||_t==='dark')&&!localStorage.getItem('sh_theme')){localStorage.setItem('sh_theme',JSON.stringify(_t));}}catch(e){}</script><script defer src="/sami-a11y.js?v=2.5" data-mount="accessibility-slot" data-side="start"></script><script defer src="/palette-btn.js?v=2"></script>
+<link rel="alternate" hreflang="ar" href="https://mawso3at-alshatranj.pages.dev/encyclopedia/space-advantage"><link rel="alternate" hreflang="en" href="https://mawso3at-alshatranj.pages.dev/en/encyclopedia/space-advantage"><link rel="alternate" hreflang="x-default" href="https://mawso3at-alshatranj.pages.dev/encyclopedia/space-advantage">
 </head>
 <body data-page="encyclopedia">
 <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
@@ -121,23 +119,23 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
   <div class="wrap">
     <div class="bar">
       <a class="brand" href="/en/">
-        <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0f5c4a"/><rect x="6" y="6" width="9" height="9" rx="1" fill="#e0b552"/><rect x="17" y="17" width="9" height="9" rx="1" fill="#e0b552"/><rect x="17" y="6" width="9" height="9" rx="1" fill="#1b8a6b"/><rect x="6" y="17" width="9" height="9" rx="1" fill="#1b8a6b"/></svg>
+        <img class="logo" src="/brand/shatranj-v1/header.webp" alt="" width="34" height="34" decoding="async">
         <span data-i18n="brand">Shatranj Encyclopedia</span>
       </a>
-      <span class="devbadge hdr" data-i18n="dev_badge">Under development</span>
-      <span id="accessibility-slot"></span><div class="spacer"></div>
-      <a class="themebtn ac-hdr" href="https://shatranj-pro.pages.dev/en/account" data-i18n-aria="nav_account" aria-label="My account"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c.9-3.6 4-5.5 7.5-5.5s6.6 1.9 7.5 5.5"/></svg></a>
-      <select id="lang" class="langsel" data-i18n-aria="lang_aria" aria-label="Change language"></select>
+      <div class="spacer"></div>
+      <a class="themebtn apk-hdr" id="apkHdr" href="/download/latest.apk" download data-i18n-aria="apk_btn" aria-label="تحميل التطبيق (APK)" title="تحميل التطبيق (APK) — الإصدار 1.28.1 · 3.8 ميجا"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"/><path d="M8 11l4 4 4-4"/><path d="M5 19h14"/></svg><span class="apk-hdr-t">تحميل</span></a><a class="themebtn ac-hdr" href="/en/account" data-i18n-aria="nav_account" aria-label="My account"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c.9-3.6 4-5.5 7.5-5.5s6.6 1.9 7.5 5.5"/></svg></a>
+      <span id="accessibility-slot"></span><select id="lang" class="langsel" data-i18n-aria="lang_aria" aria-label="Change language"></select>
     </div>
     <nav class="main" data-i18n-aria="menu" aria-label="Menu">
 <div class="navhome"><a href="/en/" data-page="index" data-i18n="nav_home">Home</a></div>
 <div class="navg" data-navgrp="play">
 <button type="button" class="navg-b" data-navg="play" data-i18n="navg_play" aria-expanded="false">Play</button>
 <div class="navg-list">
+<a href="/en/pro" data-page="pro" data-i18n="nav_pro">Pro Chess section</a>
 <a href="/en/#play" data-page="play" data-i18n="nav_play">Play now</a>
 <a href="/en/replay" data-page="replay" data-i18n="nav_replay">Game replayer</a>
-<a href="https://shatranj-pro.pages.dev/en/games" data-page="games" data-i18n="nav_games">Games</a>
-<a href="https://shatranj-pro.pages.dev/en/duel" data-page="duel" data-i18n="nav_duel">Two players</a>
+<a href="/en/games" data-page="games" data-i18n="nav_games">Games</a>
+<a href="/en/duel" data-page="duel" data-i18n="nav_duel">Two players</a>
 <a href="/en/speed" data-page="speed" data-i18n="nav_speed">Speed run</a>
 <a href="/en/rush" data-page="rush" data-i18n="nav_rush">Puzzle Rush</a>
 <a href="/en/impossible" data-page="impossible" data-i18n="nav_impossible">Impossible Position</a>
@@ -183,62 +181,64 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <a href="/en/wallpapers" data-page="wallpapers" data-i18n="nav_wallpapers">Wallpapers</a>
 <a href="/en/analyze" data-page="analyze" data-i18n="nav_analyze">Analysis</a>
 <a href="/en/game-review" data-page="game-review" data-i18n="nav_review">Game review</a>
-<a href="https://shatranj-pro.pages.dev/en/leaderboard" data-page="leaderboard" data-i18n="nav_leaderboard">Leaderboard</a>
+<a href="/en/leaderboard" data-page="leaderboard" data-i18n="nav_leaderboard">Leaderboard</a>
 <a href="/en/download" data-page="download" data-i18n="nav_download">Download the app</a>
 </div></div>
 <div class="navg" data-navgrp="account">
 <button type="button" class="navg-b" data-navg="account" data-i18n="navg_account" aria-expanded="false">Account</button>
 <div class="navg-list">
-<a href="https://shatranj-pro.pages.dev/en/account" data-page="account" data-i18n="nav_account">My account</a>
+<a href="/en/account" data-page="account" data-i18n="nav_account">My account</a>
 <a href="/en/vip" data-page="vip" data-i18n="nav_vip">VIP</a>
 </div></div>
     </nav>
   </div>
 </header>
-<main id="main" dir="ltr">
-<div class="enc-wrap">
+<main id="main" dir="ltr"><div class="enc-wrap">
 <p class="enc-back"><a href="/en/encyclopedia"><span class="arw">←</span> Back to the encyclopedia</a></p>
 <h1 class="enc-h1">Space advantage: when it helps and when it hurts</h1>
-<p class="enc-lead">More space means pieces that move more freely, but it also means more to defend. This chapter explains when to play for space and when to turn it down.</p>
+<p class="enc-lead">More space means your pieces move more easily, and it also means more to defend. This chapter explains when to play for space and when to refuse it.</p>
+
 <div class="enc-sec">
 <h2>1. What space means</h2>
-<p class="enc-p">Space is the number of squares your pieces can move through without running into your own pawns. The further your pawns advance, the more space you have.</p>
+<p class="enc-p">Space is the number of squares your pieces can move to without running into your own pawns. The further your pawns advance, the more space you have.</p>
+<p class="enc-p">But space is not a count of squares on the board, it is relative. If you and your opponent have the same pawns and yours are two steps further forward, you are the one with more space, and that decides who is playing on whom.</p>
 </div>
+
 <div class="enc-sec">
-<h2>2. The position that shows it</h2>
-<div class="enc-board" role="img" aria-label="White with pawns on d4 and e4 and developed pieces, Black with pawns on d6 and e7 and pieces on the defensive.">
+<h2>2. The position explained</h2>
+<div class="enc-board" role="img" aria-label="White's pawns on d4 and e4 take space, and Black is squeezed behind his pawns on d5 and e6. White has more squares for his pieces, and Black struggles to find a square for his knight.">
 <div class="enc-lbl">8</div>
-<div class="enc-sq l"><span class="bp">r</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="bp">b</span></div>
-<div class="enc-sq d"><span class="bp">q</span></div>
+<div class="enc-sq l"><span class="bp">R</span></div>
+<div class="enc-sq d"><span class="bp">N</span></div>
+<div class="enc-sq l"><span class="bp">B</span></div>
+<div class="enc-sq d"><span class="bp">Q</span></div>
 <div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="bp">r</span></div>
-<div class="enc-sq l"><span class="bp">k</span></div>
+<div class="enc-sq d"><span class="bp">R</span></div>
+<div class="enc-sq l"><span class="bp">K</span></div>
 <div class="enc-sq d"></div>
 <div class="enc-lbl">7</div>
-<div class="enc-sq d"><span class="bp">p</span></div>
-<div class="enc-sq l"><span class="bp">p</span></div>
-<div class="enc-sq d"></div>
+<div class="enc-sq d"><span class="bp">P</span></div>
+<div class="enc-sq l"><span class="bp">P</span></div>
+<div class="enc-sq d"><span class="bp">P</span></div>
 <div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="bp">p</span></div>
-<div class="enc-sq l"><span class="bp">p</span></div>
-<div class="enc-sq d"><span class="bp">b</span></div>
-<div class="enc-sq l"><span class="bp">p</span></div>
+<div class="enc-sq d"><span class="bp">B</span></div>
+<div class="enc-sq l"><span class="bp">P</span></div>
+<div class="enc-sq d"><span class="bp">P</span></div>
+<div class="enc-sq l"><span class="bp">P</span></div>
 <div class="enc-lbl">6</div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="bp">n</span></div>
-<div class="enc-sq d"><span class="bp">p</span></div>
 <div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="bp">n</span></div>
-<div class="enc-sq l"><span class="bp">p</span></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"><span class="bp">P</span></div>
+<div class="enc-sq d"><span class="bp">N</span></div>
+<div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
 <div class="enc-lbl">5</div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
+<div class="enc-sq l"><span class="bp">P</span></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
@@ -246,8 +246,8 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <div class="enc-lbl">4</div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="wp">P</span></div>
-<div class="enc-sq d"><span class="wp">N</span></div>
+<div class="enc-sq l"><span class="wp">B</span></div>
+<div class="enc-sq d"><span class="wp">P</span></div>
 <div class="enc-sq l"><span class="wp">P</span></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
@@ -255,25 +255,25 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <div class="enc-lbl">3</div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="wp">N</span></div>
+<div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="wp">B</span></div>
-<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"><span class="wp">N</span></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-lbl">2</div>
 <div class="enc-sq l"><span class="wp">P</span></div>
 <div class="enc-sq d"><span class="wp">P</span></div>
-<div class="enc-sq l"></div>
+<div class="enc-sq l"><span class="wp">P</span></div>
 <div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="wp">B</span></div>
+<div class="enc-sq l"></div>
 <div class="enc-sq d"><span class="wp">P</span></div>
 <div class="enc-sq l"><span class="wp">P</span></div>
 <div class="enc-sq d"><span class="wp">P</span></div>
 <div class="enc-lbl">1</div>
 <div class="enc-sq d"><span class="wp">R</span></div>
 <div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
+<div class="enc-sq d"><span class="wp">B</span></div>
 <div class="enc-sq l"><span class="wp">Q</span></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"><span class="wp">R</span></div>
@@ -288,32 +288,76 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <div class="enc-lbl">f</div>
 <div class="enc-lbl">g</div>
 <div class="enc-lbl">h</div>
+<div class="enc-lbl"></div></div>
+<p class="enc-cap">White's pawns on d4 and e4 take space, and Black is squeezed behind his pawns on d5 and e6. White has more squares for his pieces, and Black struggles to find a square for his knight.</p>
+<p class="enc-p">Look at the black knight on b8. It has no square in front of it except a6 and c6, and both are controlled by white pawns. The white knight on f3 has e5, d2, g5 and h4. That is the real difference: not the squares occupied, the squares available.</p>
 </div>
-<p class="enc-cap">White has two pawns in the centre on <bdi dir="ltr" class="mv">d4</bdi> and <bdi dir="ltr" class="mv">e4</bdi> with pieces behind them. Black sits behind his pawns on <bdi dir="ltr" class="mv">d6</bdi> and <bdi dir="ltr" class="mv">e7</bdi>.</p>
-</div>
+
 <div class="enc-sec">
-<h2>3. First benefit: freedom of movement</h2>
-<p class="enc-p">With more space your pieces switch wings faster than the opponent's. That is what lets you move an attack from one side to the other before he can gather a defence.</p>
+<h2>3. The first benefit: freedom of movement</h2>
+<p class="enc-p">With more space, your pieces travel between the wings faster than his. That is what lets you switch an attack from one side to the other before he gathers his defence.</p>
+<p class="enc-p">This matters in practice all the time. The opponent defends the kingside with two pieces, and you move your piece to the queenside in one move. The defence he built is now in the wrong place, and space bought you that time.</p>
 </div>
+
 <div class="enc-sec">
-<h2>4. The danger: the squares behind you</h2>
-<p class="enc-p">Every pawn that advances leaves empty squares behind it. Put an enemy knight on one of those squares and your space turns into a weakness.</p>
-<div class="enc-note">Before you push a pawn, ask: who can occupy the square it leaves behind?</div>
+<h2>4. The second benefit: it closes him in</h2>
+<p class="enc-p">Space works both ways. Your space grows and his shrinks. Every square you control is a square his pieces cannot use.</p>
+<p class="enc-p">That is what cramping means. He has all his pieces, but nowhere to put them. You see strange moves then: a knight going back to its starting square, a bishop shuffling behind its own pawns for no reason. That is not stupidity, that is a shortage of space.</p>
+<div class="enc-note">A sign that the opponent is cramped: he takes a long time to think, and his pieces start moving backwards. Do not rush the attack then. Keep squeezing until he has one bad move left and no choice.</div>
+<p class="enc-p">There is a psychological side to this, and it is real. A cramped player defends for twenty moves and then errs. With more space you can keep manoeuvring without risk, and he is the one forced to decide first.</p>
 </div>
+
 <div class="enc-sec">
-<h2>5. How you use space</h2>
-<ul class="enc-list"><li>Open a file on the wing where you have more space.</li><li>Move pieces quickly from wing to wing.</li><li>Do not trade too much: every trade hands the opponent room.</li></ul>
+<h2>5. The danger: the squares behind you</h2>
+<p class="enc-p">Every pawn that advances leaves empty squares behind it. If the opponent puts a knight on one of them, your space turns into a weakness.</p>
+<p class="enc-p">Before you push a pawn, ask: who can occupy the square I am leaving behind? If the answer is the enemy knight, that move is building a home for him, not gaining space for you.</p>
+<p class="enc-p">The second problem is that advanced pawns need protection. Each pawn on a forward square uses a piece to guard it, and a piece that guards is not working anywhere else. Guard one pawn with two pieces and your space is bigger on paper and your real strength is smaller.</p>
+<p class="enc-p">If the opponent tries to gain space by pushing his pawns, let him. Advanced pawns with no support become weak squares, and the moment his push stops, the squares he left behind are yours.</p>
 </div>
+
 <div class="enc-sec">
-<h2>6. How you defend with less space</h2>
-<p class="enc-p">With less space, trade pieces, look for an open file, and prepare a pawn break in the centre. Passive defence hands over the game.</p>
+<h2>6. How to use space</h2>
+<p class="enc-p">Open a file on the wing where you have more space. Move your pieces quickly between the wings. Do not trade many pieces, because trading widens the board for your opponent.</p>
+<p class="enc-p">There is a third use that matters: play where your space is greatest. If your pawns on the queenside are advanced, your attack is faster there because the pawns open the road themselves. Attacking on the wing where you have less space needs a lot of preparation.</p>
+<p class="enc-p">And remember that a lot of space allows long manoeuvring. If you cannot find a tactic, that is fine: move a piece to a better square and let him look for a move. Manoeuvring in wide space is not wasting time, it is pressure.</p>
+<p class="enc-p">Keep an eye on the clock too. Space gives you room to manoeuvre, but it does not mean you play thirty moves without a plan. If fifteen moves pass without winning a square or opening a file, your space has become scenery rather than a weapon.</p>
 </div>
+
 <div class="enc-sec">
-<h2>7. Exercises</h2>
-<details class="enc-q"><summary>You have more space and the opponent offers a queen trade. Do you agree?</summary><p>Usually no. The trade opens squares for him and reduces your pressure. Keep the pieces and squeeze.</p></details>
-<details class="enc-q"><summary>When does extra space become a weakness?</summary><p>When the advanced pawns need more protection than you can give, or when the squares behind them are not controlled.</p></details>
+<h2>7. Defending with less space</h2>
+<p class="enc-p">If you have less space, trade pieces, look for an open file, and prepare a pawn break in the centre. Passive defence hands over the game.</p>
+<p class="enc-p">The order matters. Trade his active pieces first, because those are the ones pressing you. A piece of yours that has no good square should be traded at once, not after you improve it.</p>
+<p class="enc-p">And a central pawn break is cheaper than any other defence. If you can push a pawn in the centre and make him decide, you have left the defensive role and turned the game into an open fight.</p>
 </div>
-<div class="enc-vol"><h2>Where this chapter sits</h2><p>Volume 3: the middlegame, after the chapter on the good knight and the bad bishop.</p><ol><li><a href="/en/encyclopedia/space-advantage">Space advantage: when it helps and when it hurts</a><span class="enc-tag">Available</span></li></ol></div>
+
+<div class="enc-sec">
+<h2>8. Space and trading</h2>
+<p class="enc-p">You have more space and he offers to trade queens. Do you accept? Usually not. The trade opens squares for him and reduces your pressure. Keep the pieces and keep pressing.</p>
+<p class="enc-p">The reverse holds: if you have less space, every trade helps you, and the first piece to trade is the queen, because it is his strongest piece and it reaches everywhere.</p>
+<p class="enc-p">There is one exception. If he is pressing on one square with one particular piece, trade that piece even if you are the one with more space. The weak square matters more than the general rule.</p>
+</div>
+
+<div class="enc-sec">
+<h2>9. Space in the endgame</h2>
+<p class="enc-p">In the endgame, space becomes a risk if the pawns are few. A king working in wide space finds many squares, and if there are no pawns to shield him, he walks into a net of checks.</p>
+<p class="enc-p">The rule that settles it: if the extra space gives your pieces places to work, keep it. If the extra space has become empty squares with no pieces to use them, simplify and go to a clear endgame.</p>
+</div>
+
+<div class="enc-sec">
+<h2>10. The common mistake</h2>
+<p class="enc-p">The mistake is pushing pawns until you leave a square behind, then trying to chase the piece that lands there, which weakens another square. That chain of weakening is the most common way a good position is lost.</p>
+<p class="enc-p">The second mistake is counting space by the number of advanced pawns and forgetting that advanced pawns with no pieces to support them are ready targets.</p>
+</div>
+
+<div class="enc-sec">
+<h2>11. Exercises</h2>
+<details class="enc-q"><summary>When does extra space become a weakness?</summary><p>When the advanced pawns need more protection than you can afford, or when they leave squares behind them that you do not control.</p></details>
+<details class="enc-q"><summary>You have more space and he offers to trade queens. Do you accept?</summary><p>No. The trade opens squares for him and relieves his pressure. Keep the queen and the active pieces.</p></details>
+<details class="enc-q"><summary>You have much less space. What are the first three steps?</summary><p>Trade the active pieces, look for an open file to breathe through, and prepare a central pawn break. Defence without a pawn break is slow surrender.</p></details>
+<details class="enc-q"><summary>Before you push a pawn to gain space, what do you ask yourself?</summary><p>Who can occupy the square I am leaving behind. If he has a knight nearby, that pawn push is building him a home.</p></details>
+</div>
+
+<div class="enc-vol"><h2>Where this chapter sits</h2><p>Volume 3: the middlegame, after the chapter on the centre.</p><ol><li><a href="/en/encyclopedia/space-advantage">Space advantage: when it helps and when it hurts</a></li></ol></div>
 </div>
 </main>
 <script>(function(){var last=window.pageYOffset||0,t=null;
@@ -361,9 +405,8 @@ upd();});
 <footer class="site">
   <div class="wrap">
     <p class="small" data-i18n="footer_tagline">Shatranj Encyclopedia — completely free</p>
-    <p class="devbadge ftr" data-i18n="dev_badge">Under development</p>
     <p class="small muted mt-note" data-i18n="mt_note"></p>
-    <a class="foot-one" href="https://sami-links.pages.dev" rel="noopener">All my links</a>
+    <a class="foot-one" href="https://rawabti.pages.dev" rel="noopener">All my links</a>
     <p class="small ftr-rights">© <span id="year">2026</span> Sami Saleh — All rights reserved.</p>
     <div class="flinks">
       <a href="/en/about" data-i18n="nav_about">About the app</a>
@@ -373,19 +416,20 @@ upd();});
       <a href="/en/contact" data-i18n="nav_contact">Contact</a>
     </div>
   </div>
-  </footer>
+  <nav class="langlinks" aria-label="Language"><a href="/" hreflang="ar" lang="ar">العربية</a><span class="cur" aria-current="page" lang="en">English</span><a href="/es/" hreflang="es" lang="es">Español</a></nav>
+</footer>
 
 <script src="/engine.js"></script>
 <script src="/release.js"></script>
 <script src="/rules.js"></script>
-<script src="/app.js?v=52"></script><script src="/pagelang.js?v=21"></script>
+<script src="/app.js?v=54"></script><script src="/pagelang.js?v=21"></script>
 <script src="/histnav.js?v=2" defer></script>
 
 <script src="/ar-numerals.js" defer></script>
-<script src="/counter.js?v=8" defer></script>
+<script src="/counter.js?v=12" defer></script>
 <script src="/share.js" defer></script>
-<script>window.SAMI_INSTALL={name:'Shatranj Pro',apk:'/download/latest.apk',manifest:'/manifest.webmanifest',sw:'/sw.js'};</script>
-<script src="/install-app.js?v=52" defer></script>
+<script>window.SAMI_INSTALL={name:'Shatranj Encyclopedia',apk:'/download/latest.apk',manifest:'/manifest.webmanifest',sw:'/sw.js'};</script>
+<script src="/install-app.js?v=54" defer></script>
 <script>window.addEventListener('load',function(){if(window.SamiInstall){SamiInstall.auto();}});</script>
 <script src="/navgroups.js" defer></script>
 <script src="/update.js?v=298" defer></script>

@@ -9,13 +9,13 @@
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#0a171d">
 <link rel="manifest" href="/manifest.webmanifest?v=3">
-<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/brand/shatranj-v1/apple-touch-icon.png?v=2">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Chess">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f5c4a'/%3E%3Crect x='6' y='6' width='9' height='9' rx='1' fill='%23e0b552'/%3E%3Crect x='17' y='17' width='9' height='9' rx='1' fill='%23e0b552'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="/style.css?v=80"><link rel="stylesheet" href="/palette.css?v=1">
+<link rel="icon" href="/brand/shatranj-v1/favicon.ico?v=2" sizes="16x16 32x32 48x48 64x64"><link rel="icon" type="image/png" sizes="192x192" href="/brand/shatranj-v1/icon-192.png?v=2">
+<link rel="stylesheet" href="/style.css?v=81"><link rel="stylesheet" href="/palette.css?v=1">
 <link rel="stylesheet" href="/install-app.css">
 <!--seo-->
 <link rel="canonical" href="https://mawso3at-alshatranj.pages.dev/en/encyclopedia/thinking-checklist">
@@ -33,9 +33,6 @@
 <meta name="twitter:description" content="Volume 1: five questions before every move, the knight trap on d4, and how to pick a plan instead of a rushed move.">
 <meta name="twitter:image" content="https://mawso3at-alshatranj.pages.dev/og-image.png">
 <!--/seo-->
-<link rel="alternate" hreflang="ar" href="https://mawso3at-alshatranj.pages.dev/encyclopedia/thinking-checklist">
-<link rel="alternate" hreflang="en" href="https://mawso3at-alshatranj.pages.dev/en/encyclopedia/thinking-checklist">
-<link rel="alternate" hreflang="x-default" href="https://mawso3at-alshatranj.pages.dev/encyclopedia/thinking-checklist">
 <link rel="stylesheet" href="/navgroups.css">
 
 <style>
@@ -112,7 +109,8 @@ var onEn=(p==='/en'||p.indexOf('/en/')===0);
 if(l==='en'&&!onEn&&p.indexOf('/encyclopedia')===0){location.replace('/en'+p);return;}
 if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.replace(/^\/en/,'')+'?lang='+l);}
 }catch(e){}})();</script>
-<script>try{var _k='sami.a11y.v1';if(!localStorage.getItem(_k)){var f=parseInt(localStorage.getItem('sc_fs')||'0',10)||0;var c=localStorage.getItem('sc_hc')==='1';if(f||c){localStorage.setItem(_k,JSON.stringify({index:Math.min(6,f+1),contrast:c}));}}var _t=localStorage.getItem('sc_theme');if((_t==='light'||_t==='dark')&&!localStorage.getItem('sh_theme')){localStorage.setItem('sh_theme',JSON.stringify(_t));}}catch(e){}</script><script defer src="/sami-a11y.js?v=2.3" data-mount="accessibility-slot" data-side="start"></script>
+<script>try{var _k='sami.a11y.v1';if(!localStorage.getItem(_k)){var f=parseInt(localStorage.getItem('sc_fs')||'0',10)||0;var c=localStorage.getItem('sc_hc')==='1';if(f||c){localStorage.setItem(_k,JSON.stringify({index:Math.min(6,f+1),contrast:c}));}}var _t=localStorage.getItem('sc_theme');if((_t==='light'||_t==='dark')&&!localStorage.getItem('sh_theme')){localStorage.setItem('sh_theme',JSON.stringify(_t));}}catch(e){}</script><script defer src="/sami-a11y.js?v=2.5" data-mount="accessibility-slot" data-side="start"></script><script defer src="/palette-btn.js?v=2"></script>
+<link rel="alternate" hreflang="ar" href="https://mawso3at-alshatranj.pages.dev/encyclopedia/thinking-checklist"><link rel="alternate" hreflang="en" href="https://mawso3at-alshatranj.pages.dev/en/encyclopedia/thinking-checklist"><link rel="alternate" hreflang="x-default" href="https://mawso3at-alshatranj.pages.dev/encyclopedia/thinking-checklist">
 </head>
 <body data-page="encyclopedia">
 <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
@@ -121,23 +119,23 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
   <div class="wrap">
     <div class="bar">
       <a class="brand" href="/en/">
-        <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0f5c4a"/><rect x="6" y="6" width="9" height="9" rx="1" fill="#e0b552"/><rect x="17" y="17" width="9" height="9" rx="1" fill="#e0b552"/><rect x="17" y="6" width="9" height="9" rx="1" fill="#1b8a6b"/><rect x="6" y="17" width="9" height="9" rx="1" fill="#1b8a6b"/></svg>
+        <img class="logo" src="/brand/shatranj-v1/header.webp" alt="" width="34" height="34" decoding="async">
         <span data-i18n="brand">Shatranj Encyclopedia</span>
       </a>
-      <span class="devbadge hdr" data-i18n="dev_badge">Under development</span>
-      <span id="accessibility-slot"></span><div class="spacer"></div>
-      <a class="themebtn ac-hdr" href="https://shatranj-pro.pages.dev/en/account" data-i18n-aria="nav_account" aria-label="My account"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c.9-3.6 4-5.5 7.5-5.5s6.6 1.9 7.5 5.5"/></svg></a>
-      <select id="lang" class="langsel" data-i18n-aria="lang_aria" aria-label="Change language"></select>
+      <div class="spacer"></div>
+      <a class="themebtn apk-hdr" id="apkHdr" href="/download/latest.apk" download data-i18n-aria="apk_btn" aria-label="تحميل التطبيق (APK)" title="تحميل التطبيق (APK) — الإصدار 1.28.1 · 3.8 ميجا"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"/><path d="M8 11l4 4 4-4"/><path d="M5 19h14"/></svg><span class="apk-hdr-t">تحميل</span></a><a class="themebtn ac-hdr" href="/en/account" data-i18n-aria="nav_account" aria-label="My account"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c.9-3.6 4-5.5 7.5-5.5s6.6 1.9 7.5 5.5"/></svg></a>
+      <span id="accessibility-slot"></span><select id="lang" class="langsel" data-i18n-aria="lang_aria" aria-label="Change language"></select>
     </div>
     <nav class="main" data-i18n-aria="menu" aria-label="Menu">
 <div class="navhome"><a href="/en/" data-page="index" data-i18n="nav_home">Home</a></div>
 <div class="navg" data-navgrp="play">
 <button type="button" class="navg-b" data-navg="play" data-i18n="navg_play" aria-expanded="false">Play</button>
 <div class="navg-list">
+<a href="/en/pro" data-page="pro" data-i18n="nav_pro">Pro Chess section</a>
 <a href="/en/#play" data-page="play" data-i18n="nav_play">Play now</a>
 <a href="/en/replay" data-page="replay" data-i18n="nav_replay">Game replayer</a>
-<a href="https://shatranj-pro.pages.dev/en/games" data-page="games" data-i18n="nav_games">Games</a>
-<a href="https://shatranj-pro.pages.dev/en/duel" data-page="duel" data-i18n="nav_duel">Two players</a>
+<a href="/en/games" data-page="games" data-i18n="nav_games">Games</a>
+<a href="/en/duel" data-page="duel" data-i18n="nav_duel">Two players</a>
 <a href="/en/speed" data-page="speed" data-i18n="nav_speed">Speed run</a>
 <a href="/en/rush" data-page="rush" data-i18n="nav_rush">Puzzle Rush</a>
 <a href="/en/impossible" data-page="impossible" data-i18n="nav_impossible">Impossible Position</a>
@@ -183,53 +181,66 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <a href="/en/wallpapers" data-page="wallpapers" data-i18n="nav_wallpapers">Wallpapers</a>
 <a href="/en/analyze" data-page="analyze" data-i18n="nav_analyze">Analysis</a>
 <a href="/en/game-review" data-page="game-review" data-i18n="nav_review">Game review</a>
-<a href="https://shatranj-pro.pages.dev/en/leaderboard" data-page="leaderboard" data-i18n="nav_leaderboard">Leaderboard</a>
+<a href="/en/leaderboard" data-page="leaderboard" data-i18n="nav_leaderboard">Leaderboard</a>
 <a href="/en/download" data-page="download" data-i18n="nav_download">Download the app</a>
 </div></div>
 <div class="navg" data-navgrp="account">
 <button type="button" class="navg-b" data-navg="account" data-i18n="navg_account" aria-expanded="false">Account</button>
 <div class="navg-list">
-<a href="https://shatranj-pro.pages.dev/en/account" data-page="account" data-i18n="nav_account">My account</a>
+<a href="/en/account" data-page="account" data-i18n="nav_account">My account</a>
 <a href="/en/vip" data-page="vip" data-i18n="nav_vip">VIP</a>
 </div></div>
     </nav>
   </div>
 </header>
-<main id="main" dir="ltr">
-<div class="enc-wrap">
+<main id="main" dir="ltr"><div class="enc-wrap">
 <p class="enc-back"><a href="/en/encyclopedia"><span class="arw">←</span> Back to the encyclopedia</a></p>
 <h1 class="enc-h1">How to think about a move: the checklist</h1>
-<p class="enc-lead">Most losses do not come from missing knowledge, they come from a rushed move. This chapter gives you a short checklist to run before every move, and it saves you most of your mistakes.</p>
+<p class="enc-lead">Most moves that lose games are not wrong in chess, they are wrong in order. This chapter gives you a fixed five step checklist to run before every move until it becomes a habit.</p>
+
 <div class="enc-sec">
-<h2>1. Before your plan, look at your opponent</h2>
-<p class="enc-p">The first question is not what do I want to do, it is what is he threatening. If your opponent threatens a piece or threatens mate, no plan in the world works before you answer the threat.</p>
-<p class="enc-p">Only then ask: what was his last move, and what changed on the board because of it?</p>
+<h2>1. Why a checklist at all</h2>
+<p class="enc-p">Strong players are not cleverer than you, they think in the same order every move. A beginner thinks at random: once about the attack, once about the king, once about a pawn far away. The result is that something important gets missed at the critical moment.</p>
+<p class="enc-p">The checklist works like a pilot before take off: the same steps every time, in the same order, even when it feels routine. The routine is what prevents silly mistakes.</p>
 </div>
+
 <div class="enc-sec">
-<h2>2. The trap beginners walk into</h2>
-<div class="enc-board" role="img" aria-label="After 1.e4 e5 2.Nf3 Nc6 3.Bc4 Nd4: Black has offered a knight on a strange square.">
+<h2>2. The checklist: five steps before every move</h2>
+<p class="enc-p">Do these steps in order. The first two matter most, and most mistakes come from skipping them.</p>
+<ul class="enc-list">
+<li>1. What was his last move? Every move has a purpose. If you cannot see the purpose, find it before anything else.</li>
+<li>2. Is there a check, a capture or a threat against me right now? In that order: check, capture, threat. If there is one, answer it first.</li>
+<li>3. Which of my pieces are undefended? An undefended piece is a target, and an undefended big piece is an immediate problem.</li>
+<li>4. What are my three best moves? One is not enough. Find alternatives and compare, or you will play the first thing in your head.</li>
+<li>5. If I play this move, how does he answer? This is the most important step. If you cannot answer it, do not play the move.</li>
+</ul>
+</div>
+
+<div class="enc-sec">
+<h2>3. The checklist on a real position</h2>
+<div class="enc-board" role="img" aria-label="After 1.e4 e5 2.Nf3 Nc6 3.Bc4, Black to move. Run the five steps before choosing a move.">
 <div class="enc-lbl">8</div>
-<div class="enc-sq l"><span class="bp">r</span></div>
+<div class="enc-sq l"><span class="bp">R</span></div>
 <div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="bp">b</span></div>
-<div class="enc-sq d"><span class="bp">q</span></div>
-<div class="enc-sq l"><span class="bp">k</span></div>
-<div class="enc-sq d"><span class="bp">b</span></div>
-<div class="enc-sq l"><span class="bp">n</span></div>
-<div class="enc-sq d"><span class="bp">r</span></div>
+<div class="enc-sq l"><span class="bp">B</span></div>
+<div class="enc-sq d"><span class="bp">Q</span></div>
+<div class="enc-sq l"><span class="bp">K</span></div>
+<div class="enc-sq d"><span class="bp">B</span></div>
+<div class="enc-sq l"><span class="bp">N</span></div>
+<div class="enc-sq d"><span class="bp">R</span></div>
 <div class="enc-lbl">7</div>
-<div class="enc-sq d"><span class="bp">p</span></div>
-<div class="enc-sq l"><span class="bp">p</span></div>
-<div class="enc-sq d"><span class="bp">p</span></div>
-<div class="enc-sq l"><span class="bp">p</span></div>
+<div class="enc-sq d"><span class="bp">P</span></div>
+<div class="enc-sq l"><span class="bp">P</span></div>
+<div class="enc-sq d"><span class="bp">P</span></div>
+<div class="enc-sq l"><span class="bp">P</span></div>
 <div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="bp">p</span></div>
-<div class="enc-sq d"><span class="bp">p</span></div>
-<div class="enc-sq l"><span class="bp">p</span></div>
+<div class="enc-sq l"><span class="bp">P</span></div>
+<div class="enc-sq d"><span class="bp">P</span></div>
+<div class="enc-sq l"><span class="bp">P</span></div>
 <div class="enc-lbl">6</div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
+<div class="enc-sq l"><span class="bp">N</span></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
@@ -240,7 +251,7 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="bp">p</span></div>
+<div class="enc-sq d"><span class="bp">P</span></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
@@ -248,7 +259,7 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"><span class="wp">B</span></div>
-<div class="enc-sq d"><span class="bp">n</span></div>
+<div class="enc-sq d"></div>
 <div class="enc-sq l"><span class="wp">P</span></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
@@ -289,33 +300,74 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <div class="enc-lbl">f</div>
 <div class="enc-lbl">g</div>
 <div class="enc-lbl">h</div>
+<div class="enc-lbl"></div></div>
+<p class="enc-cap">After 1.e4 e5 2.Nf3 Nc6 3.Bc4, Black to move. Run the five steps before choosing a move.</p>
+<p class="enc-p">This is the Italian Game, and it is Black to move after 1.e4 e5 2.Nf3 Nc6 3.Bc4. Run the checklist step by step.</p>
+<p class="enc-p">1. Last move: White played Bc4. The bishop aims at f7, which is the weakest square in Black's camp at the start, because only the king guards it.</p>
+<p class="enc-p">2. Threat? There is no check, but there is a direct threat: the bishop on c4 and the knight on f3 both look at f7. Black has to notice it.</p>
+<p class="enc-p">3. Undefended pieces: the e5 pawn is guarded by the knight on c6, and everything else is guarded, so there is no free capture for White.</p>
+<p class="enc-p">4. Three best moves: 3...Bc5 develops and challenges the bishop, 3...Nf6 develops and attacks e4, and 3...Be7 is a quiet developing move.</p>
+<p class="enc-p">5. His answer: after 3...Nf6, White plays Ng5 and puts a second piece on f7. That is why 3...Bc5 is stronger: it develops, it aims at f2, and it reduces White's control.</p>
 </div>
-<p class="enc-cap">The knight on <bdi dir="ltr" class="mv">Nd4</bdi> attacks the pawn on <bdi dir="ltr" class="mv">e5</bdi>. Taking the knight or the pawn here loses the game, and this is a real test of the checklist.</p>
-<div class="enc-note">If you take the pawn on <bdi dir="ltr" class="mv">e5</bdi>, Black plays <bdi dir="ltr" class="mv">...Qe7</bdi> and wins your queen. The knight on <bdi dir="ltr" class="mv">d4</bdi> was a trap all along.
-</div>
+
 <div class="enc-sec">
-<h2>3. The checklist in five questions</h2>
-<ul class="enc-list"><li>What is he threatening right now?</li><li>Does my move leave something undefended?</li><li>Is there an enemy piece that takes something after my move?</li><li>Is there a check, fork or pin on the next move?</li><li>Is my king safe after this move?</li></ul>
-<p class="enc-p">Those five questions take a second or two and stop most of the mistakes that lose games at the first level.</p>
+<h2>4. The mistakes the checklist prevents</h2>
+<p class="enc-p">Each step prevents a known kind of error. Once you know the error, you know why the step exists.</p>
+<ul class="enc-list">
+<li>Step 1 stops you playing a move without noticing that he is threatening something.</li>
+<li>Step 2 stops you leaving a check unanswered or a piece hanging.</li>
+<li>Step 3 stops free losses of material, which is the most common cause of beginner defeats.</li>
+<li>Step 4 stops the first-thing-in-my-head move, which causes half of the other mistakes.</li>
+<li>Step 5 stops haste, and makes you see his reply before you play.</li>
+</ul>
 </div>
+
 <div class="enc-sec">
-<h2>4. A plan, not a move</h2>
-<p class="enc-p">Once you are sure there is no threat, think about the plan: do I want to attack the king, press a weak pawn, or trade pieces into a comfortable endgame? The move comes from the plan, not the other way round.</p>
+<h2>5. The checklist while attacking</h2>
+<p class="enc-p">The checklist is not only for defence. If you are the one attacking, you still run it, because most failed attacks start with an attacking move whose reply was never calculated.</p>
+<p class="enc-p">Before any attacking move, ask: how many pieces do I have in the attack, and how many does he have in the defence? And if the move fails, what happens to my own king?</p>
+<p class="enc-p">The working rule: an attack needs a numerical advantage in the area. Two pieces attacking a king defended by three will not achieve anything, and the result is that you weaken your own position for nothing.</p>
 </div>
+
 <div class="enc-sec">
-<h2>5. When to slow down</h2>
-<p class="enc-p">In positions with many trades, an exposed king, or a pawn close to promotion, take your time. Those are the positions decided by a single move.</p>
+<h2>6. The checklist in the endgame: different questions</h2>
+<p class="enc-p">In the endgame the checklist changes, because there is no attack on the king and no development. The questions become: whose king is closer to the pawns? Who has a passed pawn? Is there an opposition? And what is the fastest road to promotion or mate?</p>
+<p class="enc-p">The most dangerous question in the endgame: does this move stalemate him? Before any move while you are winning, check that his king is in check or has a legal move. A stalemate throws away more wins than any other mistake.</p>
+<p class="enc-p">And if you are defending, the opposite question: can I reach a stalemate? Sometimes that is the only road to a draw, and finding it needs thought before the position gets tight.</p>
 </div>
+
 <div class="enc-sec">
-<h2>6. Common mistake: thinking about the last move</h2>
-<p class="enc-p">If the move you just played was a mistake, do not keep thinking about it. The position in front of you is what matters, and regret does not bring the piece back.</p>
+<h2>7. The daily exercise: ten seconds before every move</h2>
+<p class="enc-p">The checklist will not help unless you practise it. The exercise: for one week, take ten seconds before every move and ask three questions only. Is there a check? Is there a hanging piece? Does this move leave something behind?</p>
+<p class="enc-p">After a week you will find yourself asking them without thinking, and you will not need the ten seconds. The goal is not to memorise the list, the goal is to make it a habit.</p>
 </div>
+
 <div class="enc-sec">
-<h2>7. Exercises</h2>
-<details class="enc-q"><summary>Your opponent played a strange knight move to d4. What do you do?</summary><p>Do not take the pawn and do not take the knight. Ask first: what does this knight threaten, and what opens up if I take it. Here the trap is the queen on e7, so the right reply is quiet development.</p></details>
-<details class="enc-q"><summary>What is the most important question on the list?</summary><p>What is he threatening, because it prevents most blunders, and the rest of the list guards the remainder.</p></details>
+<h2>8. The checklist in short</h2>
+<p class="enc-p">Before every move: check, capture, threat, protection, better square. In the endgame: stalemate. And every time, ask what he intends before you play. The list is short on purpose, so that you actually use it on every turn without spending your clock.</p>
 </div>
-<div class="enc-vol"><h2>Where this chapter sits</h2><p>Volume 1: the basics, after the chapter on piece values and exchanges.</p><ol><li><a href="/en/encyclopedia/thinking-checklist">How to think about a move: the checklist</a><span class="enc-tag">Available</span></li></ol></div>
+
+<div class="enc-sec">
+<h2>9. Why the checklist matters in long games</h2>
+<p class="enc-p">In a long game concentration drops after ninety minutes. The checklist works as a safety net: instead of relying on your concentration, you rely on fixed steps you run every turn. That is the difference between a player who wins the endgame and one who throws the win away in the last minute.</p>
+</div>
+
+<div class="enc-sec">
+<h2>Common beginner mistakes</h2>
+<p class="enc-p">1. Playing the first move that looks good. An attractive move is not always the best move. Before you play it, look for two alternatives. If they are worse, play the move you wanted with confidence.</p>
+<p class="enc-p">2. Forgetting his threat in the opening. In the opening almost every move threatens something. The player who develops without looking at his opponent's threats loses a pawn or a piece in the first ten moves.</p>
+<p class="enc-p">3. Thinking only about your own attack. When you see an attack you start calculating it and forget that he has one too. The rule: before you attack, make sure your king is not weaker than his.</p>
+</div>
+
+<div class="enc-sec">
+<h2>Exercises</h2>
+<details class="enc-q"><summary>What are the first two steps of the checklist?</summary><p>What his last move was trying to do, and whether there is a check, a capture or a threat against you right now.</p></details>
+<details class="enc-q"><summary>Why is one candidate move not enough?</summary><p>Because the first move in your head is often not the best. Comparing three candidates is what turns a guess into a decision.</p></details>
+<details class="enc-q"><summary>What is the most important question before you play a move?</summary><p>How he answers it. If you cannot name his reply, you are not ready to play the move.</p></details>
+<details class="enc-q"><summary>What extra question does the endgame add?</summary><p>Stalemate. When you are winning, check that his king is in check or has a legal move before you play.</p></details>
+</div>
+
+<div class="enc-vol"><h2>Where this chapter sits</h2><p>Volume 1: the basics, before the chapter on trading pieces.</p><ol><li><a href="/en/encyclopedia/thinking-checklist">How to think about a move: the checklist</a></li></ol></div>
 </div>
 </main>
 <script>(function(){var last=window.pageYOffset||0,t=null;
@@ -363,9 +415,8 @@ upd();});
 <footer class="site">
   <div class="wrap">
     <p class="small" data-i18n="footer_tagline">Shatranj Encyclopedia — completely free</p>
-    <p class="devbadge ftr" data-i18n="dev_badge">Under development</p>
     <p class="small muted mt-note" data-i18n="mt_note"></p>
-    <a class="foot-one" href="https://sami-links.pages.dev" rel="noopener">All my links</a>
+    <a class="foot-one" href="https://rawabti.pages.dev" rel="noopener">All my links</a>
     <p class="small ftr-rights">© <span id="year">2026</span> Sami Saleh — All rights reserved.</p>
     <div class="flinks">
       <a href="/en/about" data-i18n="nav_about">About the app</a>
@@ -375,19 +426,20 @@ upd();});
       <a href="/en/contact" data-i18n="nav_contact">Contact</a>
     </div>
   </div>
-  </footer>
+  <nav class="langlinks" aria-label="Language"><a href="/" hreflang="ar" lang="ar">العربية</a><span class="cur" aria-current="page" lang="en">English</span><a href="/es/" hreflang="es" lang="es">Español</a></nav>
+</footer>
 
 <script src="/engine.js"></script>
 <script src="/release.js"></script>
 <script src="/rules.js"></script>
-<script src="/app.js?v=52"></script><script src="/pagelang.js?v=21"></script>
+<script src="/app.js?v=54"></script><script src="/pagelang.js?v=21"></script>
 <script src="/histnav.js?v=2" defer></script>
 
 <script src="/ar-numerals.js" defer></script>
-<script src="/counter.js?v=8" defer></script>
+<script src="/counter.js?v=12" defer></script>
 <script src="/share.js" defer></script>
-<script>window.SAMI_INSTALL={name:'Shatranj Pro',apk:'/download/latest.apk',manifest:'/manifest.webmanifest',sw:'/sw.js'};</script>
-<script src="/install-app.js?v=52" defer></script>
+<script>window.SAMI_INSTALL={name:'Shatranj Encyclopedia',apk:'/download/latest.apk',manifest:'/manifest.webmanifest',sw:'/sw.js'};</script>
+<script src="/install-app.js?v=54" defer></script>
 <script>window.addEventListener('load',function(){if(window.SamiInstall){SamiInstall.auto();}});</script>
 <script src="/navgroups.js" defer></script>
 <script src="/update.js?v=298" defer></script>

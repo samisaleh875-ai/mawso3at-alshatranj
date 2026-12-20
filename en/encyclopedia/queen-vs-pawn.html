@@ -9,13 +9,13 @@
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#0a171d">
 <link rel="manifest" href="/manifest.webmanifest?v=3">
-<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/brand/shatranj-v1/apple-touch-icon.png?v=2">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Chess">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f5c4a'/%3E%3Crect x='6' y='6' width='9' height='9' rx='1' fill='%23e0b552'/%3E%3Crect x='17' y='17' width='9' height='9' rx='1' fill='%23e0b552'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="/style.css?v=80"><link rel="stylesheet" href="/palette.css?v=1">
+<link rel="icon" href="/brand/shatranj-v1/favicon.ico?v=2" sizes="16x16 32x32 48x48 64x64"><link rel="icon" type="image/png" sizes="192x192" href="/brand/shatranj-v1/icon-192.png?v=2">
+<link rel="stylesheet" href="/style.css?v=81"><link rel="stylesheet" href="/palette.css?v=1">
 <link rel="stylesheet" href="/install-app.css">
 <!--seo-->
 <link rel="canonical" href="https://mawso3at-alshatranj.pages.dev/en/encyclopedia/queen-vs-pawn">
@@ -33,9 +33,6 @@
 <meta name="twitter:description" content="The fourth chapter of volume four: the queen does not win alone, central pawns lose, rook and bishop pawns draw by stalemate, and how the king decides.">
 <meta name="twitter:image" content="https://mawso3at-alshatranj.pages.dev/og-image.png">
 <!--/seo-->
-<link rel="alternate" hreflang="ar" href="https://mawso3at-alshatranj.pages.dev/encyclopedia/queen-vs-pawn">
-<link rel="alternate" hreflang="en" href="https://mawso3at-alshatranj.pages.dev/en/encyclopedia/queen-vs-pawn">
-<link rel="alternate" hreflang="x-default" href="https://mawso3at-alshatranj.pages.dev/encyclopedia/queen-vs-pawn">
 <link rel="stylesheet" href="/navgroups.css">
 
 <style>
@@ -112,7 +109,8 @@ var onEn=(p==='/en'||p.indexOf('/en/')===0);
 if(l==='en'&&!onEn&&p.indexOf('/encyclopedia')===0){location.replace('/en'+p);return;}
 if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.replace(/^\/en/,'')+'?lang='+l);}
 }catch(e){}})();</script>
-<script>try{var _k='sami.a11y.v1';if(!localStorage.getItem(_k)){var f=parseInt(localStorage.getItem('sc_fs')||'0',10)||0;var c=localStorage.getItem('sc_hc')==='1';if(f||c){localStorage.setItem(_k,JSON.stringify({index:Math.min(6,f+1),contrast:c}));}}var _t=localStorage.getItem('sc_theme');if((_t==='light'||_t==='dark')&&!localStorage.getItem('sh_theme')){localStorage.setItem('sh_theme',JSON.stringify(_t));}}catch(e){}</script><script defer src="/sami-a11y.js?v=2.3" data-mount="accessibility-slot" data-side="start"></script>
+<script>try{var _k='sami.a11y.v1';if(!localStorage.getItem(_k)){var f=parseInt(localStorage.getItem('sc_fs')||'0',10)||0;var c=localStorage.getItem('sc_hc')==='1';if(f||c){localStorage.setItem(_k,JSON.stringify({index:Math.min(6,f+1),contrast:c}));}}var _t=localStorage.getItem('sc_theme');if((_t==='light'||_t==='dark')&&!localStorage.getItem('sh_theme')){localStorage.setItem('sh_theme',JSON.stringify(_t));}}catch(e){}</script><script defer src="/sami-a11y.js?v=2.5" data-mount="accessibility-slot" data-side="start"></script><script defer src="/palette-btn.js?v=2"></script>
+<link rel="alternate" hreflang="ar" href="https://mawso3at-alshatranj.pages.dev/encyclopedia/queen-vs-pawn"><link rel="alternate" hreflang="en" href="https://mawso3at-alshatranj.pages.dev/en/encyclopedia/queen-vs-pawn"><link rel="alternate" hreflang="x-default" href="https://mawso3at-alshatranj.pages.dev/encyclopedia/queen-vs-pawn">
 </head>
 <body data-page="encyclopedia">
 <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
@@ -121,23 +119,23 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
   <div class="wrap">
     <div class="bar">
       <a class="brand" href="/en/">
-        <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0f5c4a"/><rect x="6" y="6" width="9" height="9" rx="1" fill="#e0b552"/><rect x="17" y="17" width="9" height="9" rx="1" fill="#e0b552"/><rect x="17" y="6" width="9" height="9" rx="1" fill="#1b8a6b"/><rect x="6" y="17" width="9" height="9" rx="1" fill="#1b8a6b"/></svg>
+        <img class="logo" src="/brand/shatranj-v1/header.webp" alt="" width="34" height="34" decoding="async">
         <span data-i18n="brand">Shatranj Encyclopedia</span>
       </a>
-      <span class="devbadge hdr" data-i18n="dev_badge">Under development</span>
-      <span id="accessibility-slot"></span><div class="spacer"></div>
-      <a class="themebtn ac-hdr" href="https://shatranj-pro.pages.dev/en/account" data-i18n-aria="nav_account" aria-label="My account"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c.9-3.6 4-5.5 7.5-5.5s6.6 1.9 7.5 5.5"/></svg></a>
-      <select id="lang" class="langsel" data-i18n-aria="lang_aria" aria-label="Change language"></select>
+      <div class="spacer"></div>
+      <a class="themebtn apk-hdr" id="apkHdr" href="/download/latest.apk" download data-i18n-aria="apk_btn" aria-label="تحميل التطبيق (APK)" title="تحميل التطبيق (APK) — الإصدار 1.28.1 · 3.8 ميجا"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"/><path d="M8 11l4 4 4-4"/><path d="M5 19h14"/></svg><span class="apk-hdr-t">تحميل</span></a><a class="themebtn ac-hdr" href="/en/account" data-i18n-aria="nav_account" aria-label="My account"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c.9-3.6 4-5.5 7.5-5.5s6.6 1.9 7.5 5.5"/></svg></a>
+      <span id="accessibility-slot"></span><select id="lang" class="langsel" data-i18n-aria="lang_aria" aria-label="Change language"></select>
     </div>
     <nav class="main" data-i18n-aria="menu" aria-label="Menu">
 <div class="navhome"><a href="/en/" data-page="index" data-i18n="nav_home">Home</a></div>
 <div class="navg" data-navgrp="play">
 <button type="button" class="navg-b" data-navg="play" data-i18n="navg_play" aria-expanded="false">Play</button>
 <div class="navg-list">
+<a href="/en/pro" data-page="pro" data-i18n="nav_pro">Pro Chess section</a>
 <a href="/en/#play" data-page="play" data-i18n="nav_play">Play now</a>
 <a href="/en/replay" data-page="replay" data-i18n="nav_replay">Game replayer</a>
-<a href="https://shatranj-pro.pages.dev/en/games" data-page="games" data-i18n="nav_games">Games</a>
-<a href="https://shatranj-pro.pages.dev/en/duel" data-page="duel" data-i18n="nav_duel">Two players</a>
+<a href="/en/games" data-page="games" data-i18n="nav_games">Games</a>
+<a href="/en/duel" data-page="duel" data-i18n="nav_duel">Two players</a>
 <a href="/en/speed" data-page="speed" data-i18n="nav_speed">Speed run</a>
 <a href="/en/rush" data-page="rush" data-i18n="nav_rush">Puzzle Rush</a>
 <a href="/en/impossible" data-page="impossible" data-i18n="nav_impossible">Impossible Position</a>
@@ -183,34 +181,33 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <a href="/en/wallpapers" data-page="wallpapers" data-i18n="nav_wallpapers">Wallpapers</a>
 <a href="/en/analyze" data-page="analyze" data-i18n="nav_analyze">Analysis</a>
 <a href="/en/game-review" data-page="game-review" data-i18n="nav_review">Game review</a>
-<a href="https://shatranj-pro.pages.dev/en/leaderboard" data-page="leaderboard" data-i18n="nav_leaderboard">Leaderboard</a>
+<a href="/en/leaderboard" data-page="leaderboard" data-i18n="nav_leaderboard">Leaderboard</a>
 <a href="/en/download" data-page="download" data-i18n="nav_download">Download the app</a>
 </div></div>
 <div class="navg" data-navgrp="account">
 <button type="button" class="navg-b" data-navg="account" data-i18n="navg_account" aria-expanded="false">Account</button>
 <div class="navg-list">
-<a href="https://shatranj-pro.pages.dev/en/account" data-page="account" data-i18n="nav_account">My account</a>
+<a href="/en/account" data-page="account" data-i18n="nav_account">My account</a>
 <a href="/en/vip" data-page="vip" data-i18n="nav_vip">VIP</a>
 </div></div>
     </nav>
   </div>
 </header>
-<main id="main" dir="ltr">
-<div class="enc-wrap">
-<p class="enc-back"><a href="/en/encyclopedia"><svg class="arw" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Encyclopedia</span></a></p>
-<h1 class="enc-h1">Queen against a pawn on the seventh</h1>
-<p class="enc-lead">This is the most famous ending that players lose while believing it is won. The queen is the strongest piece on the board, yet against one pawn on the seventh it draws in well known cases. Knowing them decides your trades, and half a point.</p>
+<main id="main" dir="ltr"><div class="enc-wrap">
+<p class="enc-back"><a href="/en/encyclopedia"><span class="arw">←</span> Back to the encyclopedia</a></p>
+<h1 class="enc-h1">Queen against a pawn on the seventh rank</h1>
+<p class="enc-lead">This is the most famous endgame that players lose while believing it is safe. The queen is the strongest piece on the board, and yet it draws against a single pawn on the seventh rank in well-known cases. Whoever knows those cases decides before the trade; whoever does not drops half a point or loses the game.</p>
 
 <div class="enc-sec">
-<h2><bdi dir="ltr" class="mv">1.</bdi> The queen is strong, but she does not win alone</h2>
-<p class="enc-p">The queen can stop the pawn by herself, because she controls the promotion square from a distance. Stopping it is not winning it: to win, the white king has to come closer too, because the queen alone cannot drive the defending king away from his pawn.</p>
-<p class="enc-p">That is why queen against pawn is a matter of time when the kings are close, and a matter of a draw when the defending king stands on the right square.</p>
+<h2>1. The queen is strong, but it does not win alone</h2>
+<p class="enc-p">The queen can stop the pawn from promoting by itself, because it controls the promotion square from a distance. But stopping it is not winning: winning needs the white king to come closer too, because the queen alone cannot drive the defending king away from in front of its pawn.</p>
+<p class="enc-p">That is why queen against pawn is a matter of time when the two kings are close, and a matter of a draw when the defending king stands on the right square.</p>
 </div>
 
 <div class="enc-sec">
-<h2><bdi dir="ltr" class="mv">2.</bdi> A pawn in the centre files: a win</h2>
-<p class="enc-p">If the pawn stands on one of the central files, the queen wins almost always. The white king walks closer step by step, the queen forces the defending king away, and then the pawn falls or its promotion is blocked for good.</p>
-<div class="enc-board" role="img" aria-label="White king f5, queen d5, black king c2, black pawn d2: the queen wins.">
+<h2>2. A pawn on a central file: a win</h2>
+<p class="enc-p">If the pawn is on one of the central files, the queen almost always wins. The white king comes closer step by step, the queen is used to force the defending king away, and then the pawn is taken or its promotion is stopped for good.</p>
+<div class="enc-board" role="img" aria-label="White king on f5 and queen on d5, black king on c2 and black pawn on d2: the queen wins.">
 <div class="enc-lbl">8</div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
@@ -242,18 +239,18 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
-<div class="enc-sq l hl"></div>
+<div class="enc-sq l"><span class="wp">Q</span></div>
 <div class="enc-sq d"></div>
-<div class="enc-sq l hl"></div>
+<div class="enc-sq l"><span class="wp">K</span></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-lbl">4</div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="wp">Q</span></div>
+<div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="wp">K</span></div>
+<div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
 <div class="enc-lbl">3</div>
@@ -268,8 +265,8 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <div class="enc-lbl">2</div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
-<div class="enc-sq l hl"><span class="bp">k</span></div>
-<div class="enc-sq d hl"><span class="bp">p</span></div>
+<div class="enc-sq l"><span class="bp">K</span></div>
+<div class="enc-sq d"><span class="bp">P</span></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
@@ -292,15 +289,15 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <div class="enc-lbl">f</div>
 <div class="enc-lbl">g</div>
 <div class="enc-lbl">h</div>
-</div>
-<p class="enc-cap">White king <bdi dir="ltr" class="mv">f5</bdi>, white queen <bdi dir="ltr" class="mv">d5</bdi>, black king <bdi dir="ltr" class="mv">c2</bdi>, black pawn <bdi dir="ltr" class="mv">d2</bdi>: the queen wins.</p>
-<p class="enc-p">The pawn has already reached the seventh rank and it still does not save its owner. The promotion square is in the middle, so the queen can attack it from more than one direction and the white king can approach without running into stalemate.</p>
+<div class="enc-lbl"></div></div>
+<p class="enc-cap">White king on f5 and queen on d5, black king on c2 and black pawn on d2: the queen wins.</p>
+<p class="enc-p">Notice that the pawn has already reached the seventh rank and it still did not help its owner. The reason is that the promotion square is in the middle, so the queen can attack it from more than one direction, and the white king can come closer without running into stalemate.</p>
 </div>
 
 <div class="enc-sec">
-<h2><bdi dir="ltr" class="mv">3.</bdi> A rook pawn or a bishop pawn: a draw</h2>
-<p class="enc-p">Here the result changes. If the pawn stands on the a or h file, or on the c or f file, and the defending king shields it from the front, the game is drawn, even with the queen on her best square.</p>
-<div class="enc-board" role="img" aria-label="White king f5, queen d5, black king b2, black pawn a2: a draw.">
+<h2>3. The edge pawn and the bishop pawn: a draw</h2>
+<p class="enc-p">Here the result changes. If the pawn is on the a or h file, or on the c or f file, and the defending king protects it from the front, the result is a draw, even with the queen on its best square.</p>
+<div class="enc-board" role="img" aria-label="White king on f5 and queen on d5, black king on b2 and black pawn on a2: a draw.">
 <div class="enc-lbl">8</div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
@@ -332,18 +329,18 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
-<div class="enc-sq l hl"></div>
+<div class="enc-sq l"><span class="wp">Q</span></div>
 <div class="enc-sq d"></div>
-<div class="enc-sq l hl"></div>
+<div class="enc-sq l"><span class="wp">K</span></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-lbl">4</div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="wp">Q</span></div>
+<div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="wp">K</span></div>
+<div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
 <div class="enc-lbl">3</div>
@@ -356,9 +353,9 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-lbl">2</div>
-<div class="enc-sq l hl"><span class="bp">p</span></div>
-<div class="enc-sq d hl"><span class="bp">k</span></div>
 <div class="enc-sq l"></div>
+<div class="enc-sq d"><span class="bp">K</span></div>
+<div class="enc-sq l"><span class="bp">P</span></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
@@ -382,16 +379,16 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <div class="enc-lbl">f</div>
 <div class="enc-lbl">g</div>
 <div class="enc-lbl">h</div>
-</div>
-<p class="enc-cap">White king <bdi dir="ltr" class="mv">f5</bdi>, white queen <bdi dir="ltr" class="mv">d5</bdi>, black king <bdi dir="ltr" class="mv">b2</bdi>, black pawn <bdi dir="ltr" class="mv">a2</bdi>: a draw.</p>
-<p class="enc-p">The reason is that every attempt to take ends in stalemate: take the pawn and the black king has no legal move and is not in check, so the game is drawn. Leave it alone and White cannot advance, because the black king shields his pawn from a square he cannot be driven off.</p>
-<p class="enc-note">The rule worth memorising: queen against a pawn on the seventh is a draw when the pawn is on a, h, c or f and the defending king stands in front of it. In every other case the queen wins.</p>
+<div class="enc-lbl"></div></div>
+<p class="enc-cap">White king on f5 and queen on d5, black king on b2 and black pawn on a2: a draw.</p>
+<p class="enc-p">The reason is that every attempt to take ends in stalemate: if the queen takes the pawn, the black king has no move left and is not in check, so the result is a draw. And if the queen does not take, it cannot advance, because the black king protects its pawn from a square it cannot be driven from.</p>
+<p class="enc-p">The rule to remember: a queen against a pawn on the seventh rank draws if the pawn is on a, h, c or f and the defending king stands in front of it. In every other case the queen wins.</p>
 </div>
 
 <div class="enc-sec">
-<h2><bdi dir="ltr" class="mv">4.</bdi> The king is what decides</h2>
-<p class="enc-p">In the cases the queen does win, she never wins alone. The method is the same every time: bring your king closer while the queen keeps the pawn from promoting, until the king is near enough to take the pawn or to force the defending king off his square.</p>
-<div class="enc-board" role="img" aria-label="White king f5, queen d5, black king a1, black pawn a2: White wins by bringing the king.">
+<h2>4. The king is what decides</h2>
+<p class="enc-p">In the cases the queen wins, it does not win alone. The method is the same every time: bring your king closer while the queen stops the promotion, until the king is close enough to take the pawn or to force the defending king off its square.</p>
+<div class="enc-board" role="img" aria-label="White king on f5 and queen on d5, black king on a1 and black pawn on a2: White wins, but the road starts by bringing the king.">
 <div class="enc-lbl">8</div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
@@ -423,18 +420,18 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
-<div class="enc-sq l hl"></div>
+<div class="enc-sq l"><span class="wp">Q</span></div>
 <div class="enc-sq d"></div>
-<div class="enc-sq l hl"></div>
+<div class="enc-sq l"><span class="wp">K</span></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-lbl">4</div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="wp">Q</span></div>
+<div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="wp">K</span></div>
+<div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
 <div class="enc-lbl">3</div>
@@ -447,7 +444,7 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-lbl">2</div>
-<div class="enc-sq l hl"><span class="bp">p</span></div>
+<div class="enc-sq l"><span class="bp">P</span></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
@@ -456,7 +453,7 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
 <div class="enc-lbl">1</div>
-<div class="enc-sq d hl"><span class="bp">k</span></div>
+<div class="enc-sq d"><span class="bp">K</span></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
@@ -473,37 +470,51 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <div class="enc-lbl">f</div>
 <div class="enc-lbl">g</div>
 <div class="enc-lbl">h</div>
-</div>
-<p class="enc-cap">White king <bdi dir="ltr" class="mv">f5</bdi>, white queen <bdi dir="ltr" class="mv">d5</bdi>, black king <bdi dir="ltr" class="mv">a1</bdi>, black pawn <bdi dir="ltr" class="mv">a2</bdi>: White wins, but the road starts with the king.</p>
-<p class="enc-p">Try to win with the queen alone and you will circle forever: every check pushes the black king one square away, and he walks back, because the queen cannot occupy the square from which he shields his pawn.</p>
-</div>
-
-<div class="enc-sec">
-<h2><bdi dir="ltr" class="mv">5.</bdi> What to remember from this ending</h2>
-<ul class="enc-list">
-<li><b>The queen does not win alone</b>: her king has to come closer. Checks by themselves settle nothing.</li>
-<li><b>Rook pawns and bishop pawns draw</b> when the defending king is in front, the a-pawn and the c-pawn being the usual cases.</li>
-<li><b>Central pawns lose</b>: a pawn on d or e gives the defender no stalemate trick.</li>
-<li><b>Do not trade into this ending</b> thinking it is a win, unless the pawn is central or the enemy king is far away.</li>
-<li><b>Count the square, not the piece</b>: before the last trade look at the pawn's file and at where the defending king stands.</li>
-</ul>
+<div class="enc-lbl"></div></div>
+<p class="enc-cap">White king on f5 and queen on d5, black king on a1 and black pawn on a2: White wins, but the road starts by bringing the king.</p>
+<p class="enc-p">And if you try to win with the queen alone, you will circle forever: every check pushes the black king one square away, and it comes back, because the queen cannot occupy the square from which the king protects its pawn.</p>
 </div>
 
 <div class="enc-sec">
-<details class="enc-q"><summary>Why does a c-pawn draw when the queen can reach <bdi dir="ltr" class="mv">c1</bdi>?</summary><p>Reaching the promotion square is not enough. The pawn on <bdi dir="ltr" class="mv">c2</bdi> and the black king on <bdi dir="ltr" class="mv">b2</bdi> shield each other, so taking the pawn leaves the black king with no move and no check, and the game is drawn. Keep the queen away and White cannot make progress either.</p></details>
-<details class="enc-q"><summary>Does it matter whose move it is?</summary><p>In the counting, yes; in the rule, no. The rule is about the pawn's file and the defending king's square. The side to move changes how many moves the win or the draw takes, but it does not turn a dead draw into a win.</p></details>
-<details class="enc-q"><summary>What if the defending king is not in front of his pawn?</summary><p>Then the queen wins easily, because the pawn has no shield: she takes it in one move. That shield from the front is all the defender has, and whoever gives it up gives up the draw.</p></details>
+<h2>5. Queen against two pawns on one wing</h2>
+<p class="enc-p">If the defender has two connected pawns on one wing, the result depends on how far they have advanced. Advanced pawns with the king close give the defender a chance to draw, because the queen cannot take one without letting the other advance.</p>
+<p class="enc-p">The correct method for the attacker: stop the further pawn first, then use the king to drive the defending king away, then take the second pawn. Start with the nearer one and the further one advances, and the threat becomes bigger.</p>
+<p class="enc-p">In practical games the most common error here is haste: players take a pawn without calculating, then find themselves facing a pawn on the seventh rank with the defending king on the right square, and the position ends in a draw that could have been avoided.</p>
 </div>
 
 <div class="enc-sec">
-<h2>Next lesson</h2>
-<p class="enc-p">After all these rules comes the last question of the volume: how is a practical endgame actually played? How do you choose a plan, turn a small edge into a win, and save half a point in a real game?</p>
-<p class="enc-p"><a class="enc-cta" href="/en/encyclopedia">Back to the encyclopedia map</a></p>
+<h2>6. Queen against a pawn on the sixth rank</h2>
+<p class="enc-p">If the pawn is on the sixth rank rather than the seventh, the position is much easier for the queen, because there is enough space to work in. The queen can stand on a square that prevents the advance, and the king comes closer at the same time without pressure.</p>
+<p class="enc-p">That is why the practical rule in a game is: every move the defender gains before his pawn reaches the seventh rank is worth a lot. The difference between the sixth and the seventh rank is the difference between a position the defender loses and one he draws.</p>
+<p class="enc-p">And that gives another practical decision: do not let the opponent's pawn reach the seventh rank while your pieces are far away. Stop it on the sixth with a piece, bring your king closer, and then decide whether to take it or blockade it.</p>
 </div>
 
-<p class="enc-by">Written by Sami Saleh — Shatranj Encyclopedia. Original content written for this site; all rights reserved.</p>
+<div class="enc-sec">
+<h2>7. How to practise this endgame</h2>
+<p class="enc-p">The best training is to play it from both sides. Set up a white king and queen, a black king and a black pawn on the seventh rank, and try every file: a, b, c, d and e. You will discover for yourself that the edge files and the bishop files are the ones that draw.</p>
+<p class="enc-p">Then move the defending king, once in front of its pawn and once away from it, and repeat. The difference you see is the same one that decides the game: one square between a win and a draw.</p>
 </div>
 
+<div class="enc-sec">
+<h2>8. What to remember from this endgame</h2>
+<p class="enc-p">The queen does not win alone: it needs its king to come closer. A check on its own settles nothing.</p>
+<p class="enc-p">An edge pawn and a bishop pawn draw if the defending king is in front of them, most famously the a-pawn and the c-pawn.</p>
+<p class="enc-p">Central pawns lose: a pawn on the d or e file gives the defender no stalemate trick.</p>
+<p class="enc-p">Do not trade into this endgame believing it is a win, unless the pawn is on a central file or the enemy king is far away.</p>
+<p class="enc-p">Count the square, not the piece: before the last trade look at the pawn's file and the position of the defending king.</p>
+</div>
+
+<div class="enc-sec">
+<h2>Exercises</h2>
+<details class="enc-q"><summary>Why does a c-pawn draw even though the queen can reach c1?</summary><p>Because reaching the promotion square is not enough. The pawn on c2 with the black king on b2 protects it, so if the queen takes the pawn the black king has no move and is not in check, which is a draw. And if the queen stays away, White cannot advance.</p></details>
+<details class="enc-q"><summary>Does whose move it is change the result?</summary><p>In the details, not in the rule. The rule is about the pawn's file and the position of the defending king; the move changes how many moves you need to win or draw, but it does not turn a dead draw into a win.</p></details>
+<details class="enc-q"><summary>And if the defending king is not in front of its pawn?</summary><p>Then the queen wins easily, because the pawn is unprotected: the queen takes it in one move. Protection from the front is all the defender has, and whoever gives it up loses the draw.</p></details>
+<details class="enc-q"><summary>What is the correct order against two connected pawns on one wing?</summary><p>Stop the further pawn first, then use the king to drive the defending king away, then take the second pawn. Starting with the nearer pawn lets the further one advance.</p></details>
+<details class="enc-q"><summary>Why is a pawn on the sixth rank easier for the queen than one on the seventh?</summary><p>Because there is space to work in: the queen can prevent the advance from a good square while the king comes closer without pressure.</p></details>
+</div>
+
+<div class="enc-vol"><h2>Where this chapter sits</h2><p>Volume 4: endgames, before the chapter on the queen endgame.</p><ol><li><a href="/en/encyclopedia/queen-vs-pawn">Queen against a pawn on the seventh rank</a></li></ol></div>
+</div>
 </main>
 <script>(function(){var last=window.pageYOffset||0,t=null;
 document.body.classList.add('enc-hide');
@@ -550,9 +561,8 @@ upd();});
 <footer class="site">
   <div class="wrap">
     <p class="small" data-i18n="footer_tagline">Shatranj Encyclopedia — completely free</p>
-    <p class="devbadge ftr" data-i18n="dev_badge">Under development</p>
     <p class="small muted mt-note" data-i18n="mt_note"></p>
-    <a class="foot-one" href="https://sami-links.pages.dev" rel="noopener">All my links</a>
+    <a class="foot-one" href="https://rawabti.pages.dev" rel="noopener">All my links</a>
     <p class="small ftr-rights">© <span id="year">2026</span> Sami Saleh — All rights reserved.</p>
     <div class="flinks">
       <a href="/en/about" data-i18n="nav_about">About the app</a>
@@ -562,19 +572,20 @@ upd();});
       <a href="/en/contact" data-i18n="nav_contact">Contact</a>
     </div>
   </div>
-  </footer>
+  <nav class="langlinks" aria-label="Language"><a href="/" hreflang="ar" lang="ar">العربية</a><span class="cur" aria-current="page" lang="en">English</span><a href="/es/" hreflang="es" lang="es">Español</a></nav>
+</footer>
 
 <script src="/engine.js"></script>
 <script src="/release.js"></script>
 <script src="/rules.js"></script>
-<script src="/app.js?v=52"></script><script src="/pagelang.js?v=21"></script>
+<script src="/app.js?v=54"></script><script src="/pagelang.js?v=21"></script>
 <script src="/histnav.js?v=2" defer></script>
 
 <script src="/ar-numerals.js" defer></script>
-<script src="/counter.js?v=8" defer></script>
+<script src="/counter.js?v=12" defer></script>
 <script src="/share.js" defer></script>
-<script>window.SAMI_INSTALL={name:'Shatranj Pro',apk:'/download/latest.apk',manifest:'/manifest.webmanifest',sw:'/sw.js'};</script>
-<script src="/install-app.js?v=52" defer></script>
+<script>window.SAMI_INSTALL={name:'Shatranj Encyclopedia',apk:'/download/latest.apk',manifest:'/manifest.webmanifest',sw:'/sw.js'};</script>
+<script src="/install-app.js?v=54" defer></script>
 <script>window.addEventListener('load',function(){if(window.SamiInstall){SamiInstall.auto();}});</script>
 <script src="/navgroups.js" defer></script>
 <script src="/update.js?v=298" defer></script>

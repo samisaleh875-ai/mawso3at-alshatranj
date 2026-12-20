@@ -9,13 +9,13 @@
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#0a171d">
 <link rel="manifest" href="/manifest.webmanifest?v=3">
-<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/brand/shatranj-v1/apple-touch-icon.png?v=2">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Chess">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f5c4a'/%3E%3Crect x='6' y='6' width='9' height='9' rx='1' fill='%23e0b552'/%3E%3Crect x='17' y='17' width='9' height='9' rx='1' fill='%23e0b552'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="/style.css?v=80"><link rel="stylesheet" href="/palette.css?v=1">
+<link rel="icon" href="/brand/shatranj-v1/favicon.ico?v=2" sizes="16x16 32x32 48x48 64x64"><link rel="icon" type="image/png" sizes="192x192" href="/brand/shatranj-v1/icon-192.png?v=2">
+<link rel="stylesheet" href="/style.css?v=81"><link rel="stylesheet" href="/palette.css?v=1">
 <link rel="stylesheet" href="/install-app.css">
 <!--seo-->
 <link rel="canonical" href="https://mawso3at-alshatranj.pages.dev/en/encyclopedia/semi-open">
@@ -33,9 +33,6 @@
 <meta name="twitter:description" content="Chapter three of volume two: the Sicilian 1...c5 with the Najdorf, the French 1...e6 and the Caro-Kann 1...c6, their plans and which suits you.">
 <meta name="twitter:image" content="https://mawso3at-alshatranj.pages.dev/og-image.png">
 <!--/seo-->
-<link rel="alternate" hreflang="ar" href="https://mawso3at-alshatranj.pages.dev/encyclopedia/semi-open">
-<link rel="alternate" hreflang="en" href="https://mawso3at-alshatranj.pages.dev/en/encyclopedia/semi-open">
-<link rel="alternate" hreflang="x-default" href="https://mawso3at-alshatranj.pages.dev/encyclopedia/semi-open">
 <link rel="stylesheet" href="/navgroups.css">
 
 <style>
@@ -112,7 +109,8 @@ var onEn=(p==='/en'||p.indexOf('/en/')===0);
 if(l==='en'&&!onEn&&p.indexOf('/encyclopedia')===0){location.replace('/en'+p);return;}
 if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.replace(/^\/en/,'')+'?lang='+l);}
 }catch(e){}})();</script>
-<script>try{var _k='sami.a11y.v1';if(!localStorage.getItem(_k)){var f=parseInt(localStorage.getItem('sc_fs')||'0',10)||0;var c=localStorage.getItem('sc_hc')==='1';if(f||c){localStorage.setItem(_k,JSON.stringify({index:Math.min(6,f+1),contrast:c}));}}var _t=localStorage.getItem('sc_theme');if((_t==='light'||_t==='dark')&&!localStorage.getItem('sh_theme')){localStorage.setItem('sh_theme',JSON.stringify(_t));}}catch(e){}</script><script defer src="/sami-a11y.js?v=2.3" data-mount="accessibility-slot" data-side="start"></script>
+<script>try{var _k='sami.a11y.v1';if(!localStorage.getItem(_k)){var f=parseInt(localStorage.getItem('sc_fs')||'0',10)||0;var c=localStorage.getItem('sc_hc')==='1';if(f||c){localStorage.setItem(_k,JSON.stringify({index:Math.min(6,f+1),contrast:c}));}}var _t=localStorage.getItem('sc_theme');if((_t==='light'||_t==='dark')&&!localStorage.getItem('sh_theme')){localStorage.setItem('sh_theme',JSON.stringify(_t));}}catch(e){}</script><script defer src="/sami-a11y.js?v=2.5" data-mount="accessibility-slot" data-side="start"></script><script defer src="/palette-btn.js?v=2"></script>
+<link rel="alternate" hreflang="ar" href="https://mawso3at-alshatranj.pages.dev/encyclopedia/semi-open"><link rel="alternate" hreflang="en" href="https://mawso3at-alshatranj.pages.dev/en/encyclopedia/semi-open"><link rel="alternate" hreflang="x-default" href="https://mawso3at-alshatranj.pages.dev/encyclopedia/semi-open">
 </head>
 <body data-page="encyclopedia">
 <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
@@ -121,23 +119,23 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
   <div class="wrap">
     <div class="bar">
       <a class="brand" href="/en/">
-        <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0f5c4a"/><rect x="6" y="6" width="9" height="9" rx="1" fill="#e0b552"/><rect x="17" y="17" width="9" height="9" rx="1" fill="#e0b552"/><rect x="17" y="6" width="9" height="9" rx="1" fill="#1b8a6b"/><rect x="6" y="17" width="9" height="9" rx="1" fill="#1b8a6b"/></svg>
+        <img class="logo" src="/brand/shatranj-v1/header.webp" alt="" width="34" height="34" decoding="async">
         <span data-i18n="brand">Shatranj Encyclopedia</span>
       </a>
-      <span class="devbadge hdr" data-i18n="dev_badge">Under development</span>
-      <span id="accessibility-slot"></span><div class="spacer"></div>
-      <a class="themebtn ac-hdr" href="https://shatranj-pro.pages.dev/en/account" data-i18n-aria="nav_account" aria-label="My account"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c.9-3.6 4-5.5 7.5-5.5s6.6 1.9 7.5 5.5"/></svg></a>
-      <select id="lang" class="langsel" data-i18n-aria="lang_aria" aria-label="Change language"></select>
+      <div class="spacer"></div>
+      <a class="themebtn apk-hdr" id="apkHdr" href="/download/latest.apk" download data-i18n-aria="apk_btn" aria-label="تحميل التطبيق (APK)" title="تحميل التطبيق (APK) — الإصدار 1.28.1 · 3.8 ميجا"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"/><path d="M8 11l4 4 4-4"/><path d="M5 19h14"/></svg><span class="apk-hdr-t">تحميل</span></a><a class="themebtn ac-hdr" href="/en/account" data-i18n-aria="nav_account" aria-label="My account"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c.9-3.6 4-5.5 7.5-5.5s6.6 1.9 7.5 5.5"/></svg></a>
+      <span id="accessibility-slot"></span><select id="lang" class="langsel" data-i18n-aria="lang_aria" aria-label="Change language"></select>
     </div>
     <nav class="main" data-i18n-aria="menu" aria-label="Menu">
 <div class="navhome"><a href="/en/" data-page="index" data-i18n="nav_home">Home</a></div>
 <div class="navg" data-navgrp="play">
 <button type="button" class="navg-b" data-navg="play" data-i18n="navg_play" aria-expanded="false">Play</button>
 <div class="navg-list">
+<a href="/en/pro" data-page="pro" data-i18n="nav_pro">Pro Chess section</a>
 <a href="/en/#play" data-page="play" data-i18n="nav_play">Play now</a>
 <a href="/en/replay" data-page="replay" data-i18n="nav_replay">Game replayer</a>
-<a href="https://shatranj-pro.pages.dev/en/games" data-page="games" data-i18n="nav_games">Games</a>
-<a href="https://shatranj-pro.pages.dev/en/duel" data-page="duel" data-i18n="nav_duel">Two players</a>
+<a href="/en/games" data-page="games" data-i18n="nav_games">Games</a>
+<a href="/en/duel" data-page="duel" data-i18n="nav_duel">Two players</a>
 <a href="/en/speed" data-page="speed" data-i18n="nav_speed">Speed run</a>
 <a href="/en/rush" data-page="rush" data-i18n="nav_rush">Puzzle Rush</a>
 <a href="/en/impossible" data-page="impossible" data-i18n="nav_impossible">Impossible Position</a>
@@ -183,60 +181,60 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <a href="/en/wallpapers" data-page="wallpapers" data-i18n="nav_wallpapers">Wallpapers</a>
 <a href="/en/analyze" data-page="analyze" data-i18n="nav_analyze">Analysis</a>
 <a href="/en/game-review" data-page="game-review" data-i18n="nav_review">Game review</a>
-<a href="https://shatranj-pro.pages.dev/en/leaderboard" data-page="leaderboard" data-i18n="nav_leaderboard">Leaderboard</a>
+<a href="/en/leaderboard" data-page="leaderboard" data-i18n="nav_leaderboard">Leaderboard</a>
 <a href="/en/download" data-page="download" data-i18n="nav_download">Download the app</a>
 </div></div>
 <div class="navg" data-navgrp="account">
 <button type="button" class="navg-b" data-navg="account" data-i18n="navg_account" aria-expanded="false">Account</button>
 <div class="navg-list">
-<a href="https://shatranj-pro.pages.dev/en/account" data-page="account" data-i18n="nav_account">My account</a>
+<a href="/en/account" data-page="account" data-i18n="nav_account">My account</a>
 <a href="/en/vip" data-page="vip" data-i18n="nav_vip">VIP</a>
 </div></div>
     </nav>
   </div>
 </header>
-<main id="main" dir="ltr">
-<div class="enc-wrap">
-<p class="enc-back"><a href="/en/encyclopedia"><svg class="arw" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Encyclopedia</span></a></p>
-<h1 class="enc-h1">The Sicilian and the Semi-Open Defences</h1>
-<p class="enc-lead">After <bdi dir="ltr" class="mv">1.e4</bdi> Black does not have to answer <bdi dir="ltr" class="mv">1...e5</bdi>. The other replies are called semi-open: Black lets White take the centre first, then attacks it from the side. Three of them matter most: the Sicilian, the French and the Caro-Kann.</p>
+<main id="main" dir="ltr"><div class="enc-wrap">
+<p class="enc-back"><a href="/en/encyclopedia"><span class="arw">←</span> Back to the encyclopedia</a></p>
+<h1 class="enc-h1">The Sicilian and the semi-open defences</h1>
+<p class="enc-lead">The Sicilian, the French and the Caro-Kann are the asymmetrical answers to 1.e4. Black does not copy White; he builds a different position in order to play for a different advantage. This chapter explains each of them: what it is trying to do, and what it pays for it.</p>
 
 <div class="enc-sec">
-<h2><bdi dir="ltr" class="mv">1.</bdi> Why play something other than <bdi dir="ltr" class="mv">1...e5?</bdi></h2>
-<p class="enc-p">In the open games the two sides share the centre roughly equally. In the semi-open games Black says: take the centre now, I will hit it in a few moves. The result is an unbalanced position. White has more space; Black has a solid pawn structure and a clear plan.</p>
-<p class="enc-p">The price is that Black accepts a cramped position at the start. These openings need patience. Anyone who plays them looking for a quick attack loses quickly.</p>
+<h2>1. Why Black plays an asymmetrical answer</h2>
+<p class="enc-p">If Black plays 1...e5 every game, the position is almost symmetrical, and White keeps the advantage of the first move without any risk. Asymmetrical answers break the symmetry: Black accepts a weakness in one place in order to get play in another.</p>
+<p class="enc-p">The general rule: in a symmetrical opening the side with the extra move is comfortable. In an asymmetrical one each side plays a different plan, and the position is decided by skill rather than symmetry. That is why the Sicilian is the most popular answer to 1.e4 at master level.</p>
 </div>
 
 <div class="enc-sec">
-<h2><bdi dir="ltr" class="mv">2.</bdi> The Sicilian: <bdi dir="ltr" class="mv">1...c5</bdi></h2>
-<p class="enc-p">The Sicilian is the most popular reply to <bdi dir="ltr" class="mv">1.e4</bdi>. The first point is that the <bdi dir="ltr" class="mv">c5</bdi> pawn attacks <bdi dir="ltr" class="mv">d4</bdi> rather than <bdi dir="ltr" class="mv">e5</bdi>, so White cannot build the usual centre. The second point is that Black trades the c-pawn for White's d-pawn and ends up with an open file on the queenside, the side Black usually attacks on.</p>
-<p class="enc-p">The main line is the Open Sicilian: <bdi dir="ltr" class="mv">2.Nf3</bdi>, then <bdi dir="ltr" class="mv">d6</bdi>, then <bdi dir="ltr" class="mv">d4 cxd4 Nxd4</bdi>. From there Black chooses between many systems. The best known is the Najdorf, whose ...<bdi dir="ltr" class="mv">a6</bdi> stops the pieces from reaching <bdi dir="ltr" class="mv">b5</bdi>.</p>
-<div class="enc-board" role="img" aria-label="After 1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 a6: the Najdorf Sicilian.">
+<h2>2. The Sicilian: a pawn for a file</h2>
+<p class="enc-p">The Sicilian starts 1.e4 c5. Black offers to trade a wing pawn (the c-pawn) for a centre pawn (the d-pawn). If White plays 2.Nf3 and 3.d4 and Black takes with 3...cxd4, the result is that White has an extra centre pawn and Black has a half-open c-file and play on the queenside.</p>
+<p class="enc-p">The main line in the Najdorf Sicilian runs 1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 a6. The move 5...a6 stops the white knight reaching b5, prevents the bishop check on b5, and prepares ...e5 or ...b5 depending on the plan.</p>
+<p class="enc-p">White's plan in the Sicilian is usually a kingside attack: castle short, push f4 or g4, and open a file against the king. Black's plan is a counter-attack on the queenside: ...b5, ...Rc8, and pressure down the open file. The game becomes a race between two attacks.</p>
+<div class="enc-board" role="img" aria-label="The Najdorf Sicilian after 5...a6: White has the centre, Black has the c-file and play on the queenside.">
 <div class="enc-lbl">8</div>
-<div class="enc-sq l"><span class="bp">r</span></div>
-<div class="enc-sq d"><span class="bp">n</span></div>
-<div class="enc-sq l"><span class="bp">b</span></div>
-<div class="enc-sq d"><span class="bp">q</span></div>
-<div class="enc-sq l"><span class="bp">k</span></div>
-<div class="enc-sq d"><span class="bp">b</span></div>
+<div class="enc-sq l"><span class="bp">R</span></div>
+<div class="enc-sq d"><span class="bp">N</span></div>
+<div class="enc-sq l"><span class="bp">B</span></div>
+<div class="enc-sq d"><span class="bp">Q</span></div>
+<div class="enc-sq l"><span class="bp">K</span></div>
+<div class="enc-sq d"><span class="bp">B</span></div>
 <div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="bp">r</span></div>
+<div class="enc-sq d"><span class="bp">R</span></div>
 <div class="enc-lbl">7</div>
 <div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="bp">p</span></div>
+<div class="enc-sq l"><span class="bp">P</span></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="bp">p</span></div>
-<div class="enc-sq l"><span class="bp">p</span></div>
-<div class="enc-sq d"><span class="bp">p</span></div>
-<div class="enc-sq l"><span class="bp">p</span></div>
+<div class="enc-sq d"><span class="bp">P</span></div>
+<div class="enc-sq l"><span class="bp">P</span></div>
+<div class="enc-sq d"><span class="bp">P</span></div>
+<div class="enc-sq l"><span class="bp">P</span></div>
 <div class="enc-lbl">6</div>
-<div class="enc-sq l"><span class="bp">p</span></div>
+<div class="enc-sq l"><span class="bp">P</span></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="bp">p</span></div>
+<div class="enc-sq d"><span class="bp">P</span></div>
 <div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="bp">n</span></div>
+<div class="enc-sq d"><span class="bp">N</span></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
 <div class="enc-lbl">5</div>
@@ -253,7 +251,7 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"><span class="wp">N</span></div>
-<div class="enc-sq l"><span class="wp">P</span></div>
+<div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
@@ -271,7 +269,7 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <div class="enc-sq d"><span class="wp">P</span></div>
 <div class="enc-sq l"><span class="wp">P</span></div>
 <div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
+<div class="enc-sq l"><span class="wp">P</span></div>
 <div class="enc-sq d"><span class="wp">P</span></div>
 <div class="enc-sq l"><span class="wp">P</span></div>
 <div class="enc-sq d"><span class="wp">P</span></div>
@@ -293,132 +291,63 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <div class="enc-lbl">f</div>
 <div class="enc-lbl">g</div>
 <div class="enc-lbl">h</div>
-</div>
-<p class="enc-cap">After <bdi dir="ltr" class="mv">1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 a6</bdi>: the Najdorf Sicilian. Black has no pawn in the centre but a pawn majority on the queenside and a clear plan: ...<bdi dir="ltr" class="mv">b5</bdi>, ...<bdi dir="ltr" class="mv">Bb7</bdi>, then pressure on <bdi dir="ltr" class="mv">e4</bdi>.</p>
-<p class="enc-p">The practical lesson for a beginner: do not memorise Sicilian variations. Learn two plans only. White castles short, presses on <bdi dir="ltr" class="mv">d6</bdi> or <bdi dir="ltr" class="mv">e5</bdi> and attacks the kingside. Black trades on <bdi dir="ltr" class="mv">d4</bdi> and expands on the queenside. Someone who knows both plans can play any variation.</p>
-</div>
-
-<div class="enc-sec">
-<h2><bdi dir="ltr" class="mv">3.</bdi> The French: <bdi dir="ltr" class="mv">1...e6</bdi></h2>
-<p class="enc-p">The French builds a famous pawn chain: ...<bdi dir="ltr" class="mv">e6</bdi> then ...<bdi dir="ltr" class="mv">d5</bdi>. Black puts two pawns side by side in the centre and accepts that the light-squared bishop is shut in behind them at first. That is the opening's only real flaw, which is why Black usually tries to free the bishop with ...<bdi dir="ltr" class="mv">b6</bdi> and ...<bdi dir="ltr" class="mv">Bb7</bdi>, or later with ...<bdi dir="ltr" class="mv">e5</bdi>.</p>
-<div class="enc-board" role="img" aria-label="After 1.e4 e6 2.d4 d5 3.Nc3 Nf6: the French.">
-<div class="enc-lbl">8</div>
-<div class="enc-sq l"><span class="bp">r</span></div>
-<div class="enc-sq d"><span class="bp">n</span></div>
-<div class="enc-sq l"><span class="bp">b</span></div>
-<div class="enc-sq d"><span class="bp">q</span></div>
-<div class="enc-sq l"><span class="bp">k</span></div>
-<div class="enc-sq d"><span class="bp">b</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="bp">r</span></div>
-<div class="enc-lbl">7</div>
-<div class="enc-sq d"><span class="bp">p</span></div>
-<div class="enc-sq l"><span class="bp">p</span></div>
-<div class="enc-sq d"><span class="bp">p</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="bp">p</span></div>
-<div class="enc-sq d"><span class="bp">p</span></div>
-<div class="enc-sq l"><span class="bp">p</span></div>
-<div class="enc-lbl">6</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="bp">p</span></div>
-<div class="enc-sq d"><span class="bp">n</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">5</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="bp">p</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">4</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="wp">P</span></div>
-<div class="enc-sq l"><span class="wp">P</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">3</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="wp">N</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">2</div>
-<div class="enc-sq l"><span class="wp">P</span></div>
-<div class="enc-sq d"><span class="wp">P</span></div>
-<div class="enc-sq l"><span class="wp">P</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="wp">P</span></div>
-<div class="enc-sq l"><span class="wp">P</span></div>
-<div class="enc-sq d"><span class="wp">P</span></div>
-<div class="enc-lbl">1</div>
-<div class="enc-sq d"><span class="wp">R</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="wp">B</span></div>
-<div class="enc-sq l"><span class="wp">Q</span></div>
-<div class="enc-sq d"><span class="wp">K</span></div>
-<div class="enc-sq l"><span class="wp">B</span></div>
-<div class="enc-sq d"><span class="wp">N</span></div>
-<div class="enc-sq l"><span class="wp">R</span></div>
-<div class="enc-lbl"></div>
-<div class="enc-lbl">a</div>
-<div class="enc-lbl">b</div>
-<div class="enc-lbl">c</div>
-<div class="enc-lbl">d</div>
-<div class="enc-lbl">e</div>
-<div class="enc-lbl">f</div>
-<div class="enc-lbl">g</div>
-<div class="enc-lbl">h</div>
-</div>
-<p class="enc-cap">After <bdi dir="ltr" class="mv">1.e4 e6 2.d4 d5 3.Nc3 Nf6</bdi>: the French. Black is solid in the centre, and White must choose between attacking with <bdi dir="ltr" class="mv">e5</bdi>, which shows that space is an advantage, and trading on <bdi dir="ltr" class="mv">d5</bdi>, which turns the game into quiet positional play.</p>
-<p class="enc-p">The key idea is the pawn majority. In the French White has two pawns against one on the kingside, and Black has the majority on the queenside. Understand that and you understand the opening: White attacks the king, Black eventually attacks on the other wing.</p>
+<div class="enc-lbl"></div></div>
+<p class="enc-cap">The Najdorf Sicilian after 5...a6: White has the centre, Black has the c-file and play on the queenside.</p>
+<p class="enc-p">Notice that White has only one pawn left in the centre after the d-pawn was traded, so the centre is not as strong as it looks. Black has two pawns on d6 and e7, but his pieces work on the open c-file and on the squares the c-pawn left behind when it moved from c7.</p>
+<p class="enc-p">The common mistake in the Sicilian is attacking quickly without making the king safe. The kingside attack in the Sicilian is usually slow, and the opponent is attacking on the queenside at the same time. King safety first, then the attack.</p>
 </div>
 
 <div class="enc-sec">
-<h2><bdi dir="ltr" class="mv">4.</bdi> The Caro-Kann: <bdi dir="ltr" class="mv">1...c6</bdi></h2>
-<p class="enc-p">The Caro-Kann fixes the French's problem. Black plays ...<bdi dir="ltr" class="mv">c6</bdi> first, then ...<bdi dir="ltr" class="mv">d5</bdi>, so the light-squared bishop stays outside the chain. The price is an extra move spent on <bdi dir="ltr" class="mv">c6</bdi>, which gives White time to build a strong centre.</p>
-<p class="enc-p">It is one of the toughest openings to beat. The pawn structure stays sound and the endgames are comfortable. But it offers little early activity, so a player who needs to win with Black finds it hard work.</p>
+<h2>3. The French: a pawn chain for a bad bishop</h2>
+<p class="enc-p">The French starts 1.e4 e6 2.d4 d5. Black builds a pawn chain on the light squares (d5 and e6) and challenges the e4 pawn directly. And that is exactly the French problem: pawns on the light squares shut in the light-squared bishop on c8. The idea is that the centre closes and the game turns into an attack on both wings.</p>
+<p class="enc-p">The core problem in the French is that the c8 bishop is locked behind the pawns. Black tries to free it with ...b6 and ...Bb7, or with ...Bd7 and ...Bc6, or with ...a6 and ...b5 and ...Bb7. Until he does, he is playing a piece down.</p>
+<p class="enc-p">Black's plan: ...c5 attacks the base of the d4 pawn, ...Qb6 presses on d4, and ...Nc6 supports c5. White's plan: push e5 to fix the centre, and attack on the wing Black cannot defend, usually the kingside.</p>
 </div>
 
 <div class="enc-sec">
-<h2><bdi dir="ltr" class="mv">5.</bdi> Which one should you choose?</h2>
-<ul class="enc-list">
-<li><b>The Sicilian</b> if you like unbalanced positions and counter-attack. It takes time to learn because it is the widest of the three.</li>
-<li><b>The French</b> if you like a closed centre and long plans, and accept a cramped start.</li>
-<li><b>The Caro-Kann</b> if your first goal is not to lose easily. The least dangerous and the least ambitious.</li>
-</ul>
-<p class="enc-p">The rule I would give: pick one, play it in every game for a whole month until the first moves are automatic, then read its plans rather than its variations.</p>
+<h2>4. The Caro-Kann: the same idea, more safely</h2>
+<p class="enc-p">The Caro-Kann starts 1.e4 c6 2.d4 d5. The same idea as the French (challenge e4 by closing the centre), but Black solves the bishop problem before it happens: after 3.Nc3 dxe4 4.Nxe4 he plays 4...Bf5, and the bishop comes out in front of the pawn chain before it can be shut in.</p>
+<p class="enc-p">The price is that Black takes longer to develop and White gains space. In return, Black's position is very solid and rarely loses quickly. A player who likes calm, sturdy positions plays the Caro-Kann.</p>
+<p class="enc-p">White's plan against the Caro-Kann: push h4-h5 or develop quickly, and press on the centre with c4. Black's plan: complete development, then break the centre with ...c5 or ...e5.</p>
 </div>
 
 <div class="enc-sec">
-<h2>Next</h2>
-<p class="enc-p">Next lesson: closed positions, meaning what happens when neither side hurries to open the centre, and how a whole game is played in a small space.</p>
-<p class="enc-p"><a class="enc-cta" href="/en/encyclopedia/closed-openings">Closed positions: the Queen's Gambit and the King's Indian</a></p>
+<h2>5. How to choose between them</h2>
+<p class="enc-p">The Sicilian is for sharp, unbalanced positions, the French for closed positions and slow attacks, the Caro-Kann for solid ones. All three are respectable, but each gives you a different kind of game.</p>
+<p class="enc-p">And if you are the White player: you need a ready answer to all three, because your opponent is the one who chooses. The easiest method is one clear line against each, played until you know it well.</p>
 </div>
 
 <div class="enc-sec">
-<details class="enc-q"><summary>Is the Sicilian not dangerous for Black?</summary><p>Yes. White usually attacks the king, so the Sicilian demands accuracy. But the danger is not in the opening itself, it is in playing fast without a plan. A Black player who knows the plan holds.</p></details>
-<details class="enc-q"><summary>Can the French be played without much theory?</summary><p>Yes, more easily than the Sicilian. Its plans are few and repeat: pressure on <bdi dir="ltr" class="mv">e5</bdi>, or an attack on the queenside. Know both and you can play it with confidence.</p></details>
-<details class="enc-q"><summary>Why is the Caro-Kann called safe?</summary><p>Because Black's pawn structure stays sound in most lines, so there are no permanent weaknesses. That reduces the chance of a sudden loss, and reduces the chance of a win as well.</p></details>
+<h2>6. A practical exercise on all three</h2>
+<p class="enc-p">Take a position from any Sicilian, French or Caro-Kann game and ask: who has the half-open file? Who has a trapped bishop? Who has the pawn majority on a wing? Those answers decide both plans before any calculation of moves.</p>
+<p class="enc-p">And if you find yourself in an asymmetrical position without knowing what to play, look at the pawns first: the pawns tell you which wing to play on, and the pieces tell you how to get there.</p>
 </div>
 
-<p class="enc-by">Prepared by Sami Saleh — Shatranj Encyclopedia. Original content written for this site, all rights reserved.</p>
+<div class="enc-sec">
+<h2>7. A common mistake: judging a half-open file like an open one</h2>
+<p class="enc-p">The beginner judges a Sicilian position by the standards of an open opening: who has the stronger centre, who has developed more. In the Sicilian those standards mislead, because the centre is not the battlefield; the battlefield is the two wings.</p>
+<p class="enc-p">In the Sicilian the side that wins is the one that attacks first on the wing where the king stands. The centre is only playing space, and the open files are the roads. Look at the position with the question "whose centre is stronger" and you will play it wrong.</p>
 </div>
 
+<div class="enc-sec">
+<h2>Common beginner mistakes</h2>
+<p class="enc-p">1. Attacking in the Sicilian before castling. The kingside attack in the Sicilian takes time, and the opponent attacks on the queenside meanwhile. With your king in the centre you lose the race.</p>
+<p class="enc-p">2. Letting the bishop be shut in during the French. If Black plays ...e6 and ...d5 without freeing the c8 bishop with ...b6 or ...Bd7, he plays a piece down for the whole game. Freeing that bishop is a priority in the French.</p>
+<p class="enc-p">3. Taking on d5 in the French for no reason. The capture leaves the centre symmetrical and reduces White's attacking chances. Take on d5 when you have a clear plan, not just to remove the threat.</p>
+</div>
+
+<div class="enc-sec">
+<h2>Exercises</h2>
+<details class="enc-q"><summary>In the Najdorf, what is the point of 5...a6?</summary><p>It stops the white knight from reaching b5, where it would hit c7 and give check, it prevents the bishop check on b5, and it prepares ...b5 as an expansion on the queenside. The move takes a square away from the opponent's pieces before they can use it.</p></details>
+<details class="enc-q"><summary>In the French, what is Black's biggest problem?</summary><p>The c8 bishop. The pawns on e6 and d5 close its diagonals, so it ends up locked behind the pawn chain. The fix is ...b6 and ...Bb7, or ...Bd7 and ...Bc6, or ...a6 and ...b5.</p></details>
+<details class="enc-q"><summary>What is the practical difference between the French and the Caro-Kann?</summary><p>Both challenge the e4 pawn, but in the Caro-Kann Black brings the bishop out to f5 after ...dxe4 and ...Nxe4, before shutting it in. The Caro-Kann solves the bishop problem from the start; the French leaves it to be worked out later.</p></details>
+<details class="enc-q"><summary>What is White's main plan in the Sicilian?</summary><p>A kingside attack: castle short, push f4, g4 or h4, and open a file against the king, while keeping the centre under control. The attack is usually slow, so White must prevent the opponent's counter-attack on the queenside.</p></details>
+<details class="enc-q"><summary>Why is the Sicilian the most popular answer to 1.e4 at the top level?</summary><p>Because it gives Black unbalanced play: a half-open file, a pawn majority on the queenside, and a chance for a counter-attack. Black is not playing for equality, he is playing for a position where he can play to win.</p></details>
+<details class="enc-q"><summary>In the Sicilian after 5...a6, what must White do before attacking?</summary><p>Make the king safe and settle the centre: castle short and prepare the f4 or e5 push. Attack before that and Black attacks on the queenside at the same time, leaving White to defend.</p></details>
+</div>
+
+<div class="enc-vol"><h2>Where this chapter sits</h2><p>Volume 2: openings, after the chapter on the King's Gambit.</p><ol><li><a href="/en/encyclopedia/semi-open">The Sicilian and the semi-open defences</a></li></ol></div>
+</div>
 </main>
 <script>(function(){var last=window.pageYOffset||0,t=null;
 document.body.classList.add('enc-hide');
@@ -465,9 +394,8 @@ upd();});
 <footer class="site">
   <div class="wrap">
     <p class="small" data-i18n="footer_tagline">Shatranj Encyclopedia — completely free</p>
-    <p class="devbadge ftr" data-i18n="dev_badge">Under development</p>
     <p class="small muted mt-note" data-i18n="mt_note"></p>
-    <a class="foot-one" href="https://sami-links.pages.dev" rel="noopener">All my links</a>
+    <a class="foot-one" href="https://rawabti.pages.dev" rel="noopener">All my links</a>
     <p class="small ftr-rights">© <span id="year">2026</span> Sami Saleh — All rights reserved.</p>
     <div class="flinks">
       <a href="/en/about" data-i18n="nav_about">About the app</a>
@@ -477,19 +405,20 @@ upd();});
       <a href="/en/contact" data-i18n="nav_contact">Contact</a>
     </div>
   </div>
-  </footer>
+  <nav class="langlinks" aria-label="Language"><a href="/" hreflang="ar" lang="ar">العربية</a><span class="cur" aria-current="page" lang="en">English</span><a href="/es/" hreflang="es" lang="es">Español</a></nav>
+</footer>
 
 <script src="/engine.js"></script>
 <script src="/release.js"></script>
 <script src="/rules.js"></script>
-<script src="/app.js?v=52"></script><script src="/pagelang.js?v=21"></script>
+<script src="/app.js?v=54"></script><script src="/pagelang.js?v=21"></script>
 <script src="/histnav.js?v=2" defer></script>
 
 <script src="/ar-numerals.js" defer></script>
-<script src="/counter.js?v=8" defer></script>
+<script src="/counter.js?v=12" defer></script>
 <script src="/share.js" defer></script>
-<script>window.SAMI_INSTALL={name:'Shatranj Pro',apk:'/download/latest.apk',manifest:'/manifest.webmanifest',sw:'/sw.js'};</script>
-<script src="/install-app.js?v=52" defer></script>
+<script>window.SAMI_INSTALL={name:'Shatranj Encyclopedia',apk:'/download/latest.apk',manifest:'/manifest.webmanifest',sw:'/sw.js'};</script>
+<script src="/install-app.js?v=54" defer></script>
 <script>window.addEventListener('load',function(){if(window.SamiInstall){SamiInstall.auto();}});</script>
 <script src="/navgroups.js" defer></script>
 <script src="/update.js?v=298" defer></script>

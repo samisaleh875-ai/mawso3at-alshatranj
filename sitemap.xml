@@ -135,7 +135,6 @@
   <url><loc>https://mawso3at-alshatranj.pages.dev/en/encyclopedia/king-attack</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://mawso3at-alshatranj.pages.dev/en/encyclopedia/king-pawn</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://mawso3at-alshatranj.pages.dev/en/encyclopedia/kings-gambit</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://mawso3at-alshatranj.pages.dev/en/encyclopedia/live</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://mawso3at-alshatranj.pages.dev/en/encyclopedia/minor-endings</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://mawso3at-alshatranj.pages.dev/en/encyclopedia/morphy</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://mawso3at-alshatranj.pages.dev/en/encyclopedia/notation</loc><lastmod>2026-12-16</lastmod></url>
@@ -181,7 +180,6 @@
   <url><loc>https://mawso3at-alshatranj.pages.dev/en/learn</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://mawso3at-alshatranj.pages.dev/en/legends</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://mawso3at-alshatranj.pages.dev/en/level</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://mawso3at-alshatranj.pages.dev/en/live</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://mawso3at-alshatranj.pages.dev/en/mate3</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://mawso3at-alshatranj.pages.dev/en/mistakes</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://mawso3at-alshatranj.pages.dev/en/museum</loc><lastmod>2026-12-16</lastmod></url>
@@ -261,7 +259,6 @@
   <url><loc>https://mawso3at-alshatranj.pages.dev/encyclopedia/king-attack</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://mawso3at-alshatranj.pages.dev/encyclopedia/king-pawn</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://mawso3at-alshatranj.pages.dev/encyclopedia/kings-gambit</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://mawso3at-alshatranj.pages.dev/encyclopedia/live</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://mawso3at-alshatranj.pages.dev/encyclopedia/live-tv</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://mawso3at-alshatranj.pages.dev/encyclopedia/minor-endings</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://mawso3at-alshatranj.pages.dev/encyclopedia/morphy</loc><lastmod>2026-12-16</lastmod></url>
@@ -310,7 +307,6 @@
   <url><loc>https://mawso3at-alshatranj.pages.dev/learn</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://mawso3at-alshatranj.pages.dev/legends</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://mawso3at-alshatranj.pages.dev/level</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://mawso3at-alshatranj.pages.dev/live</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://mawso3at-alshatranj.pages.dev/lobby</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://mawso3at-alshatranj.pages.dev/mate3</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://mawso3at-alshatranj.pages.dev/mistakes</loc><lastmod>2026-12-16</lastmod></url>
@@ -375,4 +371,78 @@
   <url><loc>https://mawso3at-alshatranj.pages.dev/videos</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://mawso3at-alshatranj.pages.dev/vip</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://mawso3at-alshatranj.pages.dev/wallpapers</loc><lastmod>2026-12-16</lastmod></url>
+<url><loc>https://mawso3at-alshatranj.pages.dev/en/encyclopedia/outpost</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://mawso3at-alshatranj.pages.dev/en/encyclopedia/full-game</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://mawso3at-alshatranj.pages.dev/en/encyclopedia/live-tv</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/encyclopedia/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/puzzles</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/download</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/vip</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/about</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/search</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/glossary</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/daily</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/learn</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/openings</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/rules/bishop</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/rules/castling</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/rules/check</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/rules/checkmate</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/rules/king</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/rules/knight</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/rules/pawn</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/rules/promotion</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/rules/queen</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/rules/rook</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/history/c19</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/history/europe</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/history/india</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/history/islamic</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/history/modern</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/history/persia</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/offline</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/player</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/account</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/leaderboard</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/game-review</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/level</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/opening-quiz</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/opening-tree</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/legends</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/wallpapers</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/en/search/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/analyze</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/mate3</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/rush</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/style</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/stats</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/coords</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/coach/1</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/coach/2</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/coach/3</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/champions/fide-90s</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/coach/4</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/coach/5</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/coach/6</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/replay</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/rules</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/impossible</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/duel</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/champions/play</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/quiz</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/rights</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/speed</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/lobby</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/mystats</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/news</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/games</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/feedback</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/pro</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/en/pro</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/es/pro</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/arena</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/opening-explorer</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/openings-list</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://mawso3at-alshatranj.pages.dev/puzzle-trainer</loc><lastmod>2026-12-19</lastmod></url>
 </urlset>

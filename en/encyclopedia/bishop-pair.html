@@ -9,13 +9,13 @@
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#0a171d">
 <link rel="manifest" href="/manifest.webmanifest?v=3">
-<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/brand/shatranj-v1/apple-touch-icon.png?v=2">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Chess">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f5c4a'/%3E%3Crect x='6' y='6' width='9' height='9' rx='1' fill='%23e0b552'/%3E%3Crect x='17' y='17' width='9' height='9' rx='1' fill='%23e0b552'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="/style.css?v=80"><link rel="stylesheet" href="/palette.css?v=1">
+<link rel="icon" href="/brand/shatranj-v1/favicon.ico?v=2" sizes="16x16 32x32 48x48 64x64"><link rel="icon" type="image/png" sizes="192x192" href="/brand/shatranj-v1/icon-192.png?v=2">
+<link rel="stylesheet" href="/style.css?v=81"><link rel="stylesheet" href="/palette.css?v=1">
 <link rel="stylesheet" href="/install-app.css">
 <!--seo-->
 <link rel="canonical" href="https://mawso3at-alshatranj.pages.dev/en/encyclopedia/bishop-pair">
@@ -33,9 +33,6 @@
 <meta name="twitter:description" content="Volume 3: why the bishop pair is an advantage, when it turns weak, how to keep it or fight it, and the weak squares it leaves behind.">
 <meta name="twitter:image" content="https://mawso3at-alshatranj.pages.dev/og-image.png">
 <!--/seo-->
-<link rel="alternate" hreflang="ar" href="https://mawso3at-alshatranj.pages.dev/encyclopedia/bishop-pair">
-<link rel="alternate" hreflang="en" href="https://mawso3at-alshatranj.pages.dev/en/encyclopedia/bishop-pair">
-<link rel="alternate" hreflang="x-default" href="https://mawso3at-alshatranj.pages.dev/encyclopedia/bishop-pair">
 <link rel="stylesheet" href="/navgroups.css">
 
 <style>
@@ -112,7 +109,8 @@ var onEn=(p==='/en'||p.indexOf('/en/')===0);
 if(l==='en'&&!onEn&&p.indexOf('/encyclopedia')===0){location.replace('/en'+p);return;}
 if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.replace(/^\/en/,'')+'?lang='+l);}
 }catch(e){}})();</script>
-<script>try{var _k='sami.a11y.v1';if(!localStorage.getItem(_k)){var f=parseInt(localStorage.getItem('sc_fs')||'0',10)||0;var c=localStorage.getItem('sc_hc')==='1';if(f||c){localStorage.setItem(_k,JSON.stringify({index:Math.min(6,f+1),contrast:c}));}}var _t=localStorage.getItem('sc_theme');if((_t==='light'||_t==='dark')&&!localStorage.getItem('sh_theme')){localStorage.setItem('sh_theme',JSON.stringify(_t));}}catch(e){}</script><script defer src="/sami-a11y.js?v=2.3" data-mount="accessibility-slot" data-side="start"></script>
+<script>try{var _k='sami.a11y.v1';if(!localStorage.getItem(_k)){var f=parseInt(localStorage.getItem('sc_fs')||'0',10)||0;var c=localStorage.getItem('sc_hc')==='1';if(f||c){localStorage.setItem(_k,JSON.stringify({index:Math.min(6,f+1),contrast:c}));}}var _t=localStorage.getItem('sc_theme');if((_t==='light'||_t==='dark')&&!localStorage.getItem('sh_theme')){localStorage.setItem('sh_theme',JSON.stringify(_t));}}catch(e){}</script><script defer src="/sami-a11y.js?v=2.5" data-mount="accessibility-slot" data-side="start"></script><script defer src="/palette-btn.js?v=2"></script>
+<link rel="alternate" hreflang="ar" href="https://mawso3at-alshatranj.pages.dev/encyclopedia/bishop-pair"><link rel="alternate" hreflang="en" href="https://mawso3at-alshatranj.pages.dev/en/encyclopedia/bishop-pair"><link rel="alternate" hreflang="x-default" href="https://mawso3at-alshatranj.pages.dev/encyclopedia/bishop-pair">
 </head>
 <body data-page="encyclopedia">
 <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
@@ -121,23 +119,23 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
   <div class="wrap">
     <div class="bar">
       <a class="brand" href="/en/">
-        <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0f5c4a"/><rect x="6" y="6" width="9" height="9" rx="1" fill="#e0b552"/><rect x="17" y="17" width="9" height="9" rx="1" fill="#e0b552"/><rect x="17" y="6" width="9" height="9" rx="1" fill="#1b8a6b"/><rect x="6" y="17" width="9" height="9" rx="1" fill="#1b8a6b"/></svg>
+        <img class="logo" src="/brand/shatranj-v1/header.webp" alt="" width="34" height="34" decoding="async">
         <span data-i18n="brand">Shatranj Encyclopedia</span>
       </a>
-      <span class="devbadge hdr" data-i18n="dev_badge">Under development</span>
-      <span id="accessibility-slot"></span><div class="spacer"></div>
-      <a class="themebtn ac-hdr" href="https://shatranj-pro.pages.dev/en/account" data-i18n-aria="nav_account" aria-label="My account"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c.9-3.6 4-5.5 7.5-5.5s6.6 1.9 7.5 5.5"/></svg></a>
-      <select id="lang" class="langsel" data-i18n-aria="lang_aria" aria-label="Change language"></select>
+      <div class="spacer"></div>
+      <a class="themebtn apk-hdr" id="apkHdr" href="/download/latest.apk" download data-i18n-aria="apk_btn" aria-label="تحميل التطبيق (APK)" title="تحميل التطبيق (APK) — الإصدار 1.28.1 · 3.8 ميجا"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"/><path d="M8 11l4 4 4-4"/><path d="M5 19h14"/></svg><span class="apk-hdr-t">تحميل</span></a><a class="themebtn ac-hdr" href="/en/account" data-i18n-aria="nav_account" aria-label="My account"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c.9-3.6 4-5.5 7.5-5.5s6.6 1.9 7.5 5.5"/></svg></a>
+      <span id="accessibility-slot"></span><select id="lang" class="langsel" data-i18n-aria="lang_aria" aria-label="Change language"></select>
     </div>
     <nav class="main" data-i18n-aria="menu" aria-label="Menu">
 <div class="navhome"><a href="/en/" data-page="index" data-i18n="nav_home">Home</a></div>
 <div class="navg" data-navgrp="play">
 <button type="button" class="navg-b" data-navg="play" data-i18n="navg_play" aria-expanded="false">Play</button>
 <div class="navg-list">
+<a href="/en/pro" data-page="pro" data-i18n="nav_pro">Pro Chess section</a>
 <a href="/en/#play" data-page="play" data-i18n="nav_play">Play now</a>
 <a href="/en/replay" data-page="replay" data-i18n="nav_replay">Game replayer</a>
-<a href="https://shatranj-pro.pages.dev/en/games" data-page="games" data-i18n="nav_games">Games</a>
-<a href="https://shatranj-pro.pages.dev/en/duel" data-page="duel" data-i18n="nav_duel">Two players</a>
+<a href="/en/games" data-page="games" data-i18n="nav_games">Games</a>
+<a href="/en/duel" data-page="duel" data-i18n="nav_duel">Two players</a>
 <a href="/en/speed" data-page="speed" data-i18n="nav_speed">Speed run</a>
 <a href="/en/rush" data-page="rush" data-i18n="nav_rush">Puzzle Rush</a>
 <a href="/en/impossible" data-page="impossible" data-i18n="nav_impossible">Impossible Position</a>
@@ -183,57 +181,64 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <a href="/en/wallpapers" data-page="wallpapers" data-i18n="nav_wallpapers">Wallpapers</a>
 <a href="/en/analyze" data-page="analyze" data-i18n="nav_analyze">Analysis</a>
 <a href="/en/game-review" data-page="game-review" data-i18n="nav_review">Game review</a>
-<a href="https://shatranj-pro.pages.dev/en/leaderboard" data-page="leaderboard" data-i18n="nav_leaderboard">Leaderboard</a>
+<a href="/en/leaderboard" data-page="leaderboard" data-i18n="nav_leaderboard">Leaderboard</a>
 <a href="/en/download" data-page="download" data-i18n="nav_download">Download the app</a>
 </div></div>
 <div class="navg" data-navgrp="account">
 <button type="button" class="navg-b" data-navg="account" data-i18n="navg_account" aria-expanded="false">Account</button>
 <div class="navg-list">
-<a href="https://shatranj-pro.pages.dev/en/account" data-page="account" data-i18n="nav_account">My account</a>
+<a href="/en/account" data-page="account" data-i18n="nav_account">My account</a>
 <a href="/en/vip" data-page="vip" data-i18n="nav_vip">VIP</a>
 </div></div>
     </nav>
   </div>
 </header>
-<main id="main" dir="ltr">
-<div class="enc-wrap">
+<main id="main" dir="ltr"><div class="enc-wrap">
 <p class="enc-back"><a href="/en/encyclopedia"><span class="arw">←</span> Back to the encyclopedia</a></p>
 <h1 class="enc-h1">The bishop pair: two together</h1>
-<p class="enc-lead">Two bishops do something no other pair can: they cover both colours across the whole board. This chapter shows when the pair is a real advantage and when it becomes a burden.</p>
+<p class="enc-lead">Two bishops cover both colours and reach across the board in one move. This chapter shows when the pair wins, when it is worth selling, and how to play against it.</p>
+
 <div class="enc-sec">
-<h2>1. Why the pair matters</h2>
-<p class="enc-p">A bishop travels on one colour only. With both, you cover the light squares and the dark squares at the same time, and no square is left unwatched. That is what separates the pair from any other two pieces.</p>
-<p class="enc-p">In the endgame the pair shows even more, because the board empties, the distances grow, and the two bishops reach both wings in one move.</p>
+<h2>1. The bishop pair: power at a distance</h2>
+<p class="enc-p">Two bishops together cover both colours and travel the long diagonal in a single move. In open positions the pair controls more space than any other two pieces of the same value.</p>
+<p class="enc-p">But that power is not automatic. If the pawns are blocked, the bishops get shut behind them with no diagonals. That is why the pair wins in open positions and loses in closed ones.</p>
+<p class="enc-p">The difference between bishop and knight: the knight works in a crowd, and the bishop works in open space. The more the position opens, the more the bishop gains.</p>
 </div>
+
 <div class="enc-sec">
-<h2>2. Its home is the open position</h2>
-<p class="enc-p">The more open the board, the stronger the pair. Every pawn that moves opens a diagonal, and every open diagonal is a road for a bishop.</p>
-<div class="enc-board" role="img" aria-label="Opening position: White has bishops on c4 and c1, Black has knights on c6 and f6.">
+<h2>2. When to sell the bishop pair</h2>
+<p class="enc-p">The player who owns the bishop pair gives it up at a price. An acceptable price: a better pawn structure for you, a minor piece on a strong square, or the destruction of his pawn structure.</p>
+<p class="enc-p">And if you are the one taking the pair, you must know how to use it: open the position, keep your pawns off the diagonals the bishops work on, and never let them get shut in.</p>
+</div>
+
+<div class="enc-sec">
+<h2>3. The position explained: an early trade</h2>
+<div class="enc-board" role="img" aria-label="After the exchange on c6: Black has the bishop pair, and White has doubled pawns on the c file. The position will be decided by whether Black can open it.">
 <div class="enc-lbl">8</div>
-<div class="enc-sq l"><span class="bp">r</span></div>
+<div class="enc-sq l"><span class="bp">R</span></div>
 <div class="enc-sq d"></div>
+<div class="enc-sq l"><span class="bp">B</span></div>
+<div class="enc-sq d"><span class="bp">Q</span></div>
 <div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="bp">q</span></div>
-<div class="enc-sq l"><span class="bp">k</span></div>
+<div class="enc-sq d"><span class="bp">R</span></div>
+<div class="enc-sq l"><span class="bp">K</span></div>
 <div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="bp">r</span></div>
 <div class="enc-lbl">7</div>
-<div class="enc-sq d"><span class="bp">p</span></div>
-<div class="enc-sq l"><span class="bp">p</span></div>
-<div class="enc-sq d"><span class="bp">p</span></div>
-<div class="enc-sq l"><span class="bp">p</span></div>
+<div class="enc-sq d"><span class="bp">P</span></div>
+<div class="enc-sq l"><span class="bp">P</span></div>
 <div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="bp">p</span></div>
-<div class="enc-sq d"><span class="bp">p</span></div>
-<div class="enc-sq l"><span class="bp">p</span></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"><span class="bp">P</span></div>
+<div class="enc-sq d"><span class="bp">P</span></div>
+<div class="enc-sq l"><span class="bp">P</span></div>
 <div class="enc-lbl">6</div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="bp">n</span></div>
+<div class="enc-sq l"><span class="bp">P</span></div>
 <div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="bp">n</span></div>
+<div class="enc-sq l"><span class="bp">B</span></div>
+<div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
 <div class="enc-lbl">5</div>
@@ -241,14 +246,14 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="bp">p</span></div>
+<div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-lbl">4</div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="wp">B</span></div>
+<div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"><span class="wp">P</span></div>
 <div class="enc-sq d"></div>
@@ -257,10 +262,10 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <div class="enc-lbl">3</div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="wp">N</span></div>
-<div class="enc-sq l"><span class="wp">P</span></div>
+<div class="enc-sq d"><span class="wp">P</span></div>
+<div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="wp">N</span></div>
+<div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-lbl">2</div>
@@ -274,13 +279,13 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <div class="enc-sq d"><span class="wp">P</span></div>
 <div class="enc-lbl">1</div>
 <div class="enc-sq d"><span class="wp">R</span></div>
-<div class="enc-sq l"></div>
+<div class="enc-sq l"><span class="wp">N</span></div>
 <div class="enc-sq d"><span class="wp">B</span></div>
 <div class="enc-sq l"><span class="wp">Q</span></div>
-<div class="enc-sq d"><span class="wp">K</span></div>
-<div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"><span class="wp">R</span></div>
+<div class="enc-sq d"><span class="wp">K</span></div>
+<div class="enc-sq l"></div>
 <div class="enc-lbl"></div>
 <div class="enc-lbl">a</div>
 <div class="enc-lbl">b</div>
@@ -290,35 +295,91 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <div class="enc-lbl">f</div>
 <div class="enc-lbl">g</div>
 <div class="enc-lbl">h</div>
+<div class="enc-lbl"></div></div>
+<p class="enc-cap">After the exchange on c6: Black has the bishop pair, and White has doubled pawns on the c file. The position will be decided by whether Black can open it.</p>
+<p class="enc-p">In this position Black has both bishops and White has doubled c pawns. The question that decides who is better: can Black open the position? If yes, the bishop pair is a real advantage. If the position stays closed, the doubled pawns do not matter and Black gets nothing.</p>
+<p class="enc-p">That is the whole argument in one position. Material is equal, and the pair is only worth what the pawn structure allows it to be worth.</p>
 </div>
-<p class="enc-cap">White has the bishop pair: <bdi dir="ltr" class="mv">Bc4</bdi> and <bdi dir="ltr" class="mv">Bc1</bdi>. Black has two knights: <bdi dir="ltr" class="mv">Nc6</bdi> and <bdi dir="ltr" class="mv">Nf6</bdi>. If the board stays open, the pair wins in the long run.</p>
-</div>
+
 <div class="enc-sec">
-<h2>3. When the pair is weak</h2>
-<p class="enc-p">The pair becomes a burden when your pawns close the position and all sit on one colour. Then the bishop on that colour is shut behind its own pawns, and the knight jumps into the squares the bishop cannot see.</p>
-<div class="enc-note">Quick rule: the pair is an advantage on an open board and a problem on a closed one. Before you close anything, look at which colour your pawns will lock.</div>
+<h2>4. How to play with the bishop pair</h2>
+<p class="enc-p">First step: open files. The bishops need space, so trade the central pawns and open lines.</p>
+<p class="enc-p">Second step: keep your pawns off the colour of your bishop. If your dark squared bishop is the one left, put your pawns on light squares, and the other way round.</p>
+<p class="enc-p">Third step: use the two bishops on two wings. The real power is that they work from two sides at once, so your opponent is forced to defend in two directions.</p>
 </div>
+
 <div class="enc-sec">
-<h2>4. How to keep the pair</h2>
-<p class="enc-p">Do not give a bishop for a knight without a clear reason. Many players trade because the opponent offered it, and that is the worst reason in chess.</p>
-<p class="enc-p">If the opponent is trying to force one of them off, move the bishop away from the threat instead of allowing the trade, as long as the new square is better and not worse.</p>
+<h2>5. How to play against the bishop pair</h2>
+<p class="enc-p">If the pair is against you, the plan is the opposite: close the position, put your pawns on the colour of his bishops, and try to trade one of them.</p>
+<p class="enc-p">Closing the position does not mean standing still. Closing means you shut the diagonals, and then you try to open on one wing at the moment that suits you.</p>
+<p class="enc-p">And if you manage to trade one of the bishops, the position comes back into balance, and most of his advantage disappears with that bishop.</p>
 </div>
+
 <div class="enc-sec">
-<h2>5. How to fight the pair</h2>
-<p class="enc-p">Facing the pair you have three routes: trade one of them for your knight, close the pawns on one colour, or find a strong square your knight can occupy that nothing can chase it from.</p>
-<ul class="enc-list"><li>Trade: take a bishop with your knight at the first reasonable chance.</li><li>Close: lock the centre with pawns on the same colour.</li><li>Strong square: a knight on a square no pawn can attack is worth a bishop and more.</li></ul>
+<h2>6. The pair in the endgame</h2>
+<p class="enc-p">In the endgame the bishop pair wins when the pawns are on two wings, because the two bishops cover both wings at once. If all the pawns are on one wing, bishop and knight are roughly equal.</p>
+<p class="enc-p">The rule for the endgame: count the wings. The more the pawns are spread out, the stronger the pair.</p>
 </div>
+
 <div class="enc-sec">
-<h2>6. The weak squares</h2>
-<p class="enc-p">Every bishop leaves squares of the other colour behind it. When a bishop is traded, the squares it covered go empty, and that is what the knight and the queen feed on.</p>
-<p class="enc-p">So if you own the pair, try to force the trade of the piece covering the colour you need, then bring your knight to the nearest square of that colour.</p>
+<h2>7. Why the pair grows in open positions</h2>
+<p class="enc-p">The pair works at long range, so its value rises when the board is open and the pawns are not standing in its way. In closed positions the bishops are locked behind their own pawns, and the knight is more useful than either of them.</p>
+<p class="enc-p">That is why the rule is practical: with the pair, open the position. Against the pair, close it. Opening and closing is not a mood, it is the decision that decides which side benefits from the pieces on the board.</p>
 </div>
+
 <div class="enc-sec">
-<h2>7. Exercises</h2>
-<details class="enc-q"><summary>You have the bishop pair, your opponent has two knights, and all the pawns are locked in the centre on dark squares. Who stands better?</summary><p>The knights. Pawns locked on one colour choke the bishop on that colour, and the knights find squares to sit on. The pair is an advantage on paper only, the position decides.</p></details>
-<details class="enc-q"><summary>Your opponent offers a bishop for a knight and you own the pair. What do you do?</summary><p>Decline if the board is open and you have long diagonals, accept if the position is closing and your pawns sit on one colour. The pawn structure makes the decision, not the offer.</p></details>
+<h2>8. Playing the pair properly</h2>
+<p class="enc-p">The first thing: do not trade a bishop for a knight without a clear reason. The pair is sold only for something concrete: a better pawn structure, a strong square, or an open file.</p>
+<p class="enc-p">The second thing: put the two bishops on different diagonals so they cover as many squares as possible, and do not let them work on the same line. The third: use one of them for defence and one for attack, not both in the same place.</p>
+<p class="enc-p">The fourth, and the most important: the pawns. A bishop needs pawns that guard the squares it cannot stand on. If your pawns are on the other colour, the bishop is free, and if they are on its colour, the bishop is shut in.</p>
+<ul class="enc-list">
+<li>Open a file or a diagonal before you start manoeuvring.</li>
+<li>Leave one bishop guarding your king, and work with the other on the wing.</li>
+<li>If the opponent has a strong knight on an outpost, trade the bishop that can reach it.</li>
+</ul>
 </div>
-<div class="enc-vol"><h2>Where this chapter sits</h2><p>Volume 3: the middlegame, after the chapter on open files and strong squares.</p><ol><li><a href="/en/encyclopedia/bishop-pair">The bishop pair: two together</a><span class="enc-tag">Available</span></li></ol></div>
+
+<div class="enc-sec">
+<h2>9. Playing against the pair</h2>
+<p class="enc-p">When the bishops are against you, the plan is exactly the opposite: close the position, keep the pawns in the centre, and put your knight on a square no bishop can attack.</p>
+<p class="enc-p">And instead of trying to trade the bishops for nothing, work on trading one of them for your knight while getting something in return. The pair is also less dangerous when the enemy king is still in the centre, because the two bishops need time to coordinate.</p>
+</div>
+
+<div class="enc-sec">
+<h2>10. The pair in the endgame: the decisive call</h2>
+<p class="enc-p">In the endgame the pair is much stronger than a knight when the pawns are on both wings, because the two bishops cover both wings at once and the knight cannot. The classic shape is two passed pawns on two wings with the pair, and that wins in most cases.</p>
+<p class="enc-p">But in an endgame where every pawn is on one colour, the pair is weaker than a knight, because the knight reaches squares the bishop cannot. The judge here is not the pair, it is the pawns.</p>
+<ul class="enc-list">
+<li>Pair plus passed pawns on two wings wins in most cases.</li>
+<li>Pair plus all pawns on one colour is a dead bishop, and the draw is close.</li>
+<li>The king has to join in: two bishops alone do not mate.</li>
+<li>If the pair is against you, turn your pawns onto the colour of his bishop to shut it in.</li>
+</ul>
+</div>
+
+<div class="enc-sec">
+<h2>11. The mental exercise: keep the pair or sell it</h2>
+<p class="enc-p">Before any trade, ask three questions in order. First: if I trade the bishop for a knight, do I have a piece that covers the squares the bishop used to cover? Second: are the pawns in this position open or closed? Third: who benefits from the file that opens when the trade happens?</p>
+<p class="enc-p">If the first answer is no and the second is closed, the trade costs you an advantage. If the third answer is you, the trade is a gain even at the cost of the pair, because the open file and the better square matter more than the label on the piece.</p>
+<p class="enc-p">Over a long game the pair is a kind of administrative advantage: you choose when to open the position, and he waits. That alone is worth holding the pair until you find the right trade.</p>
+</div>
+
+<div class="enc-sec">
+<h2>Common beginner mistakes</h2>
+<p class="enc-p">1. Trading a bishop for a knight with no reason. If the position is open and your pawns are on both wings, the pair is an advantage. Sell a bishop for a price: a pawn structure, a strong square, or a broken defence.</p>
+<p class="enc-p">2. Shutting your own bishops behind your pawns. A bishop needs diagonals. If you put your pawns on its colour, you have locked it up yourself.</p>
+<p class="enc-p">3. Opening the position when the pair is against you. If your opponent owns the two bishops, keep the position closed. Closing is your weapon.</p>
+</div>
+
+<div class="enc-sec">
+<h2>Exercises</h2>
+<details class="enc-q"><summary>You have the bishop pair and the position is closed. What is the plan?</summary><p>Open it. Trade central pawns and find files or diagonals, because the pair only pays in open space.</p></details>
+<details class="enc-q"><summary>What is a fair price for giving up the bishop pair?</summary><p>A better pawn structure, a strong square for the remaining minor piece, or the removal of a key defender.</p></details>
+<details class="enc-q"><summary>When is the pair weaker than a knight in the endgame?</summary><p>When every pawn is on one colour, so the bishops have no squares to work on. Then the knight reaches what they cannot.</p></details>
+<details class="enc-q"><summary>You are against the pair. What do you do with your pawns?</summary><p>Put them on the colour of his bishops, keep them in the centre, and try to trade one bishop for your knight with something gained.</p></details>
+</div>
+
+<div class="enc-vol"><h2>Where this chapter sits</h2><p>Volume 3: the middlegame, after the chapter on open files and strong squares.</p><ol><li><a href="/en/encyclopedia/bishop-pair">The bishop pair: two together</a></li></ol></div>
 </div>
 </main>
 <script>(function(){var last=window.pageYOffset||0,t=null;
@@ -366,9 +427,8 @@ upd();});
 <footer class="site">
   <div class="wrap">
     <p class="small" data-i18n="footer_tagline">Shatranj Encyclopedia — completely free</p>
-    <p class="devbadge ftr" data-i18n="dev_badge">Under development</p>
     <p class="small muted mt-note" data-i18n="mt_note"></p>
-    <a class="foot-one" href="https://sami-links.pages.dev" rel="noopener">All my links</a>
+    <a class="foot-one" href="https://rawabti.pages.dev" rel="noopener">All my links</a>
     <p class="small ftr-rights">© <span id="year">2026</span> Sami Saleh — All rights reserved.</p>
     <div class="flinks">
       <a href="/en/about" data-i18n="nav_about">About the app</a>
@@ -378,19 +438,20 @@ upd();});
       <a href="/en/contact" data-i18n="nav_contact">Contact</a>
     </div>
   </div>
-  </footer>
+  <nav class="langlinks" aria-label="Language"><a href="/" hreflang="ar" lang="ar">العربية</a><span class="cur" aria-current="page" lang="en">English</span><a href="/es/" hreflang="es" lang="es">Español</a></nav>
+</footer>
 
 <script src="/engine.js"></script>
 <script src="/release.js"></script>
 <script src="/rules.js"></script>
-<script src="/app.js?v=52"></script><script src="/pagelang.js?v=21"></script>
+<script src="/app.js?v=54"></script><script src="/pagelang.js?v=21"></script>
 <script src="/histnav.js?v=2" defer></script>
 
 <script src="/ar-numerals.js" defer></script>
-<script src="/counter.js?v=8" defer></script>
+<script src="/counter.js?v=12" defer></script>
 <script src="/share.js" defer></script>
-<script>window.SAMI_INSTALL={name:'Shatranj Pro',apk:'/download/latest.apk',manifest:'/manifest.webmanifest',sw:'/sw.js'};</script>
-<script src="/install-app.js?v=52" defer></script>
+<script>window.SAMI_INSTALL={name:'Shatranj Encyclopedia',apk:'/download/latest.apk',manifest:'/manifest.webmanifest',sw:'/sw.js'};</script>
+<script src="/install-app.js?v=54" defer></script>
 <script>window.addEventListener('load',function(){if(window.SamiInstall){SamiInstall.auto();}});</script>
 <script src="/navgroups.js" defer></script>
 <script src="/update.js?v=298" defer></script>

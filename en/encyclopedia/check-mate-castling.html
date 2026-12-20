@@ -9,13 +9,13 @@
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#0a171d">
 <link rel="manifest" href="/manifest.webmanifest?v=3">
-<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/brand/shatranj-v1/apple-touch-icon.png?v=2">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Chess">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f5c4a'/%3E%3Crect x='6' y='6' width='9' height='9' rx='1' fill='%23e0b552'/%3E%3Crect x='17' y='17' width='9' height='9' rx='1' fill='%23e0b552'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="/style.css?v=80"><link rel="stylesheet" href="/palette.css?v=1">
+<link rel="icon" href="/brand/shatranj-v1/favicon.ico?v=2" sizes="16x16 32x32 48x48 64x64"><link rel="icon" type="image/png" sizes="192x192" href="/brand/shatranj-v1/icon-192.png?v=2">
+<link rel="stylesheet" href="/style.css?v=81"><link rel="stylesheet" href="/palette.css?v=1">
 <link rel="stylesheet" href="/install-app.css">
 <!--seo-->
 <link rel="canonical" href="https://mawso3at-alshatranj.pages.dev/en/encyclopedia/check-mate-castling">
@@ -33,9 +33,6 @@
 <meta name="twitter:description" content="The second lesson: how a game ends with check and mate, how to use the king and rook in castling, and how a pawn becomes a queen.">
 <meta name="twitter:image" content="https://mawso3at-alshatranj.pages.dev/og-image.png">
 <!--/seo-->
-<link rel="alternate" hreflang="ar" href="https://mawso3at-alshatranj.pages.dev/encyclopedia/check-mate-castling">
-<link rel="alternate" hreflang="en" href="https://mawso3at-alshatranj.pages.dev/en/encyclopedia/check-mate-castling">
-<link rel="alternate" hreflang="x-default" href="https://mawso3at-alshatranj.pages.dev/encyclopedia/check-mate-castling">
 <link rel="stylesheet" href="/navgroups.css">
 
 <style>
@@ -112,7 +109,8 @@ var onEn=(p==='/en'||p.indexOf('/en/')===0);
 if(l==='en'&&!onEn&&p.indexOf('/encyclopedia')===0){location.replace('/en'+p);return;}
 if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.replace(/^\/en/,'')+'?lang='+l);}
 }catch(e){}})();</script>
-<script>try{var _k='sami.a11y.v1';if(!localStorage.getItem(_k)){var f=parseInt(localStorage.getItem('sc_fs')||'0',10)||0;var c=localStorage.getItem('sc_hc')==='1';if(f||c){localStorage.setItem(_k,JSON.stringify({index:Math.min(6,f+1),contrast:c}));}}var _t=localStorage.getItem('sc_theme');if((_t==='light'||_t==='dark')&&!localStorage.getItem('sh_theme')){localStorage.setItem('sh_theme',JSON.stringify(_t));}}catch(e){}</script><script defer src="/sami-a11y.js?v=2.3" data-mount="accessibility-slot" data-side="start"></script>
+<script>try{var _k='sami.a11y.v1';if(!localStorage.getItem(_k)){var f=parseInt(localStorage.getItem('sc_fs')||'0',10)||0;var c=localStorage.getItem('sc_hc')==='1';if(f||c){localStorage.setItem(_k,JSON.stringify({index:Math.min(6,f+1),contrast:c}));}}var _t=localStorage.getItem('sc_theme');if((_t==='light'||_t==='dark')&&!localStorage.getItem('sh_theme')){localStorage.setItem('sh_theme',JSON.stringify(_t));}}catch(e){}</script><script defer src="/sami-a11y.js?v=2.5" data-mount="accessibility-slot" data-side="start"></script><script defer src="/palette-btn.js?v=2"></script>
+<link rel="alternate" hreflang="ar" href="https://mawso3at-alshatranj.pages.dev/encyclopedia/check-mate-castling"><link rel="alternate" hreflang="en" href="https://mawso3at-alshatranj.pages.dev/en/encyclopedia/check-mate-castling"><link rel="alternate" hreflang="x-default" href="https://mawso3at-alshatranj.pages.dev/encyclopedia/check-mate-castling">
 </head>
 <body data-page="encyclopedia">
 <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
@@ -121,23 +119,23 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
   <div class="wrap">
     <div class="bar">
       <a class="brand" href="/en/">
-        <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0f5c4a"/><rect x="6" y="6" width="9" height="9" rx="1" fill="#e0b552"/><rect x="17" y="17" width="9" height="9" rx="1" fill="#e0b552"/><rect x="17" y="6" width="9" height="9" rx="1" fill="#1b8a6b"/><rect x="6" y="17" width="9" height="9" rx="1" fill="#1b8a6b"/></svg>
+        <img class="logo" src="/brand/shatranj-v1/header.webp" alt="" width="34" height="34" decoding="async">
         <span data-i18n="brand">Shatranj Encyclopedia</span>
       </a>
-      <span class="devbadge hdr" data-i18n="dev_badge">Under development</span>
-      <span id="accessibility-slot"></span><div class="spacer"></div>
-      <a class="themebtn ac-hdr" href="https://shatranj-pro.pages.dev/en/account" data-i18n-aria="nav_account" aria-label="My account"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c.9-3.6 4-5.5 7.5-5.5s6.6 1.9 7.5 5.5"/></svg></a>
-      <select id="lang" class="langsel" data-i18n-aria="lang_aria" aria-label="Change language"></select>
+      <div class="spacer"></div>
+      <a class="themebtn apk-hdr" id="apkHdr" href="/download/latest.apk" download data-i18n-aria="apk_btn" aria-label="تحميل التطبيق (APK)" title="تحميل التطبيق (APK) — الإصدار 1.28.1 · 3.8 ميجا"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"/><path d="M8 11l4 4 4-4"/><path d="M5 19h14"/></svg><span class="apk-hdr-t">تحميل</span></a><a class="themebtn ac-hdr" href="/en/account" data-i18n-aria="nav_account" aria-label="My account"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c.9-3.6 4-5.5 7.5-5.5s6.6 1.9 7.5 5.5"/></svg></a>
+      <span id="accessibility-slot"></span><select id="lang" class="langsel" data-i18n-aria="lang_aria" aria-label="Change language"></select>
     </div>
     <nav class="main" data-i18n-aria="menu" aria-label="Menu">
 <div class="navhome"><a href="/en/" data-page="index" data-i18n="nav_home">Home</a></div>
 <div class="navg" data-navgrp="play">
 <button type="button" class="navg-b" data-navg="play" data-i18n="navg_play" aria-expanded="false">Play</button>
 <div class="navg-list">
+<a href="/en/pro" data-page="pro" data-i18n="nav_pro">Pro Chess section</a>
 <a href="/en/#play" data-page="play" data-i18n="nav_play">Play now</a>
 <a href="/en/replay" data-page="replay" data-i18n="nav_replay">Game replayer</a>
-<a href="https://shatranj-pro.pages.dev/en/games" data-page="games" data-i18n="nav_games">Games</a>
-<a href="https://shatranj-pro.pages.dev/en/duel" data-page="duel" data-i18n="nav_duel">Two players</a>
+<a href="/en/games" data-page="games" data-i18n="nav_games">Games</a>
+<a href="/en/duel" data-page="duel" data-i18n="nav_duel">Two players</a>
 <a href="/en/speed" data-page="speed" data-i18n="nav_speed">Speed run</a>
 <a href="/en/rush" data-page="rush" data-i18n="nav_rush">Puzzle Rush</a>
 <a href="/en/impossible" data-page="impossible" data-i18n="nav_impossible">Impossible Position</a>
@@ -183,48 +181,60 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <a href="/en/wallpapers" data-page="wallpapers" data-i18n="nav_wallpapers">Wallpapers</a>
 <a href="/en/analyze" data-page="analyze" data-i18n="nav_analyze">Analysis</a>
 <a href="/en/game-review" data-page="game-review" data-i18n="nav_review">Game review</a>
-<a href="https://shatranj-pro.pages.dev/en/leaderboard" data-page="leaderboard" data-i18n="nav_leaderboard">Leaderboard</a>
+<a href="/en/leaderboard" data-page="leaderboard" data-i18n="nav_leaderboard">Leaderboard</a>
 <a href="/en/download" data-page="download" data-i18n="nav_download">Download the app</a>
 </div></div>
 <div class="navg" data-navgrp="account">
 <button type="button" class="navg-b" data-navg="account" data-i18n="navg_account" aria-expanded="false">Account</button>
 <div class="navg-list">
-<a href="https://shatranj-pro.pages.dev/en/account" data-page="account" data-i18n="nav_account">My account</a>
+<a href="/en/account" data-page="account" data-i18n="nav_account">My account</a>
 <a href="/en/vip" data-page="vip" data-i18n="nav_vip">VIP</a>
 </div></div>
     </nav>
   </div>
 </header>
-<main id="main" dir="ltr">
-
-<div class="enc-wrap">
-<p class="enc-back"><a href="/en/encyclopedia"><svg class="arw" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M20 12H5M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Encyclopedia</span></a></p>
-<h1 class="enc-h1">Lesson 2: check, mate, castling and promotion</h1>
-<p class="enc-lead">Lesson 1 introduced the pieces. This one explains the small endings inside every game: how the king is warned, how a game is finished, how to take your king out of danger before it starts, and how a pawn earns its full value.</p>
+<main id="main" dir="ltr"><div class="enc-wrap">
+<p class="enc-back"><a href="/en/encyclopedia"><span class="arw">←</span> Back to the encyclopedia</a></p>
+<h1 class="enc-h1">Check, mate, castling and promotion</h1>
+<p class="enc-lead">Four words decide the result of every game: check, mate, castling and promotion. The first two are about the end of the game, the third is about the king's safety at the start, and the fourth is about the pawn that reaches the far end of the board. This chapter explains all four in detail and connects them with one worked position.</p>
 
 <div class="enc-sec">
-<h2><bdi dir="ltr" class="mv">1.</bdi> Check: a warning to the king</h2>
-<p class="enc-p">Check means one of your pieces threatens to take the opponent's king on the next move. A move may not leave your own king in check, and you may not leave it there and wait for the opponent's turn.</p>
-<p class="enc-p">There are exactly three ways out of a check: move the king to a square nothing attacks, take the attacking piece, or block the attack by putting a piece between the attacker and the king. Blocking never works against a knight, because a knight jumps over pieces.</p>
-<div class="enc-board" role="img" aria-label="Black rook on e8, white king on e1: check along the file.">
+<h2>1. Check: when the king is under threat</h2>
+<p class="enc-p">Check means that one of the opponent's pieces is attacking the square the king stands on right now. It does not mean the game is over, and it does not mean you have to move the king. It means one thing: you must answer on the same move.</p>
+<p class="enc-p">There are three ways to answer a check, and no fourth:</p>
+<p class="enc-p">Move the king to a safe square that is not attacked and not next to the enemy king.</p>
+<p class="enc-p">Block the check with a piece that steps onto the line between the attacking piece and the king. This does not work against a knight check, because the knight jumps and there is no line to block.</p>
+<p class="enc-p">Take the attacking piece, with the king or with another piece.</p>
+<p class="enc-p">A very common mistake: a player sees the check and answers with the first thing that comes to mind. Before you answer, look: is there an answer that takes the attacking piece and improves your position at the same time?</p>
+<p class="enc-p">And if none of the three is available, the position is checkmate and the game is over. A check that does not turn into mate is worth nothing on its own: a series of checks without a plan only spends your clock.</p>
+</div>
+
+<div class="enc-sec">
+<h2>2. Mate: the four best-known pictures</h2>
+<p class="enc-p">Mate is a check with no answer. It does not need a big piece, and it does not need to be complicated. Four pictures cover most beginner mates.</p>
+<p class="enc-p">The back-rank mate: the king stands behind its own unmoved pawns, and a rook or queen checks along the same rank. The king is boxed in and no piece can block. It is the most famous mate in chess and happens in short games more than anything else.</p>
+<p class="enc-p">The queen and king mate: the king stands one square away from the enemy king, and the queen checks from a square the king protects. It does not happen in the opening, but it is the basic mate of the endgame.</p>
+<p class="enc-p">The smothered mate: the enemy king is boxed in by its own pieces and a knight checks from a square where nothing can take it. Rare, but it happens.</p>
+<p class="enc-p">The knight and bishop mate: the knight checks and the king covers the escape squares. This is the most common mate in ordinary games.</p>
+<div class="enc-board" role="img" aria-label="The knight mate: the knight on g5 jumps to f7 and mates. The king on h8 has boxed itself in with the rook and the two pawns.">
 <div class="enc-lbl">8</div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="bp">r</span></div>
-<div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"><span class="bp">K</span></div>
 <div class="enc-lbl">7</div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
+<div class="enc-sq l"><span class="bp">P</span></div>
+<div class="enc-sq d"><span class="bp">P</span></div>
+<div class="enc-sq l"><span class="bp">P</span></div>
 <div class="enc-lbl">6</div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
@@ -241,96 +251,7 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">4</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">3</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">2</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">1</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="wp">K</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl"></div>
-<div class="enc-lbl">a</div>
-<div class="enc-lbl">b</div>
-<div class="enc-lbl">c</div>
-<div class="enc-lbl">d</div>
-<div class="enc-lbl">e</div>
-<div class="enc-lbl">f</div>
-<div class="enc-lbl">g</div>
-<div class="enc-lbl">h</div>
-</div>
-<p class="enc-cap">The black rook on <bdi dir="ltr" class="mv">e8</bdi> attacks the white king on <bdi dir="ltr" class="mv">e1</bdi> along the file.</p>
-</div>
-
-<div class="enc-sec">
-<h2><bdi dir="ltr" class="mv">2.</bdi> Mate: the end of the game</h2>
-<p class="enc-p">If the king is in check and none of the three ways out exists, that is mate, and the game ends at once. The difference between check and mate is a single word: is there an escape or not.</p>
-<div class="enc-board" role="img" aria-label="White rook on e8, black king on g8 boxed in by his own pawns on f7, g7 and h7.">
-<div class="enc-lbl">8</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l hl"><span class="wp">R</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l hl"><span class="bp">k</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">7</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="bp">p</span></div>
-<div class="enc-sq d"><span class="bp">p</span></div>
-<div class="enc-sq l"><span class="bp">p</span></div>
-<div class="enc-lbl">6</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">5</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
+<div class="enc-sq d"><span class="wp">N</span></div>
 <div class="enc-sq l"></div>
 <div class="enc-lbl">4</div>
 <div class="enc-sq l"></div>
@@ -377,100 +298,25 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <div class="enc-lbl">f</div>
 <div class="enc-lbl">g</div>
 <div class="enc-lbl">h</div>
-</div>
-<p class="enc-cap">The black king on <bdi dir="ltr" class="mv">g8</bdi> is in check from the rook on <bdi dir="ltr" class="mv">e8</bdi>, and his own pawns have closed his escape squares. This is the back-rank mate.</p>
-<p class="enc-p">This mate appears in beginners' games more than any other, and the cause is always the same: the king is left boxed in behind his own pawns, with no square to run to.</p>
+<div class="enc-lbl"></div></div>
+<p class="enc-cap">The knight mate: the knight on g5 jumps to f7 and mates. The king on h8 has boxed itself in with the rook and the two pawns.</p>
 </div>
 
 <div class="enc-sec">
-<h2><bdi dir="ltr" class="mv">3.</bdi> Castling: two pieces in one move</h2>
-<p class="enc-p">Castling is the only move in which two pieces move at once. The king moves two squares toward the rook, and the rook jumps to the other side of the king.</p>
-<p class="enc-p">Four conditions apply: the king has not moved earlier in the game, the rook has not moved, no piece stands between them, and the king is not in check and does not pass over a square attacked by the opponent.</p>
-<div class="enc-board" role="img" aria-label="Before castling: king on e1, rook on h1.">
-<div class="enc-lbl">8</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">7</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">6</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">5</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">4</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">3</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">2</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">1</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="wp">K</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="wp">R</span></div>
-<div class="enc-lbl"></div>
-<div class="enc-lbl">a</div>
-<div class="enc-lbl">b</div>
-<div class="enc-lbl">c</div>
-<div class="enc-lbl">d</div>
-<div class="enc-lbl">e</div>
-<div class="enc-lbl">f</div>
-<div class="enc-lbl">g</div>
-<div class="enc-lbl">h</div>
+<h2>3. Castling: the move that protects the king and develops the rook</h2>
+<p class="enc-p">Castling is the only move in chess that moves two pieces at once: the king moves two squares towards a rook, and the rook jumps to the square the king crossed. Short castling (towards the h1 rook) puts the king on g1 and the rook on f1. Long castling (towards the a1 rook) puts the king on c1 and the rook on d1.</p>
+<p class="enc-p">Castling is not allowed at any time. All of its conditions must hold: neither the king nor the rook has moved from its original square before (if they went back, the right to castle is gone); there is no piece between the king and the rook; the king is not in check at the moment of castling; the king does not pass over a square attacked by an enemy piece; and the king does not land on an attacked square.</p>
+<p class="enc-p">Castling also saves a move: it protects the king and develops the rook at the same time, which means you have one extra move for the rest of your development.</p>
+<p class="enc-p">Note that the square the rook passes over may be attacked; that is not a barrier. Only the king matters.</p>
+<p class="enc-p">When do you castle? The practical rule: within the first ten moves, and after you have developed the knights and bishops. Castle too early before developing and the opponent attacks your king with his queen and pawns while you are still bringing pieces out. Leave it too late and the opponent opens the centre before your king is safe.</p>
 </div>
-<p class="enc-cap">Before castling: king on <bdi dir="ltr" class="mv">e1</bdi> and rook on <bdi dir="ltr" class="mv">h1</bdi>.</p>
-<div class="enc-board" role="img" aria-label="After castling: king on g1, rook on f1.">
+
+<div class="enc-sec">
+<h2>4. Promotion: the last move in a pawn's life</h2>
+<p class="enc-p">A pawn that reaches the last rank (the eighth for White and the first for Black) turns into any piece its owner chooses, except the king. The choice is made on the same move, and you may not choose a pawn or stay a pawn.</p>
+<p class="enc-p">Most of the time you choose the queen, and that is right in ninety-five percent of cases. But there are positions where a knight is better: if the new queen would produce stalemate instead of mate, or if the knight gives a check with a fork on another piece. The rule: choose the piece that wins, not the piece with the higher value.</p>
+<p class="enc-p">An important note for beginners: you may have more than one pawn close to promotion. If the opponent takes one, the other carries on. Do not look at a single pawn.</p>
+<div class="enc-board" role="img" aria-label="The pawn on a7 is one step from promotion.">
 <div class="enc-lbl">8</div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
@@ -481,7 +327,7 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
 <div class="enc-lbl">7</div>
-<div class="enc-sq d"></div>
+<div class="enc-sq d"><span class="wp">P</span></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
@@ -524,7 +370,7 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
+<div class="enc-sq l"><span class="bp">K</span></div>
 <div class="enc-lbl">2</div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
@@ -540,7 +386,7 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="wp">R</span></div>
+<div class="enc-sq l"></div>
 <div class="enc-sq d"><span class="wp">K</span></div>
 <div class="enc-sq l"></div>
 <div class="enc-lbl"></div>
@@ -552,128 +398,37 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <div class="enc-lbl">f</div>
 <div class="enc-lbl">g</div>
 <div class="enc-lbl">h</div>
-</div>
-<p class="enc-cap">After castling: king on <bdi dir="ltr" class="mv">g1</bdi> and rook on <bdi dir="ltr" class="mv">f1</bdi>, with the rook on the other side of the king.</p>
-<p class="enc-p">Castling does two jobs in one move: it takes the king to the edge of the board away from the centre, and it brings the rook into play. That is why castling early is better than leaving the king in the centre.</p>
-</div>
-
-<div class="enc-sec">
-<h2><bdi dir="ltr" class="mv">4.</bdi> Promotion: the pawn becomes a queen</h2>
-<p class="enc-p">When a pawn reaches the far rank, it must be replaced at once by a piece of your own colour: queen, rook, bishop or knight. It does not stay a pawn and it does not become a king, because there is only one king.</p>
-<div class="enc-board" role="img" aria-label="A white pawn on b7 about to promote.">
-<div class="enc-lbl">8</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">7</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="wp">P</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">6</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">5</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">4</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">3</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">2</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">1</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl"></div>
-<div class="enc-lbl">a</div>
-<div class="enc-lbl">b</div>
-<div class="enc-lbl">c</div>
-<div class="enc-lbl">d</div>
-<div class="enc-lbl">e</div>
-<div class="enc-lbl">f</div>
-<div class="enc-lbl">g</div>
-<div class="enc-lbl">h</div>
-</div>
-<p class="enc-cap">The pawn on <bdi dir="ltr" class="mv">b7</bdi> reaches <bdi dir="ltr" class="mv">b8</bdi> and becomes a queen, the usual promotion.</p>
-<p class="enc-p">Promoting to a queen is the normal choice because the queen is the strongest piece, but promoting to a knight can be better in rare positions where the knight gives check or a fork immediately. Promotion is a decision, not an automatic step.</p>
+<div class="enc-lbl"></div></div>
+<p class="enc-cap">The pawn on a7 is one step from promotion.</p>
 </div>
 
 <div class="enc-sec">
-<h2><bdi dir="ltr" class="mv">5.</bdi> Three mistakes that repeat at this stage</h2>
-<ul class="enc-list">
-<li>Leaving the king in the centre after the files open, with castling still available.</li>
-<li>Grabbing a worthless pawn while ignoring a check against your king.</li>
-<li>Forgetting that a pawn on the eighth rank does not stay a pawn, and missing promotions in endgames.</li>
-</ul>
+<h2>5. A worked position: the four-move mate trap</h2>
+<p class="enc-p">This trap is the most famous in chess and happens every day in thousands of games. We look at it from Black's side, to understand how to stop the check before it becomes mate.</p>
+<p class="enc-p">The line runs 1.e4 e5 2.Bc4 Nc6 3.Qh5 Nf6 4.Qxf7 mate. Black played two natural developing moves and lost the game, because the queen and the bishop were both aimed at f7 and nothing defended it.</p>
+<p class="enc-p">The lesson is not to memorise the trap; it is to notice the two attackers on f7 and to defend that square with a move that also develops, such as 3...g6 followed by ...Bg7. Then the attacker has lost time and you have gained it.</p>
 </div>
 
 <div class="enc-sec">
-<h2><bdi dir="ltr" class="mv">6.</bdi> Test yourself</h2>
-<details class="enc-q"><summary>The king is in check from a knight: can you block with a piece between them?</summary><p>No. A knight jumps over pieces, so there is no "between" to block. The remaining ways out are moving the king or taking the knight.</p></details>
-<details class="enc-q"><summary>May you castle while in check?</summary><p>No. Castling is not allowed in check, nor when the king would pass over a square attacked by the opponent.</p></details>
-<details class="enc-q"><summary>A pawn reaches the eighth rank: may it stay a pawn?</summary><p>No. Promotion is compulsory, to a queen, rook, bishop or knight.</p></details>
-<details class="enc-q"><summary>What is the difference between check and mate?</summary><p>Check is a threat to the king with a way out; mate is a threat with no way out, and mate ends the game at once.</p></details>
-<details class="enc-q"><summary>A rook moved from <bdi dir="ltr" class="mv">h1</bdi> and came back: may you still castle with it?</summary><p>No. The condition is that the rook has not moved during the game, even if it returned to its square.</p></details>
+<h2>Common beginner mistakes</h2>
+<p class="enc-p">1. Answering a check with the first move that comes to mind, instead of looking for the answer that also wins material.</p>
+<p class="enc-p">2. Castling late and leaving the king in the centre while the position opens.</p>
+<p class="enc-p">3. Forgetting the castling conditions, such as castling out of check or through an attacked square.</p>
+<p class="enc-p">4. Promoting to a queen automatically when a knight would mate, or when the queen produces stalemate.</p>
+<p class="enc-p">5. Checking for the sake of checking. A check without a plan only spends time.</p>
 </div>
 
 <div class="enc-sec">
-<h2>Next</h2>
-<p class="enc-p">Next lesson: draws and the rules of a game, meaning the cases where a game ends with neither winner nor loser.</p>
-<p class="enc-p"><a class="enc-cta" href="/en/encyclopedia">Back to the map</a></p>
+<h2>Exercises</h2>
+<details class="enc-q"><summary>What are the three ways to answer a check?</summary><p>Move the king to a safe square, block the line with a piece, or take the attacking piece. There is no fourth way.</p></details>
+<details class="enc-q"><summary>Why can a knight check not be blocked?</summary><p>Because the knight jumps; there is no line between the knight and the king to put a piece on.</p></details>
+<details class="enc-q"><summary>List the conditions for castling.</summary><p>Neither the king nor the rook has moved, no piece between them, the king is not in check, the king does not pass over an attacked square, and it does not land on one.</p></details>
+<details class="enc-q"><summary>When would you promote to a knight instead of a queen?</summary><p>When the queen would produce stalemate instead of mate, or when the knight gives a check with a fork on another piece.</p></details>
+<details class="enc-q"><summary>What is the defence against the four-move mate?</summary><p>Defend f7 with a move that also develops, such as ...g6 and ...Bg7, or block the queen's diagonal. The attacker then loses time.</p></details>
 </div>
 
-<p class="enc-by">Prepared by Sami Saleh — Shatranj Encyclopedia. Original content written for this site, all rights reserved.</p>
+<div class="enc-vol"><h2>Where this chapter sits</h2><p>Volume 1: the basics, after the chapter on the board and the pieces.</p><ol><li><a href="/en/encyclopedia/check-mate-castling">Check, mate, castling and promotion</a></li></ol></div>
 </div>
-
 </main>
 <script>(function(){var last=window.pageYOffset||0,t=null;
 document.body.classList.add('enc-hide');
@@ -720,9 +475,8 @@ upd();});
 <footer class="site">
   <div class="wrap">
     <p class="small" data-i18n="footer_tagline">Shatranj Encyclopedia — completely free</p>
-    <p class="devbadge ftr" data-i18n="dev_badge">Under development</p>
     <p class="small muted mt-note" data-i18n="mt_note"></p>
-    <a class="foot-one" href="https://sami-links.pages.dev" rel="noopener">All my links</a>
+    <a class="foot-one" href="https://rawabti.pages.dev" rel="noopener">All my links</a>
     <p class="small ftr-rights">© <span id="year">2026</span> Sami Saleh — All rights reserved.</p>
     <div class="flinks">
       <a href="/en/about" data-i18n="nav_about">About the app</a>
@@ -732,19 +486,20 @@ upd();});
       <a href="/en/contact" data-i18n="nav_contact">Contact</a>
     </div>
   </div>
-  </footer>
+  <nav class="langlinks" aria-label="Language"><a href="/" hreflang="ar" lang="ar">العربية</a><span class="cur" aria-current="page" lang="en">English</span><a href="/es/" hreflang="es" lang="es">Español</a></nav>
+</footer>
 
 <script src="/engine.js"></script>
 <script src="/release.js"></script>
 <script src="/rules.js"></script>
-<script src="/app.js?v=52"></script><script src="/pagelang.js?v=21"></script>
+<script src="/app.js?v=54"></script><script src="/pagelang.js?v=21"></script>
 <script src="/histnav.js?v=2" defer></script>
 
 <script src="/ar-numerals.js" defer></script>
-<script src="/counter.js?v=8" defer></script>
+<script src="/counter.js?v=12" defer></script>
 <script src="/share.js" defer></script>
-<script>window.SAMI_INSTALL={name:'Shatranj Pro',apk:'/download/latest.apk',manifest:'/manifest.webmanifest',sw:'/sw.js'};</script>
-<script src="/install-app.js?v=52" defer></script>
+<script>window.SAMI_INSTALL={name:'Shatranj Encyclopedia',apk:'/download/latest.apk',manifest:'/manifest.webmanifest',sw:'/sw.js'};</script>
+<script src="/install-app.js?v=54" defer></script>
 <script>window.addEventListener('load',function(){if(window.SamiInstall){SamiInstall.auto();}});</script>
 <script src="/navgroups.js" defer></script>
 <script src="/update.js?v=298" defer></script>

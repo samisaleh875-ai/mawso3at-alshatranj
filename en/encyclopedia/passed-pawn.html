@@ -9,13 +9,13 @@
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#0a171d">
 <link rel="manifest" href="/manifest.webmanifest?v=3">
-<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/brand/shatranj-v1/apple-touch-icon.png?v=2">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Chess">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f5c4a'/%3E%3Crect x='6' y='6' width='9' height='9' rx='1' fill='%23e0b552'/%3E%3Crect x='17' y='17' width='9' height='9' rx='1' fill='%23e0b552'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="/style.css?v=80"><link rel="stylesheet" href="/palette.css?v=1">
+<link rel="icon" href="/brand/shatranj-v1/favicon.ico?v=2" sizes="16x16 32x32 48x48 64x64"><link rel="icon" type="image/png" sizes="192x192" href="/brand/shatranj-v1/icon-192.png?v=2">
+<link rel="stylesheet" href="/style.css?v=81"><link rel="stylesheet" href="/palette.css?v=1">
 <link rel="stylesheet" href="/install-app.css">
 <!--seo-->
 <link rel="canonical" href="https://mawso3at-alshatranj.pages.dev/en/encyclopedia/passed-pawn">
@@ -33,9 +33,6 @@
 <meta name="twitter:description" content="Volume 4: the passed pawn, the rule of the square, protected and outside passed pawns, and how to stop one before it promotes.">
 <meta name="twitter:image" content="https://mawso3at-alshatranj.pages.dev/og-image.png">
 <!--/seo-->
-<link rel="alternate" hreflang="ar" href="https://mawso3at-alshatranj.pages.dev/encyclopedia/passed-pawn">
-<link rel="alternate" hreflang="en" href="https://mawso3at-alshatranj.pages.dev/en/encyclopedia/passed-pawn">
-<link rel="alternate" hreflang="x-default" href="https://mawso3at-alshatranj.pages.dev/encyclopedia/passed-pawn">
 <link rel="stylesheet" href="/navgroups.css">
 
 <style>
@@ -112,7 +109,8 @@ var onEn=(p==='/en'||p.indexOf('/en/')===0);
 if(l==='en'&&!onEn&&p.indexOf('/encyclopedia')===0){location.replace('/en'+p);return;}
 if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.replace(/^\/en/,'')+'?lang='+l);}
 }catch(e){}})();</script>
-<script>try{var _k='sami.a11y.v1';if(!localStorage.getItem(_k)){var f=parseInt(localStorage.getItem('sc_fs')||'0',10)||0;var c=localStorage.getItem('sc_hc')==='1';if(f||c){localStorage.setItem(_k,JSON.stringify({index:Math.min(6,f+1),contrast:c}));}}var _t=localStorage.getItem('sc_theme');if((_t==='light'||_t==='dark')&&!localStorage.getItem('sh_theme')){localStorage.setItem('sh_theme',JSON.stringify(_t));}}catch(e){}</script><script defer src="/sami-a11y.js?v=2.3" data-mount="accessibility-slot" data-side="start"></script>
+<script>try{var _k='sami.a11y.v1';if(!localStorage.getItem(_k)){var f=parseInt(localStorage.getItem('sc_fs')||'0',10)||0;var c=localStorage.getItem('sc_hc')==='1';if(f||c){localStorage.setItem(_k,JSON.stringify({index:Math.min(6,f+1),contrast:c}));}}var _t=localStorage.getItem('sc_theme');if((_t==='light'||_t==='dark')&&!localStorage.getItem('sh_theme')){localStorage.setItem('sh_theme',JSON.stringify(_t));}}catch(e){}</script><script defer src="/sami-a11y.js?v=2.5" data-mount="accessibility-slot" data-side="start"></script><script defer src="/palette-btn.js?v=2"></script>
+<link rel="alternate" hreflang="ar" href="https://mawso3at-alshatranj.pages.dev/encyclopedia/passed-pawn"><link rel="alternate" hreflang="en" href="https://mawso3at-alshatranj.pages.dev/en/encyclopedia/passed-pawn"><link rel="alternate" hreflang="x-default" href="https://mawso3at-alshatranj.pages.dev/encyclopedia/passed-pawn">
 </head>
 <body data-page="encyclopedia">
 <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
@@ -121,23 +119,23 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
   <div class="wrap">
     <div class="bar">
       <a class="brand" href="/en/">
-        <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0f5c4a"/><rect x="6" y="6" width="9" height="9" rx="1" fill="#e0b552"/><rect x="17" y="17" width="9" height="9" rx="1" fill="#e0b552"/><rect x="17" y="6" width="9" height="9" rx="1" fill="#1b8a6b"/><rect x="6" y="17" width="9" height="9" rx="1" fill="#1b8a6b"/></svg>
+        <img class="logo" src="/brand/shatranj-v1/header.webp" alt="" width="34" height="34" decoding="async">
         <span data-i18n="brand">Shatranj Encyclopedia</span>
       </a>
-      <span class="devbadge hdr" data-i18n="dev_badge">Under development</span>
-      <span id="accessibility-slot"></span><div class="spacer"></div>
-      <a class="themebtn ac-hdr" href="https://shatranj-pro.pages.dev/en/account" data-i18n-aria="nav_account" aria-label="My account"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c.9-3.6 4-5.5 7.5-5.5s6.6 1.9 7.5 5.5"/></svg></a>
-      <select id="lang" class="langsel" data-i18n-aria="lang_aria" aria-label="Change language"></select>
+      <div class="spacer"></div>
+      <a class="themebtn apk-hdr" id="apkHdr" href="/download/latest.apk" download data-i18n-aria="apk_btn" aria-label="تحميل التطبيق (APK)" title="تحميل التطبيق (APK) — الإصدار 1.28.1 · 3.8 ميجا"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"/><path d="M8 11l4 4 4-4"/><path d="M5 19h14"/></svg><span class="apk-hdr-t">تحميل</span></a><a class="themebtn ac-hdr" href="/en/account" data-i18n-aria="nav_account" aria-label="My account"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c.9-3.6 4-5.5 7.5-5.5s6.6 1.9 7.5 5.5"/></svg></a>
+      <span id="accessibility-slot"></span><select id="lang" class="langsel" data-i18n-aria="lang_aria" aria-label="Change language"></select>
     </div>
     <nav class="main" data-i18n-aria="menu" aria-label="Menu">
 <div class="navhome"><a href="/en/" data-page="index" data-i18n="nav_home">Home</a></div>
 <div class="navg" data-navgrp="play">
 <button type="button" class="navg-b" data-navg="play" data-i18n="navg_play" aria-expanded="false">Play</button>
 <div class="navg-list">
+<a href="/en/pro" data-page="pro" data-i18n="nav_pro">Pro Chess section</a>
 <a href="/en/#play" data-page="play" data-i18n="nav_play">Play now</a>
 <a href="/en/replay" data-page="replay" data-i18n="nav_replay">Game replayer</a>
-<a href="https://shatranj-pro.pages.dev/en/games" data-page="games" data-i18n="nav_games">Games</a>
-<a href="https://shatranj-pro.pages.dev/en/duel" data-page="duel" data-i18n="nav_duel">Two players</a>
+<a href="/en/games" data-page="games" data-i18n="nav_games">Games</a>
+<a href="/en/duel" data-page="duel" data-i18n="nav_duel">Two players</a>
 <a href="/en/speed" data-page="speed" data-i18n="nav_speed">Speed run</a>
 <a href="/en/rush" data-page="rush" data-i18n="nav_rush">Puzzle Rush</a>
 <a href="/en/impossible" data-page="impossible" data-i18n="nav_impossible">Impossible Position</a>
@@ -183,32 +181,33 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <a href="/en/wallpapers" data-page="wallpapers" data-i18n="nav_wallpapers">Wallpapers</a>
 <a href="/en/analyze" data-page="analyze" data-i18n="nav_analyze">Analysis</a>
 <a href="/en/game-review" data-page="game-review" data-i18n="nav_review">Game review</a>
-<a href="https://shatranj-pro.pages.dev/en/leaderboard" data-page="leaderboard" data-i18n="nav_leaderboard">Leaderboard</a>
+<a href="/en/leaderboard" data-page="leaderboard" data-i18n="nav_leaderboard">Leaderboard</a>
 <a href="/en/download" data-page="download" data-i18n="nav_download">Download the app</a>
 </div></div>
 <div class="navg" data-navgrp="account">
 <button type="button" class="navg-b" data-navg="account" data-i18n="navg_account" aria-expanded="false">Account</button>
 <div class="navg-list">
-<a href="https://shatranj-pro.pages.dev/en/account" data-page="account" data-i18n="nav_account">My account</a>
+<a href="/en/account" data-page="account" data-i18n="nav_account">My account</a>
 <a href="/en/vip" data-page="vip" data-i18n="nav_vip">VIP</a>
 </div></div>
     </nav>
   </div>
 </header>
-<main id="main" dir="ltr">
-<div class="enc-wrap">
+<main id="main" dir="ltr"><div class="enc-wrap">
 <p class="enc-back"><a href="/en/encyclopedia"><span class="arw">←</span> Back to the encyclopedia</a></p>
 <h1 class="enc-h1">The passed pawn and the rule of the square</h1>
-<p class="enc-lead">A passed pawn has no enemy pawn in front of it to stop it. In the endgame one passed pawn is worth a whole game, and the rule of the square tells you in a second whether it runs or gets caught.</p>
+<p class="enc-lead">A passed pawn is one with no enemy pawn in front of it to stop it promoting. In the endgame a single passed pawn is worth a whole game, and the rule of the square tells you in one second whether it will get there or not.</p>
+
 <div class="enc-sec">
 <h2>1. What a passed pawn is</h2>
-<p class="enc-p">A passed pawn is a pawn with no enemy pawn in front of it, on its own file or on the files beside it. The road ahead is empty, and something has to stop it.</p>
-<p class="enc-p">If that pawn is defended by another pawn it is a protected passed pawn, the strongest kind, because whatever blocks it can be taken.</p>
+<p class="enc-p">A passed pawn is a pawn with no enemy pawn in front of it on its own file or on the files beside it. The road ahead is empty, and something has to stop it.</p>
+<p class="enc-p">If that pawn is defended by another pawn we call it a protected passed pawn, and that is the strongest kind, because whatever blocks it gets taken.</p>
+<p class="enc-p">In the middlegame a passed pawn is an advantage because it ties down enemy pieces; in the endgame it becomes the goal itself, because its value grows with every move that brings it closer to promotion.</p>
 </div>
+
 <div class="enc-sec">
 <h2>2. The rule of the square</h2>
-<p class="enc-p">The rule is simple: draw a square from the pawn to its promotion square. If the enemy king is outside that square, the pawn promotes alone. If the king is inside it, the king catches it.</p>
-<div class="enc-board" role="img" aria-label="White pawn on b5, white king on a1, black king on g1, Black to move.">
+<div class="enc-board" role="img" aria-label="White pawn on b5 with b8 as the promotion square. The square reaches e8, and the black king on g1 is outside it, so the pawn promotes on its own.">
 <div class="enc-lbl">8</div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
@@ -273,14 +272,14 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
 <div class="enc-lbl">1</div>
-<div class="enc-sq d"><span class="wp">K</span></div>
-<div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="bp">k</span></div>
+<div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
+<div class="enc-sq d"><span class="bp">K</span></div>
+<div class="enc-sq l"><span class="wp">K</span></div>
 <div class="enc-lbl"></div>
 <div class="enc-lbl">a</div>
 <div class="enc-lbl">b</div>
@@ -290,35 +289,71 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <div class="enc-lbl">f</div>
 <div class="enc-lbl">g</div>
 <div class="enc-lbl">h</div>
+<div class="enc-lbl"></div></div>
+<p class="enc-cap">White pawn on b5 with b8 as the promotion square. The square reaches e8, and the black king on g1 is outside it, so the pawn promotes on its own.</p>
+<p class="enc-p">The rule is simple: draw a square from the pawn to its promotion square. If the enemy king is outside that square, the pawn promotes alone and nothing can catch it. If the king is inside, it catches it.</p>
+<p class="enc-p">The pawn on b5 promotes on b8. Its square reaches as far as e8, and a black king on g1 is outside that square, so the pawn promotes in three moves.</p>
+<p class="enc-p">Notice that the square is measured in files and ranks together, not in moves. If the enemy king is exactly on the edge of the square, the rule becomes critical and the result depends on who is to move, which is why exact counting matters more than memory here.</p>
+<p class="enc-p">There is one detail that decides it: if the enemy king is exactly on the edge of the square, the verdict depends on the move. The king to move steps first, and if that step takes it inside the square the pawn is stopped. If it is the pawn owner's move, the pawn gains a move and promotes.</p>
 </div>
-<p class="enc-cap">The pawn on <bdi dir="ltr" class="mv">b5</bdi> promotes on <bdi dir="ltr" class="mv">b8</bdi>. The square reaches <bdi dir="ltr" class="mv">e8</bdi>, and the black king on <bdi dir="ltr" class="mv">g1</bdi> is outside it, so the pawn promotes in three moves.</p>
-<div class="enc-note">Count it in a second: how many moves the pawn needs to promote, how many the king needs to arrive. Pawn faster, push. King faster, look for another plan.</div>
-</div>
+
 <div class="enc-sec">
 <h2>3. The protected passed pawn</h2>
-<p class="enc-p">A protected passed pawn shuts the defending king out, because the king cannot approach: the pawn guarding it drives the king away. Alone, the king can do nothing there, and a second piece is needed.</p>
+<p class="enc-p">A protected passed pawn shuts the road on the defending king, because the king cannot come near it: the pawn defending it drives the king away. In that case the king alone achieves nothing and another piece is needed.</p>
+<p class="enc-p">That is why two connected passed pawns are far stronger than one. The king stands in front of one, and the other walks.</p>
+<p class="enc-p">Remember that the rule of the square works in both directions: you use it to know that your pawn promotes, and you use it to know that the opponent's pawn promotes before you arrive. The calculation is the same; the decision depends on whose move it is.</p>
 </div>
+
 <div class="enc-sec">
-<h2>4. The outside passed pawn</h2>
-<p class="enc-p">A passed pawn far from the other pawns, out on a wing, is a treasure. You push it, the enemy king is forced to walk after it and leave the rest of the board, and your own king eats the pawns on the other wing.</p>
-<p class="enc-p">The idea is called deflection: one pawn occupies the king, the other king wins the game.</p>
+<h2>4. The distant passed pawn</h2>
+<p class="enc-p">If you have a passed pawn on a wing far from the other pawns, that is a treasure. You push it, the enemy king is forced to walk after it and leave the rest of the board, and your own king then eats the pawns on the other wing.</p>
+<p class="enc-p">The idea is called distraction: one pawn keeps the king busy while the other king wins the game.</p>
+<p class="enc-p">Its condition is that the pawn must not be easy to stop. If the opponent can stop it with a piece without pulling his king away, the distraction never happens and the pawn is just a pawn.</p>
+<p class="enc-p">That is why the calculation in this endgame is done by counting down: how many moves the pawn needs to promote, how many moves the king needs to arrive, and whose move it is. Three numbers, and they settle the position before any piece moves.</p>
 </div>
+
 <div class="enc-sec">
 <h2>5. Stopping a passed pawn</h2>
-<p class="enc-p">The best square for the defending king is the square directly in front of the pawn. If the king stands there and it is not his move, the pawn does not advance.</p>
-<p class="enc-p">With a rook, the easiest blockade is to put the rook behind the pawn on the promotion side, because the pawn walks towards the rook and leaves the squares behind it.</p>
+<p class="enc-p">The best place for the defending king is the square directly in front of the pawn. If it stands there and is not forced to move, the pawn does not advance.</p>
+<p class="enc-p">If you have a rook, the easiest way to stop the pawn is to put the rook behind it from the promotion side, because the pawn walks towards the rook and leaves the squares behind it.</p>
+<p class="enc-p">A practical rule: stop the pawn with a piece, not with your king, if your king is needed elsewhere. A king standing in front of a pawn is a busy king, and a busy king does not win.</p>
+<p class="enc-p">And if you have a passed pawn while your king is far away, the question is whether the pawn can promote before the enemy king arrives. That is the rule of the square, and it decides whether you push at once or prepare first.</p>
 </div>
+
 <div class="enc-sec">
-<h2>6. Common mistake: pushing too early</h2>
-<p class="enc-p">The classic endgame mistake is pushing the passed pawn before the king is ready. The pawn runs ahead, meets the defending king face to face, and the pawn is lost along with the draw you already had.</p>
-<div class="enc-note">Practical rule: king first, pawn second. Walk your king up a square, then push.</div>
+<h2>6. A common mistake: pushing too fast</h2>
+<p class="enc-p">The most common mistake in endgames is pushing the passed pawn quickly before preparing the king. The pawn runs ahead of your king, meets the defending king standing in front of it, and the pawn is lost along with the draw you had in hand.</p>
+<p class="enc-p">The second mistake is the opposite: leaving the passed pawn standing completely still. A passed pawn that stands is a target; one that moves is a threat. The rule: move the pawn when your king can protect it, or at least when the king is close.</p>
+<p class="enc-p">And if you have two passed pawns on different wings, the win is almost certain, because the defending king cannot stop both. That is the most famous way of turning a small middlegame advantage into an endgame win, and one reason not to rush the pawn trades on the wing where your majority is.</p>
 </div>
+
 <div class="enc-sec">
-<h2>7. Exercises</h2>
-<details class="enc-q"><summary>White pawn on b5, black king on g1, Black to move. Who wins?</summary><p>White. The black king is outside the pawn square and needs four moves, the pawn promotes in three. Any chase is a move too late.</p></details>
-<details class="enc-q"><summary>When do you push a passed pawn, and when do you wait?</summary><p>Push when the defending king is outside the square or busy on the other wing. Wait when your own king needs to come closer first, or when the push would leave the pawn blocked with no support.</p></details>
+<h2>7. The passed pawn in the middlegame</h2>
+<p class="enc-p">In the middlegame the passed pawn is not a promotion target, it is a restricting tool. Every enemy piece has to watch it, and in the endgame someone has to stop it, and that stopping costs a whole piece.</p>
+<p class="enc-p">That is why a passed pawn in the middlegame advances slowly, with the pieces working around it. A player who pushes it quickly in the middlegame leaves it unprotected and loses it.</p>
+<p class="enc-p">And if you are the defender, you have a tool other than chasing: block the pawn's road with your king and wait for another piece to come. Chasing from behind the pawn usually loses a move, because the pawn walks away from you.</p>
 </div>
-<div class="enc-vol"><h2>Where this chapter sits</h2><p>Volume 4: the endgame, after king and pawn against king.</p><ol><li><a href="/en/encyclopedia/passed-pawn">The passed pawn and the rule of the square</a><span class="enc-tag">Available</span></li></ol></div>
+
+<div class="enc-sec">
+<h2>8. When to push and when to wait</h2>
+<p class="enc-p">Push when the road is guaranteed, when your king protects the pawn, or when the pawn reaches a key square.</p>
+<p class="enc-p">Wait when pushing hands the pawn to the enemy king, or to a piece that can stop it without help.</p>
+<p class="enc-p">Push if the pawn distracts the defending king from a wing that has other pawns.</p>
+<p class="enc-p">Wait if the opponent has a piece nearby that stops it and you cannot drive that piece away.</p>
+<p class="enc-p">A useful exercise: take any position with a passed pawn and two kings, and work out the square before any move. If you find yourself counting moves, go back to squares, because squares are faster and more accurate.</p>
+</div>
+
+<div class="enc-sec">
+<h2>Exercises</h2>
+<details class="enc-q"><summary>A white pawn on b5, a black king on g1, and it is Black to move. Who wins?</summary><p>White. The black king is outside the square (b5, b8, e8, e5), so the pawn promotes before the king arrives.</p></details>
+<details class="enc-q"><summary>When do you push a passed pawn and when do you wait?</summary><p>Push when the road is guaranteed or when the pawn keeps the opponent busy. Wait when pushing hands the pawn to the enemy king or to a piece that can stop it.</p></details>
+<details class="enc-q"><summary>What is the strongest kind of passed pawn?</summary><p>The protected passed pawn, because the defending king cannot come near it. After that comes the distant passed pawn, because it distracts the king.</p></details>
+<details class="enc-q"><summary>Why does a rook go behind a passed pawn?</summary><p>Because the pawn walks towards the rook and leaves the squares behind it, so the rook sits where the pawn will vacate.</p></details>
+<details class="enc-q"><summary>What does the rule of the square measure?</summary><p>Whether the enemy king can catch the pawn: the square runs from the pawn to its promotion square, and if the king is outside it, the pawn promotes.</p></details>
+<details class="enc-q"><summary>Why is a passed pawn useful in the middlegame?</summary><p>Because it restricts the enemy pieces and forces one of them to watch it, and in the endgame someone has to spend a piece stopping it.</p></details>
+</div>
+
+<div class="enc-vol"><h2>Where this chapter sits</h2><p>Volume 4: endgames, after the chapter on king and pawn against king.</p><ol><li><a href="/en/encyclopedia/passed-pawn">The passed pawn and the rule of the square</a></li></ol></div>
 </div>
 </main>
 <script>(function(){var last=window.pageYOffset||0,t=null;
@@ -366,9 +401,8 @@ upd();});
 <footer class="site">
   <div class="wrap">
     <p class="small" data-i18n="footer_tagline">Shatranj Encyclopedia — completely free</p>
-    <p class="devbadge ftr" data-i18n="dev_badge">Under development</p>
     <p class="small muted mt-note" data-i18n="mt_note"></p>
-    <a class="foot-one" href="https://sami-links.pages.dev" rel="noopener">All my links</a>
+    <a class="foot-one" href="https://rawabti.pages.dev" rel="noopener">All my links</a>
     <p class="small ftr-rights">© <span id="year">2026</span> Sami Saleh — All rights reserved.</p>
     <div class="flinks">
       <a href="/en/about" data-i18n="nav_about">About the app</a>
@@ -378,19 +412,20 @@ upd();});
       <a href="/en/contact" data-i18n="nav_contact">Contact</a>
     </div>
   </div>
-  </footer>
+  <nav class="langlinks" aria-label="Language"><a href="/" hreflang="ar" lang="ar">العربية</a><span class="cur" aria-current="page" lang="en">English</span><a href="/es/" hreflang="es" lang="es">Español</a></nav>
+</footer>
 
 <script src="/engine.js"></script>
 <script src="/release.js"></script>
 <script src="/rules.js"></script>
-<script src="/app.js?v=52"></script><script src="/pagelang.js?v=21"></script>
+<script src="/app.js?v=54"></script><script src="/pagelang.js?v=21"></script>
 <script src="/histnav.js?v=2" defer></script>
 
 <script src="/ar-numerals.js" defer></script>
-<script src="/counter.js?v=8" defer></script>
+<script src="/counter.js?v=12" defer></script>
 <script src="/share.js" defer></script>
-<script>window.SAMI_INSTALL={name:'Shatranj Pro',apk:'/download/latest.apk',manifest:'/manifest.webmanifest',sw:'/sw.js'};</script>
-<script src="/install-app.js?v=52" defer></script>
+<script>window.SAMI_INSTALL={name:'Shatranj Encyclopedia',apk:'/download/latest.apk',manifest:'/manifest.webmanifest',sw:'/sw.js'};</script>
+<script src="/install-app.js?v=54" defer></script>
 <script>window.addEventListener('load',function(){if(window.SamiInstall){SamiInstall.auto();}});</script>
 <script src="/navgroups.js" defer></script>
 <script src="/update.js?v=298" defer></script>

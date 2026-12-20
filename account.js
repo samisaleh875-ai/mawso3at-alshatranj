@@ -5,6 +5,9 @@
   var root = document.getElementById('acRoot');
   if (!SC || !root) return;
 
+  var AR = (document.documentElement.lang || 'ar').slice(0, 2) === 'ar';
+  var LBL = AR ? { show: 'إظهار كلمة السر', hide: 'إخفاء كلمة السر' }
+               : { show: 'Show password', hide: 'Hide password' };
   var pendingCode = false; // كود استرجاع ظاهر ولسه المستخدم ما أكّدش إنه حفظه
   window.addEventListener('beforeunload', function (e) {
     if (pendingCode) { e.preventDefault(); e.returnValue = ''; return ''; }
@@ -24,9 +27,25 @@
     wrap.appendChild(l); wrap.appendChild(iw);
     if (opts.hint) wrap.appendChild($('p', 'small muted', opts.hint));
     if (type === 'password') {
-      var t = $('button', 'ac-eye', 'إظهار'); t.type = 'button';
-      t.setAttribute('aria-label', 'إظهار أو إخفاء كلمة السر');
-      t.addEventListener('click', function () { var s = i.type === 'password'; i.type = s ? 'text' : 'password'; t.textContent = s ? 'إخفاء' : 'إظهار'; });
+      i.className = 'ac-pw';
+      var EYE_ON = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M1.6 12S5.1 5.6 12 5.6 22.4 12 22.4 12 18.9 18.4 12 18.4 1.6 12 1.6 12Z"/><circle cx="12" cy="12" r="3.1"/></svg>';
+      var EYE_OFF = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.2 2.2 21.8 21.8"/><path d="M6.9 7.1C3.7 9 1.6 12 1.6 12s3.5 6.4 10.4 6.4c1.6 0 3-.4 4.2-1"/><path d="M10 5.9c.6-.1 1.3-.2 2-.2 6.9 0 10.4 6.3 10.4 6.3a19.5 19.5 0 0 1-2.5 3.2"/><path d="M9.8 9.8a3.1 3.1 0 0 0 4.3 4.3"/></svg>';
+      var t = $('button', 'ac-eye');
+      t.type = 'button';
+      t.innerHTML = EYE_ON;
+      t.setAttribute('aria-label', LBL.show);
+      t.setAttribute('title', LBL.show);
+      t.setAttribute('aria-pressed', 'false');
+      t.addEventListener('click', function () {
+        var hidden = i.type === 'password';
+        i.type = hidden ? 'text' : 'password';
+        t.innerHTML = hidden ? EYE_OFF : EYE_ON;
+        var lbl = hidden ? LBL.hide : LBL.show;
+        t.setAttribute('aria-label', lbl);
+        t.setAttribute('title', lbl);
+        t.setAttribute('aria-pressed', String(hidden));
+        i.focus();
+      });
       iw.appendChild(t);
     }
     return wrap;
@@ -207,6 +226,20 @@
     // إعدادات
     var set = $('section', 'card ac-card');
     set.appendChild($('h2', null, 'إعدادات الحساب'));
+    var f3 = $('form'); f3.noValidate = true; f3.id = 'acRecForm';
+    f3.appendChild($('h3', 'ac-h3', 'كود الاسترجاع'));
+    f3.appendChild($('p', 'small muted', 'الكود محفوظ عندنا مشفّر، فمش بنقدر نعرضه زي ما هو. دوس الزرار وهنولّد كود جديد ونعرضه لك مرة واحدة — احفظه في مكان آمن، والكود القديم بيبطل فورًا.'));
+    f3.appendChild(field('كلمة السر', 'password', 'acRecPw', { auto: 'current-password', max: 128 }));
+    var m3 = msgBox(); var b3 = $('button', 'btn btn-primary', 'اعرض كود الاسترجاع'); b3.type = 'submit'; f3.appendChild(m3); f3.appendChild(b3);
+    f3.addEventListener('submit', function (e) {
+      e.preventDefault(); busy(b3, true, 'اعرض كود الاسترجاع');
+      SC.api('/api/recovery-code', 'POST', { password: val('acRecPw') }).then(function (r) {
+        busy(b3, false, 'اعرض كود الاسترجاع');
+        if (r.ok) showCode(r.recovery_code, render, 'كود الاسترجاع الجديد'); else setMsg(m3, r.message);
+      });
+    });
+    set.appendChild(f3);
+
     var f1 = $('form'); f1.noValidate = true;
     f1.appendChild($('h3', 'ac-h3', 'الصورة والبلد'));
     var cw = $('div', 'ac-field'); var cl = $('label', null, 'البلد'); cl.setAttribute('for', 'acCountry'); cw.appendChild(cl); cw.appendChild(countrySelect('acCountry', u.country)); f1.appendChild(cw);
@@ -237,19 +270,7 @@
     });
     set.appendChild(f2);
 
-    var f3 = $('form'); f3.noValidate = true;
-    f3.appendChild($('h3', 'ac-h3', 'كود استرجاع جديد'));
-    f3.appendChild($('p', 'small muted', 'لو ضاع منك الكود القديم أو اتعرض لحد، اطلب كود جديد. القديم هيبطل يشتغل.'));
-    f3.appendChild(field('كلمة السر', 'password', 'acRecPw', { auto: 'current-password', max: 128 }));
-    var m3 = msgBox(); var b3 = $('button', 'btn btn-ghost', 'اطلب كود جديد'); b3.type = 'submit'; f3.appendChild(m3); f3.appendChild(b3);
-    f3.addEventListener('submit', function (e) {
-      e.preventDefault(); busy(b3, true, 'اطلب كود جديد');
-      SC.api('/api/recovery-code', 'POST', { password: val('acRecPw') }).then(function (r) {
-        busy(b3, false, 'اطلب كود جديد');
-        if (r.ok) showCode(r.recovery_code, render, 'كود الاسترجاع الجديد'); else setMsg(m3, r.message);
-      });
-    });
-    set.appendChild(f3);
+
     root.appendChild(set);
 
     var out = $('section', 'card ac-card');

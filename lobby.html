@@ -7,11 +7,9 @@
 <meta name="description" content="شوف اللاعبين المتاحين دلوقتي على شطرنج برو، وادخل أي غرفة فاضية بنقرة، أو ابحث عن خصم بنفس وقتك والعب على طول.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://mawso3at-alshatranj.pages.dev/lobby">
-<link rel="alternate" hreflang="ar" href="https://mawso3at-alshatranj.pages.dev/lobby">
-<link rel="alternate" hreflang="x-default" href="https://mawso3at-alshatranj.pages.dev/lobby">
 <meta name="theme-color" content="#0a171d">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f5c4a'/%3E%3Crect x='6' y='6' width='9' height='9' rx='1' fill='%23e0b552'/%3E%3Crect x='17' y='17' width='9' height='9' rx='1' fill='%23e0b552'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="/style.css?v=80"><link rel="stylesheet" href="/palette.css?v=1">
+<link rel="icon" href="/brand/shatranj-v1/favicon.ico?v=2" sizes="16x16 32x32 48x48 64x64"><link rel="icon" type="image/png" sizes="192x192" href="/brand/shatranj-v1/icon-192.png?v=2">
+<link rel="stylesheet" href="/style.css?v=81"><link rel="stylesheet" href="/palette.css?v=1">
 <style>
 #liveRoom .puzzle-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
 #liveRoom .puzzle-grid>.panel{min-width:0;max-width:100%}
@@ -26,7 +24,8 @@ html,body{overflow-x:hidden;max-width:100%}
 #liveRoom .clk b{font-size:1.3rem}
 @media(min-width:900px){#liveRoom .puzzle-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 </style>
-<script>try{var _k='sami.a11y.v1';if(!localStorage.getItem(_k)){var f=parseInt(localStorage.getItem('sc_fs')||'0',10)||0;var c=localStorage.getItem('sc_hc')==='1';if(f||c){localStorage.setItem(_k,JSON.stringify({index:Math.min(6,f+1),contrast:c}));}}var _t=localStorage.getItem('sc_theme');if((_t==='light'||_t==='dark')&&!localStorage.getItem('sh_theme')){localStorage.setItem('sh_theme',JSON.stringify(_t));}}catch(e){}</script><script defer src="/sami-a11y.js?v=2.3" data-mount="accessibility-slot" data-side="start"></script>
+<script>try{var _k='sami.a11y.v1';if(!localStorage.getItem(_k)){var f=parseInt(localStorage.getItem('sc_fs')||'0',10)||0;var c=localStorage.getItem('sc_hc')==='1';if(f||c){localStorage.setItem(_k,JSON.stringify({index:Math.min(6,f+1),contrast:c}));}}var _t=localStorage.getItem('sc_theme');if((_t==='light'||_t==='dark')&&!localStorage.getItem('sh_theme')){localStorage.setItem('sh_theme',JSON.stringify(_t));}}catch(e){}</script><script defer src="/sami-a11y.js?v=2.5" data-mount="accessibility-slot" data-side="start"></script><script defer src="/palette-btn.js?v=2"></script>
+<link rel="alternate" hreflang="ar" href="https://mawso3at-alshatranj.pages.dev/lobby"><link rel="alternate" hreflang="es" href="https://mawso3at-alshatranj.pages.dev/es/lobby"><link rel="alternate" hreflang="x-default" href="https://mawso3at-alshatranj.pages.dev/lobby">
 </head>
 <body data-page="live">
 <main id="main" dir="rtl">
@@ -34,28 +33,43 @@ html,body{overflow-x:hidden;max-width:100%}
   <p class="small muted"><a href="/">← الرئيسية</a></p>
   <h1>اللوبي</h1>
   <p class="lead">كل اللي متاح دلوقتي على الموقع. ادخل أي تحدٍّ مفتوح بنقرة، أو ابحث عن خصم على نفس وقتك.</p>
+  <p class="small"><a class="btn btn-ghost" href="/arena">🏆 أرينا الشطرنج، بطولة كل ساعتين</a></p>
 
   <div class="card" style="margin-top:18px;display:flex;gap:18px;flex-wrap:wrap;align-items:center">
     <div><span class="small muted">متصل الآن</span><div style="font-size:1.6rem;font-weight:800" id="lbOnline" dir="ltr">0</div></div>
     <div><span class="small muted">بيلعبوا</span><div style="font-size:1.6rem;font-weight:800" id="lbPlaying" dir="ltr">0</div></div>
     <div><span class="small muted">في الطابور</span><div style="font-size:1.6rem;font-weight:800" id="lbQueued" dir="ltr">0</div></div>
-    <div style="margin-inline-start:auto;display:flex;gap:8px;flex-wrap:wrap">
-      <a class="btn btn-primary btn-xl" href="/encyclopedia/live" id="lbPlay">العب دلوقتي</a>
+    <div style="margin-inline-start:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <label class="small muted" for="lbTc">وقت المباراة</label>
+      <select id="lbTc" style="font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:inherit">
+        <option value="3+2">٣ دقايق + ٢</option>
+        <option value="5+0" selected>٥ دقايق</option>
+        <option value="10+0">١٠ دقايق</option>
+        <option value="15+10">١٥ + ١٠</option>
+      </select>
+      <button class="btn btn-primary btn-xl" type="button" id="lbQuick">ابحث عن خصم دلوقتي</button>
       <a class="btn btn-ghost" href="/encyclopedia/live">اعمل غرفة بكود</a>
     </div>
   </div>
 
+  <div class="card" id="lbQuickBox" hidden style="margin-top:12px">
+    <p class="status info" id="lbQuickTxt" role="status" aria-live="polite">بندوّر على خصم بنفس الوقت… سيب الصفحة مفتوحة.</p>
+    <button class="btn btn-ghost" type="button" id="lbQuickCancel">إلغاء البحث</button>
+  </div>
+
   <div class="card" style="margin-top:18px">
     <h2 style="margin-top:0">تحديات مفتوحة</h2>
-    <p class="small muted" id="lbEmpty" hidden>مفيش تحديات مفتوحة دلوقتي. دوس «العب دلوقتي» وهتلاقي خصم أو تستنى في الطابور.</p>
+    <p class="small muted" id="lbEmpty" hidden>مفيش تحديات مفتوحة دلوقتي. دوس «ابحث عن خصم دلوقتي» وهتلاقي خصم، أو العب ضد الحاسب.</p>
     <div id="lbList" style="display:grid;gap:10px"></div>
   </div>
   <p id="lbMsg" class="status info" role="status" aria-live="polite" style="margin-top:12px"></p>
 </div>
 </main>
-<footer class="site-footer"><div class="wrap"><a class="foot-one" href="https://sami-links.pages.dev" rel="noopener">كل روابطي</a><p>© 2026 سامي صالح — جميع الحقوق محفوظة</p></div></footer>
+<footer class="site-footer"><div class="wrap"><a class="foot-one" href="https://rawabti.pages.dev" rel="noopener">كل روابطي</a><p>© 2026 سامي صالح — جميع الحقوق محفوظة</p></div><nav class="langlinks" aria-label="اللغة"><span class="cur" aria-current="page" lang="ar">العربية</span><a href="/en/" hreflang="en" lang="en">English</a><a href="/es/" hreflang="es" lang="es">Español</a></nav>
+</footer>
 <script src="/engine.js"></script>
 <script src="/auth.js"></script>
-<script src="/lobby.js?v=1"></script>
+<script src="/presence.js"></script>
+<script src="/lobby.js?v=2"></script>
 </body>
 </html>

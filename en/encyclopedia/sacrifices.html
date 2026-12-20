@@ -9,13 +9,13 @@
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#0a171d">
 <link rel="manifest" href="/manifest.webmanifest?v=3">
-<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/brand/shatranj-v1/apple-touch-icon.png?v=2">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Chess">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f5c4a'/%3E%3Crect x='6' y='6' width='9' height='9' rx='1' fill='%23e0b552'/%3E%3Crect x='17' y='17' width='9' height='9' rx='1' fill='%23e0b552'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="/style.css?v=80"><link rel="stylesheet" href="/palette.css?v=1">
+<link rel="icon" href="/brand/shatranj-v1/favicon.ico?v=2" sizes="16x16 32x32 48x48 64x64"><link rel="icon" type="image/png" sizes="192x192" href="/brand/shatranj-v1/icon-192.png?v=2">
+<link rel="stylesheet" href="/style.css?v=81"><link rel="stylesheet" href="/palette.css?v=1">
 <link rel="stylesheet" href="/install-app.css">
 <!--seo-->
 <link rel="canonical" href="https://mawso3at-alshatranj.pages.dev/en/encyclopedia/sacrifices">
@@ -33,9 +33,6 @@
 <meta name="twitter:description" content="The second chapter of volume three: what a sacrifice buys, the Evans Gambit, the Fried Liver Attack, and how to count forcing moves before you give material.">
 <meta name="twitter:image" content="https://mawso3at-alshatranj.pages.dev/og-image.png">
 <!--/seo-->
-<link rel="alternate" hreflang="ar" href="https://mawso3at-alshatranj.pages.dev/encyclopedia/sacrifices">
-<link rel="alternate" hreflang="en" href="https://mawso3at-alshatranj.pages.dev/en/encyclopedia/sacrifices">
-<link rel="alternate" hreflang="x-default" href="https://mawso3at-alshatranj.pages.dev/encyclopedia/sacrifices">
 <link rel="stylesheet" href="/navgroups.css">
 
 <style>
@@ -112,7 +109,8 @@ var onEn=(p==='/en'||p.indexOf('/en/')===0);
 if(l==='en'&&!onEn&&p.indexOf('/encyclopedia')===0){location.replace('/en'+p);return;}
 if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.replace(/^\/en/,'')+'?lang='+l);}
 }catch(e){}})();</script>
-<script>try{var _k='sami.a11y.v1';if(!localStorage.getItem(_k)){var f=parseInt(localStorage.getItem('sc_fs')||'0',10)||0;var c=localStorage.getItem('sc_hc')==='1';if(f||c){localStorage.setItem(_k,JSON.stringify({index:Math.min(6,f+1),contrast:c}));}}var _t=localStorage.getItem('sc_theme');if((_t==='light'||_t==='dark')&&!localStorage.getItem('sh_theme')){localStorage.setItem('sh_theme',JSON.stringify(_t));}}catch(e){}</script><script defer src="/sami-a11y.js?v=2.3" data-mount="accessibility-slot" data-side="start"></script>
+<script>try{var _k='sami.a11y.v1';if(!localStorage.getItem(_k)){var f=parseInt(localStorage.getItem('sc_fs')||'0',10)||0;var c=localStorage.getItem('sc_hc')==='1';if(f||c){localStorage.setItem(_k,JSON.stringify({index:Math.min(6,f+1),contrast:c}));}}var _t=localStorage.getItem('sc_theme');if((_t==='light'||_t==='dark')&&!localStorage.getItem('sh_theme')){localStorage.setItem('sh_theme',JSON.stringify(_t));}}catch(e){}</script><script defer src="/sami-a11y.js?v=2.5" data-mount="accessibility-slot" data-side="start"></script><script defer src="/palette-btn.js?v=2"></script>
+<link rel="alternate" hreflang="ar" href="https://mawso3at-alshatranj.pages.dev/encyclopedia/sacrifices"><link rel="alternate" hreflang="en" href="https://mawso3at-alshatranj.pages.dev/en/encyclopedia/sacrifices"><link rel="alternate" hreflang="x-default" href="https://mawso3at-alshatranj.pages.dev/encyclopedia/sacrifices">
 </head>
 <body data-page="encyclopedia">
 <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
@@ -121,23 +119,23 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
   <div class="wrap">
     <div class="bar">
       <a class="brand" href="/en/">
-        <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0f5c4a"/><rect x="6" y="6" width="9" height="9" rx="1" fill="#e0b552"/><rect x="17" y="17" width="9" height="9" rx="1" fill="#e0b552"/><rect x="17" y="6" width="9" height="9" rx="1" fill="#1b8a6b"/><rect x="6" y="17" width="9" height="9" rx="1" fill="#1b8a6b"/></svg>
+        <img class="logo" src="/brand/shatranj-v1/header.webp" alt="" width="34" height="34" decoding="async">
         <span data-i18n="brand">Shatranj Encyclopedia</span>
       </a>
-      <span class="devbadge hdr" data-i18n="dev_badge">Under development</span>
-      <span id="accessibility-slot"></span><div class="spacer"></div>
-      <a class="themebtn ac-hdr" href="https://shatranj-pro.pages.dev/en/account" data-i18n-aria="nav_account" aria-label="My account"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c.9-3.6 4-5.5 7.5-5.5s6.6 1.9 7.5 5.5"/></svg></a>
-      <select id="lang" class="langsel" data-i18n-aria="lang_aria" aria-label="Change language"></select>
+      <div class="spacer"></div>
+      <a class="themebtn apk-hdr" id="apkHdr" href="/download/latest.apk" download data-i18n-aria="apk_btn" aria-label="تحميل التطبيق (APK)" title="تحميل التطبيق (APK) — الإصدار 1.28.1 · 3.8 ميجا"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"/><path d="M8 11l4 4 4-4"/><path d="M5 19h14"/></svg><span class="apk-hdr-t">تحميل</span></a><a class="themebtn ac-hdr" href="/en/account" data-i18n-aria="nav_account" aria-label="My account"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c.9-3.6 4-5.5 7.5-5.5s6.6 1.9 7.5 5.5"/></svg></a>
+      <span id="accessibility-slot"></span><select id="lang" class="langsel" data-i18n-aria="lang_aria" aria-label="Change language"></select>
     </div>
     <nav class="main" data-i18n-aria="menu" aria-label="Menu">
 <div class="navhome"><a href="/en/" data-page="index" data-i18n="nav_home">Home</a></div>
 <div class="navg" data-navgrp="play">
 <button type="button" class="navg-b" data-navg="play" data-i18n="navg_play" aria-expanded="false">Play</button>
 <div class="navg-list">
+<a href="/en/pro" data-page="pro" data-i18n="nav_pro">Pro Chess section</a>
 <a href="/en/#play" data-page="play" data-i18n="nav_play">Play now</a>
 <a href="/en/replay" data-page="replay" data-i18n="nav_replay">Game replayer</a>
-<a href="https://shatranj-pro.pages.dev/en/games" data-page="games" data-i18n="nav_games">Games</a>
-<a href="https://shatranj-pro.pages.dev/en/duel" data-page="duel" data-i18n="nav_duel">Two players</a>
+<a href="/en/games" data-page="games" data-i18n="nav_games">Games</a>
+<a href="/en/duel" data-page="duel" data-i18n="nav_duel">Two players</a>
 <a href="/en/speed" data-page="speed" data-i18n="nav_speed">Speed run</a>
 <a href="/en/rush" data-page="rush" data-i18n="nav_rush">Puzzle Rush</a>
 <a href="/en/impossible" data-page="impossible" data-i18n="nav_impossible">Impossible Position</a>
@@ -183,56 +181,56 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <a href="/en/wallpapers" data-page="wallpapers" data-i18n="nav_wallpapers">Wallpapers</a>
 <a href="/en/analyze" data-page="analyze" data-i18n="nav_analyze">Analysis</a>
 <a href="/en/game-review" data-page="game-review" data-i18n="nav_review">Game review</a>
-<a href="https://shatranj-pro.pages.dev/en/leaderboard" data-page="leaderboard" data-i18n="nav_leaderboard">Leaderboard</a>
+<a href="/en/leaderboard" data-page="leaderboard" data-i18n="nav_leaderboard">Leaderboard</a>
 <a href="/en/download" data-page="download" data-i18n="nav_download">Download the app</a>
 </div></div>
 <div class="navg" data-navgrp="account">
 <button type="button" class="navg-b" data-navg="account" data-i18n="navg_account" aria-expanded="false">Account</button>
 <div class="navg-list">
-<a href="https://shatranj-pro.pages.dev/en/account" data-page="account" data-i18n="nav_account">My account</a>
+<a href="/en/account" data-page="account" data-i18n="nav_account">My account</a>
 <a href="/en/vip" data-page="vip" data-i18n="nav_vip">VIP</a>
 </div></div>
     </nav>
   </div>
 </header>
-<main id="main" dir="ltr">
-<div class="enc-wrap">
-<p class="enc-back"><a href="/en/encyclopedia"><svg class="arw" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Encyclopedia</span></a></p>
-<h1 class="enc-h1">Sacrifices and Calculation</h1>
-<p class="enc-lead">A sacrifice gives material for something else: an attack, the initiative, or a better position. It is not courage and it is not a gamble, it is arithmetic: you give a pawn or a piece because you counted the moves and reached a result that favours you. This chapter is about the counting that comes first.</p>
+<main id="main" dir="ltr"><div class="enc-wrap">
+<p class="enc-back"><a href="/en/encyclopedia"><span class="arw">←</span> Back to the encyclopedia</a></p>
+<h1 class="enc-h1">Sacrifices and calculating moves</h1>
+<p class="enc-lead">A sacrifice is a purchase, not a gift. This chapter shows what you buy with material, which sacrifices work, and how to calculate one to the end.</p>
 
 <div class="enc-sec">
-<h2><bdi dir="ltr" class="mv">1.</bdi> What are you buying?</h2>
-<p class="enc-p">Never give material for nothing. There are four things worth buying: an attack on the king, time (moves the opponent wastes defending), better squares for your pieces, or a better endgame. If none of those is in your head, what you are doing is not a sacrifice but a mistake.</p>
-<p class="enc-p">That is why coaches say a real sacrifice is calculated three moves ahead, while a blunder is calculated after the game.</p>
+<h2>1. What you buy with a sacrifice</h2>
+<p class="enc-p">When you give away a pawn or a piece, you must know what you are getting back. The payment can be an attack on the king, an enemy king stuck in the centre, a better pawn structure, or a stronger piece you can trap.</p>
+<p class="enc-p">With no clear return, a sacrifice is a loss. Material in chess is not decoration. It decides who can keep the attack going and who has to defend.</p>
+<p class="enc-p">In the middlegame most sacrifices happen on a square near the king: f7, h7 and g7. The reason is that those squares are usually guarded by the king alone, so pressure on them forces the king to move.</p>
 </div>
 
 <div class="enc-sec">
-<h2><bdi dir="ltr" class="mv">2.</bdi> A pawn for the centre: the Evans Gambit</h2>
-<p class="enc-p">The best known pawn sacrifice in the open games. White offers the b-pawn to pull the black bishop away from <bdi dir="ltr" class="mv">d4</bdi>, then plays <bdi dir="ltr" class="mv">c3</bdi> and <bdi dir="ltr" class="mv">d4</bdi> and builds a big centre quickly.</p>
-<div class="enc-board" role="img" aria-label="After 1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.b4: White offers a pawn for the centre.">
+<h2>2. The minor piece sacrifice: the most common shape</h2>
+<p class="enc-p">In the position below, White has given a knight on e4 and opened the centre. The idea is that Black took the piece, but his king stayed in the middle, and every white piece now works on the squares that opened.</p>
+<div class="enc-board" role="img" aria-label="White has opened the centre and given a pawn, Black has taken the knight, and the position is open while the black king is still in the centre.">
 <div class="enc-lbl">8</div>
-<div class="enc-sq l"><span class="bp">r</span></div>
+<div class="enc-sq l"><span class="bp">R</span></div>
 <div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="bp">b</span></div>
-<div class="enc-sq d"><span class="bp">q</span></div>
-<div class="enc-sq l"><span class="bp">k</span></div>
+<div class="enc-sq l"><span class="bp">B</span></div>
+<div class="enc-sq d"><span class="bp">Q</span></div>
+<div class="enc-sq l"><span class="bp">K</span></div>
 <div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="bp">n</span></div>
-<div class="enc-sq d"><span class="bp">r</span></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"><span class="bp">R</span></div>
 <div class="enc-lbl">7</div>
-<div class="enc-sq d"><span class="bp">p</span></div>
-<div class="enc-sq l"><span class="bp">p</span></div>
-<div class="enc-sq d"><span class="bp">p</span></div>
-<div class="enc-sq l"><span class="bp">p</span></div>
+<div class="enc-sq d"><span class="bp">P</span></div>
+<div class="enc-sq l"><span class="bp">P</span></div>
+<div class="enc-sq d"><span class="bp">P</span></div>
+<div class="enc-sq l"><span class="bp">P</span></div>
 <div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="bp">p</span></div>
-<div class="enc-sq d"><span class="bp">p</span></div>
-<div class="enc-sq l"><span class="bp">p</span></div>
+<div class="enc-sq l"><span class="bp">P</span></div>
+<div class="enc-sq d"><span class="bp">P</span></div>
+<div class="enc-sq l"><span class="bp">P</span></div>
 <div class="enc-lbl">6</div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="bp">n</span></div>
+<div class="enc-sq l"><span class="bp">N</span></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
@@ -241,18 +239,18 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <div class="enc-lbl">5</div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
-<div class="enc-sq d hl"><span class="bp">b</span></div>
+<div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="bp">p</span></div>
+<div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-lbl">4</div>
 <div class="enc-sq l"></div>
-<div class="enc-sq d hl"><span class="wp">P</span></div>
+<div class="enc-sq d"></div>
 <div class="enc-sq l"><span class="wp">B</span></div>
 <div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="wp">P</span></div>
+<div class="enc-sq l"><span class="bp">N</span></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
@@ -262,12 +260,12 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="wp">N</span></div>
+<div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"></div>
 <div class="enc-lbl">2</div>
 <div class="enc-sq l"><span class="wp">P</span></div>
-<div class="enc-sq d"></div>
+<div class="enc-sq d"><span class="wp">P</span></div>
 <div class="enc-sq l"><span class="wp">P</span></div>
 <div class="enc-sq d"><span class="wp">P</span></div>
 <div class="enc-sq l"></div>
@@ -279,10 +277,10 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <div class="enc-sq l"><span class="wp">N</span></div>
 <div class="enc-sq d"><span class="wp">B</span></div>
 <div class="enc-sq l"><span class="wp">Q</span></div>
-<div class="enc-sq d"><span class="wp">K</span></div>
-<div class="enc-sq l"></div>
 <div class="enc-sq d"></div>
 <div class="enc-sq l"><span class="wp">R</span></div>
+<div class="enc-sq d"><span class="wp">K</span></div>
+<div class="enc-sq l"></div>
 <div class="enc-lbl"></div>
 <div class="enc-lbl">a</div>
 <div class="enc-lbl">b</div>
@@ -292,126 +290,83 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <div class="enc-lbl">f</div>
 <div class="enc-lbl">g</div>
 <div class="enc-lbl">h</div>
-</div>
-<p class="enc-cap">After <bdi dir="ltr" class="mv">1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.b4</bdi>: White offers a pawn for time and the centre.</p>
-<p class="enc-p">The practical lesson: a pawn is worth giving when it buys you two or three moves of development, because a strong centre gives you ready-made plans afterwards. It is not worth giving for a vague initiative with no plan behind it.</p>
-</div>
-
-<div class="enc-sec">
-<h2><bdi dir="ltr" class="mv">3.</bdi> A piece for the king: the Fried Liver Attack</h2>
-<p class="enc-p">In some openings White gives a knight on <bdi dir="ltr" class="mv">f7</bdi> to drag the black king into the middle. Material is down, but the king is exposed, and every white piece that arrives afterwards is worth more than its normal value.</p>
-<div class="enc-board" role="img" aria-label="After 6.Nxf7 Kxf7 7.Qf3+: White has given a knight and dragged the king to f7.">
-<div class="enc-lbl">8</div>
-<div class="enc-sq l"><span class="bp">r</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="bp">b</span></div>
-<div class="enc-sq d"><span class="bp">q</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="bp">b</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="bp">r</span></div>
-<div class="enc-lbl">7</div>
-<div class="enc-sq d"><span class="bp">p</span></div>
-<div class="enc-sq l"><span class="bp">p</span></div>
-<div class="enc-sq d"><span class="bp">p</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l hl"><span class="bp">k</span></div>
-<div class="enc-sq d"><span class="bp">p</span></div>
-<div class="enc-sq l"><span class="bp">p</span></div>
-<div class="enc-lbl">6</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="bp">n</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">5</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="bp">n</span></div>
-<div class="enc-sq d"><span class="bp">p</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">4</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="wp">B</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">3</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l hl"><span class="wp">Q</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">2</div>
-<div class="enc-sq l"><span class="wp">P</span></div>
-<div class="enc-sq d"><span class="wp">P</span></div>
-<div class="enc-sq l"><span class="wp">P</span></div>
-<div class="enc-sq d"><span class="wp">P</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="wp">P</span></div>
-<div class="enc-sq l"><span class="wp">P</span></div>
-<div class="enc-sq d"><span class="wp">P</span></div>
-<div class="enc-lbl">1</div>
-<div class="enc-sq d"><span class="wp">R</span></div>
-<div class="enc-sq l"><span class="wp">N</span></div>
-<div class="enc-sq d"><span class="wp">B</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="wp">K</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="wp">R</span></div>
-<div class="enc-lbl"></div>
-<div class="enc-lbl">a</div>
-<div class="enc-lbl">b</div>
-<div class="enc-lbl">c</div>
-<div class="enc-lbl">d</div>
-<div class="enc-lbl">e</div>
-<div class="enc-lbl">f</div>
-<div class="enc-lbl">g</div>
-<div class="enc-lbl">h</div>
-</div>
-<p class="enc-cap">After <bdi dir="ltr" class="mv">1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 4.Ng5 d5 5.exd5 Nxd5 6.Nxf7 Kxf7 7.Qf3+</bdi>: White has given a knight and the black king stands on <bdi dir="ltr" class="mv">f7</bdi>.</p>
-<p class="enc-p">This sacrifice is not a gamble: it is known and calculated. But it needs memory and accuracy, because being down material means one slow move hands the balance back. A player who dislikes memorising should choose positional sacrifices instead.</p>
+<div class="enc-lbl"></div></div>
+<p class="enc-cap">White has opened the centre and given a pawn, Black has taken the knight, and the position is open while the black king is still in the centre.</p>
+<p class="enc-p">The sequence comes from a real Italian Game: Black took on e4, White recaptured the knight with the bishop, and then opened the centre with a pawn push. The result is that Black is a piece up and cannot castle.</p>
+<p class="enc-p">Notice that the sacrifice is not aimed at mate. It is aimed at the centre. White wants open files, and open files against a king in the centre are worth more than a pawn.</p>
+<p class="enc-p">The question that decides whether the sacrifice is sound: do White's pieces reach the attacking squares before Black castles? If yes, the sacrifice is justified. If Black castles next move, White has lost material for nothing.</p>
 </div>
 
 <div class="enc-sec">
-<h2><bdi dir="ltr" class="mv">4.</bdi> How to calculate before you sacrifice</h2>
+<h2>3. The exchange sacrifice: rook for a minor piece</h2>
+<p class="enc-p">An exchange sacrifice means giving a rook, five points, for a knight or a bishop, three points. On paper that is a loss of two points, but in some positions the rook has no file to work on, and the minor piece controls important squares.</p>
+<p class="enc-p">The expected return is a strong square for the minor piece, a wrecked pawn structure, or the removal of a piece that defends the king. If none of those is there, the trade is a plain loss.</p>
+<p class="enc-p">The working rule: an exchange sacrifice is good when the pawns close the position, because then the rook is slow and the minor piece is faster in a blocked game.</p>
+</div>
+
+<div class="enc-sec">
+<h2>4. The mating sacrifice: material does not matter</h2>
+<p class="enc-p">When there is mate on the board, material has no value at all. A player gives the whole queen for mate, and that is not generosity, it is counting: the king cannot escape, and every piece you own covers a square around him.</p>
+<p class="enc-p">The best known shape is the queen sacrifice on h7 or g7 to drag the king out, followed by mate with a knight or a bishop. The idea is always the same: pull the king onto a square, and block his escape squares with his own pieces.</p>
+<p class="enc-p">The counting is different here. You do not count material, you count the king's escape squares. If every square is occupied or covered, the mate exists whatever the material says.</p>
+</div>
+
+<div class="enc-sec">
+<h2>5. How to calculate a sacrifice</h2>
+<p class="enc-p">A sacrifice needs calculation to the end, not to the first move. The method: start from the last move, the mate or the recovered piece, and work backwards. If the final position is winning, the sacrifice is sound.</p>
+<p class="enc-p">At every opponent move, look for his strongest reply, not his easiest one. Most failed sacrifices fail because the player calculated the natural reply and skipped the strong one.</p>
+<p class="enc-p">And if you cannot calculate the line to the end, do not sacrifice. An uncalculated sacrifice is a present, and your opponent will take it and enjoy it.</p>
+</div>
+
+<div class="enc-sec">
+<h2>6. When a sacrifice is wrong</h2>
+<p class="enc-p">A sacrifice is wrong when there is no clear return: the enemy king can escape, your pieces do not arrive, or the opponent has a simple defence. In that case you have lost material for nothing.</p>
+<p class="enc-p">It is also wrong when you sacrifice with your own king in the centre. A sacrifice has to come from the side that is ahead in development or safe in king position, otherwise the opponent attacks your king while you are giving material away.</p>
+</div>
+
+<div class="enc-sec">
+<h2>7. Where the exchange sacrifice comes from</h2>
+<p class="enc-p">The exchange sacrifice is not a material gain, so the gain has to be somewhere else: breaking an important defender, fixing a weak pawn, or reaching a pawn structure where your minor piece is stronger than his rook.</p>
+<p class="enc-p">The best known shape is when the opponent has a knight defending his king. You give the rook for that knight, and then your bishop and queen find a road to the king with the defender gone.</p>
+<p class="enc-p">The second shape is in the endgame: rook for a knight when all the pawns on the other wing stand on one colour, and the knight is stronger than the rook.</p>
+</div>
+
+<div class="enc-sec">
+<h2>8. The pawn sacrifice: the cheapest weapon</h2>
+<p class="enc-p">The pawn sacrifice is the most repeated sacrifice in chess, because it costs the least. You give a pawn for one of three things: tempo, a square, or an open file.</p>
+<p class="enc-p">The tempo sacrifice belongs in the opening: you give a pawn to finish development faster than your opponent. The square sacrifice belongs in the middlegame: you give a pawn to put a knight on an outpost or to open a diagonal for your bishop. The file sacrifice is when your pawn opens a file in front of the enemy king.</p>
 <ul class="enc-list">
-<li><b>Count only forcing moves</b>: every check, every capture, every direct threat. Do not count quiet moves at the start.</li>
-<li><b>Ask what your opponent has.</b> Never count your moves alone. His best reply is half the calculation.</li>
-<li><b>Stop at the first quiet move</b> and ask whether you are really better there. If the answer is not clear, the sacrifice is not calculated.</li>
-<li><b>Do not sacrifice in a fast game</b> before you have tried it in training. An uncounted sacrifice is worse than none.</li>
+<li>The pawn you give must be far from your own king, or you open yourself to attack.</li>
+<li>After a pawn sacrifice you must play accurately. If you slow down, the opponent finishes development and the pawn is simply a gain.</li>
+<li>Do not sacrifice a pawn while behind in development, because the compensation is development itself.</li>
+<li>The pawn that gives you an open file must open a file towards the enemy king, not any file.</li>
 </ul>
 </div>
 
 <div class="enc-sec">
-<details class="enc-q"><summary>Does a sacrifice mean playing without calculation?</summary><p>The opposite. A sacrifice is the highest form of calculation: you give material because you counted and reached a result. A sacrifice without counting is called a mistake, even when luck saves it.</p></details>
-<details class="enc-q"><summary>When should I give a pawn and when not?</summary><p>Give it when you buy time or a centre you know how to use. If the pawn comes straight back and nothing remains, there is no reason to give it.</p></details>
-<details class="enc-q"><summary>How do I train calculation?</summary><p>With short daily puzzles: one position, three forcing moves, then compare your answer with the solution. Ten minutes a day beats two hours once a month.</p></details>
+<h2>9. Calculating a sacrifice without getting lost</h2>
+<p class="enc-p">A sacrifice is calculated one way: the opponent's forced moves first. If every move he has is a single reply, you are not calculating, you are reading. Calculation becomes hard only when he has two or three choices.</p>
+<p class="enc-p">Go in order: his checks and captures, then his strongest threat. At every step, count the material again and compare it with the position before the sacrifice. If you catch yourself saying he will probably play this, you are guessing, and guessing is not calculation.</p>
+<p class="enc-p">Before you play it, ask one last question: what is his simplest defence? If you find a simple reply that breaks the sacrifice, do not play it, however good it looks.</p>
 </div>
 
 <div class="enc-sec">
-<h2>Next</h2>
-<p class="enc-p">Next lesson: pawns and structure, meaning how to read the pawn shape and find the weaknesses before you choose a plan.</p>
-<p class="enc-p"><a class="enc-cta" href="/en/encyclopedia/pawns">Pawns and structure: weakness and strength</a></p>
+<h2>Common beginner mistakes</h2>
+<p class="enc-p">1. Sacrificing without calculation. An uncalculated sacrifice is a present. Calculate the whole line, then decide.</p>
+<p class="enc-p">2. Sacrificing while behind in development. A sacrifice needs pieces that are ready. If your pieces are still at home, the attack will not continue and the opponent keeps the material.</p>
+<p class="enc-p">3. Thinking a sacrifice is courage. A sacrifice is an arithmetic decision, not an emotional one. If the count is unclear, quiet play is stronger than a sacrifice.</p>
 </div>
 
-<p class="enc-by">Prepared by Sami Saleh — Shatranj Encyclopedia. Original content written for this site, all rights reserved.</p>
+<div class="enc-sec">
+<h2>Exercises</h2>
+<details class="enc-q"><summary>You want to give a piece for the attack. What must be true first?</summary><p>Your pieces must reach the attack before the opponent consolidates, and his king must be the one in danger, not yours.</p></details>
+<details class="enc-q"><summary>When is a rook for a knight a good trade?</summary><p>When the position is closed, when the knight defends the king, or when the pawn structure makes the minor piece stronger than the rook.</p></details>
+<details class="enc-q"><summary>How do you calculate a mating sacrifice?</summary><p>Count the king's escape squares, not the material. If every square is occupied or covered, the mate exists whatever you gave away.</p></details>
+<details class="enc-q"><summary>You cannot see the end of the line. Do you sacrifice?</summary><p>No. If the line does not end in something you can name, the sacrifice is a guess, and a guess in chess is a gift.</p></details>
 </div>
 
+<div class="enc-vol"><h2>Where this chapter sits</h2><p>Volume 3: the middlegame, after the chapter on forks, pins and discovered attacks.</p><ol><li><a href="/en/encyclopedia/sacrifices">Sacrifices and calculating moves</a></li></ol></div>
+</div>
 </main>
 <script>(function(){var last=window.pageYOffset||0,t=null;
 document.body.classList.add('enc-hide');
@@ -458,9 +413,8 @@ upd();});
 <footer class="site">
   <div class="wrap">
     <p class="small" data-i18n="footer_tagline">Shatranj Encyclopedia — completely free</p>
-    <p class="devbadge ftr" data-i18n="dev_badge">Under development</p>
     <p class="small muted mt-note" data-i18n="mt_note"></p>
-    <a class="foot-one" href="https://sami-links.pages.dev" rel="noopener">All my links</a>
+    <a class="foot-one" href="https://rawabti.pages.dev" rel="noopener">All my links</a>
     <p class="small ftr-rights">© <span id="year">2026</span> Sami Saleh — All rights reserved.</p>
     <div class="flinks">
       <a href="/en/about" data-i18n="nav_about">About the app</a>
@@ -470,19 +424,20 @@ upd();});
       <a href="/en/contact" data-i18n="nav_contact">Contact</a>
     </div>
   </div>
-  </footer>
+  <nav class="langlinks" aria-label="Language"><a href="/" hreflang="ar" lang="ar">العربية</a><span class="cur" aria-current="page" lang="en">English</span><a href="/es/" hreflang="es" lang="es">Español</a></nav>
+</footer>
 
 <script src="/engine.js"></script>
 <script src="/release.js"></script>
 <script src="/rules.js"></script>
-<script src="/app.js?v=52"></script><script src="/pagelang.js?v=21"></script>
+<script src="/app.js?v=54"></script><script src="/pagelang.js?v=21"></script>
 <script src="/histnav.js?v=2" defer></script>
 
 <script src="/ar-numerals.js" defer></script>
-<script src="/counter.js?v=8" defer></script>
+<script src="/counter.js?v=12" defer></script>
 <script src="/share.js" defer></script>
-<script>window.SAMI_INSTALL={name:'Shatranj Pro',apk:'/download/latest.apk',manifest:'/manifest.webmanifest',sw:'/sw.js'};</script>
-<script src="/install-app.js?v=52" defer></script>
+<script>window.SAMI_INSTALL={name:'Shatranj Encyclopedia',apk:'/download/latest.apk',manifest:'/manifest.webmanifest',sw:'/sw.js'};</script>
+<script src="/install-app.js?v=54" defer></script>
 <script>window.addEventListener('load',function(){if(window.SamiInstall){SamiInstall.auto();}});</script>
 <script src="/navgroups.js" defer></script>
 <script src="/update.js?v=298" defer></script>

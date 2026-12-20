@@ -20,13 +20,17 @@
     close: 'Dismiss'
   };
   var shown = false, box = null, savedPad = null, latest = '';
-  var KEY = 'sc_upto_v'; /* آخر نسخة المستخدم داس عليها تحديث — عشان الشريط ما يرجعش يزنّ */
+  var KEY = 'sc_upto_v'; /* آخر نسخة المستخدم داس عليها تحديث */
+  var KEYT = 'sc_upd_t';   /* آخر مرة ظهر الشريط — أقصى حاجة مرة كل ٢٤ ساعة */
+  var GAP = 24 * 60 * 60 * 1000;
 
   function dig(x) { return String(x == null ? '' : x).replace(/\D/g, ''); }
   var BASE = 'sc_base_v'; /* النسخة اللي المتصفح ده اتبنى عليها أول مرة */
   function store() { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } }
   function save(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
   function storeBase() { try { return localStorage.getItem(BASE) || ''; } catch (e) { return ''; } }
+  function lastShown() { try { return Number(localStorage.getItem(KEYT) || 0) || 0; } catch (e) { return 0; } }
+  function markShown() { try { localStorage.setItem(KEYT, String(Date.now())); } catch (e) {} }
   function saveBase(v) { try { localStorage.setItem(BASE, v); } catch (e) {} }
 
   function addCss() {
@@ -150,6 +154,9 @@
       if (!base) { saveBase(v); if (shown) hide(); return; }
       if (base === v) { if (shown) hide(); return; }
       if (store() === v) { saveBase(v); if (shown) hide(); return; }
+      /* إزعاج محدود: الشريط يظهر مرة واحدة كل ٢٤ ساعة كحد أقصى لكل متصفح */
+      if (Date.now() - lastShown() < GAP) return;
+      markShown();
       shown = true;
       make();
     }).catch(function () {});

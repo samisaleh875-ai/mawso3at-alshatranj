@@ -9,13 +9,13 @@
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#0a171d">
 <link rel="manifest" href="/manifest.webmanifest?v=3">
-<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/brand/shatranj-v1/apple-touch-icon.png?v=2">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Chess">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f5c4a'/%3E%3Crect x='6' y='6' width='9' height='9' rx='1' fill='%23e0b552'/%3E%3Crect x='17' y='17' width='9' height='9' rx='1' fill='%23e0b552'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="/style.css?v=80"><link rel="stylesheet" href="/palette.css?v=1">
+<link rel="icon" href="/brand/shatranj-v1/favicon.ico?v=2" sizes="16x16 32x32 48x48 64x64"><link rel="icon" type="image/png" sizes="192x192" href="/brand/shatranj-v1/icon-192.png?v=2">
+<link rel="stylesheet" href="/style.css?v=81"><link rel="stylesheet" href="/palette.css?v=1">
 <link rel="stylesheet" href="/install-app.css">
 <!--seo-->
 <link rel="canonical" href="https://mawso3at-alshatranj.pages.dev/en/encyclopedia/">
@@ -33,9 +33,6 @@
 <meta name="twitter:description" content="An original chess encyclopedia written by us: basics, openings, middlegame, endgames and the road to serious play.">
 <meta name="twitter:image" content="https://mawso3at-alshatranj.pages.dev/og-image.png">
 <!--/seo-->
-<link rel="alternate" hreflang="ar" href="https://mawso3at-alshatranj.pages.dev/encyclopedia/">
-<link rel="alternate" hreflang="en" href="https://mawso3at-alshatranj.pages.dev/en/encyclopedia/">
-<link rel="alternate" hreflang="x-default" href="https://mawso3at-alshatranj.pages.dev/encyclopedia/">
 <link rel="stylesheet" href="/navgroups.css">
 
 <style>
@@ -105,6 +102,15 @@ html[data-theme="light"] .enc-pgn .pgn-pl{color:#4b4636}
 html[data-theme="light"] .enc-cap{color:#4b4636}
 html[data-theme="light"] .enc-by{color:#4b4636}
 html[data-theme="light"] .enc-list{color:#22303a}
+.enc-tg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line,#2a3f47);border-radius:0;overflow:hidden;margin:8px 0 22px}
+.enc-tc{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:88px;padding:12px 6px;border:0;border-radius:0;background:var(--panel,#0e1a20);text-decoration:none;color:var(--ink,#f2ede2)}
+.enc-tc b{font-size:1.7rem;line-height:1.1;font-weight:800;color:inherit}
+.enc-tc span{font-size:.95rem;color:inherit;opacity:.75}
+.enc-tc:hover{background:var(--panel2,#14242b)}
+.enc-play-h{font-size:1.35rem;margin:14px 0 4px;color:#f0c96a}
+.enc-play-note{margin:0 0 6px;color:#b9c7c2;font-size:1.05rem}
+html[data-theme="light"] .enc-play-h{color:#8a5a00}
+html[data-theme="light"] .enc-play-note{color:#4b5b62}
 </style>
 
 <script>(function(){try{var l=localStorage.getItem('sc_lang');var p=location.pathname;
@@ -112,7 +118,8 @@ var onEn=(p==='/en'||p.indexOf('/en/')===0);
 if(l==='en'&&!onEn&&p.indexOf('/encyclopedia')===0){location.replace('/en'+p);return;}
 if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.replace(/^\/en/,'')+'?lang='+l);}
 }catch(e){}})();</script>
-<script>try{var _k='sami.a11y.v1';if(!localStorage.getItem(_k)){var f=parseInt(localStorage.getItem('sc_fs')||'0',10)||0;var c=localStorage.getItem('sc_hc')==='1';if(f||c){localStorage.setItem(_k,JSON.stringify({index:Math.min(6,f+1),contrast:c}));}}var _t=localStorage.getItem('sc_theme');if((_t==='light'||_t==='dark')&&!localStorage.getItem('sh_theme')){localStorage.setItem('sh_theme',JSON.stringify(_t));}}catch(e){}</script><script defer src="/sami-a11y.js?v=2.3" data-mount="accessibility-slot" data-side="start"></script>
+<script>try{var _k='sami.a11y.v1';if(!localStorage.getItem(_k)){var f=parseInt(localStorage.getItem('sc_fs')||'0',10)||0;var c=localStorage.getItem('sc_hc')==='1';if(f||c){localStorage.setItem(_k,JSON.stringify({index:Math.min(6,f+1),contrast:c}));}}var _t=localStorage.getItem('sc_theme');if((_t==='light'||_t==='dark')&&!localStorage.getItem('sh_theme')){localStorage.setItem('sh_theme',JSON.stringify(_t));}}catch(e){}</script><script defer src="/sami-a11y.js?v=2.5" data-mount="accessibility-slot" data-side="start"></script><script defer src="/palette-btn.js?v=2"></script>
+<link rel="alternate" hreflang="ar" href="https://mawso3at-alshatranj.pages.dev/encyclopedia"><link rel="alternate" hreflang="en" href="https://mawso3at-alshatranj.pages.dev/en/encyclopedia"><link rel="alternate" hreflang="x-default" href="https://mawso3at-alshatranj.pages.dev/encyclopedia">
 </head>
 <body data-page="encyclopedia">
 <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
@@ -121,23 +128,23 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
   <div class="wrap">
     <div class="bar">
       <a class="brand" href="/en/">
-        <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0f5c4a"/><rect x="6" y="6" width="9" height="9" rx="1" fill="#e0b552"/><rect x="17" y="17" width="9" height="9" rx="1" fill="#e0b552"/><rect x="17" y="6" width="9" height="9" rx="1" fill="#1b8a6b"/><rect x="6" y="17" width="9" height="9" rx="1" fill="#1b8a6b"/></svg>
+        <img class="logo" src="/brand/shatranj-v1/header.webp" alt="" width="34" height="34" decoding="async">
         <span data-i18n="brand">Shatranj Encyclopedia</span>
       </a>
-      <span class="devbadge hdr" data-i18n="dev_badge">Under development</span>
-      <span id="accessibility-slot"></span><div class="spacer"></div>
-      <a class="themebtn ac-hdr" href="https://shatranj-pro.pages.dev/en/account" data-i18n-aria="nav_account" aria-label="My account"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c.9-3.6 4-5.5 7.5-5.5s6.6 1.9 7.5 5.5"/></svg></a>
-      <select id="lang" class="langsel" data-i18n-aria="lang_aria" aria-label="Change language"></select>
+      <div class="spacer"></div>
+      <a class="themebtn apk-hdr" id="apkHdr" href="/download/latest.apk" download data-i18n-aria="apk_btn" aria-label="تحميل التطبيق (APK)" title="تحميل التطبيق (APK) — الإصدار 1.28.1 · 3.8 ميجا"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"/><path d="M8 11l4 4 4-4"/><path d="M5 19h14"/></svg><span class="apk-hdr-t">تحميل</span></a><a class="themebtn ac-hdr" href="/en/account" data-i18n-aria="nav_account" aria-label="My account"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c.9-3.6 4-5.5 7.5-5.5s6.6 1.9 7.5 5.5"/></svg></a>
+      <span id="accessibility-slot"></span><select id="lang" class="langsel" data-i18n-aria="lang_aria" aria-label="Change language"></select>
     </div>
     <nav class="main" data-i18n-aria="menu" aria-label="Menu">
 <div class="navhome"><a href="/en/" data-page="index" data-i18n="nav_home">Home</a></div>
 <div class="navg" data-navgrp="play">
 <button type="button" class="navg-b" data-navg="play" data-i18n="navg_play" aria-expanded="false">Play</button>
 <div class="navg-list">
+<a href="/en/pro" data-page="pro" data-i18n="nav_pro">Pro Chess section</a>
 <a href="/en/#play" data-page="play" data-i18n="nav_play">Play now</a>
 <a href="/en/replay" data-page="replay" data-i18n="nav_replay">Game replayer</a>
-<a href="https://shatranj-pro.pages.dev/en/games" data-page="games" data-i18n="nav_games">Games</a>
-<a href="https://shatranj-pro.pages.dev/en/duel" data-page="duel" data-i18n="nav_duel">Two players</a>
+<a href="/en/games" data-page="games" data-i18n="nav_games">Games</a>
+<a href="/en/duel" data-page="duel" data-i18n="nav_duel">Two players</a>
 <a href="/en/speed" data-page="speed" data-i18n="nav_speed">Speed run</a>
 <a href="/en/rush" data-page="rush" data-i18n="nav_rush">Puzzle Rush</a>
 <a href="/en/impossible" data-page="impossible" data-i18n="nav_impossible">Impossible Position</a>
@@ -183,13 +190,13 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <a href="/en/wallpapers" data-page="wallpapers" data-i18n="nav_wallpapers">Wallpapers</a>
 <a href="/en/analyze" data-page="analyze" data-i18n="nav_analyze">Analysis</a>
 <a href="/en/game-review" data-page="game-review" data-i18n="nav_review">Game review</a>
-<a href="https://shatranj-pro.pages.dev/en/leaderboard" data-page="leaderboard" data-i18n="nav_leaderboard">Leaderboard</a>
+<a href="/en/leaderboard" data-page="leaderboard" data-i18n="nav_leaderboard">Leaderboard</a>
 <a href="/en/download" data-page="download" data-i18n="nav_download">Download the app</a>
 </div></div>
 <div class="navg" data-navgrp="account">
 <button type="button" class="navg-b" data-navg="account" data-i18n="navg_account" aria-expanded="false">Account</button>
 <div class="navg-list">
-<a href="https://shatranj-pro.pages.dev/en/account" data-page="account" data-i18n="nav_account">My account</a>
+<a href="/en/account" data-page="account" data-i18n="nav_account">My account</a>
 <a href="/en/vip" data-page="vip" data-i18n="nav_vip">VIP</a>
 </div></div>
     </nav>
@@ -200,6 +207,12 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <div class="enc-wrap">
 <h1 class="enc-h1">The Chess Encyclopedia</h1>
 <p class="enc-lead">From your first piece on the board to analysing your own games: original lessons, in order.</p>
+<section class="enc-play" aria-labelledby="encPlayH">
+<h2 id="encPlayH" class="enc-play-h">Start a game</h2>
+<p class="enc-play-note">Pick the time — the game starts at once.</p>
+<div class="enc-tg"><a class="enc-tc" href="/en/?tc=1%2B0&amp;play=1#play"><b dir="ltr">1+0</b><span>Bullet</span></a><a class="enc-tc" href="/en/?tc=2%2B1&amp;play=1#play"><b dir="ltr">2+1</b><span>Bullet</span></a><a class="enc-tc" href="/en/?tc=3%2B0&amp;play=1#play"><b dir="ltr">3+0</b><span>Blitz</span></a><a class="enc-tc" href="/en/?tc=3%2B2&amp;play=1#play"><b dir="ltr">3+2</b><span>Blitz</span></a><a class="enc-tc" href="/en/?tc=5%2B0&amp;play=1#play"><b dir="ltr">5+0</b><span>Blitz</span></a><a class="enc-tc" href="/en/?tc=5%2B3&amp;play=1#play"><b dir="ltr">5+3</b><span>Blitz</span></a><a class="enc-tc" href="/en/?tc=10%2B0&amp;play=1#play"><b dir="ltr">10+0</b><span>Rapid</span></a><a class="enc-tc" href="/en/?tc=10%2B5&amp;play=1#play"><b dir="ltr">10+5</b><span>Rapid</span></a><a class="enc-tc" href="/en/?tc=15%2B0&amp;play=1#play"><b dir="ltr">15+0</b><span>Rapid</span></a><a class="enc-tc" href="/en/?tc=15%2B10&amp;play=1#play"><b dir="ltr">15+10</b><span>Rapid</span></a><a class="enc-tc" href="/en/?tc=30%2B0&amp;play=1#play"><b dir="ltr">30+0</b><span>Classical</span></a><a class="enc-tc" href="/en/?tc=30%2B20&amp;play=1#play"><b dir="ltr">30+20</b><span>Classical</span></a></div>
+</section>
+
 <div class="enc-jump">
 <a class="enc-jump-a live" href="/en/encyclopedia/live">Championship Live — this round's stream and board</a>
 <a class="enc-jump-a" href="/en/encyclopedia/world-championship-2026">World Championship 2026: score, games and the title maths</a>
@@ -249,81 +262,82 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <h2>Volume 1: The basics</h2>
 <p>Where everything starts.</p>
 <ol>
-<li><a href="/en/encyclopedia/board-and-pieces">The board and the pieces: place and value</a><span class="enc-tag">Live</span></li>
-<li><a href="/en/encyclopedia/check-mate-castling">Check, mate, castling and promotion</a><span class="enc-tag">Live</span></li>
-<li><a href="/en/encyclopedia/draws-and-rules">Draws and the rules of a game</a><span class="enc-tag">Live</span></li>
-<li><a href="/en/encyclopedia/notation">Notation and reading games</a><span class="enc-tag">Live</span></li>
-<li><a href="/en/encyclopedia/piece-values">Piece values and exchanges</a><span class="enc-tag">Available</span></li>
-<li><a href="/en/encyclopedia/thinking-checklist">How to think about a move: the checklist</a><span class="enc-tag">Available</span></li>
-<li><a href="/en/encyclopedia/trading-pieces">Trading pieces: when to swap and when to keep</a><span class="enc-tag">Available</span></li>
-<li>A first full game, move by move <span class="soon">soon</span></li>
-<li><a href="/en/encyclopedia/world-championship">A history of the world chess championship</a><span class="enc-tag">Live</span></li>
+<li><a href="/en/encyclopedia/board-and-pieces">The board and the pieces: place and value</a></li>
+<li><a href="/en/encyclopedia/check-mate-castling">Check, mate, castling and promotion</a></li>
+<li><a href="/en/encyclopedia/draws-and-rules">Draws and the rules of a game</a></li>
+<li><a href="/en/encyclopedia/notation">Notation and reading games</a></li>
+<li><a href="/en/encyclopedia/piece-values">Piece values and exchanges</a></li>
+<li><a href="/en/encyclopedia/thinking-checklist">How to think about a move: the checklist</a></li>
+<li><a href="/en/encyclopedia/trading-pieces">Trading pieces: when to swap and when to keep</a></li>
+<li><a href="/en/encyclopedia/full-game">A complete game, from the first move to the last</a></li>
+<li><a href="/en/encyclopedia/world-championship">A history of the world chess championship</a></li>
 </ol>
 </div>
 <div class="enc-vol">
 <h2>Volume 2: Openings</h2>
 <p>How to start a game without memorising moves for nothing.</p>
 <ol>
-<li><a href="/en/encyclopedia/opening-principles">Opening principles: centre, development, king safety</a><span class="enc-tag">Available</span></li>
-<li><a href="/en/encyclopedia/open-games">Open games: the Italian and the Spanish</a><span class="enc-tag">Available</span></li>
-<li><a href="/en/encyclopedia/kings-gambit">The King&#39;s Gambit: a pawn for time</a><span class="enc-tag">Available</span></li>
-<li><a href="/en/encyclopedia/semi-open">The Sicilian and the semi-open defences</a><span class="enc-tag">Available</span></li>
-<li><a href="/en/encyclopedia/closed-openings">Closed positions: the Queen's Gambit and the King's Indian</a><span class="enc-tag">Available</span></li>
-<li><a href="/en/encyclopedia/traps">The famous traps and how to avoid them</a><span class="enc-tag">Available</span></li>
-<li><a href="/en/encyclopedia/opening-mistakes">Common opening mistakes</a><span class="enc-tag">Available</span></li>
-<li><a href="/en/encyclopedia/repertoire">Building your own opening repertoire</a><span class="enc-tag">Available</span></li>
+<li><a href="/en/encyclopedia/opening-principles">Opening principles: centre, development, king safety</a></li>
+<li><a href="/en/encyclopedia/open-games">Open games: the Italian and the Spanish</a></li>
+<li><a href="/en/encyclopedia/kings-gambit">The King&#39;s Gambit: a pawn for time</a></li>
+<li><a href="/en/encyclopedia/semi-open">The Sicilian and the semi-open defences</a></li>
+<li><a href="/en/encyclopedia/closed-openings">Closed positions: the Queen's Gambit and the King's Indian</a></li>
+<li><a href="/en/encyclopedia/traps">The famous traps and how to avoid them</a></li>
+<li><a href="/en/encyclopedia/opening-mistakes">Common opening mistakes</a></li>
+<li><a href="/en/encyclopedia/repertoire">Building your own opening repertoire</a></li>
 </ol>
 </div>
 <div class="enc-vol">
 <h2>Volume 3: The middlegame</h2>
 <p>Where games are decided: tactics and strategy.</p>
 <ol>
-<li><a href="/en/encyclopedia/tactics-fork-pin">Forks, pins and discovered attacks</a><span class="enc-tag">Available</span></li>
-<li><a href="/en/encyclopedia/sacrifices">Sacrifices and calculating moves</a><span class="enc-tag">Available</span></li>
-<li><a href="/en/encyclopedia/pawns">Pawns and structure: weakness and strength</a><span class="enc-tag">Available</span></li>
-<li><a href="/en/encyclopedia/open-files">Open files and strong squares</a><span class="enc-tag">Available</span></li>
-<li><a href="/en/encyclopedia/bishop-pair">The bishop pair: two together</a><span class="enc-tag">Available</span></li>
-<li><a href="/en/encyclopedia/king-attack">Attacking the king and defending him</a><span class="enc-tag">Available</span></li>
-<li><a href="/en/encyclopedia/initiative">The initiative: whoever asks the questions wins</a><span class="enc-tag">Available</span></li>
-<li><a href="/en/encyclopedia/centre-middlegame">The centre in the middlegame: pressure and demolition</a><span class="enc-tag">Available</span></li>
-<li><a href="/en/encyclopedia/good-knight-bad-bishop">The good knight and the bad bishop</a><span class="enc-tag">Available</span></li>
-<li><a href="/en/encyclopedia/space-advantage">Space advantage: when it helps and when it hurts</a><span class="enc-tag">Available</span></li>
+<li><a href="/en/encyclopedia/tactics-fork-pin">Forks, pins and discovered attacks</a></li>
+<li><a href="/en/encyclopedia/sacrifices">Sacrifices and calculating moves</a></li>
+<li><a href="/en/encyclopedia/pawns">Pawns and structure: weakness and strength</a></li>
+<li><a href="/en/encyclopedia/open-files">Open files and strong squares</a></li>
+<li><a href="/en/encyclopedia/bishop-pair">The bishop pair: two together</a></li>
+<li><a href="/en/encyclopedia/outpost">The outpost: a knight inside the enemy camp</a></li>
+<li><a href="/en/encyclopedia/king-attack">Attacking the king and defending him</a></li>
+<li><a href="/en/encyclopedia/initiative">The initiative: whoever asks the questions wins</a></li>
+<li><a href="/en/encyclopedia/centre-middlegame">The centre in the middlegame: pressure and demolition</a></li>
+<li><a href="/en/encyclopedia/good-knight-bad-bishop">The good knight and the bad bishop</a></li>
+<li><a href="/en/encyclopedia/space-advantage">Space advantage: when it helps and when it hurts</a></li>
 </ol>
 </div>
 <div class="enc-vol">
 <h2>Volume 4: Endgames</h2>
 <p>The part that shows who can really play.</p>
 <ol>
-<li><a href="/en/encyclopedia/king-pawn">King and pawn against king</a><span class="enc-tag">Available</span></li>
-<li><a href="/en/encyclopedia/passed-pawn">The passed pawn and the rule of the square</a><span class="enc-tag">Available</span></li>
-<li><a href="/en/encyclopedia/rook-pawn">Rook and pawn: the key square</a><span class="enc-tag">Available</span></li>
-<li><a href="/en/encyclopedia/rook-endgames">Rook endgames: the king, the rook, the pawn</a><span class="enc-tag">Available</span></li>
-<li><a href="/en/encyclopedia/draw-or-win">Draw or win? Deciding in the endgame</a><span class="enc-tag">Available</span></li>
-<li><a href="/en/encyclopedia/convert-extra-pawn">Converting an extra pawn into a win</a><span class="enc-tag">Available</span></li>
-<li><a href="/en/encyclopedia/queen-endgames">Queen endgames: how to win a queen against less</a><span class="enc-tag">Available</span></li>
-<li><a href="/en/encyclopedia/minor-endings">Knight and bishop endings</a><span class="enc-tag">Available</span></li>
-<li><a href="/en/encyclopedia/queen-vs-pawn">Queen against a pawn on the seventh</a><span class="enc-tag">Available</span></li>
-<li><a href="/en/encyclopedia/endgame-plans">Practical endgame plans</a><span class="enc-tag">Available</span></li>
+<li><a href="/en/encyclopedia/king-pawn">King and pawn against king</a></li>
+<li><a href="/en/encyclopedia/passed-pawn">The passed pawn and the rule of the square</a></li>
+<li><a href="/en/encyclopedia/rook-pawn">Rook and pawn: the key square</a></li>
+<li><a href="/en/encyclopedia/rook-endgames">Rook endgames: the king, the rook, the pawn</a></li>
+<li><a href="/en/encyclopedia/draw-or-win">Draw or win? Deciding in the endgame</a></li>
+<li><a href="/en/encyclopedia/convert-extra-pawn">Converting an extra pawn into a win</a></li>
+<li><a href="/en/encyclopedia/queen-endgames">Queen endgames: how to win a queen against less</a></li>
+<li><a href="/en/encyclopedia/minor-endings">Knight and bishop endings</a></li>
+<li><a href="/en/encyclopedia/queen-vs-pawn">Queen against a pawn on the seventh</a></li>
+<li><a href="/en/encyclopedia/endgame-plans">Practical endgame plans</a></li>
 </ol>
 </div>
 <div class="enc-vol">
 <h2>Volume 5: The road to serious play</h2>
 <p>What separates a good player from one who gets results.</p>
 <ol>
-<li><a href="/en/encyclopedia/game-preparation">Preparing for games</a><span class="enc-tag">Available</span></li>
-<li><a href="/en/encyclopedia/clock-management">Time management and the clock</a><span class="enc-tag">Available</span></li>
-<li><a href="/en/encyclopedia/self-analysis">Analysing your own games</a><span class="enc-tag">Available</span></li>
-<li><a href="/en/encyclopedia/training-plan">A realistic weekly training plan</a><span class="enc-tag">Available</span></li>
+<li><a href="/en/encyclopedia/game-preparation">Preparing for games</a></li>
+<li><a href="/en/encyclopedia/clock-management">Time management and the clock</a></li>
+<li><a href="/en/encyclopedia/self-analysis">Analysing your own games</a></li>
+<li><a href="/en/encyclopedia/training-plan">A realistic weekly training plan</a></li>
 </ol>
 </div>
 <div class="enc-vol">
 <h2>Chess history: the eras</h2>
 <p>The games that shaped the game, each in full with an interactive board.</p>
 <ol>
-<li><a href="/en/encyclopedia/pre-morphy">The pre-Morphy era: London 1834 and Paris 1843</a><span class="enc-tag">Live</span></li>
-<li><a href="/en/encyclopedia/morphy">Paul Morphy: New York 1857 and Paris 1858</a><span class="enc-tag">Live</span></li>
-<li><a href="/en/encyclopedia/romantic-era">The Romantic era: the Immortal and the Evergreen</a><span class="enc-tag">Live</span></li>
-<li><a href="/en/encyclopedia/twentieth-century">The age of calculation: Breslau 1912 and New York 1956</a><span class="enc-tag">Live</span></li>
+<li><a href="/en/encyclopedia/pre-morphy">The pre-Morphy era: London 1834 and Paris 1843</a></li>
+<li><a href="/en/encyclopedia/morphy">Paul Morphy: New York 1857 and Paris 1858</a></li>
+<li><a href="/en/encyclopedia/romantic-era">The Romantic era: the Immortal and the Evergreen</a></li>
+<li><a href="/en/encyclopedia/twentieth-century">The age of calculation: Breslau 1912 and New York 1956</a></li>
 </ol>
 </div>
 <div class="enc-note">The order matters: each volume builds on the one before it. If you are just starting, work through Volume 1 in order and do not rush into openings.</div>
@@ -376,9 +390,8 @@ upd();});
 <footer class="site">
   <div class="wrap">
     <p class="small" data-i18n="footer_tagline">Shatranj Encyclopedia — completely free</p>
-    <p class="devbadge ftr" data-i18n="dev_badge">Under development</p>
     <p class="small muted mt-note" data-i18n="mt_note"></p>
-    <a class="foot-one" href="https://sami-links.pages.dev" rel="noopener">All my links</a>
+    <a class="foot-one" href="https://rawabti.pages.dev" rel="noopener">All my links</a>
     <p class="small ftr-rights">© <span id="year">2026</span> Sami Saleh — All rights reserved.</p>
     <div class="flinks">
       <a href="/en/about" data-i18n="nav_about">About the app</a>
@@ -388,19 +401,20 @@ upd();});
       <a href="/en/contact" data-i18n="nav_contact">Contact</a>
     </div>
   </div>
-  </footer>
+  <nav class="langlinks" aria-label="Language"><a href="/" hreflang="ar" lang="ar">العربية</a><span class="cur" aria-current="page" lang="en">English</span><a href="/es/" hreflang="es" lang="es">Español</a></nav>
+</footer>
 
 <script src="/engine.js"></script>
 <script src="/release.js"></script>
 <script src="/rules.js"></script>
-<script src="/app.js?v=52"></script><script src="/pagelang.js?v=21"></script>
+<script src="/app.js?v=54"></script><script src="/pagelang.js?v=21"></script>
 <script src="/histnav.js?v=2" defer></script>
 
 <script src="/ar-numerals.js" defer></script>
-<script src="/counter.js?v=8" defer></script>
+<script src="/counter.js?v=12" defer></script>
 <script src="/share.js" defer></script>
-<script>window.SAMI_INSTALL={name:'Shatranj Pro',apk:'/download/latest.apk',manifest:'/manifest.webmanifest',sw:'/sw.js'};</script>
-<script src="/install-app.js?v=52" defer></script>
+<script>window.SAMI_INSTALL={name:'Shatranj Encyclopedia',apk:'/download/latest.apk',manifest:'/manifest.webmanifest',sw:'/sw.js'};</script>
+<script src="/install-app.js?v=54" defer></script>
 <script>window.addEventListener('load',function(){if(window.SamiInstall){SamiInstall.auto();}});</script>
 <script src="/navgroups.js" defer></script>
 <script src="/update.js?v=298" defer></script>
