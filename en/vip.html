@@ -136,7 +136,38 @@
       <h1 data-i18n="vip_h1">VIP membership</h1>
       <p class="lead" data-i18n="vip_lead">The site and the app are free. The paid plan is optional and raises one limit only: puzzles and hints.</p>
 
-      <div class="card" id="vipSoon" style="margin-top:22px;border-color:var(--gold)"><h2 style="margin-top:0">Membership is not open yet</h2><p style="margin:0">VIP will open once the paid features are built and tested. Until then the whole site is free, and there is no payment or activation request of any kind — nobody should pay for something that is not ready.</p></div>
+      <div class="card" id="vipOffer" style="margin-top:22px;border-color:var(--gold)">
+        <h2 style="margin-top:0">Price</h2>
+        <ul class="checks" style="margin-bottom:10px">
+          <li><b>Month:</b> <span class="latin-num" dir="ltr">50</span> EGP — 30 days from activation.</li>
+          <li><b>Year:</b> <span class="latin-num" dir="ltr">399</span> EGP — 365 days from activation.</li>
+        </ul>
+        <p style="margin:0">No auto-renewal and no automatic charges. You pay once and the plan ends by itself.</p>
+      </div>
+
+      <h2 style="margin-top:34px" id="howTo">How to become VIP in two minutes</h2>
+      <ol class="checks" style="margin-bottom:14px">
+        <li><b>Send the money</b> by Vodafone Cash to <b class="latin-num" dir="ltr" style="font-size:1.1em">01015484014</b> — name: <b>Sami Saleh</b>.</li>
+        <li><b>Copy the transaction number</b> from the Vodafone Cash message you get.</li>
+        <li><b>Send the request</b> with the form below: your number, the plan, the transaction number, and a screenshot if you can.</li>
+        <li><b>Wait for activation</b> — we usually review within an hour. As soon as it is active your account opens by itself; you do not need to do anything.</li>
+      </ol>
+
+      <div class="card" id="vipFormCard">
+        <h3 style="margin-top:0">Send the membership request</h3>
+        <form id="vipPay" autocomplete="off">
+          <p><label for="vpPhone">The phone number you paid from</label>
+            <input id="vpPhone" type="tel" inputmode="numeric" maxlength="14" dir="ltr" placeholder="01xxxxxxxxx" required></p>
+          <p><label for="vpPlan">Plan</label>
+            <select id="vpPlan"><option value="month">Month — 50 EGP</option><option value="year">Year — 399 EGP</option></select></p>
+          <p><label for="vpRef">Transaction number</label>
+            <input id="vpRef" type="text" dir="ltr" maxlength="40" placeholder="from the Vodafone Cash message" required></p>
+          <p><label for="vpProof">Payment screenshot (optional, speeds up review)</label>
+            <input id="vpProof" type="file" accept="image/png,image/jpeg,image/webp"></p>
+          <p><button class="btn btn-primary" type="submit" id="vpSend">Send request</button></p>
+          <p id="vpResult" class="status info" role="status" aria-live="polite"></p>
+        </form>
+      </div>
 
       <h2 style="margin-top:34px" data-i18n="vip_features_t">What VIP gives you today</h2>
       <ul class="checks">
