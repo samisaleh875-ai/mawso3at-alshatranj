@@ -74,7 +74,23 @@ async function findRound(env) {
   } catch (e) { return ''; }
 }
 
+/* ما يرميش ٥٠٠ أبدًا: لو فيتشر لـlichess وقع أو رمى استثناء، بنرجّع نفس شكل
+   «مفيش بث» — الصفحة مش محتاجة تعرف إن ده خطأ سيرفر. */
 export const onRequest = async function (ctx) {
+  try {
+    return await handle(ctx);
+  } catch (e) {
+    return new Response(JSON.stringify({
+      ok: false, error: 'no_broadcast',
+      message: 'مفيش بث شغال دلوقتي.', fetchedAt: new Date().toISOString()
+    }), {
+      status: 200,
+      headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=20' }
+    });
+  }
+};
+
+const handle = async function (ctx) {
   const { request, env } = ctx;
   const url = new URL(request.url);
   const asked = (url.searchParams.get('round') || '').replace(/[^A-Za-z0-9]/g, '');

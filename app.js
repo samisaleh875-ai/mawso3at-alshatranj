@@ -226,12 +226,20 @@
     liveLabel();
     /* «مباشر» من نفس مصدر اللوحة (/api/live-board) عشان الاسم يبقى واحد في كل الصفحات */
     try {
-      fetch('/api/live-board', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
-        var on = !!(d && d.ok && d.live && (d.moves || []).length);
-        if (on) { a.setAttribute('data-live', '1'); a.classList.add('on'); }
-        else { a.removeAttribute('data-live'); a.classList.remove('on'); }
-        liveLabel();
-      }).catch(function () {});
+      /* لو مفيش بث، مش بنسأل تاني لمدة ١٠ دقايق — النداء ده كان بيترمي على كل صفحة */
+      var quiet = 0;
+      try { quiet = parseInt(sessionStorage.getItem('live_off_until') || '0', 10) || 0; } catch (e2) {}
+      if (Date.now() >= quiet) {
+        fetch('/api/live-board', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+          var on = !!(d && d.ok && d.live && (d.moves || []).length);
+          if (on) { a.setAttribute('data-live', '1'); a.classList.add('on'); }
+          else {
+            a.removeAttribute('data-live'); a.classList.remove('on');
+            try { sessionStorage.setItem('live_off_until', String(Date.now() + 600000)); } catch (e3) {}
+          }
+          liveLabel();
+        }).catch(function () {});
+      }
     } catch (e) {}
   }
   window.__liveLabel = liveLabel;
