@@ -153,7 +153,7 @@
      ٧٢ ألف طلب في اليوم لوحده، وده اللي كان بيستهلك حد الحساب اليومي. */
   function startPolling() {
     if (S.timer) clearInterval(S.timer);
-    S.timer = setInterval(function () { if (!document.hidden) poll(); }, 1200);
+    S.timer = setInterval(function () { if (!document.hidden) poll(); }, 5000);
     if (!document.hidden) poll();
   }
   document.addEventListener('visibilitychange', function () {
@@ -241,7 +241,7 @@
         if (!d || !d.ok) { qStop(); qShow('qWait', false); qShow('qSearch', true); msg('liveStartMsg', (d && d.message) || 'مش قادرين نبدأ البحث.', 'bad'); return; }
         if (d.matched) { qStop(); enterRoom(d.code, qCid(), d.color); return; }
         qCode = d.code;
-        qPoll = setInterval(function () { if (!document.hidden) qPollNow(); }, 1200);
+        qPoll = setInterval(function () { if (!document.hidden) qPollNow(); }, 2000);
         qTick = setInterval(qCount, 1000);
       })
       .catch(function () { qStop(); qShow('qWait', false); qShow('qSearch', true); msg('liveStartMsg', L('مش قادرين نوصل للسيرفر.','Cannot reach the server.'), 'bad'); });

@@ -17,7 +17,13 @@
       d.style.cssText = 'position:fixed;inset-inline:0;top:0;z-index:9999;background:#7a1f1f;color:#fff;' +
         'font:600 15px/1.5 system-ui,sans-serif;text-align:center;padding:10px 14px;box-shadow:0 2px 8px rgba(0,0,0,.25)';
       d.textContent = 'الموقع مزحوم دلوقتي ومش قادر يرد. جرّب تحدّث الصفحة بعد شوية — مفيش حاجة ضاعت.';
-      d.onclick = function () { d.remove(); };
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = 'جرّب تاني';
+      btn.style.cssText = 'margin-inline-start:12px;background:#fff;color:#7a1f1f;border:0;border-radius:8px;' +
+        'padding:6px 14px;font:700 15px system-ui,sans-serif;cursor:pointer';
+      btn.onclick = function () { location.reload(); };
+      d.appendChild(btn);
       document.body.appendChild(d);
       setTimeout(function () { if (d.parentNode) d.remove(); }, 15000);
     } catch (e) {}
