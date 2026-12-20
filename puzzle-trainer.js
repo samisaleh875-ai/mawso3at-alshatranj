@@ -130,6 +130,26 @@
     });
   });
 
+  /* التلميح: بياخد تصريح من السيرفر الأول (٣ في اليوم مجانًا)، وبعدها بيوري
+     القطعة اللي محتاجة تتحرك من غير ما يقول النقلة. */
+  var elHint = document.getElementById('ptrHint');
+  var elHintInfo = document.getElementById('ptrHintInfo');
+  function hintInfo(txt) { if (elHintInfo) elHintInfo.textContent = txt || ''; }
+  if (elHint) elHint.addEventListener('click', function () {
+    if (!player || done) { hintInfo('ابدأ لغز الأول.'); return; }
+    fetch('/api/puzzle/hint', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (d && d.allowed === false) {
+          hintInfo('وصلت لحد تلميحات النهاردة (' + (d.limit || 3) + '). بيرجع من الأول بعد نص الليل بتوقيت القاهرة.');
+          return;
+        }
+        hintInfo(d && d.vip ? 'تلميح — VIP بلا حدود.' : 'تلميح ' + (d.used || '') + ' من ' + (d.limit || 3) + ' النهاردة.');
+        if (player && player.hint) player.hint();
+      })
+      .catch(function () { if (player && player.hint) player.hint(); });
+  });
+
   if (document.readyState === 'complete') setTimeout(boot, 60);
   else window.addEventListener('load', function () { setTimeout(boot, 60); });
 })();

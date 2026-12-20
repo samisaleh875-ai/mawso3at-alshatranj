@@ -146,7 +146,8 @@
       <div class="ptr-board"><div id="board"></div></div>
       <p id="status" class="status info">بنجهّز لغز…</p>
       <div id="meta" class="ptr-meta"></div>
-      <p><button type="button" class="btn btn-primary" id="ptrNext">لغز تاني</button></p>
+      <p style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="btn btn-primary" id="ptrNext">لغز تاني</button><button type="button" class="btn btn-ghost" id="ptrHint">تلميح</button></p>
+      <p class="small muted" id="ptrHintInfo" style="margin:0"></p>
       <p class="small muted ptr-cc0">الألغاز من <a href="https://database.lichess.org/" target="_blank" rel="noopener">قاعدة ليتشس المفتوحة</a> — ترخيص <span class="latin-num" dir="ltr">CC0</span>.</p>
     </div>
   </section>
@@ -182,7 +183,7 @@
 
 <script src="/ar-numerals.js" defer></script>
 <script src="/counter.js?v=12" defer></script>
-<script src="/puzzle-trainer.js?v=2" defer></script>
+<script src="/puzzle-trainer.js?v=3" defer></script>
 <script src="/share.js" defer></script>
 <script>window.SAMI_INSTALL={name:'موسوعة الشطرنج',apk:'/download/latest.apk',manifest:'/manifest.webmanifest',sw:'/sw.js'};</script>
 <script src="/install-app.js?v=54" defer></script>
