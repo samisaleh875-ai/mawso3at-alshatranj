@@ -2,6 +2,41 @@
 (function () {
   'use strict';
 
+  /* لو الموقع مزحوم أو الفنكشنز وقعت، بنقولها للمستخدم بالعربي بدل ما الصفحة تتجمّد
+     في صمت. مرة واحدة كل ٤٥ ثانية، وشريط صغير فوق خالص، ومش بيمنع أي حاجة. */
+  var BUSY_AT = 0;
+  function busyBanner() {
+    var now = Date.now();
+    if (now - BUSY_AT < 45000) return;
+    BUSY_AT = now;
+    try {
+      if (document.getElementById('busyBar')) return;
+      var d = document.createElement('div');
+      d.id = 'busyBar';
+      d.setAttribute('role', 'status');
+      d.style.cssText = 'position:fixed;inset-inline:0;top:0;z-index:9999;background:#7a1f1f;color:#fff;' +
+        'font:600 15px/1.5 system-ui,sans-serif;text-align:center;padding:10px 14px;box-shadow:0 2px 8px rgba(0,0,0,.25)';
+      d.textContent = 'الموقع مزحوم دلوقتي ومش قادر يرد. جرّب تحدّث الصفحة بعد شوية — مفيش حاجة ضاعت.';
+      d.onclick = function () { d.remove(); };
+      document.body.appendChild(d);
+      setTimeout(function () { if (d.parentNode) d.remove(); }, 15000);
+    } catch (e) {}
+  }
+  (function () {
+    var f = window.fetch;
+    if (!f) return;
+    window.fetch = function (input, init) {
+      var url = typeof input === 'string' ? input : (input && input.url) || '';
+      return f.apply(window, arguments).then(function (r) {
+        if (r && r.status >= 500 && url.indexOf('/api/') >= 0) busyBanner();
+        return r;
+      }, function (err) {
+        if (url.indexOf('/api/') >= 0) busyBanner();
+        throw err;
+      });
+    };
+  })();
+
   var LANGS = [
     { code: 'ar', name: 'العربية', dir: 'rtl' },
     { code: 'en', name: 'English', dir: 'ltr' },
