@@ -3,10 +3,17 @@
   'use strict';
 
   var LANGS = [
-    { code: 'ar', name: 'العربية', dir: 'rtl' },
-    { code: 'en', name: 'English', dir: 'ltr' },
-    { code: 'es', name: 'Español', dir: 'ltr' }
+    { code: 'ar', name: 'العربية', en: 'Arabic', es: 'Árabe', dir: 'rtl' },
+    { code: 'en', name: 'English', en: 'English', es: 'Inglés', dir: 'ltr' },
+    { code: 'es', name: 'Español', en: 'Spanish', es: 'Español', dir: 'ltr' }
   ];
+  /* اسم اللغة بلغة الصفحة: صفحة إنجليزية بتقول Arabic مش العربية */
+  function langName(l) {
+    var d = (document.documentElement.getAttribute('lang') || 'ar').slice(0, 2);
+    if (d === 'en') return l.en || l.name;
+    if (d === 'es') return l.es || l.name;
+    return l.name;
+  }
   /* اللغات اللي ليها صفحات فعلية بس. أي لغة جديدة تتضاف هنا لما صفحاتها تبقى جاهزة. */
   var NO_EN = false;
   try { NO_EN = document.documentElement.getAttribute('data-no-en') === '1'; } catch (e) {}
@@ -332,7 +339,7 @@
       SHOWN.forEach(function (l) {
         var b = document.createElement('button');
         b.type = 'button';
-        b.textContent = l.name;
+        b.textContent = langName(l);
         if (l.code === lang) b.setAttribute('aria-current', 'true');
         b.addEventListener('click', function () { closePop(); window.setLang(l.code); });
         pop.appendChild(b);
@@ -402,7 +409,7 @@
       SHOWN.forEach(function (l) {
         var o = document.createElement('option');
         o.value = l.code;
-        o.textContent = l.name;
+        o.textContent = langName(l);
         sel.appendChild(o);
       });
       sel.addEventListener('change', function () { window.setLang(sel.value); });
