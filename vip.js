@@ -180,4 +180,50 @@ var VIP_PRICES = { month: 50, year: 399 };
     if (rPhone && !rPhone.value) rPhone.value = savedPh;
     check(savedPh);
   }
+
+  /* فورم طلب الاشتراك: رقم + خطة + رقم العملية + صورة الإثبات. */
+  var pay = document.getElementById('vipPay');
+  if (pay) {
+    var vpRes = document.getElementById('vpResult');
+    var vpSend = document.getElementById('vpSend');
+    function say(txt, cls) { if (vpRes) { vpRes.textContent = txt; vpRes.className = 'status ' + (cls || 'info'); } }
+    function readProof(file) {
+      return new Promise(function (res) {
+        if (!file) return res('');
+        if (file.size > 300000) return res('big');
+        var fr = new FileReader();
+        fr.onload = function () { res(String(fr.result || '')); };
+        fr.onerror = function () { res(''); };
+        fr.readAsDataURL(file);
+      });
+    }
+    pay.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var phone = (document.getElementById('vpPhone').value || '').replace(/[^\d]/g, '');
+      var plan = document.getElementById('vpPlan').value === 'year' ? 'year' : 'month';
+      var ref = (document.getElementById('vpRef').value || '').replace(/[^0-9A-Za-z]/g, '');
+      var f = document.getElementById('vpProof');
+      if (!/^01[0125]\d{8}$/.test(phone)) { say('اكتب رقم موبايل مصري صح (١١ رقم).', 'bad'); return; }
+      if (ref.length < 3) { say('اكتب رقم عملية التحويل من رسالة فودافون كاش.', 'bad'); return; }
+      if (vpSend) { vpSend.disabled = true; }
+      say('بنبعت الطلب…');
+      readProof(f && f.files && f.files[0]).then(function (proof) {
+        if (proof === 'big') { say('الصورة كبيرة. صوّرها بجودة أقل وجرب تاني.', 'bad'); if (vpSend) vpSend.disabled = false; return; }
+        return fetch('/api/vip/request', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ phone: phone, plan: plan, ref: ref, proof: proof })
+        }).then(function (r) { return r.json().then(function (d) { return { s: r.status, d: d }; }); }).then(function (x) {
+          if (x.d && x.d.ok) {
+            say('وصل طلبك. رقمه ' + x.d.id + ' — بنراجعه ونفعّل، وهتلاقي حسابك اتفتح لوحده أول ما نخلص. لو حبيت تتابع، اكتب رقمك في «اتأكد من اشتراكك» تحت.', 'good');
+            pay.reset();
+          } else {
+            say((x.d && x.d.message) || 'مش قادرين نبعت الطلب دلوقتي. جرّب تاني بعد شوية.', 'bad');
+          }
+        });
+      }).catch(function () { say('مش قادرين نوصل للسيرفر. جرّب تاني.', 'bad'); })
+        .then(function () { if (vpSend) vpSend.disabled = false; });
+    });
+  }
+
 })();

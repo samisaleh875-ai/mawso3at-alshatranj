@@ -139,7 +139,38 @@
       <h1 data-i18n="vip_h1">اشتراك VIP</h1>
       <p class="lead" data-i18n="vip_lead">الموقع والتطبيق مجانيين. الاشتراك المدفوع اختياري، وبيفتح حد أعلى في الألغاز والتلميحات بس — مش أكتر.</p>
 
-      <div class="card" id="vipSoon" style="margin-top:22px;border-color:var(--gold)"><h2 style="margin-top:0">الاشتراك مش مفتوح دلوقتي</h2><p style="margin:0">VIP هيتفتح لما الميزات المدفوعة تبقى جاهزة ومتجرّبة. لحد ساعتها الموقع كله مجاني، ومفيش أي دفع ولا طلب تفعيل — ولو حد حاول يدفع، مش هنستلم فلوس على حاجة مش جاهزة.</p></div>
+      <div class="card" id="vipOffer" style="margin-top:22px;border-color:var(--gold)">
+        <h2 style="margin-top:0">السعر</h2>
+        <ul class="checks" style="margin-bottom:10px">
+          <li><b>الشهر:</b> <span class="latin-num" dir="ltr">50</span> جنيه — ٣٠ يوم من يوم التفعيل.</li>
+          <li><b>السنة:</b> <span class="latin-num" dir="ltr">399</span> جنيه — ٣٦٥ يوم من يوم التفعيل.</li>
+        </ul>
+        <p style="margin:0">مفيش تجديد أوتوماتيك ومفيش خصم تلقائي. بتدفع مرة واحدة، والاشتراك بيخلص لوحده في الميعاد.</p>
+      </div>
+
+      <h2 style="margin-top:34px" id="howTo">إزاي تبقى VIP في دقيقتين</h2>
+      <ol class="checks" style="margin-bottom:14px">
+        <li><b>حوّل المبلغ</b> على فودافون كاش: <b class="latin-num" dir="ltr" style="font-size:1.1em">01015484014</b> — الاسم: <b>سامي صالح</b>.</li>
+        <li><b>خد رقم العملية</b> من رسالة فودافون كاش اللي بتوصلك بعد التحويل.</li>
+        <li><b>ابعت الطلب</b> من الفورم تحت: رقمك، الخطة، رقم العملية، وصورة الإثبات لو قدرت.</li>
+        <li><b>استنى التفعيل</b> — بنراجع الطلب ونفعّل عادةً في أقل من ساعة. أول ما يتفعّل، حسابك بيفتح الحد اليومي لوحده، ومش محتاج تعمل حاجة.</li>
+      </ol>
+
+      <div class="card" id="vipFormCard">
+        <h3 style="margin-top:0">ابعت طلب الاشتراك</h3>
+        <form id="vipPay" autocomplete="off">
+          <p><label for="vpPhone">رقم الموبايل اللي حوّلت منه</label>
+            <input id="vpPhone" type="tel" inputmode="numeric" maxlength="14" dir="ltr" placeholder="01xxxxxxxxx" required></p>
+          <p><label for="vpPlan">الخطة</label>
+            <select id="vpPlan"><option value="month">شهر — 50 جنيه</option><option value="year">سنة — 399 جنيه</option></select></p>
+          <p><label for="vpRef">رقم عملية التحويل</label>
+            <input id="vpRef" type="text" dir="ltr" maxlength="40" placeholder="من رسالة فودافون كاش" required></p>
+          <p><label for="vpProof">صورة إثبات التحويل (اختياري، بتسرّع المراجعة)</label>
+            <input id="vpProof" type="file" accept="image/png,image/jpeg,image/webp"></p>
+          <p><button class="btn btn-primary" type="submit" id="vpSend">ابعت الطلب</button></p>
+          <p id="vpResult" class="status info" role="status" aria-live="polite"></p>
+        </form>
+      </div>
 
       <h2 style="margin-top:34px" data-i18n="vip_features_t">إيه اللي بتاخده مع VIP دلوقتي</h2>
       <ul class="checks">
