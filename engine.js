@@ -274,13 +274,31 @@
     return q;
   }
 
+  /* نفس النتيجة بالحرف، بس من غير ما نعمل نسخة كاملة من الرقعة لكل نقلة:
+     بنطبّق النقلة على مصفوفة مؤقتة واحدة وبنرجّعها بعد كل اختبار. */
   function legalMoves(p) {
     var moves = pseudoMoves(p);
     var out = [];
+    var src = p.b, b = src.slice(), turn = p.turn, other = opp(turn);
+    var ks0 = kingSquare(src, turn);   /* ملكنا ما بيتحركش إلا في نقلة الملك نفسها */
     for (var i = 0; i < moves.length; i++) {
-      var q = makeMove(p, moves[i]);
-      var ks = kingSquare(q.b, p.turn);
-      if (ks < 0 || !attacked(q.b, ks, opp(p.turn))) out.push(moves[i]);
+      var m = moves[i];
+      var from = m.from, to = m.to;
+      var piece = src[from], captured = src[to];
+      var epSq = -1, epPiece = null, rFrom = -1, rTo = -1, rPiece = null;
+      b[to] = piece; b[from] = null;
+      if (m.ep) { epSq = to + (piece.c === 'w' ? 8 : -8); epPiece = src[epSq]; b[epSq] = null; }
+      if (m.castle) {
+        rFrom = (m.rookFrom != null) ? m.rookFrom : (m.castle === 'k' ? from + 3 : from - 4);
+        rTo = (m.rookTo != null) ? m.rookTo : (m.castle === 'k' ? from + 1 : from - 1);
+        rPiece = src[rFrom];
+        b[rTo] = rPiece; b[rFrom] = null;
+      }
+      var ks = (piece.t === 'k') ? to : ks0;
+      if (ks < 0 || !attacked(b, ks, other)) out.push(m);
+      b[from] = piece; b[to] = captured;
+      if (epSq >= 0) b[epSq] = epPiece;
+      if (m.castle) { b[rFrom] = rPiece; b[rTo] = null; }
     }
     return out;
   }
