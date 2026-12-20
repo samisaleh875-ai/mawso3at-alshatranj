@@ -4,8 +4,7 @@
   var ar = (document.documentElement.lang || 'ar').slice(0, 2) === 'ar';
   function fmt(n) { try { return Number(n || 0).toLocaleString(ar ? 'ar-EG-u-nu-latn' : 'en'); } catch (e) { return String(n || 0); } }
   function put(id, v) { var el = document.getElementById(id); if (el) el.textContent = v; }
-  fetch('/api/stats', { cache: 'no-store' })
-    .then(function (r) { return r.json(); })
+  (window.cachedJson ? window.cachedJson('/api/stats', 60000) : fetch('/api/stats', { cache: 'no-store' }).then(function (r) { return r.json(); }))
     .then(function (d) {
       if (!d || d.error) return;
       put('stVisToday', fmt(d.views && d.views.today));

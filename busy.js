@@ -41,3 +41,15 @@
     });
   };
 })();
+
+/* كاش في المتصفح للمسارات العامة اللي مش محتاجة بيانات لحظية: الزائر اللي بيفتح
+   ٥ صفحات بيعمل طلب واحد بدل ٥، والعدد ده هو اللي بيتحسب على حد الحساب. */
+window.cachedJson = function (url, ttlMs) {
+  var key = 'cj:' + url, now = Date.now(), hit = null;
+  try { hit = JSON.parse(sessionStorage.getItem(key) || 'null'); } catch (e) {}
+  if (hit && hit.t && now - hit.t < (ttlMs || 60000) && hit.d) return Promise.resolve(hit.d);
+  return fetch(url, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+    try { sessionStorage.setItem(key, JSON.stringify({ t: now, d: d })); } catch (e) {}
+    return d;
+  });
+};

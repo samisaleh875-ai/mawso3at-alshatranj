@@ -3,7 +3,7 @@
   'use strict';
   var SC = window.SCAuth, root = document.getElementById('lbRoot');
   if (!SC || !root) return;
-  SC.api('/api/leaderboard').then(function (r) {
+  (window.cachedJson ? window.cachedJson('/api/leaderboard', 60000) : SC.api('/api/leaderboard')).then(function (r) {
     root.innerHTML = '';
     if (!r.players) { root.textContent = r.message || 'مش قادر أحمّل اللوحة دلوقتي.'; return; }
     if (!r.players.length) {

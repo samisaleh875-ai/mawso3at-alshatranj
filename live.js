@@ -151,9 +151,19 @@
 
   /* البولينج بيتوقف لما التاب يبقى في الخلفية: تاب سايبه مفتوح كان بيبعت
      ٧٢ ألف طلب في اليوم لوحده، وده اللي كان بيستهلك حد الحساب اليومي. */
+  /* التردد بيتغيّر مع الحالة: مباراة شغالة ٢ ثانية (النقلة متتأخرش)،
+     وغرفة مستنية خصم ١٥ ثانية (مفيش حاجة بتتغير)، وتاب مخفي صفر. */
+  var POLL_FAST = 2000, POLL_IDLE = 15000;
+  function pollGap() { return (S.status === 'playing') ? POLL_FAST : POLL_IDLE; }
   function startPolling() {
     if (S.timer) clearInterval(S.timer);
-    S.timer = setInterval(function () { if (!document.hidden) poll(); }, 5000);
+    S.timer = setInterval(function () {
+      if (document.hidden) return;
+      poll();
+      var gap = pollGap();
+      if (gap !== S.gap) { S.gap = gap; startPolling(); }
+    }, pollGap());
+    S.gap = pollGap();
     if (!document.hidden) poll();
   }
   document.addEventListener('visibilitychange', function () {
