@@ -1308,3 +1308,9 @@ html[data-hc="1"] #bkCount{color:#fff}
 .apk-strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 18px;background:var(--panel,#0e2129);border:1px solid var(--line,#2a4550);border-radius:16px;padding:16px 18px}
 .apk-h2{margin:0 0 4px;font-size:20px}
 .apk-strip .apk-meta{margin:0}
+/* الموبايل: أزرار التنقل بتبقى في آخر الصفحة جوّه المحتوى، مش عائمة — عشان ما
+   تغطّيش أي كارت أو زرار (زي شبكة الأوقات في الرئيسية). */
+@media (max-width:640px){
+  .navpad{position:static;margin:16px 10px 10px;justify-content:center;box-shadow:none}
+  body.has-navpad{padding-bottom:8px}
+}

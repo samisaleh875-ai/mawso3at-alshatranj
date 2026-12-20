@@ -41,7 +41,9 @@
     '<button type="button" class="npbtn" id="npFwd" aria-label="تقدم" title="تقدم">' + IC.fwd + '</button>' +
     '<button type="button" class="npbtn" id="npUp" aria-label="أول الصفحة" title="أول الصفحة">' + IC.up + '</button>' +
     '<button type="button" class="npbtn" id="npDown" aria-label="آخر الصفحة" title="آخر الصفحة">' + IC.down + '</button>';
-  document.body.appendChild(pad);
+  var foot = document.querySelector('footer.site-footer') || document.querySelector('footer');
+  if (foot && foot.parentNode) foot.parentNode.insertBefore(pad, foot);
+  else document.body.appendChild(pad);
   document.body.classList.add('has-navpad');
 
   var b = document.getElementById('npBack'), f = document.getElementById('npFwd');
@@ -93,46 +95,4 @@
     document.body.classList.toggle('board-in-view', seen.size > 0);
   }, { threshold: 0.08 });
   [].forEach.call(boards, function (b) { io.observe(b); });
-})();
-
-/* على الموبايل: الشريط العائم يختفي وقت النزول في الصفحة عشان ما يغطّيش أي كارت
-   أو زرار (زي شبكة الأوقات في الرئيسية)، ويرجع أول ما الزائر يطلع لفوق. */
-(function () {
-  'use strict';
-  var pad = document.querySelector('.navpad');
-  if (!pad) return;
-  var lastY = window.pageYOffset || 0, ticking = false, timer = null;
-  function setHidden(h) { document.body.classList.toggle('hide-floats', !!h); }
-  function update() {
-    ticking = false;
-    var y = window.pageYOffset || 0;
-    if (y < 40) { setHidden(false); lastY = y; return; }
-    if (y > lastY + 4) setHidden(true);
-    else if (y < lastY - 4) setHidden(false);
-    lastY = y;
-  }
-  window.addEventListener('scroll', function () {
-    if (ticking) return;
-    ticking = true;
-    setTimeout(update, 80);
-  }, { passive: true });
-  /* لو الزائر وقف والشريط فوق كارت فيه روابط، نخليه مخفي */
-  function atRest() {
-    if (document.body.classList.contains('hide-floats')) return;
-    var r = pad.getBoundingClientRect();
-    if (r.top > window.innerHeight || r.bottom < 0) return;
-    var prev = pad.style.pointerEvents;
-    pad.style.pointerEvents = 'none';
-    var pts = [[r.left + 10, r.top + 10], [r.left + r.width - 10, r.top + 10], [r.left + r.width / 2, r.top + r.height / 2], [r.left + 10, r.bottom - 10]];
-    var hit = false;
-    for (var i = 0; i < pts.length && !hit; i++) {
-      var el = document.elementFromPoint(pts[i][0], pts[i][1]);
-      if (!el || el === document.body || el === document.documentElement || pad.contains(el)) continue;
-      if (el.closest && el.closest('a,button,input,select,textarea,.card,.btn')) hit = true;
-    }
-    pad.style.pointerEvents = prev;
-    if (hit) setHidden(true);
-  }
-  window.addEventListener('scroll', function () { clearTimeout(timer); timer = setTimeout(atRest, 700); }, { passive: true });
-  window.addEventListener('load', function () { setTimeout(atRest, 400); });
 })();
