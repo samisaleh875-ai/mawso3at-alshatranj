@@ -50,6 +50,29 @@
     if (m) { m.appendChild(d); setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 4000); }
   }
 
+  /* الحاجز اليومي: كل لغز بياخد تصريح من السيرفر الأول. لو الحد خلص، بنقول
+     للزائر بالعربي وصل لحد فين — مش بنرمي خطأ. ولو الشبكة وقعت، بنسيب اللعب
+     يكمل (الحد قاعدة تجارية مش حماية أمنية). */
+  var gateBusy = false;
+  function ticket(cb) {
+    if (gateBusy) return;
+    gateBusy = true;
+    var done = function (d) { gateBusy = false; cb(d || { allowed: true, offline: true }); };
+    try {
+      fetch('/api/puzzle/ticket', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' })
+        .then(function (r) { return r.json(); })
+        .then(done, function () { done({ allowed: true, offline: true }); });
+    } catch (e) { done({ allowed: true, offline: true }); }
+  }
+  function limitMsg(d) {
+    var el = document.getElementById('status');
+    if (!el) return;
+    el.className = 'status info';
+    el.innerHTML = 'وصلت لحد ألغاز النهاردة (' + (d.limit || 10) + ' لغز). '
+      + 'بيرجع من الأول بعد نص الليل بتوقيت القاهرة. '
+      + '<a href="/vip">اشتراك VIP</a> هيفتح ألغاز بلا حدود — لسه مش مفتوح، هيعلن هنا أول ما يبقى جاهز.';
+  }
+
   function start(list) {
     if (!player) {
       player = new window.Chess.PuzzlePlayer(root, list);
@@ -79,7 +102,15 @@
   }
 
   function boot() {
-    if (window.RATED_PUZZLES && window.RATED_PUZZLES.length) { start(window.RATED_PUZZLES); return; }
+    var first = function (d) {
+      if (d && d.allowed === false) { limitMsg(d); return; }
+      if (window.RATED_PUZZLES && window.RATED_PUZZLES.length) { start(window.RATED_PUZZLES); return; }
+      loadData();
+    };
+    ticket(first);
+    return;
+  }
+  function loadData() {
     var s = document.createElement('script');
     s.src = DATA_SRC;
     s.async = true;
@@ -93,7 +124,10 @@
 
   if (elNext) elNext.addEventListener('click', function () {
     if (!done && cur) { var before = st.r; score(false); show(Math.round(st.r - before)); done = true; }
-    if (window.RATED_PUZZLES) start(window.RATED_PUZZLES);
+    ticket(function (d) {
+      if (d && d.allowed === false) { limitMsg(d); return; }
+      if (window.RATED_PUZZLES) start(window.RATED_PUZZLES);
+    });
   });
 
   if (document.readyState === 'complete') setTimeout(boot, 60);
