@@ -90,12 +90,7 @@
     btn.setAttribute('aria-label', L[uiLang()].t);
     btn.setAttribute('aria-haspopup', 'true');
     btn.setAttribute('aria-expanded', 'false');
-    btn.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">'
-      + '<path d="M12 3.2c-4.9 0-8.8 3.1-8.8 7.1 0 3.4 2.8 5.6 6.2 5.6h1.1c.9 0 1.5.7 1.5 1.4 0 .9-.7 1.3-.7 2.2 0 1 .8 1.7 1.9 1.7 4.5 0 7.6-3.6 7.6-8.2 0-5.5-4-9.8-8.8-9.8Z" '
-      + 'fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>'
-      + '<circle cx="8.1" cy="9.4" r="1.5" fill="#b3893f"/><circle cx="12" cy="7.6" r="1.5" fill="#0d6b52"/>'
-      + '<circle cx="15.9" cy="9.4" r="1.5" fill="#a8763f"/><circle cx="7.9" cy="13.4" r="1.5" fill="#1b6d8c"/>'
-      + '</svg>';
+    btn.innerHTML = '<span class="sami-site-logo-small" aria-hidden="true"></span>'
 
     menu = document.createElement('div');
     menu.className = 'pmenu';
