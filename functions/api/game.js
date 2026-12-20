@@ -9,6 +9,9 @@ export const onRequest = async function (ctx) {
   const s = await session(request, env);
   if (!s) return fail('auth', 'لازم تدخل بحسابك الأول.', 401);
   const b = await readJson(request);
+  /* مسار الكمبيوتر بس. أي طلب جاي من غرفة لاعبين بيترفض تقييمه — الغرف بتتحسب
+     على السيرفر في liveRate.js، ومباراة فيها ضيف غير مسجّل مش بتتحسب خالص. */
+  if (b && (b.code || b.room || b.vs === 'human')) return json({ ok: true, counted: false });
   const outcome = b.outcome === 'win' ? 'win' : b.outcome === 'loss' ? 'loss' : 'draw';
   const plies = int(b.plies, 0, 600, 0);
   if (plies < 6) return json({ ok: true, counted: false });

@@ -124,6 +124,13 @@
         ratingLine = '<p class="small" style="margin:8px 0 0">' + L('تقييمك: ', 'Your rating: ') + side.before + ' ← ' + side.after + ' (' + (d > 0 ? '+' : '') + d + ')</p>';
       }
     }
+    if (st.rated === false) {
+      var whyNot = st.rating_note === 'guest' ? L('المباراة دي مش محسوبة في التقييم — الخصم مش مسجّل بحساب.', 'This game is not rated — the opponent is not signed in.')
+        : (st.rating_note === 'pair_limit' ? L('المباراة دي مش محسوبة — لعبتم سوا كتير النهاردة.', 'This game is not rated — you two played too often today.')
+        : (st.rating_note === 'missing_user' ? L('المباراة دي مش محسوبة — حساب أحد الطرفين مش موجود.', 'This game is not rated — one account was not found.')
+        : L('المباراة دي مش محسوبة في التقييم.', 'This game is not rated.')));
+      ratingLine += '<p class="small muted" style="margin:6px 0 0">' + whyNot + '</p>';
+    }
     var share = location.origin + '/result?code=' + encodeURIComponent(CODE);
     box.hidden = false;
     box.innerHTML =
@@ -181,6 +188,8 @@
     if ($('roomLink')) $('roomLink').textContent = link;
     if ($('copyLink')) $('copyLink').onclick = function () { try { navigator.clipboard.writeText(link); $('copyLink').textContent = 'اتنسخ ✓'; } catch (e) {} };
     S.board = new C.Board($('liveBoard'), {});
+    /* اللاعب بالأسود بيشوف اللوحة من جهته */
+    try { if (S.board.setFlip) S.board.setFlip(String(color || '').toLowerCase() === 'b'); } catch (e) {}
     startPolling();
   }
 
@@ -268,7 +277,7 @@
   /* إنشاء غرفة */
   if ($('liveCreate')) $('liveCreate').addEventListener('click', function () {
     msg('liveStartMsg', L('بنعمل الغرفة…','Creating the room…'), 'info');
-    post('/api/live/create', { minutes: parseInt($('liveMin').value, 10) || 3, inc: parseInt($('liveInc').value, 10) || 0, name: name() })
+    post('/api/live/create', { minutes: parseInt(($('liveMin') || {}).value, 10) || 3, inc: parseInt(($('liveInc') || {}).value, 10) || 0, name: name() })
       .then(function (d) {
         if (d && d.ok) enterRoom(d.code, d.token, 'w');
         else msg('liveStartMsg', (d && d.message) || L('مش قادرين نعمل غرفة.','Could not create a room.'), 'bad');

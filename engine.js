@@ -327,20 +327,24 @@
     global.addEventListener('resize', this._resize);
     this.fit();
   }
+  /* اللوحة بتتبني بالترتيب اللي بيتشاف. لو flip (اللاعب أسود) الترتيب بيتعكس،
+     لكن this.squares بيفضل مفهرس برقم المربع الحقيقي عشان الرسم يشتغل زي ما هو. */
   Board.prototype.build = function () {
     this.el.innerHTML = '';
-    this.squares = [];
-    for (var i = 0; i < 64; i++) {
+    this.squares = new Array(64);
+    for (var j = 0; j < 64; j++) {
+      var i = this.flip ? (63 - j) : j;
       var d = document.createElement('div');
       var f = i % 8, r = Math.floor(i / 8);
+      var vrow = Math.floor(j / 8), vcol = j % 8;
       d.className = 'sq ' + ((f + r) % 2 === 0 ? 'light' : 'dark');
       d.dataset.sq = String(i);
-      if (r === 7) {
+      if (vrow === 7) {
         var cf = document.createElement('span');
         cf.className = 'coords f'; cf.textContent = FILES[f];
         d.appendChild(cf);
       }
-      if (f === 0) {
+      if (vcol === 0) {
         var cr = document.createElement('span');
         cr.className = 'coords r'; cr.textContent = String(8 - r);
         d.appendChild(cr);
@@ -349,8 +353,15 @@
       pc.className = 'pc';
       d.appendChild(pc);
       this.el.appendChild(d);
-      this.squares.push(d);
+      this.squares[i] = d;
     }
+  };
+  Board.prototype.setFlip = function (flip) {
+    flip = !!flip;
+    if (!!this.flip === flip) return;
+    this.flip = flip;
+    this.build();
+    if (this.lastPos) this.render(this.lastPos, this.lastMarks || {});
   };
   Board.prototype.fit = function () {
     var w = this.el.clientWidth || 320;
@@ -358,6 +369,7 @@
   };
   Board.prototype.render = function (pos, marks) {
     marks = marks || {};
+    this.lastPos = pos; this.lastMarks = marks;
     if (global.Sound && global.Sound.onBoard && !this.opts.silent) { try { global.Sound.onBoard(this, pos, marks, global.Chess); } catch (e) {} }
     for (var i = 0; i < 64; i++) {
       var d = this.squares[i];

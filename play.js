@@ -149,7 +149,11 @@
 
   function renderLevels() {
     var ln = document.getElementById('lvlNow');
-    if (ln) ln.textContent = T('play_level') + ': ' + T(LEVELS[S.level].k);
+    if (ln) {
+      var t1 = T('play_level'), t2 = T(LEVELS[S.level].k);
+      /* قبل ما قاموس اللغة يتحمّل، T بترجّع المفتاح نفسه — سيب النص اللي في الصفحة */
+      if (t1 && t1 !== 'play_level' && t2 && t2 !== LEVELS[S.level].k) ln.textContent = t1 + ': ' + t2;
+    }
     if (!elLevels) return;
     elLevels.innerHTML = '';
     LEVELS.forEach(function (lv, i) {

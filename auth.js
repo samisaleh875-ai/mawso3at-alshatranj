@@ -36,7 +36,16 @@
     return String.fromCodePoint(0x1F1E6 + c.charCodeAt(0) - 65, 0x1F1E6 + c.charCodeAt(1) - 65);
   };
   SC.date = function (ts) {
-    var d = new Date(ts * 1000);
+    /* السيرفر بيرجّع ثواني في حتة، ونص ISO في حتة تانية — نتقبل الاتنين */
+    var d;
+    if (ts == null || ts === '') return '';
+    if (typeof ts === 'string' && /[-:T]/.test(ts)) d = new Date(ts);
+    else {
+      var n = Number(ts);
+      if (!isFinite(n)) return '';
+      d = new Date(n > 1e11 ? n : n * 1000);
+    }
+    if (isNaN(d.getTime())) return '';
     try { return new Intl.DateTimeFormat('ar-EG-u-nu-latn', { year: 'numeric', month: 'long', day: 'numeric' }).format(d); } catch (e) { return d.toLocaleDateString(); }
   };
   SC.avatarEl = function (i, size) {

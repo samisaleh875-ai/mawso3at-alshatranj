@@ -85,6 +85,11 @@
           var before = st.r;
           score(wrongs === 0);
           show(Math.round(st.r - before));
+          /* الزائر بيحل، بس النتيجة مش بتتحفظ في حساب — نقولها له صريحة */
+          if (!(window.SCAuth && window.SCAuth.user)) {
+            var se = document.getElementById('status');
+            if (se) se.innerHTML += ' <span class="small muted">— اتحل، بس مش متحفظ. <a href="/account">سجّل دخول</a> عشان يتحفظ في حسابك.</span>';
+          }
         }
       };
     }

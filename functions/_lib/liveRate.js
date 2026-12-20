@@ -2,6 +2,7 @@
    Called once when a room finishes. It never trusts the client: the result,
    the players' keys and the think times all come from the room the server kept. */
 import { getJson, putJson, bump } from './store.js';
+import { saveRoom } from './live.js';
 import { addGame } from './rating.js';
 
 const FLAG_KEY = 'cheat:flags';
@@ -67,11 +68,11 @@ export async function settleLive(env, room) {
   const wKey = String(room.wu || '').toLowerCase();
   const bKey = String(room.bu || '').toLowerCase();
   room.rated = false;
-  if (!wKey || !bKey || wKey === bKey) { room.rating_note = 'guest'; return null; }
+  if (!wKey || !bKey || wKey === bKey) { room.rating_note = 'guest'; try { await saveRoom(env, room); } catch (e) {} return null; }
 
   const w = await getJson(env, 'u:' + wKey, null);
   const b = await getJson(env, 'u:' + bKey, null);
-  if (!w || !b) { room.rating_note = 'missing_user'; return null; }
+  if (!w || !b) { room.rating_note = 'missing_user'; try { await saveRoom(env, room); } catch (e) {} return null; }
 
   /* two accounts farming each other */
   const pairId = [wKey, bKey].sort().join('|');
@@ -79,7 +80,7 @@ export async function settleLive(env, room) {
   const pair = await getJson(env, 'pair:' + pairId, null) || { day: day, n: 0 };
   const n = pair.day === day ? (Number(pair.n) || 0) + 1 : 1;
   await putJson(env, 'pair:' + pairId, { day: day, n: n }, { ttl: 7 * 86400 });
-  if (n > PAIR_DAY) { room.rating_note = 'pair_limit'; return null; }
+  if (n > PAIR_DAY) { room.rating_note = 'pair_limit'; try { await saveRoom(env, room); } catch (e) {} return null; }
 
   const wOut = outcomeFor(room, 'w');
   const bOut = outcomeFor(room, 'b');
