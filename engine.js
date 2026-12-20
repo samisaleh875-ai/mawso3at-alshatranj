@@ -443,6 +443,18 @@
     // moves arrive as a space-separated UCI string; work with an array
     var mv = typeof p.moves === 'string' ? p.moves.trim().split(/\s+/) : p.moves.slice();
     this.puzzle = { id: p.id, fen: p.fen, moves: mv, tier: p.tier, rating: p.rating };
+    /* بدائل: كل نقلة أولى تانية بتحقق المات، ومعاها خطها الكامل. أول نقلة في
+       كل سطر هي نقلة اللاعب (التمهيد mv[0] بيتحط قبلها). المدرّب بيقبل أي سطر
+       منهم، وكمان أي نقلة بتحقق مات حتى لو مش مخزّنة. */
+    this.lines = [mv];
+    if (p.alts && p.alts.length) {
+      for (var ai = 0; ai < p.alts.length; ai++) {
+        var alt = typeof p.alts[ai] === 'string' ? p.alts[ai].trim().split(/\s+/) : p.alts[ai].slice();
+        if (alt.length) this.lines.push([mv[0]].concat(alt));
+      }
+    }
+    this.cur = mv;
+    this.played = [mv[0]];
     this.step = 0;
     this.locked = false;
     this.selected = null;
@@ -562,19 +574,56 @@
   };
 
   PuzzlePlayer.prototype.expected = function () {
-    return uci(this.puzzle.moves[this.step]);
+    return uci((this.cur || this.puzzle.moves)[this.step]);
+  };
+
+  /* أي سطر من سطور الحل بيتطابق مع اللي اتلعب لحد دلوقتي؟ بيرجّع نقلة السطر
+     اللي عليه الدور، وبيحوّل اللعب على السطر ده. */
+  PuzzlePlayer.prototype.pickLine = function (got) {
+    var lines = this.lines || [this.puzzle.moves];
+    for (var i = 0; i < lines.length; i++) {
+      var L = lines[i], ok = true;
+      for (var j = 0; j < this.step; j++) {
+        var was = String(this.played[j] || '').toLowerCase();
+        if (was !== String(L[j] || '').toLowerCase()) { ok = false; break; }
+      }
+      if (!ok) continue;
+      var u = uci(L[this.step]);
+      if (u && u.from === got.from && u.to === got.to) { this.cur = L; return u; }
+    }
+    return null;
+  };
+
+  /* نقلة بتحقق كش مات على الطبيعة — بتتقبل حتى لو مش موجودة في أي سطر مخزّن.
+     الحكم على المات نفسه مش على قايمة نقلات. */
+  PuzzlePlayer.prototype.mateMove = function (from, to) {
+    var legal = legalMoves(this.pos);
+    for (var i = 0; i < legal.length; i++) {
+      if (legal[i].from !== from || legal[i].to !== to) continue;
+      var p2 = makeMove(this.pos, legal[i]);
+      if (legalMoves(p2).length === 0 && inCheck(p2)) return legal[i];
+    }
+    return null;
   };
 
   PuzzlePlayer.prototype.tryMove = function (from, to) {
     if (from == null) return;
-    var want = this.expected();
     var got = { from: from, to: to };
-    if (want && got.from === want.from && got.to === want.to) {
-      var mv = this.findMove(this.pos, want);
-      if (!mv) return;
+    var want = this.pickLine(got);
+    var mv = want ? this.findMove(this.pos, want) : null;
+    var mate = false;
+    if (mv) {
+      this.played[this.step] = String((this.cur || this.puzzle.moves)[this.step]);
+    } else {
+      mv = this.mateMove(from, to);
+      mate = !!mv;
+      if (mv) this.played[this.step] = sqName(mv.from) + sqName(mv.to) + (mv.promo || '');
+    }
+    if (mv) {
       this.pos = makeMove(this.pos, mv);
       this.lastMove = { from: mv.from, to: mv.to };
       this.step++;
+      if (mate) this.step = (this.cur || this.puzzle.moves).length;
       this.selected = null;
       this.targets = [];
       this.paint();
@@ -594,7 +643,7 @@
 
   PuzzlePlayer.prototype.advance = function () {
     var self = this;
-    if (this.step >= this.puzzle.moves.length) {
+    if (this.step >= (this.cur || this.puzzle.moves).length) {
       this.locked = true;
       this.streak += 1;
       this.recordSolved();
@@ -603,7 +652,9 @@
       this.setStatus('puzzleSolved', 'ok');
       return;
     }
-    var reply = uci(this.puzzle.moves[this.step]);
+    var line = this.cur || this.puzzle.moves;
+    var reply = uci(line[this.step]);
+    this.played[this.step] = String(line[this.step]);
     var mv = this.findMove(this.pos, reply);
     if (!mv) { // safety
       this.setStatus('puzzleSolved', 'ok');
@@ -617,7 +668,7 @@
       self.step++;
       self.paint();
       self.locked = false;
-      if (self.step >= self.puzzle.moves.length) {
+      if (self.step >= (self.cur || self.puzzle.moves).length) {
         self.locked = true;
         self.streak += 1;
         self.recordSolved();
@@ -652,8 +703,9 @@
     if (!this.puzzle) return;
     var pos = parseFEN(this.puzzle.fen);
     var parts = [];
-    for (var i = 0; i < this.puzzle.moves.length; i++) {
-      var u = uci(this.puzzle.moves[i]);
+    var line = this.cur || this.puzzle.moves;
+    for (var i = 0; i < line.length; i++) {
+      var u = uci(line[i]);
       var mv = this.findMove(pos, u);
       if (!mv) break;
       var piece = pos.b[mv.from];
