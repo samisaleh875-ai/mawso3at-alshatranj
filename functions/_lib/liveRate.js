@@ -64,10 +64,11 @@ async function flag(env, room, key, user, f) {
 }
 
 export async function settleLive(env, room) {
-  if (!room || room.status !== 'over' || room.rated || room.result === undefined) return null;
+  if (!room || room.status !== 'over' || room.settled || room.result === undefined) return null;
   const wKey = String(room.wu || '').toLowerCase();
   const bKey = String(room.bu || '').toLowerCase();
   room.rated = false;
+  room.settled = true;
   if (!wKey || !bKey || wKey === bKey) { room.rating_note = 'guest'; try { await saveRoom(env, room); } catch (e) {} return null; }
 
   const w = await getJson(env, 'u:' + wKey, null);

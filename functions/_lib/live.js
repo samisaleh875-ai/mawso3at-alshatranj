@@ -74,6 +74,7 @@ export function stateOf(room) {
     inc: room.inc || 0,
     plies: (room.moves || []).length,
     rated: !!room.rated,
+    rating_note: room.rating_note || null,
     rating: room.rating || null,
     chat: (room.chat || []).slice(-20)
   };
