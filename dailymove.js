@@ -31,7 +31,22 @@
 
     var d = new Date();
     var day = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
-    fetch('/dm/' + (day % N) + '.json').then(function (r) { return r.json(); }).then(function (item) { run(item, root, C, d); }).catch(function () { var s = root.closest('section'); if (s) s.hidden = true; });
+    /* بنقرا قايمة الملفات اللي موجودة فعلاً الأول، عشان مانطلبش ملف مش موجود
+       (طلب فاشل = 404 صامت + وقت ضايع على شبكة ضعيفة). */
+    fetch('/dm/index.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (m) {
+      var list = (m && m.files) || [];
+      if (!list.length) throw new Error('empty');
+      /* الفهرس بيتولّد من الملفات اللي في النشرة نفسها. ولو مستخدم عنده فهرس
+         قديم متخزّن سمّى ملف مش موجود، بنجرّب اللي بعده بدل ما القسم يختفي. */
+      function attempt(i) {
+        if (i >= list.length) return Promise.reject(new Error('missing'));
+        var n = list[(day + i) % list.length];
+        return fetch('/dm/' + n + '.json', { cache: 'no-cache' }).then(function (r) {
+          return r.ok ? r.json() : attempt(i + 1);
+        }, function () { return attempt(i + 1); });
+      }
+      return attempt(0).then(function (item) { run(item, root, C, d); });
+    }).catch(function () { var s = root.closest('section'); if (s) s.hidden = true; });
   }
 
   function run(item, root, C, d) {
