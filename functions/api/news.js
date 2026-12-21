@@ -58,6 +58,6 @@ export const onRequest = async function (ctx) {
       try { await putJson(env, KEY, cache); } catch (e) {}
     }
   }
-  if (!cache || !cache.items) return json({ ok: false, items: [], fetchedAt: null });
-  return json({ ok: true, items: cache.items, fetchedAt: cache.fetchedAt || new Date(cache.at).toISOString() });
+  if (!cache || !cache.items) return json({ ok: false, items: [], fetchedAt: null }, 200, { 'cache-control': 'public, max-age=300, s-maxage=1200' });
+  return json({ ok: true, items: cache.items, fetchedAt: cache.fetchedAt || new Date(cache.at).toISOString() }, 200, { 'cache-control': 'public, max-age=300, s-maxage=1200' });
 };

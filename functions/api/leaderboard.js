@@ -55,5 +55,5 @@ export const onRequest = async function (ctx) {
       players = await liveRows(env, seeded);
     }
   }
-  return json({ ok: true, players: players });
+  return json({ ok: true, players: players }, 200, { 'cache-control': 'public, max-age=300, s-maxage=3600' });
 };

@@ -39,5 +39,5 @@ export const onRequest = async function (ctx) {
     accounts: await getNum(env, 'c:accounts:total'),
     games: await getNum(env, 'c:games:total'),
     countries: Array.isArray(countries) ? countries.length : 0
-  });
+  }, 200, { 'cache-control': 'public, max-age=300, s-maxage=1800' });
 };
