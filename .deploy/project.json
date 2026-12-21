@@ -1,0 +1,47 @@
+{
+  "id": "mawso3at-alshatranj",
+  "name_ar": "موسوعة الشطرنج",
+  "url": "https://mawso3at-alshatranj.pages.dev",
+  "repo": "samisaleh875-ai/mawso3at-alshatranj",
+  "platform": "cloudflare-pages",
+  "platform_project": "mawso3at-alshatranj",
+  "branch": "main",
+  "deploy_root": ".",
+  "require": {
+    "core": [
+      "index.html"
+    ],
+    "dirs": [],
+    "functions": false
+  },
+  "pages": [
+    "/"
+  ],
+  "api": [],
+  "approved": {
+    "version": "760ee36a-de46-4779-8df2-320f6c73398d",
+    "commit": "3c8b94e4914bf704998a3865950c478f1276b006",
+    "tree_hash": "e0fed9edb101b89ddbf0f030bfa11a864a9440fb84c709a50d452997bb20cf68",
+    "files": 691,
+    "approved_at": "2026-12-21T19:35:34Z",
+    "snapshot": "/workspace/fix/shatranj/.deploy/approved/3c8b94e4914b/mawso3at-alshatranj-3c8b94e4914b.tar.gz",
+    "deployment_id": "760ee36a-de46-4779-8df2-320f6c73398d",
+    "approved_by": "deploy.mjs"
+  },
+  "last_deploy": {
+    "at": "2026-12-21T19:35:34Z",
+    "by": "deploy.mjs",
+    "result": "success",
+    "deployment_id": "760ee36a-de46-4779-8df2-320f6c73398d",
+    "short_id": "760ee36a",
+    "tree_hash": "e0fed9edb101b89ddbf0f030bfa11a864a9440fb84c709a50d452997bb20cf68",
+    "files": 691
+  },
+  "last_check": {
+    "at": "2026-12-21T19:35:34Z",
+    "result": "pass",
+    "failures": 0,
+    "report": "/workspace/fix/shatranj/.deploy/reports/verify-2026-12-21T19-35-02.json",
+    "seconds_after_deploy": 15
+  }
+}

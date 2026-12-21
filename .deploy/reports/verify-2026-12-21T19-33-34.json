@@ -1,0 +1,102 @@
+{
+  "verify": "post-deploy",
+  "version": 1,
+  "project": "mawso3at-alshatranj",
+  "base": "https://mawso3at-alshatranj.pages.dev",
+  "ran_at": "2026-12-21T19:33:57Z",
+  "widths": [
+    360,
+    390,
+    1440
+  ],
+  "pages": [
+    {
+      "page": "/",
+      "width": 360,
+      "url": "https://mawso3at-alshatranj.pages.dev/",
+      "status": 200,
+      "title": "موسوعة الشطرنج: دروس عربية من الأساسيات للاحتراف",
+      "overflow": 0,
+      "consoleErrors": 1,
+      "pageErrors": 0,
+      "failedRequests": 0,
+      "badResponses": 1
+    },
+    {
+      "page": "/",
+      "width": 390,
+      "url": "https://mawso3at-alshatranj.pages.dev/",
+      "status": 200,
+      "title": "موسوعة الشطرنج: دروس عربية من الأساسيات للاحتراف",
+      "overflow": 0,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "failedRequests": 0,
+      "badResponses": 0
+    },
+    {
+      "page": "/",
+      "width": 1440,
+      "url": "https://mawso3at-alshatranj.pages.dev/",
+      "status": 200,
+      "title": "موسوعة الشطرنج: دروس عربية من الأساسيات للاحتراف",
+      "overflow": 0,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "failedRequests": 0,
+      "badResponses": 0
+    }
+  ],
+  "api": [],
+  "icons": [
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "content_type": "image/vnd.microsoft.icon",
+      "bytes": 4010,
+      "ok": true
+    },
+    {
+      "path": "/brand/shatranj-v1/apple-touch-icon.png?v=2",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 61354,
+      "ok": true
+    },
+    {
+      "path": "/brand/shatranj-v1/favicon.ico?v=2",
+      "status": 200,
+      "content_type": "image/vnd.microsoft.icon",
+      "bytes": 4010,
+      "ok": true
+    },
+    {
+      "path": "/brand/shatranj-v1/icon-192.png?v=2",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 69319,
+      "ok": true
+    }
+  ],
+  "failures": [
+    {
+      "kind": "console",
+      "msg": "/ @360: 1 خطأ كونسول — Failed to load resource: the server responded with a status of 404 ()"
+    },
+    {
+      "kind": "bad-response",
+      "msg": "/ @360: 404 https://mawso3at-alshatranj.pages.dev/pzr/1250-1499.json"
+    }
+  ],
+  "warnings": [],
+  "requests": 7,
+  "finished_at": "2026-12-21T19:34:06Z",
+  "result": "FAIL",
+  "summary": {
+    "pages_checked": 3,
+    "api_checked": 0,
+    "icons_checked": 4,
+    "failures": 2,
+    "requests": 7
+  }
+}
