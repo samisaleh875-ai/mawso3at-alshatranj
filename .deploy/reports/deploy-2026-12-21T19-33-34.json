@@ -1,0 +1,47 @@
+{
+  "project": "mawso3at-alshatranj",
+  "root": "/workspace/fix/shatranj",
+  "started_at": "2026-12-21T19:33:34Z",
+  "steps": [
+    {
+      "name": "gate",
+      "at": "2026-12-21T19:33:38Z",
+      "code": 0,
+      "report": "/workspace/fix/shatranj/.deploy/reports/gate-2026-12-21T19-33-34.json"
+    },
+    {
+      "name": "previous",
+      "at": "2026-12-21T19:33:38Z",
+      "deployment": "54493c07"
+    },
+    {
+      "name": "deploy",
+      "at": "2026-12-21T19:33:51Z",
+      "deployment_id": "acfe675a-09d5-4e0f-8d2c-b0da29489c9d",
+      "url": "https://acfe675a.mawso3at-alshatranj.pages.dev",
+      "short_id": "acfe675a"
+    },
+    {
+      "name": "ready",
+      "at": "2026-12-21T19:33:51Z",
+      "ready": true,
+      "waited_s": 0
+    },
+    {
+      "name": "verify",
+      "at": "2026-12-21T19:34:11Z",
+      "code": 1,
+      "report": "/workspace/fix/shatranj/.deploy/reports/verify-2026-12-21T19-33-34.json"
+    }
+  ],
+  "result": "ROLLED_BACK",
+  "rollback": {
+    "to": "54493c07",
+    "at": "2026-12-21T19:34:26Z",
+    "seconds_after_deploy": 20,
+    "verify_after": "pass",
+    "report": "/workspace/fix/shatranj/.deploy/reports/verify-after-rollback-2026-12-21T19-33-34.json"
+  },
+  "finished_at": "2026-12-21T19:34:26Z",
+  "seconds": 52
+}
