@@ -62,8 +62,8 @@
 
     var st = document.createElement('style');
     st.textContent = [
-      '.pbtn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;',
-      'border:1px solid var(--line,#2a4550);background:transparent;color:inherit;cursor:pointer;padding:0;flex:0 0 auto}',
+      '.pbtn{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:11px;',
+      'border:1px solid var(--line,#2a4550);background:transparent;color:inherit;cursor:pointer;padding:0;flex:0 0 40px}',
       '.pbtn:hover{background:rgba(128,128,128,.14)}',
       '.pbtn[aria-expanded="true"]{border-color:var(--gold,#e0b552)}',
       '.pmenu{position:fixed;z-index:9999;min-width:190px;background:var(--panel,#0e2129);color:var(--ink,#eef6f8);',
