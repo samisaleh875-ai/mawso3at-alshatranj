@@ -1328,3 +1328,6 @@ html[data-jqt] .tcard{background:var(--si-card,#fff);color:var(--si-ink,#1d2a24)
 html[data-jqt] .tcard b{color:var(--si-ink,#1d2a24)}
 html[data-jqt] .tcard[aria-pressed="true"]{background:#1b8a6b;color:#fff}
 html[data-jqt] .tcard[aria-pressed="true"] b,html[data-jqt] .tcard[aria-pressed="true"] span{color:#fff}
+/* زرار ألوان الموقع جوه الهيدر بدل ما يطفّش فوق الكروت */
+.sc-colorbtn.sc-inline{position:static!important;inset:auto!important;width:36px!important;height:36px!important;min-width:36px!important;border-radius:50%!important;border:1px solid rgba(0,0,0,.2)!important;background:#fff!important;box-shadow:0 1px 3px rgba(0,0,0,.18)!important;margin:0 4px!important;padding:0!important;display:inline-block!important;vertical-align:middle!important;overflow:hidden!important}
+.sc-colorbtn.sc-inline img{width:100%!important;height:100%!important;object-fit:cover!important;display:block!important}

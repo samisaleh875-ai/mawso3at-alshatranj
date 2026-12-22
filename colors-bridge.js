@@ -28,6 +28,19 @@
       });
     } catch (e) {}
   }
+
+  /* ٥) زرار اللون ميطفّش فوق المحتوى: بيتحط في الهيدر جنب زرار الإتاحة */
+  function place() {
+    var btn = document.querySelector('.sc-colorbtn');
+    if (!btn || btn.classList.contains('sc-inline')) return;
+    var hd = document.querySelector('header') || document.querySelector('.site-header') || document.querySelector('.topbar');
+    if (!hd) return;
+    btn.classList.add('sc-inline');
+    hd.appendChild(btn);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', place);
+  else place();
+  setTimeout(place, 1200);
   /* ٤) أي اختيار جديد من الزر يتحفظ للمرة الجاية */
   try {
     var cur = color || '';
