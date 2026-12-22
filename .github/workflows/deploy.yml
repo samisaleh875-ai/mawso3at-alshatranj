@@ -1,0 +1,47 @@
+name: deploy-shatranj
+# المسار الوحيد لنشر الشطرنج: أي push على main → Cloudflare Pages (مشروع mawso3at-alshatranj).
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: shatranj-pages-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Check Cloudflare credentials
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then echo "::error::Missing secret CLOUDFLARE_API_TOKEN"; exit 1; fi
+          if [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then echo "::error::Missing secret CLOUDFLARE_ACCOUNT_ID"; exit 1; fi
+
+      - name: Prepare deploy folder (بدون ملفات المستودع اللي مش من الموقع)
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/site
+          rsync -a --exclude='.git' --exclude='.github' --exclude='.wrangler' \
+            --exclude='.deploy' --exclude='README.md' --exclude='SITE.md' \
+            --exclude='SNAPSHOT.sha256' --exclude='AI-BRIDGE.md' \
+            ./ /tmp/site/
+          test -f /tmp/site/index.html || test -f /tmp/site/home.html
+          echo "files to deploy: $(find /tmp/site -type f | wc -l)"
+
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy /tmp/site --project-name mawso3at-alshatranj --branch main
+          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
