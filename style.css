@@ -1314,3 +1314,17 @@ html[data-hc="1"] #bkCount{color:#fff}
   .navpad{position:static;margin:16px 10px 10px;justify-content:center;box-shadow:none}
   body.has-navpad{padding-bottom:8px}
 }
+
+/* ===== ٢٢ ديسمبر: أسطح الموقع تتبع باليتة الألوان (زر ألوان الموقع) =====
+   المشكلة: .tcard وغيرها بيستخدموا --panel/--panel2، وباليتة sami-colors بتغيّر --ink بس،
+   فبقى فيه نص فاتح على سطح أبيض في الباليتات الداكنة. الحل: اربط أسطح الموقع بالباليتة. */
+html[data-jqt]{
+  --panel:var(--si-card,#fff);
+  --panel2:var(--si-bg2,#f2eee3);
+  --bg:var(--si-bg,#f7f4ec);
+  --bg2:var(--si-bg2,#efece1);
+}
+html[data-jqt] .tcard{background:var(--si-card,#fff);color:var(--si-ink,#1d2a24)}
+html[data-jqt] .tcard b{color:var(--si-ink,#1d2a24)}
+html[data-jqt] .tcard[aria-pressed="true"]{background:#1b8a6b;color:#fff}
+html[data-jqt] .tcard[aria-pressed="true"] b,html[data-jqt] .tcard[aria-pressed="true"] span{color:#fff}
