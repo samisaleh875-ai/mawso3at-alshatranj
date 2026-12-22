@@ -22,5 +22,5 @@ export const onRequest = async function (ctx) {
     type: type,
     today: await getNum(env, dayKey),
     total: await getNum(env, totKey)
-  }, 200, { 'cache-control': 'public, max-age=60, s-maxage=300' });
+  }, 200, { 'cache-control': 'no-store, max-age=0' });
 };
