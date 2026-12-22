@@ -139,10 +139,15 @@
       .catch(function () { return null; });
   }
 
+  function postJSON(url) {
+    return fetch(url, { method: 'POST', cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .catch(function () { return null; });
+  }
+
   function applyVisits(d) {
     if (!d || d.error) return;
-    var real = (typeof d.real === 'number') ? d.real : (typeof d.views === 'number') ? d.views : null;
-    if (real !== null) state.v = real;
+    if (typeof d.total === 'number') state.v = d.total;
     if (typeof d.today === 'number') state.t = d.today;
   }
 
@@ -159,18 +164,13 @@
     return BOT.test(ua);
   }
 
-  function refreshDownloads(internal) {
-    getJSON(LURL).then(function (d) {
-      if (d && !d.error && typeof d.total === 'number') { state.dl = d.total; paint(state); cacheSet(); }
-    }, function () {});
-    getJSON(DURL + (internal ? '&internal=1' : '')).then(function (d) {
-      if (d && !d.error) {
-        var n = (typeof d.downloads === 'number') ? d.downloads : (typeof d.total === 'number' ? d.total : null);
-        if (n !== null && n > 0) { state.dl = Math.max(Number(state.dl) || 0, n); paint(state); cacheSet(); }
+  function refreshDownloads() {
+    getJSON(DURL).then(function (d) {
+      if (d && !d.error && typeof d.total === 'number') {
+        state.dl = d.total; paint(state); cacheSet();
       }
     }, function () {});
   }
-
   function run() {
     paint(state);
     var c = cacheRead();
@@ -180,33 +180,28 @@
       if (!c.stale) return;
       if (isBot() || recentTry()) return;
       markTry();
-      var int2 = hasFlag();
-      getJSON(VURL + (int2 ? '&internal=1' : '')).then(function (d) {
+      getJSON(VURL).then(function (d) {
         applyVisits(d); paint(state); cacheSet();
       }, function () {});
-      refreshDownloads(int2);
+      refreshDownloads();
       return;
     }
     if (isBot() || recentTry()) return;
     markTry();
-
     var internal = hasFlag();
-    var vq = internal ? VURL + '&internal=1' : VURL + '&hit=1';
     var pending = 2;
     function done() {
       pending--;
       if (pending <= 0) { paint(state); cacheSet(); }
     }
-    getJSON(vq).then(function (d) { applyVisits(d); done(); }, done);
-    getJSON(DURL + (internal ? '&internal=1' : '')).then(function (d) {
-      if (d && !d.error) {
-        var n = (typeof d.downloads === 'number') ? d.downloads : (typeof d.total === 'number' ? d.total : null);
-        if (n !== null) state.dl = n;
-      }
+    (internal ? getJSON(VURL) : postJSON(VURL)).then(function (d) {
+      applyVisits(d); done();
+    }, done);
+    getJSON(DURL).then(function (d) {
+      if (d && !d.error && typeof d.total === 'number') state.dl = d.total;
       done();
     }, done);
   }
-
   /* عدّاد التحميلات: بيتحسب على ضغطة التحميل الحقيقية (ملف)، مش على فتح صفحة التحميل */
   var FILE_RE = /\.(apk|pdf|epub|mobi|zip|rar|exe|dmg|msi)(\?|#|$)/i;
   function countDownload(a) {
@@ -224,11 +219,6 @@
     getJSON(LURL).then(function (d) {
       if (d && typeof d.total === 'number') { state.dl = d.total; paint(state); cacheSet(); }
     }, function () {});
-    /* ٢) عدّاد العامل الخارجي — زي ما كان، للاحتياط */
-    try {
-      var q = DURL + '&hit=1&type=download&f=' + encodeURIComponent(f);
-      if (navigator.sendBeacon) navigator.sendBeacon(q); else fetch(q, { mode: 'cors', cache: 'no-store', keepalive: true });
-    } catch (e) {}
     cacheSet();
   }
   document.addEventListener('click', function (ev) {
