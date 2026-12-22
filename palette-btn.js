@@ -167,12 +167,17 @@
     }
   }
 
+  function restoreSavedPalette() {
+    var saved = read().palette;
+    var valid = saved && P.some(function (p) { return p[0] === saved; });
+    apply(valid ? saved : '', false);
+  }
   function boot() {
-    if (!build()) {
-      var n = 0, t = setInterval(function () {
-        if (build() || ++n > 40) clearInterval(t);
-      }, 100);
-    }
+    if (build()) { restoreSavedPalette(); return; }
+    var n = 0, t = setInterval(function () {
+      if (build()) { clearInterval(t); restoreSavedPalette(); }
+      else if (++n > 40) clearInterval(t);
+    }, 100);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
