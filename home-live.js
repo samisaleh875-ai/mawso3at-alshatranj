@@ -131,7 +131,7 @@
     return (Date.now() - base.t) <= FRESH;
   }
   function board() {
-    fetch('/api/live-board', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+    return fetch('/api/live-board').then(function (r) { return r.json(); }).then(function (d) {
       if (!d || !d.ok) return;
       LAST = d;
       draw(d.fen);
@@ -165,7 +165,7 @@
     if (elVideo) { elVideo.hidden = true; elVideo.innerHTML = ''; }
     if (!n) return;
     var en = isEn();
-    fetch('/api/live-video', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+    fetch('/api/live-video').then(function (r) { return r.json(); }).then(function (d) {
       var onAir = !!(d && d.ok && d.id && !d.provisional);
       n.hidden = false;
       n.innerHTML =
@@ -198,8 +198,21 @@
   renderText();
   board();
   video();
-  setInterval(board, 15000);
-  setInterval(function () { vidTries = 0; video(); }, 300000);
+  /* كل ٦٠ ثانية بدل ١٥، وصفر لما التاب يبقى مخفي: التاب المسيّب مفتوح
+     بالليل مش المفروض يستهلك أي طلب. */
+  /* اللوب بيتكيّف مع الحالة: ٧٥ ثانية لو فيه بث شغّال، ٥ دقايق لو مفيش،
+     وصفر طلبات لما التاب يبقى مخفي. تاب مسيّب ٨ ساعات = ٣٨٤ طلب أقصى. */
+  var GAP_LIVE = 75000, GAP_IDLE = 300000, boardT = null;
+  function boardNext() {
+    if (boardT) clearTimeout(boardT);
+    boardT = setTimeout(function () {
+      if (document.hidden) { boardNext(); return; }
+      board().then(boardNext, boardNext);
+    }, boardLive ? GAP_LIVE : GAP_IDLE);
+  }
+  boardNext();
+  setInterval(function () { if (!document.hidden) { vidTries = 0; video(); } }, 900000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) boardNext(); });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', renderText);
   window.addEventListener('load', renderText);
   setTimeout(renderText, 800);

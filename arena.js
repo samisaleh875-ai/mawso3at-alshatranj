@@ -100,13 +100,22 @@
     }).catch(function () { if (b) b.disabled = false; });
   }
 
+  /* ١٥ ثانية وأنت جوّه البطولة، ٦٠ ثانية لو مفيش حاجة شغالة، وصفر لما التاب مخفي.
+     تاب مسيّب ٨ ساعات = ٤٨٠ طلب أقصى. */
+  var BUSY = false, loadT = null;
   function load() {
-    fetch('/api/arena/state?cid=' + encodeURIComponent(cid()), { cache: 'no-store' })
+    return fetch('/api/arena/state?cid=' + encodeURIComponent(cid()), { cache: 'no-store' })
       .then(function (r) { return r.json(); })
-      .then(render)
+      .then(function (d) { BUSY = !!(d && d.ok && d.joined && d.arena && d.arena.status === 'running'); render(d); })
       .catch(function () {});
   }
-
-  load();
-  setInterval(function () { if (!document.hidden && !REDIRECTED) load(); }, 5000);
+  function loadNext() {
+    if (loadT) clearTimeout(loadT);
+    loadT = setTimeout(function () {
+      if (document.hidden || REDIRECTED) { loadNext(); return; }
+      load().then(loadNext, loadNext);
+    }, BUSY ? 15000 : 60000);
+  }
+  load().then(loadNext, loadNext);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) loadNext(); });
 })();

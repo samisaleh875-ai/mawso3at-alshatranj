@@ -123,7 +123,7 @@
       if (!d || !d.ok) { stopSearch((d && d.message) || 'مش قادرين نبدأ البحث.', 'bad'); return; }
       if (d.matched && d.code && d.token) { matched(d.code, d.token, d.color); return; }
       if (qTimer) clearInterval(qTimer);
-      qTimer = setInterval(poll, 3000);
+      qTimer = setInterval(function () { if (!document.hidden) poll(); }, 3000);
       poll();
       if (qDeadline) clearTimeout(qDeadline);
       qDeadline = setTimeout(noOpponent, 45000);

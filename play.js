@@ -586,7 +586,7 @@
       }
       if (d.matched) { stopSearch(); goRoom(d.code, d.color); return; }
       qCode = d.code;
-      pollT = setInterval(pollQueue, 1200);
+      pollT = setInterval(function () { if (!document.hidden) pollQueue(); }, 1500);
       tickT = setInterval(tick, 1000);
     }).catch(function () {
       stopSearch(); show('onlineWait', false); show('onlineNew', true);
