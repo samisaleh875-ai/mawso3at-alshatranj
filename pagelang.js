@@ -3,6 +3,7 @@
 (function () {
   'use strict';
   var MAP = {
+    'مستويات الألغاز':'Puzzle levels','مسار المستويات':'Level path',
 
     /* أسماء الأبطال */
     'ماجنوس كارلسن':'Magnus Carlsen','جاري كاسباروف':'Garry Kasparov','بوبي فيشر':'Bobby Fischer',
