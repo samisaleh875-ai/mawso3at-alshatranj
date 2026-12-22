@@ -1309,6 +1309,6 @@ html[data-hc="1"] #bkCount{color:#fff}
 .apk-h2{margin:0 0 4px;font-size:20px}
 .apk-strip .apk-meta{margin:0}
 
-/* تدقيق ٢٢ ديسمبر: أداة الألوان/الإتاحة جزء من الهيدر، لا زر عائم. */
+/* Live audit: the one palette/accessibility control stays inside the header at 40px. */
 #accessibility-slot{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;vertical-align:middle!important}
 #accessibility-slot sami-a11y[data-mounted]{position:relative!important;inset:auto!important;display:inline-flex!important;width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;margin:0!important}
