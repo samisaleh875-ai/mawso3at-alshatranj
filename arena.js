@@ -114,7 +114,7 @@
     loadT = setTimeout(function () {
       if (document.hidden || REDIRECTED) { loadNext(); return; }
       load().then(loadNext, loadNext);
-    }, BUSY ? 15000 : 60000);
+    }, BUSY ? 15000 : 120000);
   }
   load().then(loadNext, loadNext);
   document.addEventListener('visibilitychange', function () { if (!document.hidden) loadNext(); });
