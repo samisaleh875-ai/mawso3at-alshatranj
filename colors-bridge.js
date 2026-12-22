@@ -29,19 +29,6 @@
     } catch (e) {}
   }
 
-  /* ٥) زرار اللون ميطفّش فوق المحتوى: بيتحط في الهيدر جنب زرار الإتاحة */
-  function place() {
-    var btn = document.querySelector('.sc-colorbtn');
-    if (!btn || btn.classList.contains('sc-inline')) return;
-    var a11y = document.querySelector('sami-a11y');
-    btn.classList.add('sc-inline');
-    if (a11y && a11y.parentNode) { a11y.parentNode.insertBefore(btn, a11y); return; }
-    var hd = document.querySelector('header') || document.querySelector('.site-header') || document.querySelector('.topbar');
-    if (hd) hd.appendChild(btn);
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', place);
-  else place();
-  setTimeout(place, 1200);
   /* ٤) أي اختيار جديد من الزر يتحفظ للمرة الجاية */
   try {
     var cur = color || '';
