@@ -134,6 +134,7 @@
     if (!curLevel) return;
     $('lvMapScreen').hidden = true;
     $('lvPlayScreen').hidden = false;
+    $('lvHero').hidden = true;
     $('lvDoneBox').hidden = true;
     $('lvPlayTitle').textContent = 'المستوى ' + ar(n) + ' — ' + curLevel.name;
     idx = firstUnsolved(n);
@@ -238,6 +239,7 @@
   function backToMap() {
     $('lvPlayScreen').hidden = true;
     $('lvMapScreen').hidden = false;
+    $('lvHero').hidden = false;
     paintHero(); paintMap();
     window.scrollTo({ top: 0, behavior: 'auto' });
   }
