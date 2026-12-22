@@ -1,6 +1,6 @@
 /* migrate.js — نسخة احتياطية كاملة + ترحيل بيانات الباك-إند القديم من جداول D1
    القديمة إلى التخزين الجديد. الجداول القديمة بتتقرأ بس، مش بتتعدل. */
-import { putJson, getJson } from './store.js';
+import { putJson, getJson, del } from './store.js';
 import { sha256hex } from './util.js';
 
 const SKIP = ['_cf_KV', 'sqlite_sequence'];
@@ -28,22 +28,31 @@ export async function dumpAll(db) {
 
 export async function backup(db, env) {
   const d = await dumpAll(db);
-  const json = JSON.stringify(d.data);
-  const sha = await sha256hex(json);
+  const payload = JSON.stringify(d.data);
+  const sha = await sha256hex(payload);
   const key = 'backup:' + new Date().toISOString().replace(/[:.]/g, '-');
-  const bytes = json.length;
-  /* السقف القديم (900 كيلو) كان بيوقف النسخة الاحتياطية كلها لما البيانات كبرت.
-     KV بيقبل قيمة واحدة لحد 25 ميجا، فالسقف بقى 20 ميجا — وأي حجم أكبر بيتسحب
-     من /api/admin/dump بدل ما يقف. */
-  if (bytes > 20000000) return { ok: false, error: 'too_big', bytes: bytes, sha: sha };
-  await putJson(env, key, { at: Date.now(), sha: sha, bytes: bytes, data: d.data });
-  const idx = await getJson(env, 'backup:list', []);
-  const arr = Array.isArray(idx) ? idx : [];
-  arr.unshift({ key: key, at: Date.now(), sha: sha, bytes: bytes });
-  await putJson(env, 'backup:list', arr.slice(0, 20));
-  return { ok: true, key: key, bytes: bytes, sha: sha, tables: d.tables };
+  const bytes = new TextEncoder().encode(payload).length;
+  /* كل جزء أصغر من حد صف D1 وحد قيمة KV؛ النسخة الكبيرة لا تُكتب في قيمة واحدة. */
+  const chunkSize = 150000;
+  const parts = [];
+  try {
+    for (let offset = 0, index = 0; offset < payload.length; offset += chunkSize, index++) {
+      const partKey = key + ':part:' + String(index).padStart(4, '0');
+      await putJson(env, partKey, { version: 1, index: index, data: payload.slice(offset, offset + chunkSize) });
+      parts.push(partKey);
+    }
+    const meta = { version: 2, at: Date.now(), sha: sha, bytes: bytes, parts: parts, tables: d.tables };
+    await putJson(env, key, meta);
+    const idx = await getJson(env, 'backup:list', []);
+    const arr = Array.isArray(idx) ? idx : [];
+    arr.unshift({ key: key, at: meta.at, sha: sha, bytes: bytes, parts: parts.length, version: 2 });
+    await putJson(env, 'backup:list', arr.slice(0, 20));
+    return { ok: true, key: key, bytes: bytes, sha: sha, parts: parts.length, tables: d.tables };
+  } catch (e) {
+    await Promise.all(parts.map(function (partKey) { return del(env, partKey).catch(function () {}); }));
+    return { ok: false, error: 'backup_write_failed', bytes: bytes, sha: sha, parts: parts.length };
+  }
 }
-
 function num(v, def) { const n = Number(v); return isFinite(n) ? n : (def || 0); }
 function secs(v) { const n = Number(v); if (!isFinite(n) || n <= 0) return Math.floor(Date.now() / 1000); return n > 1e12 ? Math.floor(n / 1000) : n; }
 
