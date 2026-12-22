@@ -1,6 +1,6 @@
 /* migrate.js — نسخة احتياطية كاملة + ترحيل بيانات الباك-إند القديم من جداول D1
    القديمة إلى التخزين الجديد. الجداول القديمة بتتقرأ بس، مش بتتعدل. */
-import { putJson, getJson } from './store.js';
+import { putJson, getJson, delRaw } from './store.js';
 import { sha256hex } from './util.js';
 
 const SKIP = ['_cf_KV', 'sqlite_sequence'];
@@ -31,17 +31,49 @@ export async function backup(db, env) {
   const json = JSON.stringify(d.data);
   const sha = await sha256hex(json);
   const key = 'backup:' + new Date().toISOString().replace(/[:.]/g, '-');
-  const bytes = json.length;
-  /* السقف القديم (900 كيلو) كان بيوقف النسخة الاحتياطية كلها لما البيانات كبرت.
-     KV بيقبل قيمة واحدة لحد 25 ميجا، فالسقف بقى 20 ميجا — وأي حجم أكبر بيتسحب
-     من /api/admin/dump بدل ما يقف. */
+  const bytes = new TextEncoder().encode(json).length;
+  /* لا تخزن التفريغ كله في قيمة D1/KV واحدة؛ اقسمه إلى أجزاء صغيرة. */
   if (bytes > 20000000) return { ok: false, error: 'too_big', bytes: bytes, sha: sha };
-  await putJson(env, key, { at: Date.now(), sha: sha, bytes: bytes, data: d.data });
-  const idx = await getJson(env, 'backup:list', []);
-  const arr = Array.isArray(idx) ? idx : [];
-  arr.unshift({ key: key, at: Date.now(), sha: sha, bytes: bytes });
-  await putJson(env, 'backup:list', arr.slice(0, 20));
-  return { ok: true, key: key, bytes: bytes, sha: sha, tables: d.tables };
+  const CHUNK_CHARS = 200000;
+  const parts = Math.max(1, Math.ceil(json.length / CHUNK_CHARS));
+  const written = [];
+  try {
+    for (let start = 0; start < parts; start += 8) {
+      const batch = [];
+      const keys = [];
+      for (let n = start; n < Math.min(parts, start + 8); n++) {
+        const partKey = key + ':part:' + String(n + 1).padStart(4, '0');
+        keys.push(partKey);
+        batch.push(putJson(env, partKey, {
+          part: n + 1,
+          parts: parts,
+          text: json.slice(n * CHUNK_CHARS, (n + 1) * CHUNK_CHARS)
+        }));
+      }
+      written.push.apply(written, keys);
+      await Promise.all(batch);
+    }
+    const at = Date.now();
+    await putJson(env, key, {
+      format: 'chunked-json-v1',
+      at: at,
+      sha: sha,
+      bytes: bytes,
+      parts: parts,
+      chunkChars: CHUNK_CHARS,
+      tables: d.tables
+    });
+    const idx = await getJson(env, 'backup:list', []);
+    const arr = Array.isArray(idx) ? idx : [];
+    arr.unshift({ key: key, at: at, sha: sha, bytes: bytes, parts: parts, format: 'chunked-json-v1' });
+    await putJson(env, 'backup:list', arr.slice(0, 20));
+    return { ok: true, key: key, bytes: bytes, sha: sha, parts: parts, tables: d.tables };
+  } catch (e) {
+    await Promise.all(written.map(function (k) {
+      return delRaw(env, k).catch(function () { return null; });
+    }));
+    throw e;
+  }
 }
 
 function num(v, def) { const n = Number(v); return isFinite(n) ? n : (def || 0); }
