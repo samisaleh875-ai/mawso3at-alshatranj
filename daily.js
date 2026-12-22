@@ -107,12 +107,24 @@
     onWrong: function () {}
   };
 
+  /* الأرقام بقت في ملف ثابت /counts.json (بيتحدث مع كل نشرة) — مفيش طلب API لكل زائر.
+     لو الملف مش موجود، بنرجع لطلب الـAPI مرة واحدة بدل ما الرقم يفضل فاضي. */
   function loadCounters() {
-    fetch('/api/count?type=daily&read=1', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
-      if (d && typeof d.today === 'number' && $('dToday')) $('dToday').textContent = String(d.today);
-    }).catch(function () {});
-    fetch('/api/count?type=view&read=1', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
-      if (d && typeof d.today === 'number' && $('dViews')) $('dViews').textContent = String(d.today);
+    fetch('/counts.json', { cache: 'force-cache' }).then(function (r) {
+      return r.ok ? r.json() : null;
+    }).then(function (d) {
+      if (d) {
+        if (typeof d.daily === 'number' && $('dToday')) $('dToday').textContent = String(d.daily);
+        if (typeof d.views === 'number' && $('dViews')) $('dViews').textContent = String(d.views);
+        return null;
+      }
+      return fetch('/api/count?type=daily&read=1').then(function (r) { return r.json(); }).then(function (x) {
+        if (x && typeof x.today === 'number' && $('dToday')) $('dToday').textContent = String(x.today);
+      }).then(function () {
+        return fetch('/api/count?type=view&read=1').then(function (r) { return r.json(); }).then(function (x) {
+          if (x && typeof x.today === 'number' && $('dViews')) $('dViews').textContent = String(x.today);
+        });
+      });
     }).catch(function () {});
   }
 
