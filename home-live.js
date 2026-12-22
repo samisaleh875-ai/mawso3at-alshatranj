@@ -202,7 +202,7 @@
      بالليل مش المفروض يستهلك أي طلب. */
   /* اللوب بيتكيّف مع الحالة: ٧٥ ثانية لو فيه بث شغّال، ٥ دقايق لو مفيش،
      وصفر طلبات لما التاب يبقى مخفي. تاب مسيّب ٨ ساعات = ٣٨٤ طلب أقصى. */
-  var GAP_LIVE = 75000, GAP_IDLE = 300000, boardT = null;
+  var GAP_LIVE = 90000, GAP_IDLE = 300000, boardT = null;
   function boardNext() {
     if (boardT) clearTimeout(boardT);
     boardT = setTimeout(function () {

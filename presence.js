@@ -30,6 +30,6 @@
     }).catch(function () {});
   }
   beat();
-  setInterval(function () { if (!document.hidden) beat(); }, 120000);
+  setInterval(function () { if (!document.hidden) beat(); }, 240000);
   document.addEventListener('visibilitychange', function () { if (!document.hidden) beat(); });
 })();

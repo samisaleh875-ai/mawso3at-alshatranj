@@ -13,9 +13,10 @@
   var SITE = 'shatranj';
   /* العدّاد الرسمي اللي الداشبورد بيقراه: /api/count?type=download على نفس الموقع */
   var LURL = '/api/count?type=download';
-  var BASE = 'https://sami-counters.samisaleh875.workers.dev/api/count';
-  var VURL = BASE + '?site=' + SITE;
-  var DURL = BASE + '?site=' + SITE + '-dl';
+  /* صفر نداء Worker: الأرقام بتتقرا من الملف الستاتيك counts.json،
+     والزيارة بتتسجل نبضة واحدة في اليوم على عدّادنا إحنا (/api/count). */
+  var CURL = '/counts.json';
+  var HIT = '/api/count?type=view';
   var LS = 'sc_counts_v1';
   var KEY = 'sc_internal';
 
@@ -159,16 +160,16 @@
     return BOT.test(ua);
   }
 
-  function refreshDownloads(internal) {
-    getJSON(LURL).then(function (d) {
-      if (d && !d.error && typeof d.total === 'number') { state.dl = d.total; paint(state); cacheSet(); }
-    }, function () {});
-    getJSON(DURL + (internal ? '&internal=1' : '')).then(function (d) {
-      if (d && !d.error) {
-        var n = (typeof d.downloads === 'number') ? d.downloads : (typeof d.total === 'number' ? d.total : null);
-        if (n !== null && n > 0) { state.dl = Math.max(Number(state.dl) || 0, n); paint(state); cacheSet(); }
-      }
-    }, function () {});
+  function readCounts() {
+    return getJSON(CURL).then(function (d) {
+      if (!d) return null;
+      if (typeof d.views_total === 'number') state.v = d.views_total;
+      if (typeof d.views === 'number') state.t = d.views;
+      if (typeof d.downloads_total === 'number') state.dl = d.downloads_total;
+      else if (typeof d.downloads === 'number') state.dl = d.downloads;
+      paint(state); cacheSet();
+      return d;
+    }, function () { return null; });
   }
 
   function run() {
@@ -178,33 +179,17 @@
       state = { v: c.v, t: c.t, dl: c.dl };
       paint(state);
       if (!c.stale) return;
-      if (isBot() || recentTry()) return;
+    }
+    if (isBot()) return;
+    readCounts().then(function (d) {
+      if (!d || recentTry()) return;
       markTry();
-      var int2 = hasFlag();
-      getJSON(VURL + (int2 ? '&internal=1' : '')).then(function (d) {
-        applyVisits(d); paint(state); cacheSet();
-      }, function () {});
-      refreshDownloads(int2);
-      return;
-    }
-    if (isBot() || recentTry()) return;
-    markTry();
-
-    var internal = hasFlag();
-    var vq = internal ? VURL + '&internal=1' : VURL + '&hit=1';
-    var pending = 2;
-    function done() {
-      pending--;
-      if (pending <= 0) { paint(state); cacheSet(); }
-    }
-    getJSON(vq).then(function (d) { applyVisits(d); done(); }, done);
-    getJSON(DURL + (internal ? '&internal=1' : '')).then(function (d) {
-      if (d && !d.error) {
-        var n = (typeof d.downloads === 'number') ? d.downloads : (typeof d.total === 'number' ? d.total : null);
-        if (n !== null) state.dl = n;
-      }
-      done();
-    }, done);
+      /* نبضة الزيارة: مرة واحدة في اليوم لكل زائر، على عدّادنا إحنا مش على العامل المشترك */
+      try {
+        if (navigator.sendBeacon) navigator.sendBeacon(HIT);
+        else fetch(HIT, { method: 'POST', keepalive: true, cache: 'no-store' });
+      } catch (e) {}
+    });
   }
 
   /* عدّاد التحميلات: بيتحسب على ضغطة التحميل الحقيقية (ملف)، مش على فتح صفحة التحميل */
@@ -221,14 +206,7 @@
       if (navigator.sendBeacon) navigator.sendBeacon(LURL);
       else fetch(LURL, { method: 'POST', keepalive: true, cache: 'no-store' });
     } catch (e) {}
-    getJSON(LURL).then(function (d) {
-      if (d && typeof d.total === 'number') { state.dl = d.total; paint(state); cacheSet(); }
-    }, function () {});
-    /* ٢) عدّاد العامل الخارجي — زي ما كان، للاحتياط */
-    try {
-      var q = DURL + '&hit=1&type=download&f=' + encodeURIComponent(f);
-      if (navigator.sendBeacon) navigator.sendBeacon(q); else fetch(q, { mode: 'cors', cache: 'no-store', keepalive: true });
-    } catch (e) {}
+    readCounts();
     cacheSet();
   }
   document.addEventListener('click', function (ev) {
