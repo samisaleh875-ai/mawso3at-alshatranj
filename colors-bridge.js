@@ -33,10 +33,11 @@
   function place() {
     var btn = document.querySelector('.sc-colorbtn');
     if (!btn || btn.classList.contains('sc-inline')) return;
-    var hd = document.querySelector('header') || document.querySelector('.site-header') || document.querySelector('.topbar');
-    if (!hd) return;
+    var a11y = document.querySelector('sami-a11y');
     btn.classList.add('sc-inline');
-    hd.appendChild(btn);
+    if (a11y && a11y.parentNode) { a11y.parentNode.insertBefore(btn, a11y); return; }
+    var hd = document.querySelector('header') || document.querySelector('.site-header') || document.querySelector('.topbar');
+    if (hd) hd.appendChild(btn);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', place);
   else place();
