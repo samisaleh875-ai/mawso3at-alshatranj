@@ -490,5 +490,19 @@ setTimeout(function () {
 </script>
 
 <script src="/update.js?v=298" defer></script>
-<script src="/install-panel.js?v=1" defer></script></body>
+<script src="/install-panel.js?v=1" defer></script><script>
+(function(){
+ function mountA11y(){
+  var slot=document.getElementById('accessibility-slot');
+  var host=document.querySelector('body > sami-a11y');
+  if(!slot||!host)return;
+  if(host.parentNode!==slot)slot.appendChild(host);
+  host.setAttribute('data-mounted','');
+  host.style.position='relative';host.style.inset='auto';
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mountA11y);
+ else mountA11y();
+ setTimeout(mountA11y,0);setTimeout(mountA11y,350);setTimeout(mountA11y,1200);
+})();
+</script></body>
 </html>
