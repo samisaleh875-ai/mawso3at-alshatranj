@@ -1,10 +1,7 @@
-/* عدّاد الزوار والتحميلات — موسوعة الشطرنج
-   مصدر الأرقام الوحيد هو /api/count على نفس الموقع؛ زيارة واحدة لكل متصفح في اليوم.
-   الأرقام تُقرأ وتُحدّث مباشرة من نفس قاعدة البيانات التي يقرأها /api/stats. */
+/* عدّاد الزوار والتحميلات — مصدر واحد على نفس الموقع. */
 (function () {
   'use strict';
 
-  var SITE = 'shatranj';
   var VURL = '/api/count?type=view';
   var DURL = '/api/count?type=download';
   var LURL = DURL;
@@ -163,6 +160,7 @@
       }
     }, function () {});
   }
+
   function run() {
     paint(state);
     var c = cacheRead();
