@@ -1,6 +1,6 @@
 /* migrate.js — نسخة احتياطية كاملة + ترحيل بيانات الباك-إند القديم من جداول D1
    القديمة إلى التخزين الجديد. الجداول القديمة بتتقرأ بس، مش بتتعدل. */
-import { putJson, getJson, del } from './store.js';
+import { putJson, getJson, delRaw } from './store.js';
 import { sha256hex } from './util.js';
 
 const SKIP = ['_cf_KV', 'sqlite_sequence'];
@@ -28,31 +28,56 @@ export async function dumpAll(db) {
 
 export async function backup(db, env) {
   const d = await dumpAll(db);
-  const payload = JSON.stringify(d.data);
-  const sha = await sha256hex(payload);
+  const json = JSON.stringify(d.data);
+  const sha = await sha256hex(json);
   const key = 'backup:' + new Date().toISOString().replace(/[:.]/g, '-');
-  const bytes = new TextEncoder().encode(payload).length;
-  /* كل جزء أصغر من حد صف D1 وحد قيمة KV؛ النسخة الكبيرة لا تُكتب في قيمة واحدة. */
-  const chunkSize = 150000;
-  const parts = [];
+  const bytes = new TextEncoder().encode(json).length;
+  /* D1/KV row values have practical per-value limits. Store the serialized dump
+     in small independently verifiable chunks, then keep a compact manifest. */
+  const CHUNK_CHARS = 150000;
+  const chunks = Math.ceil(json.length / CHUNK_CHARS);
+  const written = [];
+  const at = Date.now();
   try {
-    for (let offset = 0, index = 0; offset < payload.length; offset += chunkSize, index++) {
-      const partKey = key + ':part:' + String(index).padStart(4, '0');
-      await putJson(env, partKey, { version: 1, index: index, data: payload.slice(offset, offset + chunkSize) });
-      parts.push(partKey);
+    for (let i = 0; i < chunks; i++) {
+      const partKey = key + ':part:' + String(i).padStart(4, '0');
+      await putJson(env, partKey, json.slice(i * CHUNK_CHARS, (i + 1) * CHUNK_CHARS));
+      written.push(partKey);
     }
-    const meta = { version: 2, at: Date.now(), sha: sha, bytes: bytes, parts: parts, tables: d.tables };
-    await putJson(env, key, meta);
+    await putJson(env, key, { at: at, sha: sha, bytes: bytes, format: 'chunked-json-v1', chunks: chunks, tables: d.tables });
     const idx = await getJson(env, 'backup:list', []);
     const arr = Array.isArray(idx) ? idx : [];
-    arr.unshift({ key: key, at: meta.at, sha: sha, bytes: bytes, parts: parts.length, version: 2 });
+    arr.unshift({ key: key, at: at, sha: sha, bytes: bytes, chunks: chunks, format: 'chunked-json-v1' });
     await putJson(env, 'backup:list', arr.slice(0, 20));
-    return { ok: true, key: key, bytes: bytes, sha: sha, parts: parts.length, tables: d.tables };
+    const removed = arr.slice(20);
+    for (let i = 0; i < removed.length; i++) {
+      const old = removed[i], oldChunks = Number(old.chunks) || 0;
+      for (let j = 0; j < oldChunks; j++) await delRaw(env, old.key + ':part:' + String(j).padStart(4, '0'));
+      await delRaw(env, old.key);
+    }
+    return { ok: true, key: key, bytes: bytes, sha: sha, chunks: chunks, tables: d.tables };
   } catch (e) {
-    await Promise.all(parts.map(function (partKey) { return del(env, partKey).catch(function () {}); }));
-    return { ok: false, error: 'backup_write_failed', bytes: bytes, sha: sha, parts: parts.length };
+    for (let i = 0; i < written.length; i++) { try { await delRaw(env, written[i]); } catch (ignored) {} }
+    try { await delRaw(env, key); } catch (ignored) {}
+    return { ok: false, error: 'storage', bytes: bytes, sha: sha, message: String(e && e.message || e) };
   }
 }
+
+export async function readBackup(env, key) {
+  const meta = await getJson(env, key, null);
+  if (!meta) return null;
+  if (meta.format !== 'chunked-json-v1') return { meta: meta, data: meta.data || null };
+  const parts = [];
+  for (let i = 0; i < Number(meta.chunks || 0); i++) {
+    const part = await getJson(env, key + ':part:' + String(i).padStart(4, '0'), null);
+    if (typeof part !== 'string') throw new Error('missing_backup_part_' + i);
+    parts.push(part);
+  }
+  const json = parts.join('');
+  if (await sha256hex(json) !== meta.sha) throw new Error('backup_checksum_mismatch');
+  return { meta: meta, data: JSON.parse(json) };
+}
+
 function num(v, def) { const n = Number(v); return isFinite(n) ? n : (def || 0); }
 function secs(v) { const n = Number(v); if (!isFinite(n) || n <= 0) return Math.floor(Date.now() / 1000); return n > 1e12 ? Math.floor(n / 1000) : n; }
 
