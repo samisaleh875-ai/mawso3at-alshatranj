@@ -1308,3 +1308,7 @@ html[data-hc="1"] #bkCount{color:#fff}
 .apk-strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 18px;background:var(--panel,#0e2129);border:1px solid var(--line,#2a4550);border-radius:16px;padding:16px 18px}
 .apk-h2{margin:0 0 4px;font-size:20px}
 .apk-strip .apk-meta{margin:0}
+
+/* تدقيق ٢٢ ديسمبر: أداة الألوان/الإتاحة جزء من الهيدر، لا زر عائم. */
+#accessibility-slot{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;vertical-align:middle!important}
+#accessibility-slot sami-a11y[data-mounted]{position:relative!important;inset:auto!important;display:inline-flex!important;width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;margin:0!important}
