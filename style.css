@@ -1331,3 +1331,10 @@ html[data-jqt] .tcard[aria-pressed="true"] b,html[data-jqt] .tcard[aria-pressed=
 /* زرار ألوان الموقع جوه الهيدر بدل ما يطفّش فوق الكروت */
 .sc-colorbtn.sc-inline{position:static!important;inset:auto!important;width:36px!important;height:36px!important;min-width:36px!important;border-radius:50%!important;border:1px solid rgba(0,0,0,.2)!important;background:#fff!important;box-shadow:0 1px 3px rgba(0,0,0,.18)!important;margin:0 4px!important;padding:0!important;display:inline-block!important;vertical-align:middle!important;overflow:hidden!important}
 .sc-colorbtn.sc-inline img{width:100%!important;height:100%!important;object-fit:cover!important;display:block!important}
+/* الهيدر في الباليتة: الخلفية تدرّج الهيدر، والنص يتبدّل حسب لون التدرّج
+   (كان .wrap جوه الهيدر بيترسم بلون الصفحة فيبقى النص الكريمي على فاتح = مش مقروء) */
+html[data-jqt] header .wrap,html[data-jqt] header .bar,html[data-jqt] header .barwrap,
+html[data-jqt] .site-header .wrap{background-color:transparent!important;background-image:none!important}
+html[data-jqt] header .wrap,html[data-jqt] header .wrap *{color:#fdf9ee!important}
+html[data-jqt="gold"] header .wrap,html[data-jqt="gold"] header .wrap *,
+html[data-jqt="night"] header .wrap,html[data-jqt="night"] header .wrap *{color:#1b1408!important}
