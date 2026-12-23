@@ -2,7 +2,7 @@ name: Experimental site quality checks
 
 on:
   push:
-    branches: ['experiment/**']
+    branches: ['experiment/**', 'fix/**']
   workflow_dispatch:
 
 permissions:
@@ -28,8 +28,11 @@ jobs:
           node --check scripts/audit-formal-arabic.mjs
           node --check scripts/audit-routes.mjs
           node --check scripts/test-chess-engine.mjs
+          node --check scripts/test-storage-namespace.mjs
       - name: Test chess rules engine
         run: node scripts/test-chess-engine.mjs
+      - name: Test storage namespace isolation
+        run: node scripts/test-storage-namespace.mjs
       - name: Generate route and asset inventory
         run: node scripts/audit-routes.mjs > route-audit.json
       - name: Generate internationalisation audit

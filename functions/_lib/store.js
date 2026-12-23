@@ -20,6 +20,16 @@ function ns(env) {
   return '';
 }
 
+/* هل الطلب جاي من نشرة معاينة؟ أي كتابة على الجداول القديمة (جداول الإنتاج)
+   ممنوعة تمامًا من المعاينة، عشان مفيش مسار يلمس بيانات الإنتاج. */
+export function isPreview(env) {
+  return ns(env) !== '';
+}
+
+export function previewNs(env) {
+  return ns(env);
+}
+
 async function ensure(db) {
   if (!ready) {
     ready = db.prepare('CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT, exp INTEGER)').run()
@@ -69,7 +79,7 @@ export async function delRaw(env, key) {
     return;
   }
   const k = kv(env);
-  if (k) { try { await k.delete(key); } catch (e) {} }
+  if (k) { try { await k.delete(ns(env) + key); } catch (e) {} }
 }
 
 export async function getJson(env, key, def) {
@@ -100,7 +110,7 @@ export async function bump(env, key, by, ttlSeconds) {
     try {
       const row = await db.prepare(
         'INSERT INTO kv (k, v, exp) VALUES (?1, ?2, ?3) ON CONFLICT(k) DO UPDATE SET v = CAST(CAST(kv.v AS INTEGER) + ?2 AS TEXT) RETURNING v'
-      ).bind(key, String(step), exp).first();
+      ).bind(ns(env) + key, String(step), exp).first();
       if (row && row.v !== undefined && row.v !== null) return Number(row.v) || 0;
     } catch (e) { /* fall through to read+write */ }
   }

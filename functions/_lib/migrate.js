@@ -4,8 +4,6 @@ import { putJson, getJson } from './store.js';
 import { sha256hex } from './util.js';
 
 const SKIP = ['_cf_KV', 'sqlite_sequence'];
-const CAP = 5000;
-
 /* Read every legacy row in bounded pages. The old fixed LIMIT 1000 silently
    skipped accounts and records beyond the first thousand, then automigrate
    marked the migration complete. OFFSET pagination keeps memory bounded per
@@ -34,8 +32,7 @@ export async function dumpAll(db) {
     const name = rows[i].name;
     if (!/^[A-Za-z0-9_]+$/.test(name) || SKIP.indexOf(name) >= 0) continue;
     try {
-      const r = await db.prepare('SELECT * FROM "' + name + '" LIMIT ' + CAP).all();
-      out[name] = (r && r.results) || [];
+      out[name] = await readAll(db, name);
       names.push({ name: name, rows: out[name].length });
     } catch (e) {
       out[name] = [];
@@ -50,7 +47,7 @@ export async function backup(db, env) {
   const json = JSON.stringify(d.data);
   const sha = await sha256hex(json);
   const key = 'backup:' + new Date().toISOString().replace(/[:.]/g, '-');
-  const bytes = json.length;
+  const bytes = new TextEncoder().encode(json).length;
   /* السقف القديم (900 كيلو) كان بيوقف النسخة الاحتياطية كلها لما البيانات كبرت.
      KV بيقبل قيمة واحدة لحد 25 ميجا، فالسقف بقى 20 ميجا — وأي حجم أكبر بيتسحب
      من /api/admin/dump بدل ما يقف. */
