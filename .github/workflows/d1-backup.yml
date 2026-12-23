@@ -1,0 +1,39 @@
+name: d1-backup
+# نسخة احتياطية كاملة من قاعدة D1 + مخططها، قبل أي هجرة أو تحويل.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: تصدير D1 + المخطط
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          DB=03fc8eb9-31b7-4fbe-8e6c-97ee8dd180f4
+          npx --yes wrangler@3 d1 export "$DB" --remote --output d1-backup.sql
+          wc -c d1-backup.sql
+          npx --yes wrangler@3 d1 execute "$DB" --remote --json \
+            --command "SELECT type,name,sql FROM sqlite_master ORDER BY type,name" > schema.json || true
+          npx --yes wrangler@3 d1 execute "$DB" --remote --json \
+            --command "SELECT name,(SELECT COUNT(*) FROM sqlite_master) AS dummy FROM sqlite_master WHERE type='table'" > tables.json || true
+          cat tables.json | head -c 400 || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: d1-backup
+          path: |
+            d1-backup.sql
+            schema.json
+            tables.json
+          retention-days: 30
