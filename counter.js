@@ -231,6 +231,18 @@
     if (a.hasAttribute('data-count-download') || a.hasAttribute('download') || FILE_RE.test(a.getAttribute('href') || '')) countDownload(a);
   }, true);
 
+  /* لو الفوتر اتعاد بناؤه أو اتغيّر، العدّاد يرجع آخر عنصر تاني */
+  function keepLast() {
+    try {
+      var f = document.querySelector('footer.site .wrap') || document.querySelector('footer .wrap');
+      var el = document.querySelector('.sami-counts');
+      if (!f) return;
+      if (!el) { if (state.v !== null || state.t !== null || state.dl !== null) paint(state); return; }
+      if (f.lastElementChild !== el) f.appendChild(el);
+    } catch (e) {}
+  }
+  try { new MutationObserver(keepLast).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
+
   function start() {
     try { run(); } catch (e) { try { paint(state); } catch (e2) {} }
   }
