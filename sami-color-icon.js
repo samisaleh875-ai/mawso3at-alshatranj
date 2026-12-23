@@ -9,7 +9,9 @@
   function build(wrap){
     var btn = wrap.querySelector(".sc-btn");
     if (btn.dataset.built) { sync(wrap); return; }
-    btn.innerHTML = '<span class="sc-wheel"></span>';
+    var _lk = document.querySelector('link[rel="apple-touch-icon"]');
+    var ICON = wrap.getAttribute("data-icon") || (_lk && _lk.getAttribute("href")) || "";
+    btn.innerHTML = ICON ? '<img src="' + ICON + '" alt="">' : '<span class="sc-wheel"></span>';
     var menu = document.createElement("div");
     menu.className = "sc-menu"; menu.hidden = true;
     var grid = document.createElement("div"); grid.className = "sc-grid";
@@ -17,8 +19,9 @@
       var b = document.createElement("button");
       b.type = "button"; b.className = "sc-sw"; b.dataset.k = t.k;
       b.title = t.n; b.setAttribute("aria-label", t.n); b.setAttribute("role","menuitemradio");
-      b.style.background = t.bg;
-      b.innerHTML = '<i style="background:' + t.a + '"></i>' + TICK;
+      b.style.setProperty('background-color', t.bg, 'important');
+      b.innerHTML = '<i></i>' + TICK;
+      b.querySelector('i').style.setProperty('background-color', t.a, 'important');
       b.addEventListener("click", function(e){
         e.stopPropagation();
         set(t.k); sync(wrap); close(wrap);
@@ -65,7 +68,18 @@
     document.addEventListener("keydown", function(e){ if (e.key === "Escape") close(wrap); });
     sync(wrap);
   }
-  function open(w){ w.dataset.open="1"; w.querySelector(".sc-menu").hidden=false; w.querySelector(".sc-btn").setAttribute("aria-expanded","true"); }
+  function open(w){
+    w.dataset.open="1"; w.removeAttribute("data-up");
+    var m=w.querySelector(".sc-menu"); m.hidden=false; m.style.maxHeight="";
+    w.querySelector(".sc-btn").setAttribute("aria-expanded","true");
+    /* ٢٣ ديسمبر: القايمة تفضل جوّه الشاشة — تحت الزر، ولو مفيش مساحة تحت تفتح فوق بحد أقصى */
+    try{
+      var r=w.getBoundingClientRect();
+      var below=window.innerHeight-r.bottom-14, above=r.top-14, need=m.offsetHeight;
+      if(below<need && above>below){ w.setAttribute("data-up","1"); m.style.maxHeight=Math.max(160,Math.min(420,above))+"px"; }
+      else { m.style.maxHeight=Math.max(160,Math.min(420,below))+"px"; }
+    }catch(e){}
+  }
   function close(w){ w.dataset.open="0"; w.querySelector(".sc-menu").hidden=true; w.querySelector(".sc-btn").setAttribute("aria-expanded","false"); }
   function sync(w){
     var cur = get();
