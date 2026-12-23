@@ -3,12 +3,15 @@
 var root=document.getElementById('digitalHub');
 if(!root)return;
 var clock=root.querySelector('[data-dh-clock]'),date=root.querySelector('[data-dh-date]');
+var lastDateKey='';
 var tabs=[].slice.call(root.querySelectorAll('[data-dh-tab]'));
 var panels=[].slice.call(root.querySelectorAll('[data-dh-panel]'));
 function tick(){
  var now=new Date();
  if(clock)clock.textContent=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(now);
- if(date)date.textContent=new Intl.DateTimeFormat((window.getLang&&window.getLang())||document.documentElement.lang||'ar',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(now);
+ var locale=(window.getLang&&window.getLang())||document.documentElement.lang||'ar';
+ var dateKey=now.getFullYear()+'-'+now.getMonth()+'-'+now.getDate()+'|'+locale;
+ if(date&&dateKey!==lastDateKey){date.textContent=new Intl.DateTimeFormat(locale,{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(now);lastDateKey=dateKey;}
 }
 tick();window.setInterval(tick,1000);localizeLinks();
 function localizeLinks(){
