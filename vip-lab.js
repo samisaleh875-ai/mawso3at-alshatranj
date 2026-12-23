@@ -1,14 +1,69 @@
 (function(){
 'use strict';
+
 var grid=document.getElementById('vlFeatures');
-if(!grid)return;
+var selector=document.getElementById('vlLang');
 var buttons=[].slice.call(document.querySelectorAll('[data-filter]'));
-var cards=[].slice.call(grid.querySelectorAll('[data-kind]'));
+var cards=grid?[].slice.call(grid.querySelectorAll('[data-kind]')):[];
+
+function applyFilter(filter){
+ buttons.forEach(function(button){
+  button.setAttribute('aria-pressed',button.getAttribute('data-filter')===filter?'true':'false');
+ });
+ cards.forEach(function(card){
+  card.hidden=filter!=='all'&&card.getAttribute('data-kind')!==filter;
+ });
+}
 buttons.forEach(function(button){
  button.addEventListener('click',function(){
-  var filter=button.getAttribute('data-filter');
-  buttons.forEach(function(b){b.setAttribute('aria-pressed',b===button?'true':'false');});
-  cards.forEach(function(card){card.hidden=filter!=='all'&&card.getAttribute('data-kind')!==filter;});
+  applyFilter(button.getAttribute('data-filter'));
  });
 });
+
+function selectedLanguage(){
+ var code='ar';
+ try{
+  var saved=localStorage.getItem('sc_lang');
+  if(saved==='en'||saved==='es'||saved==='ar')code=saved;
+ }catch(e){}
+ return code;
+}
+
+function applyDictionary(code,dict){
+ document.documentElement.lang=code;
+ document.documentElement.dir=code==='ar'?'rtl':'ltr';
+ document.body.setAttribute('data-lang',code);
+ document.querySelectorAll('[data-i18n]').forEach(function(el){
+  var key=el.getAttribute('data-i18n');
+  if(Object.prototype.hasOwnProperty.call(dict,key))el.textContent=dict[key];
+ });
+ document.querySelectorAll('[data-i18n-aria]').forEach(function(el){
+  var key=el.getAttribute('data-i18n-aria');
+  if(Object.prototype.hasOwnProperty.call(dict,key))el.setAttribute('aria-label',dict[key]);
+ });
+ var title=document.querySelector('title[data-title-key]');
+ if(title&&dict[title.getAttribute('data-title-key')])document.title=dict[title.getAttribute('data-title-key')];
+ var description=document.querySelector('meta[name="description"][data-desc-key]');
+ if(description&&dict[description.getAttribute('data-desc-key')])description.setAttribute('content',dict[description.getAttribute('data-desc-key')]);
+ if(selector&&selector.value!==code)selector.value=code;
+}
+
+function loadLanguage(code){
+ if(['ar','en','es'].indexOf(code)===-1)code='ar';
+ return fetch('/lang/'+code+'.json',{cache:'no-cache'})
+  .then(function(response){if(!response.ok)throw new Error('language dictionary unavailable');return response.json();})
+  .then(function(dict){
+   applyDictionary(code,dict);
+   try{localStorage.setItem('sc_lang',code);}catch(e){}
+  })
+  .catch(function(){
+   if(code!=='ar')return loadLanguage('ar');
+  });
+}
+
+if(selector){
+ selector.value=selectedLanguage();
+ selector.addEventListener('change',function(){loadLanguage(selector.value);});
+}
+loadLanguage(selectedLanguage());
 })();
