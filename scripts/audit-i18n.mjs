@@ -165,7 +165,7 @@ for (const [file, meta] of metadata) {
 
 const report = {
   generatedAt: new Date().toISOString(),
-  scope: 'Static HTML route parity, shared dictionary keys, inline page-key parity, HTML lang declarations, canonical routes and hreflang target routes. Translation quality, JS-generated strings and runtime behavior require separate review.',
+  scope: 'Static HTML route parity, shared dictionary keys, inline page-key inventory, HTML lang declarations, canonical routes and hreflang target routes. Translation quality, JS-generated strings and runtime behavior require separate review.',
   routeCoverage,
   dictionaryCoverage,
   pageKeyGaps: [],
