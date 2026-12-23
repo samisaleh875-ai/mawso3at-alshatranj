@@ -67,6 +67,20 @@
   (document.head || document.documentElement).appendChild(st);
   if (saved) apply(saved);
 
+  /* جسر أيقونة الألوان الموحّدة (sami-color-icon) → باليتة الشطرنج */
+  var SAMI_THEME_MAP = { night:'night', graphite:'charcoal', plum:'violet', forest:'emerald',
+    sky:'sky', cream:'gold', mint:'turquoise', rose:'rose', ocean:'navy', sand:'sand',
+    lavender:'violet', peach:'amber', slate:'sky', warmgray:'sand', coolgray:'sky', paper:'gold' };
+  function samiThemeApply(k) {
+    var p = SAMI_THEME_MAP[k];
+    if (p) { try { apply(p); } catch (e) {} }
+  }
+  try { var _st = localStorage.getItem('sami:theme'); if (_st) samiThemeApply(_st); } catch (e) {}
+  document.addEventListener('sami:theme', function (e) {
+    var d = (e && e.detail) || {};
+    if (d.theme) samiThemeApply(d.theme);
+  });
+
   function mount() {
     /* سامي: «مش عايز أشوف الأيقونة خالص» — الثيم بيتطبق من التخزين، ومفيش أي زر ظاهر.
        كل الأيقونات التانية في الموقع زي ما هي. */

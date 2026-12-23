@@ -1404,3 +1404,23 @@ html[data-jqt] .si-br *,html[data-jqt] .si-k *{color:var(--si-ink)!important}
 html[data-jqt="night"] a.btn:not(#_nx),html[data-jqt="night"] button.btn:not(#_nx),
 html[data-jqt="night"] .btn-primary:not(#_nx),html[data-jqt="night"] a.btn:not(#_nx) *,
 html[data-jqt="night"] button.btn:not(#_nx) *,html[data-jqt="night"] .btn-primary:not(#_nx) *{color:#1b1408!important}
+/* ===== ٢٣ ديسمبر: أيقونة الألوان الموحّدة جوه صف أيقونات الهيدر بنفس مقاس التانية ===== */
+header.site .bar .sc-wrap{position:static!important;display:inline-flex!important;align-items:center!important;margin:0!important;order:7}
+header.site .bar .sc-wrap .sc-btn{width:38px!important;height:38px!important;min-width:38px!important;border-radius:10px!important;border:1px solid var(--line)!important;background:transparent!important;box-shadow:none!important;padding:0!important}
+header.site .bar .sc-wrap .sc-btn .sc-wheel{width:22px!important;height:22px!important}
+header.site .bar .sc-wrap .sc-menu{z-index:2147483000!important}
+/* الصفحات اللي ملهاش هيدر (لوبي/نتيجة/بث): الأيقونة في سطر عادي فوق المحتوى، مش عايمة */
+.sc-inline-row{display:flex;justify-content:flex-start;margin:6px 0 10px}
+.sc-inline-row .sc-wrap{position:static!important;display:inline-flex!important}
+.sc-inline-row .sc-btn{width:38px!important;height:38px!important;border-radius:10px!important;border:1px solid var(--line)!important;background:transparent!important;box-shadow:none!important;padding:0!important}
+.sc-inline-row .sc-wheel{width:22px!important;height:22px!important}
+/* الأيقونة تفضل في صف واحد على أصغر الشاشات */
+@media(max-width:400px){
+  header.site .bar .sc-wrap .sc-btn{width:32px!important;height:32px!important;min-width:32px!important;border-radius:9px!important}
+  header.site .bar .sc-wrap .sc-btn .sc-wheel{width:18px!important;height:18px!important}
+}
+header.site .bar .sc-wrap .sc-btn{color:#1b1408!important}
+header.site .bar .sc-wrap .sc-wheel{border-width:2px!important}
+/* عجلة الأربع ألوان ظاهرة (نفس فن أيقونة سامي) */
+header.site .bar .sc-wrap .sc-wheel,
+.sc-inline-row .sc-wheel{background:conic-gradient(#1b8a6b 0 25%,#e0b552 0 50%,#17607e 0 75%,#a8763f 0 100%)!important;border-color:rgba(0,0,0,.35)!important}

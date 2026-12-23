@@ -1,0 +1,119 @@
+/* ===== أيقونة الألوان الموحّدة — سامي (عجلة ألوان + ١٦ سمة) =====
+   الماركب:
+   <div class="sc-wrap"><button class="sc-btn" type="button" aria-label="تغيير الألوان"></button></div>
+   الكومبوننت بيبني القايمة جوه .sc-wrap، وبيحفظ الاختيار، وبيطلق حدث "sami:theme".
+   أي موقع يحط الملفين ويعرّف متغيراته من --sc-bg / --sc-ink / --sc-panel ... إلخ
+*/
+html[data-theme="night"]{
+  --sc-bg:#070d15; --sc-panel:#161c23; --sc-panel2:#20252c; --sc-line:#3e4248;
+  --sc-ink:#e9f1f8; --sc-muted:#9da4ac; --sc-ok:#32e6aa; --sc-bad:#ff6d72; --sc-accent:#50c4ff;
+}
+html[data-theme="graphite"]{
+  --sc-bg:#14181c; --sc-panel:#22262a; --sc-panel2:#2c2f33; --sc-line:#484b4e;
+  --sc-ink:#e8edf2; --sc-muted:#a1a5aa; --sc-ok:#41dc99; --sc-bad:#ff7176; --sc-accent:#7ec9ff;
+}
+html[data-theme="plum"]{
+  --sc-bg:#120d1f; --sc-panel:#201c2c; --sc-panel2:#2a2535; --sc-line:#464250;
+  --sc-ink:#efe9fb; --sc-muted:#a59fb1; --sc-ok:#47e0b2; --sc-bad:#ff7c8c; --sc-accent:#b99dff;
+}
+html[data-theme="forest"]{
+  --sc-bg:#08150f; --sc-panel:#17231d; --sc-panel2:#212c27; --sc-line:#3e4844;
+  --sc-ink:#e6f6ec; --sc-muted:#9baaa2; --sc-ok:#46e0a4; --sc-bad:#ff7c7c; --sc-accent:#63d6a2;
+}
+html[data-theme="sky"]{
+  --sc-bg:#eaf4fb; --sc-panel:#ffffff; --sc-panel2:#e3edf3; --sc-line:#c9d2d8;
+  --sc-ink:#0f2434; --sc-muted:#495b69; --sc-ok:#0b6948; --sc-bad:#a4231f; --sc-accent:#0b5c88;
+}
+html[data-theme="cream"]{
+  --sc-bg:#f7f5f0; --sc-panel:#ffffff; --sc-panel2:#f0eee9; --sc-line:#d4d3ce;
+  --sc-ink:#1a2430; --sc-muted:#555c63; --sc-ok:#14633d; --sc-bad:#981f1c; --sc-accent:#1d5d88;
+}
+html[data-theme="mint"]{
+  --sc-bg:#e6f4ed; --sc-panel:#ffffff; --sc-panel2:#dfede6; --sc-line:#c6d2cc;
+  --sc-ink:#0f241c; --sc-muted:#485b54; --sc-ok:#0b6948; --sc-bad:#a4231f; --sc-accent:#0e7552;
+}
+html[data-theme="rose"]{
+  --sc-bg:#fdf0f2; --sc-panel:#ffffff; --sc-panel2:#f5e9eb; --sc-line:#daced0;
+  --sc-ink:#2a1620; --sc-muted:#625058; --sc-ok:#0b6948; --sc-bad:#981f1c; --sc-accent:#982a4b;
+}
+html[data-theme="ocean"]{
+  --sc-bg:#0a3049; --sc-panel:#193c54; --sc-panel2:#22455b; --sc-line:#405e71;
+  --sc-ink:#e9f6ff; --sc-muted:#a6bac7; --sc-ok:#52f0b2; --sc-bad:#ff9090; --sc-accent:#81e3ff;
+}
+html[data-theme="sand"]{
+  --sc-bg:#fdf3e0; --sc-panel:#ffffff; --sc-panel2:#f5ecd9; --sc-line:#dad1c1;
+  --sc-ink:#2b2113; --sc-muted:#635949; --sc-ok:#14633d; --sc-bad:#981f1c; --sc-accent:#885800;
+}
+html[data-theme="lavender"]{
+  --sc-bg:#f3f0ff; --sc-panel:#ffffff; --sc-panel2:#ece9f7; --sc-line:#d1cedb;
+  --sc-ink:#231a3b; --sc-muted:#5a536f; --sc-ok:#0b6948; --sc-bad:#981f1c; --sc-accent:#593db4;
+}
+html[data-theme="peach"]{
+  --sc-bg:#fff1e8; --sc-panel:#ffffff; --sc-panel2:#f7eae1; --sc-line:#dbcfc8;
+  --sc-ink:#32200f; --sc-muted:#685849; --sc-ok:#14633d; --sc-bad:#981f1c; --sc-accent:#a44812;
+}
+html[data-theme="slate"]{
+  --sc-bg:#eef1f4; --sc-panel:#ffffff; --sc-panel2:#e7eaed; --sc-line:#cdcfd2;
+  --sc-ink:#1b2430; --sc-muted:#535a64; --sc-ok:#14633d; --sc-bad:#981f1c; --sc-accent:#2a5978;
+}
+html[data-theme="warmgray"]{
+  --sc-bg:#f2f0ec; --sc-panel:#ffffff; --sc-panel2:#ebe9e5; --sc-line:#d0cecb;
+  --sc-ink:#20242a; --sc-muted:#585a5d; --sc-ok:#14633d; --sc-bad:#981f1c; --sc-accent:#385d78;
+}
+html[data-theme="coolgray"]{
+  --sc-bg:#eceff2; --sc-panel:#ffffff; --sc-panel2:#e5e8eb; --sc-line:#cbced0;
+  --sc-ink:#182029; --sc-muted:#50575e; --sc-ok:#14633d; --sc-bad:#981f1c; --sc-accent:#26546d;
+}
+html[data-theme="paper"]{
+  --sc-bg:#fbfaf7; --sc-panel:#ffffff; --sc-panel2:#f3f2f0; --sc-line:#d8d7d4;
+  --sc-ink:#1c1c1a; --sc-muted:#575755; --sc-ok:#14633d; --sc-bad:#981f1c; --sc-accent:#2f5d69;
+}
+html[data-theme]{
+  --sc-surface: color-mix(in srgb, var(--sc-ink) 7%, transparent);
+  --sc-hair: color-mix(in srgb, var(--sc-ink) 20%, transparent);
+}
+.sc-wrap{position:relative;display:inline-flex}
+.sc-btn{
+  width:44px;height:44px;border-radius:14px;border:1px solid var(--sc-hair);
+  background:var(--sc-surface);display:grid;place-items:center;padding:0;cursor:pointer;
+  transition:transform .15s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.sc-btn:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,0,0,.16)}
+.sc-btn:focus-visible{outline:2px solid var(--sc-ink);outline-offset:3px}
+.sc-wrap[data-open="1"] .sc-btn{border-color:var(--sc-ink);box-shadow:0 0 0 1px var(--sc-ink)}
+
+.sc-btn{color:inherit}
+.sc-wheel{
+  width:24px;height:24px;border-radius:50%;display:block;position:relative;
+  box-sizing:border-box;
+  border:1.7px solid currentColor;
+  background:linear-gradient(90deg, currentColor 0 50%, transparent 50% 100%);
+  filter:none; box-shadow:none;
+}
+.sc-wheel svg{display:none}
+.sc-menu{
+  position:absolute;top:52px;inset-inline-start:0;z-index:80;width:236px;
+  background:var(--sc-panel);color:var(--sc-ink);border:1px solid var(--sc-line);
+  border-radius:18px;padding:12px;box-shadow:0 20px 44px rgba(0,0,0,.38);
+}
+.sc-menu[hidden]{display:none}
+.sc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.sc-sw{
+  position:relative;aspect-ratio:1/1;border-radius:11px;border:1px solid var(--sc-line);
+  cursor:pointer;padding:0;display:grid;place-items:center;overflow:hidden;
+  transition:transform .12s ease, box-shadow .15s ease;
+}
+.sc-sw:hover{transform:translateY(-1px);box-shadow:0 4px 10px rgba(0,0,0,.2)}
+.sc-sw:focus-visible{outline:2px solid var(--sc-ink);outline-offset:2px}
+.sc-sw i{width:9px;height:9px;border-radius:50%;display:block}
+.sc-sw[aria-checked="true"]{box-shadow:0 0 0 2px var(--sc-ink)}
+.sc-sw .sc-tick{position:absolute;inset:0;display:none;place-items:center;color:var(--sc-ink)}
+.sc-sw[aria-checked="true"] .sc-tick{display:grid}
+.sc-sw .sc-tick svg{width:14px;height:14px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+.sc-foot{display:flex;align-items:center;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid var(--sc-line)}
+.sc-fsbtn{min-width:36px;height:34px;border-radius:10px;border:1px solid var(--sc-line);background:var(--sc-panel2);
+  color:var(--sc-ink);font-weight:800;font-size:15px;cursor:pointer}
+.sc-fsval{font-size:13px;color:var(--sc-muted);min-width:52px;text-align:center;flex:1}
+@media (max-width:760px){
+  .sc-menu{position:fixed;top:auto;bottom:14px;inset-inline:14px;width:auto}
+}
