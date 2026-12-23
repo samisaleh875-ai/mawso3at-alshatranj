@@ -359,43 +359,50 @@
          فالقايمة كانت بتترسم تحت الكارت اللي تحتها */
       document.body.appendChild(pop);
       /* تحت الأيقونة بالظبط، ومحصور جوه الشاشة */
-      try {
-        var _r = quick.getBoundingClientRect();
-        var _w = Math.min(210, window.innerWidth - 16);
-        pop.style.top = Math.round(_r.bottom + 6) + 'px';
-        pop.style.left = Math.max(8, Math.min(Math.round(_r.left), window.innerWidth - _w - 8)) + 'px';
-        pop.style.right = 'auto';
-        pop.style.insetInlineEnd = 'auto';
-      } catch (e) {}
+      var _pos = function () {
+        try {
+          if (!pop || !quick) return;
+          var _r = quick.getBoundingClientRect();
+          var _w = Math.min(210, window.innerWidth - 16);
+          /* الخصائص المنطقية الأول، والفيزيائية بعدها — عشان left هو اللي يكسب */
+          pop.style.setProperty('inset-inline-start', 'auto', 'important');
+          pop.style.setProperty('inset-inline-end', 'auto', 'important');
+          pop.style.setProperty('top', Math.round(_r.bottom + 6) + 'px', 'important');
+          pop.style.setProperty('right', 'auto', 'important');
+          pop.style.setProperty('bottom', 'auto', 'important');
+          pop.style.setProperty('left', Math.max(8, Math.min(Math.round(_r.left), window.innerWidth - _w - 8)) + 'px', 'important');
+        } catch (e) {}
+      };
+      _pos();
+      /* التخطيط بيستقر بعد أول فريم — نعيد التموضع عشان القايمة تفضل تحت الأيقونة */
+      requestAnimationFrame(_pos);
+      setTimeout(_pos, 120);
+      setTimeout(_pos, 400);
     }
     window.__langQuick = paintQuick;
     document.addEventListener('click', function () { if (pop) closePop(); });
 
     function placeLang() {
       if (!sel) return;
-      if (mq.matches) {
-        if (sel.parentNode !== nav) nav.appendChild(sel);
-        if (!quick) {
-          quick = document.createElement('button');
-          quick.type = 'button';
-          quick.className = 'langquick';
-          var _la = window.T ? window.T('lang_aria') : '';
-          quick.setAttribute('aria-label', (_la && _la !== 'lang_aria') ? _la : '\u0627\u0644\u0644\u063a\u0629');
-          quick.addEventListener('click', function (e) {
-            e.stopPropagation();
-            if (pop) closePop(); else openPop();
-          });
-          bar.insertBefore(quick, btn);
-        }
-        paintQuick();
-      } else {
-        closePop();
-        if (quick && quick.parentNode) quick.parentNode.removeChild(quick);
-        quick = null;
-        var _wrap = document.querySelector('header.site .langwrap') || document.querySelector('.langwrap');
-        if (_wrap) { if (sel.parentNode !== _wrap) _wrap.insertBefore(sel, _wrap.firstChild); }
-        else if (sel.parentNode !== bar) bar.insertBefore(sel, btn);
+      /* أيقونة اللغة واحدة على كل المقاسات — كرة أرضية تفتح القايمة.
+         الـselect الأصلي بيفضل في الصفحة (مخفي) عشان أي كود تاني بيقرا منه. */
+      try { sel.style.display = 'none'; } catch (e) {}
+      var _wrap = document.querySelector('header.site .langwrap') || document.querySelector('.langwrap');
+      if (_wrap) { if (sel.parentNode !== _wrap) _wrap.insertBefore(sel, _wrap.firstChild); }
+      else if (sel.parentNode !== nav) nav.appendChild(sel);
+      if (!quick) {
+        quick = document.createElement('button');
+        quick.type = 'button';
+        quick.className = 'langquick';
+        var _la = window.T ? window.T('lang_aria') : '';
+        quick.setAttribute('aria-label', (_la && _la !== 'lang_aria') ? _la : '\u0627\u0644\u0644\u063a\u0629');
+        quick.addEventListener('click', function (e) {
+          e.stopPropagation();
+          if (pop) closePop(); else openPop();
+        });
+        bar.insertBefore(quick, btn);
       }
+      paintQuick();
     }
 
     placeLang();
