@@ -22,6 +22,7 @@
     + '.sc-colorbtn{position:fixed!important;inset-inline-start:auto!important;inset-inline-end:14px!important;bottom:calc(14px + env(safe-area-inset-bottom))!important;z-index:2147483000!important;width:46px!important;height:46px!important;min-width:46px!important;border-radius:50%!important;border:2px solid rgba(255,255,255,.92)!important;background:#fff!important;box-shadow:0 4px 14px rgba(0,0,0,.28)!important;padding:0!important;overflow:hidden!important;display:block!important;cursor:pointer}'
     + '@media(max-width:600px){.sc-colorbtn{width:44px!important;height:44px!important;min-width:44px!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;inset-inline-end:10px!important}}'
     + '.sc-colorbtn img{width:100%!important;height:100%!important;border-radius:50%!important;object-fit:cover!important;display:block!important}'
+    + '.sc-colorbtn.sc-float{display:none!important}'
     + '.sc-colorbtn.sc-noface{background:#0b5a46!important}'
     + '.sc-panel{position:fixed!important;z-index:2147483001!important;inset-inline-end:14px!important;bottom:86px!important;width:min(340px,calc(100vw - 24px))!important;max-height:76vh!important;overflow:auto!important;background:#fff!important;color:#14202b!important;border:1px solid #dcd6c8!important;border-radius:18px!important;box-shadow:0 14px 40px rgba(0,0,0,.32)!important;padding:14px!important;font-family:inherit!important;direction:rtl!important;text-align:right!important}'
     + '.sc-panel[hidden]{display:none!important}'
@@ -112,9 +113,16 @@
       if (panel.contains(e.target) || btn.contains(e.target)) return;
       panel.hidden = true;
     }, true);
+    document.addEventListener('pointerdown', function (e) {
+      if (panel.hidden) return;
+      if (panel.contains(e.target) || btn.contains(e.target)) return;
+      panel.hidden = true;
+    }, true);
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && !panel.hidden) { panel.hidden = true; btn.focus(); }
     });
+    /* دوسة على أي حاجة برّه القايمة تقفلها حتى لو الصفحة بتوقف انتشار الحدث */
+    window.addEventListener('blur', function () { if (!panel.hidden) panel.hidden = true; });
     function guard(){
       if (btn.classList.contains('sc-inbar')) return;
       if (!panel.hidden) { btn.classList.remove('sc-pass'); return; }
@@ -128,7 +136,7 @@
     setInterval(guard, 800);
     var slot = document.getElementById('colorsSlot');
     if (slot) { btn.classList.add('sc-inbar'); slot.appendChild(btn); }
-    else document.body.appendChild(btn);
+    else { btn.classList.add('sc-float'); document.body.appendChild(btn); }
     document.body.appendChild(panel);
     sync();
   }
