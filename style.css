@@ -866,6 +866,17 @@ body.cl-prac-visible .si-fab{opacity:0;transform:translateY(16px);pointer-events
 .eg-goal,.eg-idea,.eg-rule,.eg-steps{line-height:1.85;font-size:1.05rem}
 .eg-boardwrap{max-width:300px;margin:10px auto}
 .eg-board{width:100%}
+
+/* حكم النهاية من قاعدة lichess (tablebase) */
+.eg-tb{line-height:1.8;font-size:1rem;margin:10px 0;padding:10px 12px;border-radius:10px;
+  border:1px solid rgba(0,0,0,.18);background:#f6f1e4;color:#1f2b33}
+.eg-tb .tb-src{display:block;font-size:.8rem;color:#4a5a63;margin-top:2px}
+.eg-tb.tb-win{border-color:#2f6b3a;background:#eaf4ec;color:#1d3a24}
+.eg-tb.tb-draw{border-color:#8a5a30;background:#fbf1e2;color:#3b2a18}
+.eg-tb.tb-loss{border-color:#8c2f2f;background:#f8ecec;color:#3d1a1a}
+.eg-tb.tb-na{background:#eee;color:#33414a}
+html[data-jqt="night"] .eg-tb{background:#16202a;color:#e8eef2;border-color:#33424e}
+html[data-jqt="night"] .eg-tb .tb-src{color:#a9bcc8}
 .eg-rule{border-inline-start:4px solid var(--gold);padding-inline-start:10px;margin:10px 0}
 .eg-steps{margin:8px 0 4px;padding-inline-start:22px}
 .eg-steps li{margin:4px 0}

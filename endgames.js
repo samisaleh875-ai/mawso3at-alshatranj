@@ -43,6 +43,7 @@
     h += '<div class="eg-boardwrap"><div class="cl-board eg-board"></div></div>';
     h += '<p class="eg-idea">' + e.idea + '</p>';
     h += '<p class="eg-rule"><b>' + T('القاعدة:', 'Rule:') + '</b> ' + e.rule + '</p>';
+    h += '<p class="eg-tb" data-tb-fen="' + e.fen + '">' + T('بنحسب الحكم من قاعدة النهايات…', 'Checking the tablebase…') + '</p>';
     if (e.steps && e.steps.length) {
       h += '<ol class="eg-steps">' + e.steps.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ol>';
     }
@@ -121,6 +122,7 @@
     DATA.forEach(function (e) { if (match(e)) { root.appendChild(card(e)); shown++; } });
     var cnt = document.getElementById('egCount');
     if (cnt) cnt.textContent = shown ? (shown + T(' موقف', shown === 1 ? ' position' : ' positions')) : T('مفيش نتايج بالكلمة دي', 'No results for that word');
+    if (window.Tablebase) window.Tablebase.loadAll(root);
     if (window.IntersectionObserver) watchPrac();
   }
   // إخفاء زر تثبيت التطبيق لما يكون تمرين على الرقعة في الشاشة (نفس سلوك المدرّب)
