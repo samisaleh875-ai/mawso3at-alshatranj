@@ -173,7 +173,14 @@
       if (typeof d.play_total === 'number' && state.dl === null) state.dl = d.play_total;
       paint(state); cacheSet();
       /* عدّاد التحميلات الحقيقي من الـAPI (counts.json مالوش مفتاح تحميلات) */
-      return fetch('/api/count?type=download', { mode: 'cors', cache: 'no-store' })
+      return fetch('/api/count?type=view', { mode: 'cors', cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) {
+          if (j && typeof j.total === 'number') { state.v = j.total; }
+          if (j && typeof j.today === 'number') { state.t = j.today; }
+          paint(state); cacheSet();
+          return fetch('/api/count?type=download', { mode: 'cors', cache: 'no-store' });
+        }, function () { return null; })
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (j) {
           if (j && typeof j.total === 'number') { state.dl = j.total; paint(state); cacheSet(); }
