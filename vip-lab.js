@@ -5,6 +5,7 @@ var grid=document.getElementById('vlFeatures');
 var selector=document.getElementById('vlLang');
 var buttons=[].slice.call(document.querySelectorAll('[data-filter]'));
 var cards=grid?[].slice.call(grid.querySelectorAll('[data-kind]')):[];
+var languageRequest=0;
 
 function applyFilter(filter){
  buttons.forEach(function(button){
@@ -67,15 +68,17 @@ function applyDictionary(code,dict){
 
 function loadLanguage(code){
  if(['ar','en','es'].indexOf(code)===-1)code='ar';
+ var request=++languageRequest;
  return fetch('/lang/'+code+'.json',{cache:'no-cache'})
   .then(function(response){if(!response.ok)throw new Error('language dictionary unavailable');return response.json();})
   .then(function(dict){
+   if(request!==languageRequest)return;
    applyDictionary(code,dict);
    try{localStorage.setItem('sc_lang',code);}catch(e){}
    try{var url=new URL(location.href);if(code==='ar')url.searchParams.delete('lang');else url.searchParams.set('lang',code);history.replaceState(null,'',url.toString());}catch(e){}
   })
   .catch(function(){
-   if(code!=='ar')return loadLanguage('ar');
+   if(code!=='ar'&&request===languageRequest)return loadLanguage('ar');
   });
 }
 
