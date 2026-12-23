@@ -1350,3 +1350,7 @@ html[data-jqt] .site-header .wrap{background-color:transparent!important;backgro
 html[data-jqt] header .wrap,html[data-jqt] header .wrap *{color:#fdf9ee!important}
 html[data-jqt="gold"] header .wrap,html[data-jqt="gold"] header .wrap *,
 html[data-jqt="night"] header .wrap,html[data-jqt="night"] header .wrap *{color:#1b1408!important}
+
+/* وصول أسهل: روابط الفوتر بمساحة لمس ٤٤px (طلب سامي) */
+footer a{display:inline-flex!important;align-items:center;min-height:44px!important;padding:0 8px!important;box-sizing:border-box}
+@media(min-width:900px){footer a{min-height:44px!important}}
