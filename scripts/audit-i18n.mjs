@@ -116,7 +116,7 @@ const report = {
   }
 };
 
-process.stdout.write(JSON.stringify(report, null, 2) + '\\n');
+process.stdout.write(JSON.stringify(report, null, 2) + String.fromCharCode(10));
 const hasGaps =
   LOCALES.some(locale =>
     routeCoverage[locale].missingCounterparts.length ||
