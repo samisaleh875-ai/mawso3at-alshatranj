@@ -47,7 +47,7 @@ export async function backup(db, env) {
   const json = JSON.stringify(d.data);
   const sha = await sha256hex(json);
   const key = 'backup:' + new Date().toISOString().replace(/[:.]/g, '-');
-  const bytes = json.length;
+  const bytes = new TextEncoder().encode(json).length;
   /* السقف القديم (900 كيلو) كان بيوقف النسخة الاحتياطية كلها لما البيانات كبرت.
      KV بيقبل قيمة واحدة لحد 25 ميجا، فالسقف بقى 20 ميجا — وأي حجم أكبر بيتسحب
      من /api/admin/dump بدل ما يقف. */
