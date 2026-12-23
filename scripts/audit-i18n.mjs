@@ -30,7 +30,8 @@ function routeFor(file) {
 }
 
 function keysIn(html) {
-  return [...html.matchAll(/data-i18n(?:-aria|-ph)?=["']([^"']+)["']/g)].map(m => m[1]);
+  const attrs = '(?:data-i18n(?:-aria|-ph)?|data-title-key|data-desc-key)';
+  return [...html.matchAll(new RegExp(attrs + '=["\\']([^"\\']+)["\\']', 'g'))].map(m => m[1]);
 }
 
 await walk(ROOT);
@@ -53,8 +54,10 @@ for (const file of files) {
   const item = routeFor(file);
   const relativePath = relative(ROOT, file).split(sep).join('/');
   pages.get(item.locale).set(item.route, { file: relativePath, source });
+  const declaredLang = (source.match(/<html[^>]*\\blang=["']([^"']+)/i) || [])[1] || null;
   metadata.set(relativePath, {
-    lang: (source.match(/<html[^>]*\blang=["']([^"']+)/i) || [])[1] || null,
+    locale: item.locale,
+    lang: declaredLang,
     hasHreflang: /rel=["']alternate["'][^>]*hreflang=/i.test(source),
     noindex: /<meta[^>]+name=["']robots["'][^>]+content=["'][^"']*noindex/i.test(source)
   });
@@ -78,36 +81,51 @@ const baseKeys = Object.keys(dictionaries.ar);
 const dictionaryCoverage = {};
 for (const locale of LOCALES) {
   const dict = dictionaries[locale];
+  const emptyValues = Object.entries(dict)
+    .filter(([, value]) => typeof value !== 'string' || value.trim() === '')
+    .map(([key]) => key);
   dictionaryCoverage[locale] = {
     keys: Object.keys(dict).length,
     missingArabicKeys: baseKeys.filter(key => !(key in dict)),
-    extraKeys: Object.keys(dict).filter(key => !(key in dictionaries.ar))
+    extraKeys: Object.keys(dict).filter(key => !(key in dictionaries.ar)),
+    emptyValues
   };
 }
 
 const hreflangMissing = [];
 const htmlLangMissing = [];
+const htmlLangMismatch = [];
 for (const [file, meta] of metadata) {
-  if (meta.noindex) continue;
   if (!meta.lang) htmlLangMissing.push(file);
-  if (!meta.hasHreflang) hreflangMissing.push(file);
+  else if (meta.lang.toLowerCase().slice(0, 2) !== meta.locale) {
+    htmlLangMismatch.push({ file, expected: meta.locale, actual: meta.lang });
+  }
+  if (!meta.noindex && !meta.hasHreflang) hreflangMissing.push(file);
 }
 
 const report = {
   generatedAt: new Date().toISOString(),
-  scope: 'Static HTML route and dictionary coverage; this does not judge translation quality or JavaScript-generated strings.',
+  scope: 'Static HTML route, visible text keys, title/description keys, dictionary completeness, HTML language declarations and alternate-language metadata. This does not judge translation quality or JavaScript-generated strings.',
   routeCoverage,
   dictionaryCoverage,
   pageKeyGaps,
   metadata: {
     publicHtmlPages: [...metadata.values()].filter(x => !x.noindex).length,
     missingHtmlLang: htmlLangMissing,
+    htmlLangMismatch,
     missingHreflang: hreflangMissing
   }
 };
 
-process.stdout.write(JSON.stringify(report, null, 2) + '\n');
+process.stdout.write(JSON.stringify(report, null, 2) + '\\n');
 const hasGaps =
-  LOCALES.some(locale => routeCoverage[locale].missingCounterparts.length || dictionaryCoverage[locale].missingArabicKeys.length) ||
-  pageKeyGaps.length > 0 || htmlLangMissing.length > 0 || hreflangMissing.length > 0;
+  LOCALES.some(locale =>
+    routeCoverage[locale].missingCounterparts.length ||
+    dictionaryCoverage[locale].missingArabicKeys.length ||
+    dictionaryCoverage[locale].emptyValues.length
+  ) ||
+  pageKeyGaps.length > 0 ||
+  htmlLangMissing.length > 0 ||
+  htmlLangMismatch.length > 0 ||
+  hreflangMissing.length > 0;
 if (process.argv.includes('--strict') && hasGaps) process.exitCode = 1;
