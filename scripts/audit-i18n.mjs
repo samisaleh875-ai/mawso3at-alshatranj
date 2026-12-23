@@ -34,7 +34,12 @@ function keysIn(html) {
 }
 
 await walk(ROOT);
-const pages = new Map(LOCALES.map(locale => [locale, new Map()]));
+const dictionaries = {};
+for (const locale of LOCALES) {
+  try { dictionaries[locale] = JSON.parse(await readFile(join(ROOT, 'lang', locale + '.json'), 'utf8')); }
+  catch { dictionaries[locale] = {}; }
+}
+const dictionariesForAudit = dictionaries;\nconst pages = new Map(LOCALES.map(locale => [locale, new Map()]));
 const metadata = new Map();
 for (const file of files) {
   const source = await readFile(file, 'utf8');
@@ -54,16 +59,11 @@ for (const locale of LOCALES) {
   const missing = arabicRoutes.filter(route => !current.has(route));
   routeCoverage[locale] = {
     htmlPages: current.size,
-    coveragePercent: locale === 'ar' ? 100 : Number(((current.size - missing.length) / Math.max(arabicRoutes.length, 1) * 100).toFixed(1)),
+    coveragePercent: locale === 'ar' ? 100 : Number(((arabicRoutes.length - missing.length) / Math.max(arabicRoutes.length, 1) * 100).toFixed(1)),
     missingCounterparts: missing
   };
 }
 
-const dictionaries = {};
-for (const locale of LOCALES) {
-  try { dictionaries[locale] = JSON.parse(await readFile(join(ROOT, 'lang', locale + '.json'), 'utf8')); }
-  catch { dictionaries[locale] = {}; }
-}
 const baseKeys = Object.keys(dictionaries.ar);
 const dictionaryCoverage = {};
 for (const locale of LOCALES) {
@@ -95,5 +95,5 @@ const report = {
   }
 };
 process.stdout.write(JSON.stringify(report, null, 2) + '\n');
-const hasGaps = LOCALES.some(locale => routeCoverage[locale].missingCounterparts.length || dictionaryCoverage[locale].missingArabicKeys.length) || htmlLangMissing.length || hreflangMissing.length;
+const hasGaps = LOCALES.some(locale => routeCoverage[locale].missingCounterparts.length || dictionaryCoverage[locale].missingArabicKeys.length) || pageKeyGaps.length || htmlLangMissing.length || hreflangMissing.length;
 if (process.argv.includes('--strict') && hasGaps) process.exitCode = 1;
