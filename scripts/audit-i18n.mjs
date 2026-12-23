@@ -84,7 +84,8 @@ for (const file of files) {
   const source = await readFile(file, 'utf8');
   const item = routeFor(file);
   const relativePath = relative(ROOT, file).split(sep).join('/');
-  pages.get(item.locale).set(item.route, { file: relativePath, source });
+  const inlineKeys = [...new Set(keysIn(source).filter(key => !(key in dictionaries[item.locale])))];
+  pages.get(item.locale).set(item.route, { file: relativePath, source, inlineKeys });
   const htmlTag = (source.match(/<html\b[^>]*>/i) || [''])[0];
   const declaredLang = attrs(htmlTag).lang || null;
   const metas = [...source.matchAll(/<meta\b[^>]*>/gi)].map(match => attrs(match[0]));
@@ -93,8 +94,22 @@ for (const file of files) {
   const alternates = links.filter(link => link.rel === 'alternate' && link.hreflang && link.href);
   const canonical = links.find(link => link.rel === 'canonical' && link.href);
   metadata.set(relativePath, { locale: item.locale, lang: declaredLang, noindex, alternates, canonical });
-  const missingKeys = [...new Set(keysIn(source).filter(key => !(key in dictionaries[item.locale])))];
-  if (missingKeys.length) pageKeyGaps.push({ file: relativePath, locale: item.locale, missingKeys });
+
+}
+
+// Page-specific keys are intentionally stored in each localized HTML page rather than
+// in the shared UI dictionary. Compare those keys across available locale counterparts.
+const allRoutes = [...new Set(LOCALES.flatMap(locale => [...pages.get(locale).keys()]))].sort();
+for (const route of allRoutes) {
+  const counterparts = LOCALES
+    .map(locale => ({ locale, page: pages.get(locale).get(route) }))
+    .filter(item => item.page);
+  const expectedInlineKeys = new Set(counterparts.flatMap(item => item.page.inlineKeys));
+  for (const { locale, page } of counterparts) {
+    const present = new Set(page.inlineKeys);
+    const missingKeys = [...expectedInlineKeys].filter(key => !present.has(key));
+    if (missingKeys.length) pageKeyGaps.push({ file: page.file, locale, missingKeys });
+  }
 }
 
 const arabicRoutes = [...pages.get('ar').keys()].sort();
@@ -153,7 +168,7 @@ for (const [file, meta] of metadata) {
 
 const report = {
   generatedAt: new Date().toISOString(),
-  scope: 'Static HTML route parity, dictionary keys and empty values, HTML lang declarations, canonical routes and hreflang target routes. Translation quality, JS-generated strings and runtime behavior require separate review.',
+  scope: 'Static HTML route parity, shared dictionary keys, inline page-key parity, HTML lang declarations, canonical routes and hreflang target routes. Translation quality, JS-generated strings and runtime behavior require separate review.',
   routeCoverage,
   dictionaryCoverage,
   pageKeyGaps,
