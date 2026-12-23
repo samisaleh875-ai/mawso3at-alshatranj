@@ -29,6 +29,20 @@ function selectedLanguage(){
  return code;
 }
 
+function localizeLinks(code){
+ [].slice.call(document.querySelectorAll('[data-vl-route]')).forEach(function(link){
+  var route=link.getAttribute('data-vl-route');
+  if(!route)return;
+  if(code==='ar'){link.href=route;return;}
+  var target=route==='/'?'/'+code+'/':'/'+code+route;
+  var fallback=route+(route.indexOf('?')===-1?'?':'&')+'lang='+encodeURIComponent(code);
+  link.href=fallback;
+  fetch(target,{method:'HEAD',cache:'no-store'}).then(function(response){
+   if(response&&response.ok&&response.status!==404)link.href=target;
+  }).catch(function(){});
+ });
+}
+
 function applyDictionary(code,dict){
  document.documentElement.lang=code;
  document.documentElement.dir=code==='ar'?'rtl':'ltr';
@@ -46,6 +60,7 @@ function applyDictionary(code,dict){
  var description=document.querySelector('meta[name="description"][data-desc-key]');
  if(description&&dict[description.getAttribute('data-desc-key')])description.setAttribute('content',dict[description.getAttribute('data-desc-key')]);
  if(selector&&selector.value!==code)selector.value=code;
+ localizeLinks(code);
 }
 
 function loadLanguage(code){
