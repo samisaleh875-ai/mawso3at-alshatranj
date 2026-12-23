@@ -1354,3 +1354,7 @@ html[data-jqt="night"] header .wrap,html[data-jqt="night"] header .wrap *{color:
 /* وصول أسهل: روابط الفوتر بمساحة لمس ٤٤px (طلب سامي) */
 footer a{display:inline-flex!important;align-items:center;min-height:44px!important;padding:0 8px!important;box-sizing:border-box}
 @media(min-width:900px){footer a{min-height:44px!important}}
+
+/* سطر الصدقة ذهبي واضح، وسطر الحقوق فاتح تحته */
+.ftr-charity{ color:#8a5f0e !important; font-weight:800 !important; margin:6px 0 2px !important; }
+.ftr-rights{ color:#4e6572 !important; }
