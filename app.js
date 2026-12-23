@@ -476,8 +476,31 @@
       var pp = new window.Chess.PuzzlePlayer(root, window.Puzzles);
       window.__pp = pp;
       var tabs = root.querySelectorAll('.tab[data-tier]');
+      /* الألغاز المتدرجة: المجاني سهل + متوسط · الـVIP صعب + خبير */
+      var VIP_TIERS = { hard: 1, expert: 1 };
+      function isVip() { var u = (window.SCAuth && window.SCAuth.user) || null; return !!(u && u.vip); }
+      function vipNote(show) {
+        var n = root.querySelector('#vipTierNote');
+        if (!show) { if (n) n.style.display = 'none'; return; }
+        if (!n) {
+          n = document.createElement('p');
+          n.id = 'vipTierNote';
+          n.style.cssText = 'margin:8px 0 0;font-size:.95rem;line-height:1.7';
+          var a = document.createElement('a');
+          a.href = '/vip'; a.textContent = 'الاشتراك في VIP';
+          n.textContent = 'مستويا «صعب» و«خبير» لمشتركي VIP — ';
+          n.appendChild(a);
+          var host = root.querySelector('.tabs');
+          if (host && host.parentNode) host.parentNode.insertBefore(n, host.nextSibling);
+          else root.insertBefore(n, root.firstChild);
+        }
+        n.style.display = '';
+      }
       tabs.forEach(function (tb) {
+        if (VIP_TIERS[tb.dataset.tier]) tb.setAttribute('data-vip', '1');
         tb.addEventListener('click', function () {
+          if (VIP_TIERS[tb.dataset.tier] && !isVip()) { vipNote(true); return; }
+          vipNote(false);
           tabs.forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
           tb.setAttribute('aria-pressed', 'true');
           pp.tier = tb.dataset.tier;

@@ -109,6 +109,11 @@
     if (tier === 'medium') return [1200, 1600];
     if (tier === 'hard') return [1600, 2000];
     if (tier === 'expert') return [2000, 3000];
+    /* «الكل» للمجاني = سهل + متوسط بس (صعب وخبير لـVIP) */
+    if (tier === 'all') {
+      var u = (window.SCAuth && window.SCAuth.user) || null;
+      if (!(u && u.vip)) return [600, 1600];
+    }
     return [0, 9999];
   }
 

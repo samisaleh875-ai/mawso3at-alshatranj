@@ -68,6 +68,10 @@
   if (saved) apply(saved);
 
   function mount() {
+    /* سامي: «مش عايز أشوف الأيقونة خالص» — الثيم بيتطبق من التخزين، ومفيش أي زر ظاهر.
+       كل الأيقونات التانية في الموقع زي ما هي. */
+    return;
+    /* eslint-disable no-unreachable */
     var btn = document.createElement('button');
     btn.type = 'button'; btn.className = 'sc-colorbtn';
     btn.setAttribute('aria-label', 'لون الموقع والوضع الليلي');
