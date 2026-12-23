@@ -1358,3 +1358,21 @@ footer a{display:inline-flex!important;align-items:center;min-height:44px!import
 /* سطر الصدقة ذهبي واضح، وسطر الحقوق فاتح تحته */
 .ftr-charity{ color:#8a5f0e !important; font-weight:800 !important; margin:6px 0 2px !important; }
 .ftr-rights{ color:#4e6572 !important; }
+
+/* ===== sc-v189 — أيقونة الألوان في صف الأيقونات، جنب اللغة والتطبيق =====
+   1. الألوان تطلع من صف الاسم وتقعد في صف الأيقونات بعد أيقونة اللغة
+   2. كلمة «تحميل» تتشال من جنبها، الزر يفضل أيقونة زي باقي الأزرار
+   3. أيقونة اللغة تبقى بنفس مقاس باقي أزرار الهيدر
+   4. صف اللغات (عربي/إنجليزي/إسباني) اللي تحت الهيدر يتشال — اللغات جوه أيقونة اللغة */
+header.site .bar>.langwrap{order:7}
+header.site .bar>.apk-hdr{order:8}
+.langquick{width:38px;height:38px;min-width:38px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:10px}
+.apk-hdr-t{display:none!important}
+.langlinks{display:none!important}
+@media(max-width:760px){
+  header.site .bar>.spacer{order:2;flex:1 0 100%;min-width:0}
+}
+@media(min-width:761px){
+  header.site .bar>.langwrap{order:15}
+  header.site .bar>.apk-hdr{order:16}
+}

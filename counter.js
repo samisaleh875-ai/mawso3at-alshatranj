@@ -73,9 +73,7 @@
       st.id = 'sami-counts-css';
       (document.head || document.documentElement).appendChild(st);
     }
-    var note = foot.querySelector('.mt-note');
-    if (note && note.parentNode === foot) foot.insertBefore(host, note.nextSibling);
-    else foot.appendChild(host);
+    foot.appendChild(host);
     return host;
   }
 

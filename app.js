@@ -331,7 +331,11 @@
       if (!quick) return;
       var hit = null;
       for (var i = 0; i < LANGS.length; i++) { if (LANGS[i].code === lang) { hit = LANGS[i]; break; } }
-      quick.textContent = hit ? hit.name : (lang || 'ar').toUpperCase().slice(0, 2);
+      var nm = hit ? hit.name : (lang || 'ar').toUpperCase().slice(0, 2);
+      quick.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.6 2.6 15.4 0 18"/><path d="M12 3c-2.6 2.6-2.6 15.4 0 18"/></svg>';
+      var _ln = window.T ? window.T('lang_aria') : '';
+      quick.setAttribute('aria-label', ((_ln && _ln !== 'lang_aria') ? _ln : '\u0627\u0644\u0644\u063a\u0629') + ': ' + nm);
+      quick.title = nm;
     }
     function openPop() {
       closePop();
@@ -371,7 +375,9 @@
         closePop();
         if (quick && quick.parentNode) quick.parentNode.removeChild(quick);
         quick = null;
-        if (sel.parentNode !== bar) bar.insertBefore(sel, btn);
+        var _wrap = document.querySelector('header.site .langwrap') || document.querySelector('.langwrap');
+        if (_wrap) { if (sel.parentNode !== _wrap) _wrap.insertBefore(sel, _wrap.firstChild); }
+        else if (sel.parentNode !== bar) bar.insertBefore(sel, btn);
       }
     }
 
