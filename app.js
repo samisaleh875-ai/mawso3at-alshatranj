@@ -27,7 +27,7 @@
   }
 
   function pageLocale() {
-    var match = (location.pathname || '/').match(/^\\/(en|es)(?=\\/|$)/);
+    var match = (location.pathname || '/').match(/^\/(en|es)(?=\/|$)/);
     return match ? match[1] : 'ar';
   }
 
