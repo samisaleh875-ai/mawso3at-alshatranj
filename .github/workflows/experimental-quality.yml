@@ -27,7 +27,7 @@ jobs:
           node --check scripts/audit-i18n.mjs
           node --check scripts/audit-formal-arabic.mjs
           node --check scripts/audit-routes.mjs
-          node --check scripts/test-chess-engine.mjs
+          node --check scripts/test-chess-engine.mjs\n          node --check scripts/test-storage-namespace.mjs
       - name: Test chess rules engine
         run: node scripts/test-chess-engine.mjs
       - name: Generate route and asset inventory
