@@ -173,6 +173,11 @@
     if (code === currentPrefix) {
       lang = code;
       saveLanguage();
+      try {
+        var sameUrl = new URL(location.href);
+        sameUrl.searchParams.delete('lang');
+        history.replaceState(null, '', sameUrl.toString());
+      } catch (e) {}
       return loadLang(code);
     }
     if (code === 'ar') {
