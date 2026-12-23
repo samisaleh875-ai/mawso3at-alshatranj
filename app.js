@@ -99,7 +99,7 @@
       var _en = (_mt.match(/[A-Za-z]/g) || []).length;
       /* لو الصفحة نفسها اتترجمت للغة الزائر، اتجاهها اتجاه اللغة — مش عدد الحروف.
          الصفحات اللي لسه نصها عربي (زي النهايات) بتفضل RTL. */
-      mainEl.setAttribute('dir', (_translated || !(_ar > 300 && _ar > _en)) ? dirOf(lang) : 'rtl');
+      mainEl.setAttribute('dir', (_ar > 40 && _ar > _en * 1.15) ? 'rtl' : dirOf(lang));
       mainEl.setAttribute('data-dir-auto', '1');
     }
 
@@ -136,34 +136,59 @@
   }
 
   window.setLang = function (code) {
-    if (code === 'en' && NO_EN) { return Promise.resolve(); }
-    /* لينك اللغة: العربي على المسار العادي، والإنجليزي على /en/... لو الصفحة ليها نسخة إنجليزية فعلاً */
-    var path = location.pathname;
-    var onEn = path === '/en' || path.indexOf('/en/') === 0;
-    if (code === 'en' && !onEn) {
-      var enPath = '/en' + (path === '/' ? '/' : path);
-      var goInPlace = function () {
-        lang = 'en';
-        try { var u = new URL(location.href); u.searchParams.set('lang', 'en'); history.replaceState(null, '', u.toString()); } catch (e) {}
-        return loadLang('en');
-      };
-      return fetch(enPath, { method: 'HEAD', cache: 'no-store' }).then(function (r) {
-        if (r && r.ok && r.status !== 404) { try { localStorage.setItem('sc_lang', 'en'); } catch (e) {} location.href = enPath; return; }
-        return goInPlace();
-      }).catch(goInPlace);
+    if (!LANGS.some(function (l) { return l.code === code; })) return Promise.resolve();
+    if (code === 'en' && NO_EN) return Promise.resolve();
+
+    /* Every language has a canonical route prefix when a translated page exists.
+       If a counterpart is missing, stay on the Arabic source route and apply the
+       available dictionary rather than sending visitors to a broken URL. */
+    var path = location.pathname || '/';
+    var currentPrefix = (path.match(/^\/(en|es)(?=\/|$)/) || [])[1] || 'ar';
+    var basePath = path.replace(/^\/(?:en|es)(?=\/|$)/, '') || '/';
+    var targetPath = code === 'ar' ? basePath : '/' + code + (basePath === '/' ? '/' : basePath);
+
+    function saveLanguage() {
+      try { localStorage.setItem('sc_lang', code); } catch (e) {}
     }
-    if (code !== 'en' && onEn) {
-      var base = path.replace(/^\/en/, '') || '/';
-      try { localStorage.setItem('sc_lang', 'ar'); } catch (e) {}
-      location.href = base;
+    function goTo(target, keepLangQuery) {
+      var u = new URL(location.href);
+      u.pathname = target;
+      if (keepLangQuery) u.searchParams.set('lang', code);
+      else u.searchParams.delete('lang');
+      saveLanguage();
+      location.href = u.toString();
+    }
+    function applyInPlace() {
+      lang = code;
+      saveLanguage();
+      try {
+        var u = new URL(location.href);
+        u.pathname = basePath;
+        u.searchParams.set('lang', code);
+        history.replaceState(null, '', u.toString());
+      } catch (e) {}
+      return loadLang(code);
+    }
+
+    if (code === currentPrefix) {
+      lang = code;
+      saveLanguage();
+      return loadLang(code);
+    }
+    if (code === 'ar') {
+      goTo(basePath, false);
       return Promise.resolve();
     }
-    lang = code;
-    try { localStorage.setItem('sc_lang', code); } catch (e) {}
-    var url = new URL(location.href);
-    url.searchParams.set('lang', code);
-    history.replaceState(null, '', url.toString());
-    return loadLang(code);
+
+    return fetch(targetPath, { method: 'HEAD', cache: 'no-store' })
+      .then(function (r) {
+        if (r && r.ok && r.status !== 404) {
+          goTo(targetPath, false);
+          return;
+        }
+        return applyInPlace();
+      })
+      .catch(applyInPlace);
   };
 
   /* رابط البحث في القائمة، في أول الشريط */
