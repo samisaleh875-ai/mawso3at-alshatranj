@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   static-quality:
-    name: Static syntax and i18n audit
+    name: Static syntax, route inventory and i18n audit
     runs-on: ubuntu-latest
     steps:
       - name: Check out the proposed branch
@@ -19,13 +19,16 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Check JavaScript syntax
+      - name: Check JavaScript and audit script syntax
         run: |
           node --check app.js
           node --check digital-hub.js
           node --check vip-lab.js
           node --check scripts/audit-i18n.mjs
           node --check scripts/audit-formal-arabic.mjs
+          node --check scripts/audit-routes.mjs
+      - name: Generate route and asset inventory
+        run: node scripts/audit-routes.mjs > route-audit.json
       - name: Generate internationalisation audit
         run: node scripts/audit-i18n.mjs > i18n-audit.json
       - name: Generate formal Arabic review report
@@ -35,6 +38,7 @@ jobs:
         with:
           name: experimental-quality-audits
           path: |
+            route-audit.json
             i18n-audit.json
             formal-arabic-audit.json
           if-no-files-found: error
