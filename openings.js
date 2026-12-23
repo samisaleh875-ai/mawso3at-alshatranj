@@ -1,5 +1,7 @@
 /* openings.js — موسوعة الافتتاحيات: بحث بالاسم أو النقلات، رقعة، وتفرعات. */
 (function () {
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+  
   'use strict';
   var C = window.Chess;
   if (!C) return;
@@ -167,7 +169,7 @@
     list.forEach(function (o) {
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'op-item';
-      b.innerHTML = '<span class="op-eco">' + o[0] + '</span><span class="op-txt">' +
+      b.innerHTML = '<span class="op-eco latin-num" dir="ltr">' + o[0] + '</span><span class="op-txt">' +
         '<span class="op-nm"' + (ar ? '' : ' dir="ltr" lang="en"') + '>' + (ar ? (o[3] || o[1]) : o[1]) + '</span>' +
         ((ar && o[3]) ? '<span class="op-en" dir="ltr" lang="en">' + o[1] + '</span>' : '') +
         '<span class="op-mv" dir="ltr">' + shortMoves(o) + '</span></span>';
@@ -181,7 +183,9 @@
     elInfo.hidden = false;
     elName.textContent = (ar && o[3]) ? o[3] : o[1];
     elName.dir = (ar && o[3]) ? 'rtl' : 'ltr';
-    elEco.textContent = ((ar && o[3]) ? o[1] + ' · ' : '') + 'ECO ' + o[0] + ' · ' + cur.length + ' ' + (ar ? 'نقلة' : 'plies');
+    elEco.innerHTML = ((ar && o[3]) ? esc(o[1]) + ' · ' : '') +
+      '<span class="latin-num" dir="ltr">ECO ' + esc(o[0]) + '</span> · ' +
+      '<span class="latin-num" dir="ltr">' + cur.length + '</span> ' + (ar ? 'نقلة' : 'plies');
     elEco.dir = 'auto';
     var sanTxt = sanLine(cur);
     elMoves.textContent = sanTxt;
