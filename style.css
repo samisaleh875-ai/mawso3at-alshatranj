@@ -1397,3 +1397,10 @@ html[data-jqt="navy"] .ftr-rights,
 html[data-jqt="charcoal"] .ftr-rights{color:#9fb0bf!important}
 /* بلاطة الزمن المختارة: أبيض على #1b8a6b كان 4.29 — تغميق بسيط لـ5.27 */
 html[data-jqt] .tcard[aria-pressed="true"]:not(#_nx){background:#197a5e!important}
+/* ===== ٢٣ ديسمبر: صفحات فيها أسطح فاتحة محلية (صفحة التحميل) — تتحوّل لسطح الباليتة ===== */
+html[data-jqt] .si-br,html[data-jqt] .si-k{background-color:var(--si-card)!important;color:var(--si-ink)!important;border-color:var(--si-line)!important}
+html[data-jqt] .si-br *,html[data-jqt] .si-k *{color:var(--si-ink)!important}
+/* ===== ٢٣ ديسمبر: أزرار .btn في الثيم الليلي على تدرّج ذهبي فاتح — النص غامق ===== */
+html[data-jqt="night"] a.btn:not(#_nx),html[data-jqt="night"] button.btn:not(#_nx),
+html[data-jqt="night"] .btn-primary:not(#_nx),html[data-jqt="night"] a.btn:not(#_nx) *,
+html[data-jqt="night"] button.btn:not(#_nx) *,html[data-jqt="night"] .btn-primary:not(#_nx) *{color:#1b1408!important}
