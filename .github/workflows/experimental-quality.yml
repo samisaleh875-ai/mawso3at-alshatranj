@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   static-quality:
-    name: Static syntax, route inventory and i18n audit
+    name: Static syntax, chess engine, route inventory and i18n audit
     runs-on: ubuntu-latest
     steps:
       - name: Check out the proposed branch
@@ -27,6 +27,9 @@ jobs:
           node --check scripts/audit-i18n.mjs
           node --check scripts/audit-formal-arabic.mjs
           node --check scripts/audit-routes.mjs
+          node --check scripts/test-chess-engine.mjs
+      - name: Test chess rules engine
+        run: node scripts/test-chess-engine.mjs
       - name: Generate route and asset inventory
         run: node scripts/audit-routes.mjs > route-audit.json
       - name: Generate internationalisation audit
