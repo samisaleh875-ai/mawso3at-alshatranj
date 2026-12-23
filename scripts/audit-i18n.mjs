@@ -93,7 +93,7 @@ for (const file of files) {
   const links = [...source.matchAll(/<link\b[^>]*>/gi)].map(match => attrs(match[0]));
   const alternates = links.filter(link => link.rel === 'alternate' && link.hreflang && link.href);
   const canonical = links.find(link => link.rel === 'canonical' && link.href);
-  metadata.set(relativePath, { locale: item.locale, lang: declaredLang, noindex, alternates, canonical });
+  metadata.set(relativePath, { locale: item.locale, route: item.route, lang: declaredLang, noindex, alternates, canonical });
 
 }
 
@@ -152,7 +152,8 @@ for (const [file, meta] of metadata) {
   else if (meta.lang.toLowerCase().slice(0, 2) !== meta.locale) {
     htmlLangMismatch.push({ file, expected: meta.locale, actual: meta.lang });
   }
-  if (!meta.noindex && meta.alternates.length === 0) hreflangMissing.push(file);
+  const hasLocaleCounterpart = LOCALES.some(locale => locale !== meta.locale && pages.get(locale).has(meta.route));
+  if (!meta.noindex && hasLocaleCounterpart && meta.alternates.length === 0) hreflangMissing.push(file);
   for (const alt of meta.alternates) {
     const expected = alt.hreflang === 'x-default' ? null : alt.hreflang.slice(0, 2);
     if (!routeExists(alt.href, expected, pages)) hreflangBroken.push({ file, hreflang: alt.hreflang, href: alt.href });
