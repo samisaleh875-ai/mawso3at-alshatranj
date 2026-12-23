@@ -37,6 +37,7 @@
 <link rel="stylesheet" href="/navgroups.css">
 <script>try{var _k='sami.a11y.v1';if(!localStorage.getItem(_k)){var f=parseInt(localStorage.getItem('sc_fs')||'0',10)||0;var c=localStorage.getItem('sc_hc')==='1';if(f||c){localStorage.setItem(_k,JSON.stringify({index:Math.min(6,f+1),contrast:c}));}}var _t=localStorage.getItem('sc_theme');if((_t==='light'||_t==='dark')&&!localStorage.getItem('sh_theme')){localStorage.setItem('sh_theme',JSON.stringify(_t));}}catch(e){}</script><script src="/colors-bridge.js"></script><script defer src="/sami-a11y.js?v=3.0" data-mount="accessibility-slot" data-side="start"></script>
 <link rel="alternate" hreflang="ar" href="https://mawso3at-alshatranj.pages.dev/"><link rel="alternate" hreflang="en" href="https://mawso3at-alshatranj.pages.dev/en/"><link rel="alternate" hreflang="es" href="https://mawso3at-alshatranj.pages.dev/es/"><link rel="alternate" hreflang="x-default" href="https://mawso3at-alshatranj.pages.dev/"><link rel="stylesheet" href="/sami-color-icon.css?v=3">
+<link rel="stylesheet" href="/digital-hub.css?v=1">
 </head>
 <body data-page="index">
 <a class="skip" href="#main" data-i18n="skip">تخطَّ إلى المحتوى</a>
@@ -124,6 +125,50 @@
     </nav>
   </div>
 </header>
+
+<section class="dh" id="digitalHub" aria-labelledby="dhTitle">
+ <div class="dh-wrap">
+  <div class="dh-hero">
+   <div>
+    <span class="dh-kicker"><i class="dh-pulse" aria-hidden="true"></i> مساحة الشطرنج الرقمية · DIGITAL ARENA</span>
+    <h1 id="dhTitle">كل عالم الشطرنج…<br>في واجهة واحدة.</h1>
+    <p class="dh-lead">العب، تدرّب، حلّل واكتشف. بوابتك السريعة إلى أقسام الموسوعة، بتجربة رقمية موحّدة تتكيّف مع هاتفك.</p>
+    <div class="dh-actions">
+     <a class="btn btn-primary" href="#play">ابدأ اللعب الآن <span aria-hidden="true">←</span></a>
+     <a class="btn btn-ghost" href="/vip-lab.html">استكشف VIP Lab</a>
+    </div>
+   </div>
+   <aside class="dh-console" aria-label="الوقت المحلي وحالة المعاينة">
+    <div class="dh-console-top"><span>LIVE CONSOLE</span><span class="dh-state"><i class="dh-pulse" aria-hidden="true"></i> واجهة تفاعلية</span></div>
+    <div class="dh-clock" data-dh-clock>--:--:--</div>
+    <div class="dh-date" data-dh-date>جارٍ تحميل التاريخ…</div>
+    <div class="dh-board" aria-hidden="true"><i>♜</i><i>♞</i><i>♝</i><i>♛</i><i>♟</i><i>♚</i><i>♟</i><i>♜</i><i>♞</i><i>♟</i><i>♙</i><i>♝</i><i>♕</i><i>♙</i><i>♘</i><i>♖</i></div>
+   </aside>
+  </div>
+  <div class="dh-tabs" role="group" aria-label="مجموعات الأقسام">
+   <button class="dh-tab" type="button" data-dh-tab="play" aria-pressed="true">اللعب والمنافسة</button>
+   <button class="dh-tab" type="button" data-dh-tab="train" aria-pressed="false">التدريب والتطوير</button>
+   <button class="dh-tab" type="button" data-dh-tab="discover" aria-pressed="false">المعرفة والتحليل</button>
+  </div>
+  <div class="dh-grid" data-dh-panel="play">
+   <a class="dh-card" href="#play"><span class="dh-ico">♟</span><span><b>العب الآن</b><small>ابدأ مباراة ضد الحاسب أو لاعب حقيقي.</small></span></a>
+   <a class="dh-card" href="/duel"><span class="dh-ico">⚔</span><span><b>مواجهة لاعب</b><small>انتقل إلى تجربة اللعب المباشر.</small></span></a>
+   <a class="dh-card" href="/tournaments"><span class="dh-ico">♜</span><span><b>البطولات</b><small>تعرّف على البطولات ومحتواها.</small></span></a>
+  </div>
+  <div class="dh-grid" data-dh-panel="train" hidden>
+   <a class="dh-card" href="/puzzles"><span class="dh-ico">✦</span><span><b>مختبر الألغاز</b><small>تدرّب على الأنماط التكتيكية.</small></span></a>
+   <a class="dh-card" href="/coach"><span class="dh-ico">◈</span><span><b>المدرّب</b><small>واصل التعلّم من قسم التدريب.</small></span></a>
+   <a class="dh-card" href="/plan"><span class="dh-ico">▦</span><span><b>خطة التدريب</b><small>نظّم جلساتك التدريبية.</small></span></a>
+  </div>
+  <div class="dh-grid" data-dh-panel="discover" hidden>
+   <a class="dh-card" href="/analyze"><span class="dh-ico">⌁</span><span><b>تحليل المواقف</b><small>افتح أدوات التحليل المتاحة.</small></span></a>
+   <a class="dh-card" href="/openings"><span class="dh-ico">♘</span><span><b>موسوعة الافتتاحيات</b><small>اكتشف الخطط والأفكار الافتتاحية.</small></span></a>
+   <a class="dh-card" href="/champions"><span class="dh-ico">♔</span><span><b>أبطال الشطرنج</b><small>تعرّف على اللاعبين وتاريخ اللعبة.</small></span></a>
+  </div>
+  <div class="dh-bottom"><span>واجهة تجريبية مضافة دون تغيير محرك اللعب أو محتوى الأقسام.</span><a href="/vip-lab.html">عرض تجربة العضوية المميزة <span aria-hidden="true">←</span></a></div>
+ </div>
+</section>
+
 <section class="band vipband" id="vipHome"><div class="wrap"><div class="apk-strip" style="border-color:var(--gold)">
 <div><h2 class="apk-h2" style="margin:0 0 4px">فيه اشتراك اختياري — VIP</h2><p class="small muted" style="margin:0">ألغاز وتلميحات بلا حد يومي · <span class="latin-num" dir="ltr">50</span> جنيه في الشهر · الموقع كله مجاني من غيره</p></div>
 <a class="btn btn-primary" href="/vip">إيه اللي بيفتحه</a>
@@ -499,5 +544,6 @@ setTimeout(function () {
 
 <script src="/update.js?v=298" defer></script>
   <script src="/sami-colors.js?v=94" data-site="shatranj" data-name="موسوعة الشطرنج" data-icon="/brand/shatranj-v1/header.webp" defer></script><script src="/sami-color-icon.js?v=4" defer></script>
+<script src="/digital-hub.js?v=1" defer></script>
 </body>
 </html>
