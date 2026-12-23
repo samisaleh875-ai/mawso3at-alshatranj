@@ -1404,3 +1404,12 @@ html[data-jqt] .si-br *,html[data-jqt] .si-k *{color:var(--si-ink)!important}
 html[data-jqt="night"] a.btn:not(#_nx),html[data-jqt="night"] button.btn:not(#_nx),
 html[data-jqt="night"] .btn-primary:not(#_nx),html[data-jqt="night"] a.btn:not(#_nx) *,
 html[data-jqt="night"] button.btn:not(#_nx) *,html[data-jqt="night"] .btn-primary:not(#_nx) *{color:#1b1408!important}
+
+/* ---------- مراجعة المباراة: شرح النقلة ---------- */
+.rev-why{margin:12px 0 0;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--panel);line-height:1.9;font-size:1.05rem}
+.rev-why b{display:block;margin-bottom:4px;font-size:1.05rem}
+.rev-why .bad{color:#e06666}
+.rev-why .warn{color:#e0a83c}
+/* منع أي تمدد أفقي في شبكة مراجعة المباراة على الموبايل */
+.rev-grid>.panel{min-width:0}
+.rev-moves,.rev-row,.rev-why,.rev-acc{min-width:0;overflow-wrap:anywhere}

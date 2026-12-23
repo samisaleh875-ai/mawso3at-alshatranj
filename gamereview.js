@@ -38,6 +38,28 @@
   if (!elBoard || !elGo) return;
 
   var board = new C.Board(elBoard);
+  var elWhy = $('grWhy');
+  var SFX = window.SFReview || null;
+  var sfEng = null, sfReady = false, sfTried = false, sfReadyP = null;
+  /* على السيرفر المحلي بس: ?vip=1 بيشغّل وضع VIP للاختبار */
+  if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && /[?&]vip=1/.test(location.search)) window.SCVipOverride = true;
+  function vipOn() {
+    var u = (window.SCAuth && window.SCAuth.user) || null;
+    if (window.SCVipOverride === true) return true;
+    return !!(u && u.vip);
+  }
+  var FREE_PLIES = 12;
+  function tier() { return vipOn() ? { ms: 500, plies: 9999 } : { ms: 300, plies: FREE_PLIES }; }
+  function initSF() {
+    if (!SFX || sfTried) return;
+    sfTried = true;
+    sfEng = SFX.create();
+    sfReadyP = sfEng.start().then(function (ok) {
+      sfReady = !!ok;
+      if (!ok) status('المحرك مشتغلش على الجهاز ده — التحليل هيتم بمحرك الموقع الأخف.', 'warn');
+    });
+  }
+  initSF();
   var st = { game: null, evals: [], best: [], cls: [], cur: 0, running: false, cancel: false };
 
   /* ---------- محرك في worker ---------- */
@@ -56,6 +78,15 @@
   initWorker();
 
   function askEngine(pos, opts, cb) {
+    if (sfReady && sfEng && SFX) {
+      var fen = SFX.posToFen(pos);
+      sfEng.analyze(fen, { movetime: opts.ms || 120, multipv: 1 }).then(function (r) {
+        if (!r || !r.lines || !r.lines.length) { cb({ score: 0, move: null, depth: 0 }); return; }
+        var l = r.lines[0];
+        cb({ score: SFX.cpOf(l), move: SFX.uciToMove(C, r.best), depth: r.depth || l.depth || 0, nodes: 0, sf: true });
+      }).catch(function () { cb({ score: 0, move: null, depth: 0 }); });
+      return;
+    }
     if (worker) {
       var id = ++seq; pending[id] = cb;
       worker.postMessage({ id: id, pos: pos, opts: opts });
@@ -65,6 +96,9 @@
   }
 
   function status(txt, kind) { if (elStatus) { elStatus.textContent = txt; elStatus.className = 'status ' + (kind || 'info'); } }
+  function revealStatus() {
+    try { if (elStatus && elStatus.scrollIntoView) elStatus.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {}
+  }
 
   /* ---------- تحليل ---------- */
   var CP_CLAMP = 1200;
@@ -78,6 +112,12 @@
   }
 
   function analyze() {
+    if (SFX && !sfReady && !st.running && sfReadyP) {
+      status('بنحمّل محرك Stockfish (٧ ميجا — أول مرة بس، بعدها بيتخزن على جهازك)…', 'info');
+      revealStatus();
+      sfReadyP.then(function () { analyze(); });
+      return;
+    }
     var txt = (elPgn.value || '').trim();
     if (!txt) { status(T('empty'), 'bad'); return; }
     if (st.running) { st.cancel = true; return; }
@@ -92,17 +132,24 @@
     st.cls = new Array(g.moves.length); st.cur = 0; st.cancel = false; st.running = true;
     elGo.textContent = T('stop');
     elGraph.hidden = true; elAcc.innerHTML = ''; elMoves.innerHTML = '';
+    elGo.disabled = true;
     render();
 
+    var tr = tier();
     var i = 0, n = g.positions.length;
+    if (n > tr.plies + 1) n = tr.plies + 1;   /* المجاني: أول ١٢ نقلة بس */
     var depth = 2, budget = 240;
+    if (!sfReady) { initSF(); }
+    status('بدأ التحليل — ٠ من ' + (n - 1) + ' نقلة…', 'info');
+    revealStatus();
     (function step() {
       if (st.cancel || i >= n) { finish(); return; }
-      askEngine(g.positions[i], { depth: depth, budget: budget, blunder: 0 }, function (res) {
+      askEngine(g.positions[i], { depth: depth, budget: budget, blunder: 0, ms: tr.ms }, function (res) {
         st.evals[i] = (res && typeof res.score === 'number') ? res.score : 0;
         st.best[i] = (res && res.move) ? res.move : null;
         i++;
-        status(fmt('analyzing', { i: Math.min(i, n), n: n }), 'info');
+        var pct = Math.round(100 * Math.min(i, n) / n);
+        status('بنحلّل النقلة ' + Math.min(i, n) + ' من ' + n + ' — ' + pct + '٪', 'info');
         setTimeout(step, 0);
       });
     })();
@@ -111,13 +158,20 @@
   function finish() {
     st.running = false; st.cancel = false;
     elGo.textContent = Lg() === S.ar ? 'حلّل المباراة' : 'Analyze game';
+    elGo.disabled = false;
     if (!st.game) return;
     classify();
     renderMoves();
     renderGraph();
     renderAcc();
-    status(T('done'), 'good');
+    if (!vipOn() && st.game && st.game.moves.length > FREE_PLIES) {
+      status('المراجعة الكاملة لمباراة كاملة لمشتركي VIP. المجاني بيعرض أول ' + FREE_PLIES + ' نقلة — ' +
+        (sfReady ? 'بمحرك Stockfish كامل.' : 'بمحرك الموقع.'), 'warn');
+    } else {
+      status(T('done') + (sfReady ? ' — بمحرك Stockfish.' : ''), 'good');
+    }
     render();
+    saveSummary();
   }
 
   function classify() {
@@ -140,6 +194,34 @@
     }
   }
 
+  /* ---------- حفظ ملخص المراجعة لإحصائيات المستخدم ---------- */
+  function saveSummary() {
+    try {
+      var g = st.game;
+      if (!g || !g.moves.length) return;
+      var rows = [];
+      for (var i = 0; i < g.moves.length; i++) {
+        var k = st.cls[i];
+        if (!k) continue;
+        var a = st.evals[i], b = st.evals[i + 1];
+        var loss = 0;
+        if (a != null && b != null) {
+          loss = Math.max(0, clamp(isMate(a) ? (a > 0 ? 10000 : -10000) : a) + clamp(isMate(b) ? (b > 0 ? 10000 : -10000) : b));
+        }
+        var took = false;
+        try { took = !!g.positions[i].b[C.sqIndex(g.moves[i].to)]; } catch (e) {}
+        rows.push([i + 1, g.positions[i].turn === 'w' ? 1 : 0, k, Math.round(loss), took ? 1 : 0]);
+      }
+      var rec = { at: Date.now(), plies: g.moves.length, sf: !!sfReady, rows: rows };
+      var all = [];
+      try { all = JSON.parse(localStorage.getItem('sc_rev_hist') || '[]'); } catch (e) { all = []; }
+      if (!Array.isArray(all)) all = [];
+      all.unshift(rec);
+      if (all.length > 30) all = all.slice(0, 30);
+      localStorage.setItem('sc_rev_hist', JSON.stringify(all));
+    } catch (e) {}
+  }
+
   var GLYPH = { blunder: '??', mistake: '?', inacc: '?!', best: '★', good: '' };
   function renderMoves() {
     var g = st.game;
@@ -158,7 +240,7 @@
     var g = st.game, mv = g.moves[i], k = st.cls[i] || '';
     var gtxt = GLYPH[k] || '';
     var cls = k === 'blunder' ? 'bad' : k === 'mistake' ? 'warn' : k === 'inacc' ? 'warn2' : k === 'best' ? 'ok' : '';
-    return '<button class="rev-mv ' + cls + '" type="button" data-i="' + i + '">' + mv.san +
+    return '<button class="rev-mv latin-num ' + cls + '" type="button" data-i="' + i + '">' + mv.san +
       (gtxt ? '<i class="rev-g">' + gtxt + '</i>' : '') + '</button>';
   }
   function highlight() {
@@ -182,6 +264,33 @@
     var pct = Math.max(3, Math.min(97, 50 + (clamp(w) / CP_CLAMP) * 50));
     elBar.style.width = pct + '%';
     elBestOut.textContent = '';
+    explainCurrent();
+  }
+
+  /* ---------- الشرح العربي للنقلة الحالية ---------- */
+  function explainCurrent() {
+    if (!elWhy) return;
+    var g = st.game;
+    if (!g || st.cur === 0 || !st.cls.length) { elWhy.hidden = true; elWhy.innerHTML = ''; return; }
+    var i = st.cur - 1;
+    var k = st.cls[i];
+    if (k !== 'blunder' && k !== 'mistake' && k !== 'inacc') { elWhy.hidden = true; elWhy.innerHTML = ''; return; }
+    var mv = g.moves[i], pos = g.positions[i];
+    var a = st.evals[i], b = st.evals[i + 1];
+    if (a == null || b == null || !SFX) { elWhy.hidden = true; return; }
+    var loss = Math.max(0, clamp(isMate(a) ? (a > 0 ? 10000 : -10000) : a) + clamp(isMate(b) ? (b > 0 ? 10000 : -10000) : b));
+    var playedDesc = SFX.describeMove(C, pos, C.sqName(mv.from) + C.sqName(mv.to) + (mv.promo || ''));
+    var bestDesc = '';
+    if (st.best[i]) bestDesc = SFX.describeMove(C, pos, C.sqName(st.best[i].from) + C.sqName(st.best[i].to) + (st.best[i].promo || ''));
+    var replyDesc = '';
+    if (st.best[i + 1] && g.positions[i + 1]) {
+      replyDesc = SFX.describeMove(C, g.positions[i + 1], C.sqName(st.best[i + 1].from) + C.sqName(st.best[i + 1].to) + (st.best[i + 1].promo || ''));
+    }
+    var txt = SFX.explain({ cls: k, lossCp: loss, playedDesc: playedDesc, bestDesc: bestDesc, replyDesc: replyDesc });
+    var label = k === 'blunder' ? 'خطأ فادح' : k === 'mistake' ? 'خطأ' : 'عدم دقة';
+    elWhy.innerHTML = '<b class="' + (k === 'blunder' ? 'bad' : 'warn') + '">' + label + ' — النقلة ' + (i + 1) + ':</b> ' +
+      '<span>' + txt.replace(/^[^.]*\.\s*/, '') + '</span>';
+    elWhy.hidden = false;
   }
 
   function renderGraph() {

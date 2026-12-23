@@ -10,6 +10,23 @@
   var PIECE_AR = { k: 'الملك', q: 'الوزير', r: 'الرخ', b: 'الفيل', n: 'الحصان', p: 'البيدق' };
   var BUDGET = { 1: 100, 2: 400, 3: 900, 4: 1600 };
 
+  var SFX = window.SFReview || null, sfEng = null, sfReady = false, sfTried = false;
+  if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && /[?&]vip=1/.test(location.search)) window.SCVipOverride = true;
+  function vipOn() {
+    if (window.SCVipOverride === true) return true;
+    var u = (window.SCAuth && window.SCAuth.user) || null;
+    return !!(u && u.vip);
+  }
+  var SF_DEPTH = { 1: 8, 2: 12, 3: 16, 4: 20 };
+  function sfDepthFor(d) { var v = SF_DEPTH[d] || 12; return vipOn() ? v : Math.min(v, 12); }
+  function initSF() {
+    if (!SFX || sfTried) return;
+    sfTried = true;
+    sfEng = SFX.create();
+    sfEng.start().then(function (ok) { sfReady = !!ok; });
+  }
+  initSF();
+
   var elStatus = document.getElementById('anStatus');
   var elDepth = document.getElementById('anDepth');
   var elGo = document.getElementById('anGo');
@@ -56,6 +73,14 @@
   }
 
   function askEngine(pos, opts, cb) {
+    if (sfReady && sfEng && SFX) {
+      var d = sfDepthFor(opts.depth || 2);
+      sfEng.analyze(SFX.posToFen(pos), { depth: d, multipv: 1 }).then(function (r) {
+        if (!r || !r.lines || !r.lines.length) { cb({ score: 0, move: null, depth: 0, nodes: 0 }); return; }
+        cb({ score: SFX.cpOf(r.lines[0]), move: SFX.uciToMove(C, r.best), depth: r.depth || d, nodes: 0, sf: true });
+      }).catch(function () { cb({ score: 0, move: null, depth: 0 }); });
+      return;
+    }
     if (worker) {
       var id = ++seq;
       pending[id] = cb;
@@ -104,9 +129,11 @@
   function moveText(pos, mv) {
     var p = pos.b[mv.from];
     var name = p ? PIECE_AR[p.t] : '';
-    var t = name + ' ' + C.sqName(mv.from) + ' ← ' + C.sqName(mv.to);
+    var F = '<span class="latin-num">' + C.sqName(mv.from) + '</span>';
+    var T = '<span class="latin-num">' + C.sqName(mv.to) + '</span>';
+    var t = name + ' ' + F + ' ← ' + T;
     if (mv.promo) t += ' (ترقية لـ' + PIECE_AR[mv.promo] + ')';
-    if (pos.b[mv.to]) t = name + ' ياخد ' + (PIECE_AR[pos.b[mv.to].t] || '') + ' ' + C.sqName(mv.from) + ' ← ' + C.sqName(mv.to) + (mv.promo ? ' (ترقية لـ' + PIECE_AR[mv.promo] + ')' : '');
+    if (pos.b[mv.to]) t = name + ' ياخد ' + (PIECE_AR[pos.b[mv.to].t] || '') + ' ' + F + ' ← ' + T + (mv.promo ? ' (ترقية لـ' + PIECE_AR[mv.promo] + ')' : '');
     return t;
   }
 
@@ -239,7 +266,9 @@
           var who = sc > 30 ? 'لصاحب الدور' : sc < -30 ? 'ضد صاحب الدور' : 'الموقف متعادل تقريبًا';
           html += '<p class="small">التقييم التقريبي: ' + (sc > 30 || sc < -30 ? pawns + ' بيدق ' + who : who) + '.</p>';
         }
-        html += '<p class="small muted">عمق البحث: ' + res.depth + ' — مواقف مفحوصة: ' + res.nodes + '</p>';
+        html += res.sf
+          ? '<p class="small muted">عمق البحث: ' + res.depth + ' — بمحرك Stockfish على جهازك.</p>'
+          : '<p class="small muted">عمق البحث: ' + res.depth + ' — مواقف مفحوصة: ' + res.nodes + '</p>';
       } else {
         html += '<p class="small muted">دي النقلة القانونية الوحيدة في الموقف.</p>';
       }

@@ -14,12 +14,31 @@
     { id: 'easy', k: 'lvl_easy', depth: 1, budget: 90, blunder: 0.28 },
     { id: 'medium', k: 'lvl_medium', depth: 2, budget: 220, blunder: 0.10 },
     { id: 'hard', k: 'lvl_hard', depth: 3, budget: 550, blunder: 0.02 },
-    { id: 'max', k: 'lvl_max', depth: 4, budget: 1100, blunder: 0 }
+    { id: 'max', k: 'lvl_max', depth: 4, budget: 1100, blunder: 0 },
+    /* مستويات VIP: محرك Stockfish كامل */
+    { id: 'sf_strong', k: 'lvl_sf_strong', label: 'قوي جدًا (VIP)', sf: { skill: 10, ms: 250 }, vip: true },
+    { id: 'sf_expert', k: 'lvl_sf_expert', label: 'خبير (VIP)', sf: { skill: 16, ms: 500 }, vip: true },
+    { id: 'sf_max', k: 'lvl_sf_max', label: 'أقصى قوة (VIP)', sf: { skill: 20, ms: 900 }, vip: true }
   ];
 
   var TABS = [
     { id: 'quick', k: 'play_t', items: [[1, 0], [2, 1], [3, 0], [3, 2], [5, 0], [5, 3], [10, 0], [10, 5], [15, 0], [15, 10], [30, 0], [30, 20]] }
   ];
+
+  /* ---------- Stockfish للمستويات العليا ---------- */
+  var SFX = window.SFReview || null, sfEng = null, sfReady = false, sfTried = false;
+  if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && /[?&]vip=1/.test(location.search)) window.SCVipOverride = true;
+  function vipOn() {
+    if (window.SCVipOverride === true) return true;
+    var u = (window.SCAuth && window.SCAuth.user) || null;
+    return !!(u && u.vip);
+  }
+  function initSF() {
+    if (!SFX || sfTried) return;
+    sfTried = true;
+    sfEng = SFX.create();
+    sfEng.start().then(function (ok) { sfReady = !!ok; });
+  }
 
   var elTabs = document.getElementById('playTabs');
   var elTimes = document.getElementById('playTimes');
@@ -147,10 +166,12 @@
     });
   }
 
+  function levelLabel(lv) { var t = T(lv.k); return (t && t !== lv.k) ? t : (lv.label || lv.id); }
+
   function renderLevels() {
     var ln = document.getElementById('lvlNow');
     if (ln) {
-      var t1 = T('play_level'), t2 = T(LEVELS[S.level].k);
+      var t1 = T('play_level'), t2 = levelLabel(LEVELS[S.level]);
       /* قبل ما قاموس اللغة يتحمّل، T بترجّع المفتاح نفسه — سيب النص اللي في الصفحة */
       if (t1 && t1 !== 'play_level' && t2 && t2 !== LEVELS[S.level].k) ln.textContent = t1 + ': ' + t2;
     }
@@ -160,9 +181,18 @@
       var b = document.createElement('button');
       b.type = 'button';
       b.className = 'tab';
-      b.textContent = T(lv.k);
+      b.textContent = levelLabel(lv) + (lv.vip && !vipOn() ? ' 🔒' : '');
       b.setAttribute('aria-pressed', String(i === S.level));
+      if (lv.vip) b.classList.add('lv-vip');
       b.addEventListener('click', function () {
+        if (lv.vip && !vipOn()) {
+          if (elStatus) {
+            elStatus.textContent = 'المستويات الأعلى من كده لمشتركي VIP — بيلعب بمحرك Stockfish كامل. تشترك من صفحة VIP.';
+            elStatus.className = 'status warn';
+          }
+          return;
+        }
+        if (lv.vip) initSF();
         S.level = i;
         renderLevels();
         saveLevel(i);
@@ -344,6 +374,29 @@
     S.thinking = true;
     setStatus('play_thinking', 'info');
     var lv = LEVELS[S.level];
+    if (lv.sf && SFX) {
+      initSF();
+      if (!sfReady) {
+        /* المحرك لسه بيحمّل — نستنى شوية ونجرب */
+        setTimeout(function () { S.thinking = false; aiMove(); }, 600);
+        return;
+      }
+      sfEng.analyze(SFX.posToFen(S.pos), { movetime: lv.sf.ms, multipv: 1, skill: lv.sf.skill }).then(function (r) {
+        S.thinking = false;
+        if (S.over) return;
+        var mv = (r && r.best) ? SFX.uciToMove(C, r.best) : null;
+        var legal2 = legalNow(), ok2 = null, j, L2;
+        if (mv) {
+          for (j = 0; j < legal2.length; j++) {
+            L2 = legal2[j];
+            if (L2.from === mv.from && L2.to === mv.to && (L2.promo || null) === (mv.promo || null)) { ok2 = L2; break; }
+          }
+        }
+        if (!ok2) ok2 = legal2[Math.floor(Math.random() * legal2.length)];
+        applyMove(ok2);
+      });
+      return;
+    }
     askEngine(S.pos, { depth: lv.depth, budget: lv.budget, blunder: lv.blunder }, function (res) {
       S.thinking = false;
       if (S.over) return;

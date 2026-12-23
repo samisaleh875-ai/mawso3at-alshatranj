@@ -1,4 +1,4 @@
-/* gate.js — الحاجز اليومي: الألغاز مجانية بحد يومي، والـVIP بيفتح بلا حدود.
+/* gate.js — الحاجز اليومي: الألغاز والتلميحات مجانية بلا حد للجميع (من ٢٣ ديسمبر ٢٠٢٦).
    العدّ في السيرفر لكل واحد لوحده:
      • زائر مسجّل  → على اسم الحساب.
      • زائر مجهول  → على معرّف جهاز في كوكي (sc_dev) بيتحط أول مرة، عشان نقدر
@@ -11,7 +11,9 @@ import { randHex, cookie, setCookie, cairoDay } from './util.js';
 
 const DEV = 'sc_dev';
 const DAY_TTL = 2 * 86400;
-export const FREE = { puzzle: 10, hint: 3 };
+/* ٢٣ ديسمبر ٢٠٢٦: سامي قرر إن الألغاز والتلميحات تبقى مجانية بلا حد للجميع.
+   صفر = مفيش حد. الـVIP بقى على مراجعة المباريات ومستويات المحرك والإحصائيات. */
+export const FREE = { puzzle: 0, hint: 0 };
 
 export async function who(ctx) {
   const s = await session(ctx.request, ctx.env);
