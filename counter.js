@@ -164,9 +164,12 @@
     return getJSON(CURL).then(function (d) {
       if (!d) return null;
       if (typeof d.views_total === 'number') state.v = d.views_total;
+      else if (typeof d.total === 'number') state.v = d.total;
       if (typeof d.views === 'number') state.t = d.views;
+      else if (typeof d.today === 'number') state.t = d.today;
       if (typeof d.downloads_total === 'number') state.dl = d.downloads_total;
       else if (typeof d.downloads === 'number') state.dl = d.downloads;
+      else if (typeof d.total === 'number') state.dl = d.total;
       paint(state); cacheSet();
       return d;
     }, function () { return null; });
