@@ -3,8 +3,6 @@ name: Experimental site quality checks
 on:
   push:
     branches: ['experiment/**']
-  pull_request:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
