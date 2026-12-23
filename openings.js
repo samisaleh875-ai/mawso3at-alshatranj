@@ -147,7 +147,7 @@
     q = (q || '').trim().toLowerCase();
     var movesQ = q.replace(/[^a-z0-9 ]/g, ' ').trim();
     var list;
-    var limit = q ? 40 : 30;
+    var limit = q ? 400 : 200;
     if (!q) list = ALL;
     else {
       var qa = normAr(q);
