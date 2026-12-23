@@ -1,0 +1,35 @@
+name: Experimental site quality checks
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  static-quality:
+    name: Static syntax and i18n audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the proposed branch
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check JavaScript syntax
+        run: |
+          node --check app.js
+          node --check digital-hub.js
+          node --check vip-lab.js
+          node --check scripts/audit-i18n.mjs
+      - name: Generate internationalisation audit
+        run: node scripts/audit-i18n.mjs > i18n-audit.json
+      - name: Preserve audit report
+        uses: actions/upload-artifact@v4
+        with:
+          name: experimental-i18n-audit
+          path: i18n-audit.json
+          if-no-files-found: error
