@@ -418,7 +418,7 @@ table.champs tr.era-row td{color:var(--muted);font-size:.92rem;background:rgba(2
 html[data-theme="light"]{
   --bg:#f7f4ec; --bg2:#efece1; --panel:#ffffff; --panel2:#f2eee3;
   --ink:#13232a; --muted:#4e6572; --line:#d9d2c1;
-  --gold:#9a6f14; --gold2:#7d5a0e; --green:#17795e; --green2:#0d5243;
+  --gold:#8a5f0e; --gold2:#7d5a0e; --green:#17795e; --green2:#0d5243;
   --warn:#a35f10; --ok:#1a8b57; --bad:#b03a25;
   --shadow:0 8px 22px rgba(30,40,45,.12);
 }
