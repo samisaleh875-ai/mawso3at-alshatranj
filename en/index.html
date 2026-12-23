@@ -38,6 +38,7 @@
 <script>try{var _k='sami.a11y.v1';if(!localStorage.getItem(_k)){var f=parseInt(localStorage.getItem('sc_fs')||'0',10)||0;var c=localStorage.getItem('sc_hc')==='1';if(f||c){localStorage.setItem(_k,JSON.stringify({index:Math.min(6,f+1),contrast:c}));}}var _t=localStorage.getItem('sc_theme');if((_t==='light'||_t==='dark')&&!localStorage.getItem('sh_theme')){localStorage.setItem('sh_theme',JSON.stringify(_t));}}catch(e){}</script><script src="/colors-bridge.js"></script><script defer src="/sami-a11y.js?v=3.0" data-mount="accessibility-slot" data-side="start"></script>
 <link rel="alternate" hreflang="ar" href="https://mawso3at-alshatranj.pages.dev/"><link rel="alternate" hreflang="en" href="https://mawso3at-alshatranj.pages.dev/en/"><link rel="alternate" hreflang="es" href="https://mawso3at-alshatranj.pages.dev/es/"><link rel="alternate" hreflang="x-default" href="https://mawso3at-alshatranj.pages.dev/">
 <link rel="stylesheet" href="/sami-color-icon.css?v=3">
+<link rel="stylesheet" href="/digital-hub.css?v=2">
 </head>
 <body data-page="index">
 <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
@@ -55,8 +56,8 @@
     </div>
     <nav class="main" data-i18n-aria="menu" aria-label="Menu">
 <div class="navhome"><a href="/en/" data-page="index" data-i18n="nav_home">Home</a></div>
-<div class="navhome"><a href="/mystats" data-page="mystats">إحصائياتي</a></div>
-<div class="navhome"><a href="/mystats" data-page="mystats">إحصائياتي</a></div>
+<div class="navhome"><a href="/mystats?lang=en" data-page="mystats" data-i18n="nav_mystats">My stats</a></div>
+
 <div class="navg" data-navgrp="play">
 <button type="button" class="navg-b" data-navg="play" data-i18n="navg_play" aria-expanded="false">Play</button>
 <div class="navg-list">
@@ -92,7 +93,7 @@
 <a href="/en/endgames" data-page="endgames" data-i18n="nav_endgames">Endgames</a>
 <a href="/en/encyclopedia" data-page="enc" data-i18n="nav_enc">Encyclopedia</a>
 <a href="/en/glossary" data-page="glossary" data-i18n="nav_glossary">Glossary</a>
-<a href="/videos" data-page="videos">دروس فيديو</a>
+<a href="/videos?lang=en" data-page="videos" data-i18n="nav_videos">Video lessons</a>
 </div></div>
 <div class="navg" data-navgrp="watch">
 <button type="button" class="navg-b" data-navg="watch" data-i18n="navg_watch" aria-expanded="false">Watch</button>
@@ -123,6 +124,50 @@
     </nav>
   </div>
 </header>
+
+<section class="dh" id="digitalHub" aria-labelledby="dhTitle">
+ <div class="dh-wrap">
+  <div class="dh-hero">
+   <div>
+    <span class="dh-kicker"><i class="dh-pulse" aria-hidden="true"></i> <span data-i18n="hub_kicker">Digital chess arena · DIGITAL ARENA</span></span>
+    <h2 id="dhTitle"><span data-i18n="hub_title_1">The whole world of chess…</span><br><span data-i18n="hub_title_2">in one interface.</span></h2>
+    <p class="dh-lead" data-i18n="hub_lead">Play, train, analyse and explore. Your quick gateway to the encyclopedia, in one digital experience that adapts to your phone.</p>
+    <div class="dh-actions">
+     <a class="btn btn-primary" href="#play"><span data-i18n="hub_play">Play now</span> <span aria-hidden="true">←</span></a>
+     <a class="btn btn-ghost" href="/vip-lab.html" data-dh-lab data-i18n="hub_vip">Explore the VIP Lab</a>
+    </div>
+   </div>
+   <aside class="dh-console" data-i18n-aria="hub_console_aria" aria-label="Local time and preview status">
+    <div class="dh-console-top"><span data-i18n="hub_live_console">Live console</span><span class="dh-state"><i class="dh-pulse" aria-hidden="true"></i> <span data-i18n="hub_interactive">Interactive interface</span></span></div>
+    <div class="dh-clock" data-dh-clock>--:--:--</div>
+    <div class="dh-date" data-dh-date data-i18n="hub_loading_date">Loading date…</div>
+    <div class="dh-board" aria-hidden="true"><i>♜</i><i>♞</i><i>♝</i><i>♛</i><i>♟</i><i>♚</i><i>♟</i><i>♜</i><i>♞</i><i>♟</i><i>♙</i><i>♝</i><i>♕</i><i>♙</i><i>♘</i><i>♖</i></div>
+   </aside>
+  </div>
+  <div class="dh-tabs" role="group" data-i18n-aria="hub_tabs_aria" aria-label="Section groups">
+   <button class="dh-tab" type="button" data-dh-tab="play" aria-pressed="true" data-i18n="hub_tab_play">Play and compete</button>
+   <button class="dh-tab" type="button" data-dh-tab="train" aria-pressed="false" data-i18n="hub_tab_train">Train and improve</button>
+   <button class="dh-tab" type="button" data-dh-tab="discover" aria-pressed="false" data-i18n="hub_tab_discover">Explore and analyse</button>
+  </div>
+  <div class="dh-grid" data-dh-panel="play">
+   <a class="dh-card" href="#play"><span class="dh-ico">♟</span><span><b data-i18n="hub_play_now">Play now</b><small data-i18n="hub_play_now_desc">Start a game against the computer or another player.</small></span></a>
+   <a class="dh-card" href="/duel" data-dh-route="/duel"><span class="dh-ico">⚔</span><span><b data-i18n="hub_duel">Challenge a player</b><small data-i18n="hub_duel_desc">Open the live multiplayer experience.</small></span></a>
+   <a class="dh-card" href="/tournaments" data-dh-route="/tournaments"><span class="dh-ico">♜</span><span><b data-i18n="hub_tournaments">Tournaments</b><small data-i18n="hub_tournaments_desc">Explore tournaments and their coverage.</small></span></a>
+  </div>
+  <div class="dh-grid" data-dh-panel="train" hidden>
+   <a class="dh-card" href="/puzzles" data-dh-route="/puzzles"><span class="dh-ico">✦</span><span><b data-i18n="hub_puzzle_lab">Puzzle lab</b><small data-i18n="hub_puzzle_lab_desc">Practise tactical patterns.</small></span></a>
+   <a class="dh-card" href="/coach" data-dh-route="/coach"><span class="dh-ico">◈</span><span><b data-i18n="hub_coach">The coach</b><small data-i18n="hub_coach_desc">Continue learning in the training section.</small></span></a>
+   <a class="dh-card" href="/plan" data-dh-route="/plan"><span class="dh-ico">▦</span><span><b data-i18n="hub_plan">Training plan</b><small data-i18n="hub_plan_desc">Organise your training sessions.</small></span></a>
+  </div>
+  <div class="dh-grid" data-dh-panel="discover" hidden>
+   <a class="dh-card" href="/analyze" data-dh-route="/analyze"><span class="dh-ico">⌁</span><span><b data-i18n="hub_analyze">Position analysis</b><small data-i18n="hub_analyze_desc">Open the available analysis tools.</small></span></a>
+   <a class="dh-card" href="/openings" data-dh-route="/openings"><span class="dh-ico">♘</span><span><b data-i18n="hub_openings">Opening encyclopedia</b><small data-i18n="hub_openings_desc">Explore opening plans and ideas.</small></span></a>
+   <a class="dh-card" href="/champions" data-dh-route="/champions"><span class="dh-ico">♔</span><span><b data-i18n="hub_champions">Chess champions</b><small data-i18n="hub_champions_desc">Discover players and the history of the game.</small></span></a>
+  </div>
+  <div class="dh-bottom"><span data-i18n="hub_footer_note">An experimental interface added without changing the game engine or section content.</span><a href="/vip-lab.html" data-dh-lab><span data-i18n="hub_footer_vip">View the VIP experience</span> <span aria-hidden="true">←</span></a></div>
+ </div>
+</section>
+
 <section class="band timefirst" id="timeFirst">
   <div class="wrap">
     <h2 class="tf-h">Start a game</h2>
@@ -395,7 +440,7 @@
 
 </main>
 
-<section class="band enindex" aria-label="Encyclopedia index"><div class="wrap"><h2>Encyclopedia index</h2><nav class="idxgrid"><a href="/en/encyclopedia/">All lessons</a><a href="/en/openings">Openings</a><a href="/en/endgames">Endgames</a><a href="/en/tactics">Tactics</a><a href="/en/champions">World champions</a><a href="/en/legends">Legends</a><a href="/en/history">History</a><a href="/en/rules">Rules</a><a href="/en/glossary">Glossary</a><a href="/en/books">Books</a><a href="/en/puzzles">Puzzles</a><a href="/en/learn">Learn from zero</a><a href="/en/tools">All tools</a><a href="/">النسخة العربية</a><a href="/en/search">Search</a><a href="/en/player">Player</a><a href="/en/live">Live play</a><a href="/en/stats">Stats</a><a href="/en/openings-stats">Opening stats</a><a href="/en/clock">Clock</a><a href="/en/encyclopedia/live-tv">Chess on TV</a><a href="/en/plan">Training plan</a></nav></div></section>
+<section class="band enindex" aria-label="Encyclopedia index"><div class="wrap"><h2>Encyclopedia index</h2><nav class="idxgrid"><a href="/en/encyclopedia/">All lessons</a><a href="/en/openings">Openings</a><a href="/en/endgames">Endgames</a><a href="/en/tactics">Tactics</a><a href="/en/champions">World champions</a><a href="/en/legends">Legends</a><a href="/en/history">History</a><a href="/en/rules">Rules</a><a href="/en/glossary">Glossary</a><a href="/en/books">Books</a><a href="/en/puzzles">Puzzles</a><a href="/en/learn">Learn from zero</a><a href="/en/tools">All tools</a><a href="/" data-i18n="nav_arabic_version">Arabic version</a><a href="/en/search">Search</a><a href="/en/player">Player</a><a href="/en/live">Live play</a><a href="/en/stats">Stats</a><a href="/en/openings-stats">Opening stats</a><a href="/en/clock">Clock</a><a href="/en/encyclopedia/live-tv">Chess on TV</a><a href="/en/plan">Training plan</a></nav></div></section>
 <footer class="site">
   <div class="wrap">
     <p class="small" data-i18n="footer_tagline">Shatranj Encyclopedia — completely free</p>
@@ -403,8 +448,8 @@
     <a class="foot-one" href="https://rawabti.pages.dev" rel="noopener">All my links</a>
     <p class="small ftr-rights">© <span id="year">2026</span> Sami Saleh — All rights reserved.</p>
     <div class="flinks">
-      <a href="https://sami-apps.pages.dev">تطبيقاتي</a>
-      <a class="foot-one" href="https://rawabti.pages.dev" rel="noopener">كل روابطي</a>
+      <a href="https://sami-apps.pages.dev" data-i18n="footer_my_apps">My apps</a>
+      <a class="foot-one" href="https://rawabti.pages.dev" rel="noopener" data-i18n="footer_my_links">All my links</a>
       <a href="/en/about" data-i18n="nav_about">About the app</a>
       <a href="/en/rights" data-i18n="nav_rights">Copyright</a>
       <a href="/en/privacy" data-i18n="nav_privacy">Privacy</a>
@@ -439,5 +484,6 @@
 <script src="/update.js?v=298" defer></script>
   <script src="/sami-colors.js?v=94" data-site="shatranj" data-name="موسوعة الشطرنج" data-icon="/brand/shatranj-v1/header.webp" defer></script>
 <script src="/sami-color-icon.js?v=4" defer></script>
+<script src="/digital-hub.js?v=2" defer></script>
 </body>
 </html>

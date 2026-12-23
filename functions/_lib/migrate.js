@@ -6,6 +6,25 @@ import { sha256hex } from './util.js';
 const SKIP = ['_cf_KV', 'sqlite_sequence'];
 const CAP = 5000;
 
+/* Read every legacy row in bounded pages. The old fixed LIMIT 1000 silently
+   skipped accounts and records beyond the first thousand, then automigrate
+   marked the migration complete. OFFSET pagination keeps memory bounded per
+   query while ensuring the complete source table is traversed. */
+async function readAll(db, table, pageSize) {
+  const size = Math.max(1, Math.min(Number(pageSize) || 500, 500));
+  const rows = [];
+  let offset = 0;
+  while (true) {
+    const page = await db.prepare('SELECT * FROM "' + table + '" LIMIT ?1 OFFSET ?2')
+      .bind(size, offset).all();
+    const batch = (page && page.results) || [];
+    rows.push.apply(rows, batch);
+    if (batch.length < size) break;
+    offset += batch.length;
+  }
+  return rows;
+}
+
 export async function dumpAll(db) {
   const out = {};
   const names = [];
@@ -50,7 +69,7 @@ function secs(v) { const n = Number(v); if (!isFinite(n) || n <= 0) return Math.
 export async function migrate(db, env) {
   const report = { users: 0, codes: 0, vip: 0, feedback: 0, games: 0, counts: 0, skipped: 0 };
 
-  const users = (await db.prepare('SELECT * FROM users LIMIT 1000').all()).results || [];
+  const users = await readAll(db, 'users');
   for (let i = 0; i < users.length; i++) {
     const r = users[i];
     const name = String(r.username || '').trim();
@@ -86,7 +105,7 @@ export async function migrate(db, env) {
   }
 
   let codes = [];
-  try { codes = (await db.prepare('SELECT * FROM codes LIMIT 1000').all()).results || []; } catch (e) { codes = []; }
+  try { codes = await readAll(db, 'codes'); } catch (e) { codes = []; }
   const list = await getJson(env, 'vipcode:list', []);
   const arr = Array.isArray(list) ? list : [];
   for (let i = 0; i < codes.length; i++) {
@@ -108,7 +127,7 @@ export async function migrate(db, env) {
   await putJson(env, 'vipcode:list', arr.slice(0, 300));
 
   let vips = [];
-  try { vips = (await db.prepare('SELECT * FROM vip LIMIT 1000').all()).results || []; } catch (e) { vips = []; }
+  try { vips = await readAll(db, 'vip'); } catch (e) { vips = []; }
   for (let i = 0; i < vips.length; i++) {
     const v = vips[i];
     const phone = String(v.phone || '').replace(/[^\d]/g, '');
@@ -124,7 +143,7 @@ export async function migrate(db, env) {
   }
 
   let fbs = [];
-  try { fbs = (await db.prepare('SELECT * FROM feedback LIMIT 1000').all()).results || []; } catch (e) { fbs = []; }
+  try { fbs = await readAll(db, 'feedback'); } catch (e) { fbs = []; }
   if (fbs.length) {
     const cur = await getJson(env, 'fb:list', []);
     const out = Array.isArray(cur) ? cur : [];
@@ -144,7 +163,7 @@ export async function migrate(db, env) {
   }
 
   let games = [];
-  try { games = (await db.prepare('SELECT * FROM games LIMIT 1000').all()).results || []; } catch (e) { games = []; }
+  try { games = await readAll(db, 'games'); } catch (e) { games = []; }
   if (games.length) {
     const byUser = {};
     for (let i = 0; i < games.length; i++) {
