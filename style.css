@@ -1474,3 +1474,9 @@ html[data-jqt] header.site .bar .sc-wrap .sc-menu .sc-fsbtn,
 html[data-jqt] .sc-inline-row .sc-wrap .sc-menu .sc-fsbtn{background-color:#1d2d37!important;border:1px solid #4a5a66!important}
 html[data-jqt] header.site .bar .sc-wrap .sc-menu .sc-foot,
 html[data-jqt] .sc-inline-row .sc-wrap .sc-menu .sc-foot{border-top:1px solid #4a5a66!important}
+
+/* ٢٣ ديسمبر: تبويبات المستوى الخمسة في سطر واحد على الموبايل (٣٦٠/٣٩٠/٤٣٠) */
+@media (max-width:460px){
+  .tabs.tier-tabs{flex-wrap:nowrap!important;gap:6px!important}
+  .tabs.tier-tabs .tab{flex:1 1 0!important;min-width:0!important;padding:9px 4px!important;font-size:14px!important;white-space:nowrap!important}
+}
