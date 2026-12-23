@@ -8,7 +8,7 @@ var panels=[].slice.call(root.querySelectorAll('[data-dh-panel]'));
 function tick(){
  var now=new Date();
  if(clock)clock.textContent=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(now);
- if(date)date.textContent=new Intl.DateTimeFormat(document.documentElement.lang||'ar',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(now);
+ if(date)date.textContent=new Intl.DateTimeFormat((window.getLang&&window.getLang())||document.documentElement.lang||'ar',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(now);
 }
 tick();window.setInterval(tick,1000);
 function activate(key){
