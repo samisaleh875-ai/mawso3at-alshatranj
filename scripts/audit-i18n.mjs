@@ -14,7 +14,7 @@ const files = [];
 
 async function walk(dir) {
   for (const entry of await readdir(dir, { withFileTypes: true })) {
-    if (entry.name.startsWith('.') && EXCLUDED.has(entry.name)) continue;
+    if (entry.isDirectory() && EXCLUDED.has(entry.name)) continue;
     const full = join(dir, entry.name);
     if (entry.isDirectory()) await walk(full);
     else if (entry.isFile() && entry.name.endsWith('.html')) files.push(full);
@@ -34,22 +34,32 @@ function keysIn(html) {
 }
 
 await walk(ROOT);
+
 const dictionaries = {};
 for (const locale of LOCALES) {
-  try { dictionaries[locale] = JSON.parse(await readFile(join(ROOT, 'lang', locale + '.json'), 'utf8')); }
-  catch { dictionaries[locale] = {}; }
+  try {
+    dictionaries[locale] = JSON.parse(await readFile(join(ROOT, 'lang', locale + '.json'), 'utf8'));
+  } catch {
+    dictionaries[locale] = {};
+  }
 }
-const dictionariesForAudit = dictionaries;\nconst pages = new Map(LOCALES.map(locale => [locale, new Map()]));
+
+const pages = new Map(LOCALES.map(locale => [locale, new Map()]));
 const metadata = new Map();
+const pageKeyGaps = [];
+
 for (const file of files) {
   const source = await readFile(file, 'utf8');
   const item = routeFor(file);
-  pages.get(item.locale).set(item.route, { file: relative(ROOT, file), source });
-  metadata.set(item.file, {
+  const relativePath = relative(ROOT, file).split(sep).join('/');
+  pages.get(item.locale).set(item.route, { file: relativePath, source });
+  metadata.set(relativePath, {
     lang: (source.match(/<html[^>]*\blang=["']([^"']+)/i) || [])[1] || null,
     hasHreflang: /rel=["']alternate["'][^>]*hreflang=/i.test(source),
     noindex: /<meta[^>]+name=["']robots["'][^>]+content=["'][^"']*noindex/i.test(source)
   });
+  const missingKeys = [...new Set(keysIn(source).filter(key => !(key in dictionaries[item.locale])))];
+  if (missingKeys.length) pageKeyGaps.push({ file: relativePath, locale: item.locale, missingKeys });
 }
 
 const arabicRoutes = [...pages.get('ar').keys()].sort();
@@ -88,12 +98,16 @@ const report = {
   scope: 'Static HTML route and dictionary coverage; this does not judge translation quality or JavaScript-generated strings.',
   routeCoverage,
   dictionaryCoverage,
+  pageKeyGaps,
   metadata: {
     publicHtmlPages: [...metadata.values()].filter(x => !x.noindex).length,
     missingHtmlLang: htmlLangMissing,
     missingHreflang: hreflangMissing
   }
 };
+
 process.stdout.write(JSON.stringify(report, null, 2) + '\n');
-const hasGaps = LOCALES.some(locale => routeCoverage[locale].missingCounterparts.length || dictionaryCoverage[locale].missingArabicKeys.length) || pageKeyGaps.length || htmlLangMissing.length || hreflangMissing.length;
+const hasGaps =
+  LOCALES.some(locale => routeCoverage[locale].missingCounterparts.length || dictionaryCoverage[locale].missingArabicKeys.length) ||
+  pageKeyGaps.length > 0 || htmlLangMissing.length > 0 || hreflangMissing.length > 0;
 if (process.argv.includes('--strict') && hasGaps) process.exitCode = 1;
