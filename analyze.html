@@ -142,7 +142,7 @@ html[data-theme="light"] .an-fen textarea{background:#fff}
   <section class="band">
     <div class="wrap">
       <h1 data-i18n="analyze_02">تحليل المواقف</h1>
-      <p class="lead" data-i18n="analyze_03">حطّ أي موقف على الرقعة، العب نقلات بإيدك زي ما تحب، وبعدين اطلب من المحرك يقترح أحسن نقلة مع تقييم تقريبي للموقف.</p>
+      <p class="lead" data-i18n="analyze_03">ضع أي وضعية على الرقعة، ونفّذ النقلات يدويًا، ثم اطلب من المحرك اقتراح أفضل نقلة مع تقييم تقريبي للموقف.</p>
 
       <div class="an-wrap">
         <p class="an-status" id="anStatus" aria-live="polite"></p>
@@ -170,23 +170,23 @@ html[data-theme="light"] .an-fen textarea{background:#fff}
       <div class="card" id="anResult" hidden></div>
 
       <section class="card an-note">
-        <h2 data-i18n="analyze_15">عندك موقف من ماتش أو لغز؟</h2>
+        <h2 data-i18n="analyze_15">هل لديك وضعية من مباراة أو لغز؟</h2>
         <div class="an-fen">
-          <label for="anFen" data-i18n="analyze_16">الصق نص الـFEN هنا:</label>
+          <label for="anFen" data-i18n="analyze_16">ألصق نص FEN هنا:</label>
           <textarea id="anFen" dir="ltr" spellcheck="false" placeholder="r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4"></textarea>
-          <button class="btn btn-ghost" type="button" id="anFenGo" data-i18n="analyze_17">حطّ الموقف على الرقعة</button>
+          <button class="btn btn-ghost" type="button" id="anFenGo" data-i18n="analyze_17">تحميل الوضعية على الرقعة</button>
           <p class="small an-err" id="anFenErr" aria-live="polite"></p>
         </div>
       </section>
 
       <section class="card an-note">
-        <h2 data-i18n="analyze_18">إزاي تستخدم الصفحة؟</h2>
+        <h2 data-i18n="analyze_18">كيفية استخدام الصفحة</h2>
         <ul>
-          <li data-i18n="analyze_19">دوس على أي قطعة عشان تشوف المربعات الممكنة، ودوس على المربع عشان تلعب النقلة، للأبيض والأسود على حد سواء.</li>
-          <li data-i18n="analyze_20">زرار «اقترح النقلة» يشغّل المحرك على الموقف الحالي ويوريك أحسن نقلة على الرقعة مع تقييم تقريبي بالبيادق.</li>
-          <li data-i18n="analyze_21">«تراجع» يرجع آخر نقلة، و«الوضع الابتدائي» يرجعك لبداية الماتش.</li>
+          <li data-i18n="analyze_19">اختر أي قطعة لعرض المربعات المتاحة، ثم اختر المربع لتنفيذ النقلة، سواء كنت تلعب بالأبيض أم بالأسود.</li>
+          <li data-i18n="analyze_20">يشغّل زر «اقترح النقلة» المحرك لتحليل الوضعية الحالية، ثم يعرض أفضل نقلة على الرقعة مع تقييم تقريبي بوحدة البيادق.</li>
+          <li data-i18n="analyze_21">يعيد زر «تراجع» آخر نقلة، بينما يعيد زر «الوضع الابتدائي» الرقعة إلى وضع البداية.</li>
         </ul>
-        <p class="small muted" data-i18n="analyze_22">المحرك هنا خفيف وبيشتغل على جهازك من غير إنترنت. تقييمه تقريبي وكويس للتعلم واستكشاف الأفكار، بس أقل في القوة من المحركات الاحترافية الكبيرة، فخده كمرشد مش كحكم نهائي.</p>
+        <p class="small muted" data-i18n="analyze_22">المحرك هنا خفيف ويعمل على جهازك دون اتصال بالإنترنت. تقييمه تقريبي ومفيد للتعلّم واستكشاف الأفكار، لكنه أقل قوة من المحركات الاحترافية الكبيرة؛ لذلك ينبغي التعامل مع اقتراحاته بوصفها إرشادات لا أحكامًا نهائية.</p>
       </section>
     </div>
   </section>
