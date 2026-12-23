@@ -341,6 +341,12 @@
       closePop();
       pop = document.createElement('div');
       pop.className = 'langpop';
+      /* خلفية صلبة مضمونة فوق أي CSS تاني */
+      pop.style.background = '#ffffff';
+      pop.style.color = '#14202b';
+      pop.style.border = '1px solid #d9d2c2';
+      pop.style.boxShadow = '0 14px 34px rgba(0,0,0,.30)';
+      pop.style.zIndex = '2147483000';
       SHOWN.forEach(function (l) {
         var b = document.createElement('button');
         b.type = 'button';
@@ -349,7 +355,18 @@
         b.addEventListener('click', function () { closePop(); window.setLang(l.code); });
         pop.appendChild(b);
       });
-      header.appendChild(pop);
+      /* القايمة على body مش جوه الهيدر — الهيدر عنده backdrop-filter وسياق تراكب
+         فالقايمة كانت بتترسم تحت الكارت اللي تحتها */
+      document.body.appendChild(pop);
+      /* تحت الأيقونة بالظبط، ومحصور جوه الشاشة */
+      try {
+        var _r = quick.getBoundingClientRect();
+        var _w = Math.min(210, window.innerWidth - 16);
+        pop.style.top = Math.round(_r.bottom + 6) + 'px';
+        pop.style.left = Math.max(8, Math.min(Math.round(_r.left), window.innerWidth - _w - 8)) + 'px';
+        pop.style.right = 'auto';
+        pop.style.insetInlineEnd = 'auto';
+      } catch (e) {}
     }
     window.__langQuick = paintQuick;
     document.addEventListener('click', function () { if (pop) closePop(); });

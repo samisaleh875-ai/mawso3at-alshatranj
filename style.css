@@ -1376,3 +1376,7 @@ header.site .bar>.apk-hdr{order:8}
   header.site .bar>.langwrap{order:15}
   header.site .bar>.apk-hdr{order:16}
 }
+/* قايمة اللغات: خلفية صلبة فوق المحتوى — كانت شفافة والنص بيتلخبط مع الكارت تحتها */
+.langpop{background:#ffffff!important;color:#14202b!important;border:1px solid #d9d2c2!important;border-radius:12px!important;box-shadow:0 14px 34px rgba(0,0,0,.30)!important;z-index:2147483000!important;min-width:168px!important;padding:6px!important}
+.langpop button{color:#14202b!important;font-size:15px!important;padding:10px 14px!important;width:100%!important;text-align:start!important}
+.langpop button[aria-current="true"]{background:rgba(224,181,82,.22)!important;font-weight:700!important}
