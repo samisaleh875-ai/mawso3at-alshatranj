@@ -32,8 +32,7 @@ export async function dumpAll(db) {
     const name = rows[i].name;
     if (!/^[A-Za-z0-9_]+$/.test(name) || SKIP.indexOf(name) >= 0) continue;
     try {
-      const r = await db.prepare('SELECT * FROM "' + name + '" LIMIT ' + CAP).all();
-      out[name] = (r && r.results) || [];
+      out[name] = await readAll(db, name);
       names.push({ name: name, rows: out[name].length });
     } catch (e) {
       out[name] = [];
