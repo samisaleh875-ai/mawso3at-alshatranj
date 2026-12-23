@@ -15,7 +15,7 @@ async function tableCount(db, table) {
 async function keyCount(db, prefix) {
   try {
     const row = await db.prepare('SELECT COUNT(*) AS n FROM kv WHERE k LIKE ?1')
-      .bind(prefix.replace(/[\\%_]/g, '\\$&') + '%').first();
+      .bind(prefix + '%').first();
     return row ? Number(row.n) || 0 : null;
   } catch (e) { return null; }
 }
