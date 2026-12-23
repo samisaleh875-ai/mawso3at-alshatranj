@@ -20,6 +20,16 @@ function ns(env) {
   return '';
 }
 
+/* هل الطلب جاي من نشرة معاينة؟ أي كتابة على الجداول القديمة (جداول الإنتاج)
+   ممنوعة تمامًا من المعاينة، عشان مفيش مسار يلمس بيانات الإنتاج. */
+export function isPreview(env) {
+  return ns(env) !== '';
+}
+
+export function previewNs(env) {
+  return ns(env);
+}
+
 async function ensure(db) {
   if (!ready) {
     ready = db.prepare('CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT, exp INTEGER)').run()

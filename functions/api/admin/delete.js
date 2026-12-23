@@ -1,6 +1,6 @@
 import { json, fail, readJson, clean } from '../../_lib/util.js';
 import { guard, audit } from '../../_lib/admin.js';
-import { getJson, putJson, del } from '../../_lib/store.js';
+import { getJson, putJson, del, isPreview } from '../../_lib/store.js';
 
 export const onRequest = guard(async function (ctx) {
   if (ctx.request.method !== 'POST') return fail('method', 'POST only', 405);
@@ -19,13 +19,17 @@ export const onRequest = guard(async function (ctx) {
     await del(env, 'vip:' + phone);
     let legacy = 0;
     const db = env.DB;
-    if (db && typeof db.prepare === 'function') {
+    /* ممنوع أي كتابة على جدول vip الحقيقي من نشرة معاينة: الجدول ده بيانات
+       إنتاج، والحذف منه بيأثر على الموقع الحقيقي. المعاينة بتحذف من مساحتها
+       المعزولة بس (del فوق بتعمل ببادئة الفرع). */
+    if (db && typeof db.prepare === 'function' && !isPreview(env)) {
       try {
         const r = await db.prepare("DELETE FROM vip WHERE replace(replace(replace(phone,' ',''),'-',''),'+','') = ?1").bind(phone).run();
         legacy = (r && r.meta && Number(r.meta.changes)) || 0;
       } catch (e) { legacy = 0; }
     }
-    await audit(env, ctx.request, 'delete_vip', 'حذف VIP للرقم ' + phone + ' (كان: ' + (before ? (before.plan || '') + ' ' + (before.until || '') : 'مفيش') + ')' + ' · صفوف الجدول القديم: ' + legacy);
+    const legacyNote = isPreview(env) ? 'متخطى (معاينة)' : String(legacy);
+    await audit(env, ctx.request, 'delete_vip', 'حذف VIP للرقم ' + phone + ' (كان: ' + (before ? (before.plan || '') + ' ' + (before.until || '') : 'مفيش') + ')' + ' · صفوف الجدول القديم: ' + legacyNote);
     return json({ ok: true, phone: phone, had_record: !!before, legacy_rows: legacy });
   }
 

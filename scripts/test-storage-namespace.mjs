@@ -65,6 +65,11 @@ function makeD1() {
   const production = { DB: db, CF_PAGES_BRANCH: 'main' };
   const preview = { DB: db, CF_PAGES_BRANCH: 'fix/storage-preview-isolation-and-backups' };
 
+  assert.equal(store.isPreview(production), false);
+  assert.equal(store.isPreview(preview), true);
+  assert.equal(store.previewNs(production), '');
+  assert.equal(store.previewNs(preview), 'pv:fix/storage-preview-isolation-an:');
+
   await store.setRaw(production, 'counter', '10');
   await store.setRaw(preview, 'counter', '3');
   assert.equal(await store.getRaw(production, 'counter'), '10');
@@ -103,4 +108,4 @@ function makeD1() {
   assert.equal(await store.getRaw(production, 'session'), 'prod');
 }
 
-console.log('Storage namespace tests passed: D1 read/write/bump/delete/getJsonMany and KV delete isolation.');
+console.log('Storage namespace tests passed: D1 read/write/bump/delete/getJsonMany, KV delete isolation, and preview-write guard.');
