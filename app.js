@@ -21,6 +21,7 @@
   var DICT = {};
   var lang = 'ar';
   var langRequest = 0;
+  var routeLanguageRequest = 0;
   var declaredContentLang = (document.documentElement.getAttribute('lang') || '').slice(0, 2);
 
   function dirOf(code) {
@@ -185,6 +186,8 @@
   window.setLang = function (code) {
     if (!LANGS.some(function (l) { return l.code === code; })) return Promise.resolve();
     if (code === 'en' && NO_EN) return Promise.resolve();
+    var routeRequest = ++routeLanguageRequest;
+    function isCurrentRequest() { return routeRequest === routeLanguageRequest; }
 
     /* Every language has a canonical route prefix when a translated page exists.
        If a counterpart is missing, stay on the Arabic source route and apply the
@@ -195,9 +198,11 @@
     var targetPath = code === 'ar' ? basePath : '/' + code + (basePath === '/' ? '/' : basePath);
 
     function saveLanguage() {
+      if (!isCurrentRequest()) return;
       try { localStorage.setItem('sc_lang', code); } catch (e) {}
     }
     function goTo(target, keepLangQuery) {
+      if (!isCurrentRequest()) return;
       var u = new URL(location.href);
       u.pathname = target;
       if (keepLangQuery) u.searchParams.set('lang', code);
@@ -206,6 +211,7 @@
       location.href = u.toString();
     }
     function keepCurrentPage() {
+      if (!isCurrentRequest()) return Promise.resolve();
       lang = code;
       saveLanguage();
       try {
@@ -221,13 +227,14 @@
       if (currentPrefix !== 'ar') {
         return fetch(basePath, { method: 'HEAD', cache: 'no-store' })
           .then(function (r) {
+            if (!isCurrentRequest()) return;
             if (r && r.ok && r.status !== 404) {
               goTo(basePath, true);
               return;
             }
             return keepCurrentPage();
           })
-          .catch(keepCurrentPage);
+          .catch(function () { if (isCurrentRequest()) return keepCurrentPage(); });
       }
       return keepCurrentPage();
     }
@@ -245,21 +252,23 @@
     if (code === 'ar') {
       return fetch(basePath, { method: 'HEAD', cache: 'no-store' })
         .then(function (r) {
+          if (!isCurrentRequest()) return;
           if (r && r.ok && r.status !== 404) { goTo(basePath, false); return; }
           return keepCurrentPage();
         })
-        .catch(keepCurrentPage);
+        .catch(function () { if (isCurrentRequest()) return keepCurrentPage(); });
     }
 
     return fetch(targetPath, { method: 'HEAD', cache: 'no-store' })
       .then(function (r) {
+        if (!isCurrentRequest()) return;
         if (r && r.ok && r.status !== 404) {
           goTo(targetPath, false);
           return;
         }
         return applyInPlace();
       })
-      .catch(applyInPlace);
+      .catch(function () { if (isCurrentRequest()) return applyInPlace(); });
   };
 
   /* رابط البحث في القائمة، في أول الشريط */
