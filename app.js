@@ -243,8 +243,12 @@
       return loadLang(code);
     }
     if (code === 'ar') {
-      goTo(basePath, false);
-      return Promise.resolve();
+      return fetch(basePath, { method: 'HEAD', cache: 'no-store' })
+        .then(function (r) {
+          if (r && r.ok && r.status !== 404) { goTo(basePath, false); return; }
+          return keepCurrentPage();
+        })
+        .catch(keepCurrentPage);
     }
 
     return fetch(targetPath, { method: 'HEAD', cache: 'no-store' })
