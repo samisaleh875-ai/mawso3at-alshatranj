@@ -36,7 +36,7 @@
     if (!main) return;
     var note = document.getElementById('langSourceNote');
     if (lang === contentLocale) {
-      if (note) note.hidden = true;
+      if (note) note.remove();
       return;
     }
     if (!note) {
