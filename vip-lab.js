@@ -32,7 +32,9 @@ function selectedLanguage(){
  return code;
 }
 
+var linkLocalizationRequest=0;
 function localizeLinks(code){
+ var request=++linkLocalizationRequest;
  [].slice.call(document.querySelectorAll('[data-vl-route]')).forEach(function(link){
   var route=link.getAttribute('data-vl-route');
   if(!route)return;
@@ -41,6 +43,7 @@ function localizeLinks(code){
   var fallback=route+(route.indexOf('?')===-1?'?':'&')+'lang='+encodeURIComponent(code);
   link.href=fallback;
   fetch(target,{method:'HEAD',cache:'no-store'}).then(function(response){
+   if(request!==linkLocalizationRequest||!link.isConnected||link.getAttribute('data-vl-route')!==route)return;
    if(response&&response.ok&&response.status!==404)link.href=target;
   }).catch(function(){});
  });
