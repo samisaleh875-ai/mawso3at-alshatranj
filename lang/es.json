@@ -547,5 +547,10 @@
   "queen_01": "Movimiento de la dama: guía sencilla para principiantes",
   "apk_btn": "Descargar la aplicación (APK)",
   "nav_daily": "Reto diario",
-  "nav_enc": "Enciclopedia"
+  "nav_enc": "Enciclopedia",
+  "nav_mystats": "Mis estadísticas",
+  "nav_videos": "Lecciones en vídeo",
+  "nav_arabic_version": "Versión árabe",
+  "footer_my_apps": "Mis aplicaciones",
+  "footer_my_links": "Todos mis enlaces"
 }
