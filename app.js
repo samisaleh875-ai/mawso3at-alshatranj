@@ -147,6 +147,7 @@
     if (window.__searchRelang) window.__searchRelang();
     if (window.renderRelease) window.renderRelease();
     if (window.__langQuick) window.__langQuick();
+    if (window.__dhRelang) window.__dhRelang();
     if (window.__pageLang) window.__pageLang();
     if (window.__gvRelang) window.__gvRelang();
     if (window.__pp) window.__pp.reLang();
