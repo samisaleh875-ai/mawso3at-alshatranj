@@ -134,6 +134,8 @@
        صفحة نصها عربي مكتوب تفضل RTL حتى لو الواجهة إنجليزي،
        والصفحة اللي اترجمت بالكامل تاخد اتجاه اللغة. الصفحات اللي
        محددة dir في الهيكل (أبواب الموسوعة) مبنلمسهاش. */
+    var staleLangNote = document.getElementById('langSourceNote');
+    if (staleLangNote) staleLangNote.remove();
     var mainEl = document.querySelector('main');
     if (mainEl && (!mainEl.hasAttribute('dir') || mainEl.getAttribute('data-dir-auto'))) {
       var _mt = mainEl.textContent || '';
