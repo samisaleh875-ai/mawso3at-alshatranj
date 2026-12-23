@@ -164,14 +164,22 @@
     return getJSON(CURL).then(function (d) {
       if (!d) return null;
       if (typeof d.views_total === 'number') state.v = d.views_total;
-      else if (typeof d.total === 'number') state.v = d.total;
-      if (typeof d.views === 'number') state.t = d.views;
+      else if (typeof d.views === 'number') state.v = d.views;
+      if (typeof d.daily_total === 'number') state.t = d.daily_total;
+      else if (typeof d.daily === 'number') state.t = d.daily;
       else if (typeof d.today === 'number') state.t = d.today;
       if (typeof d.downloads_total === 'number') state.dl = d.downloads_total;
       else if (typeof d.downloads === 'number') state.dl = d.downloads;
-      else if (typeof d.total === 'number') state.dl = d.total;
+      if (typeof d.play_total === 'number' && state.dl === null) state.dl = d.play_total;
       paint(state); cacheSet();
-      return d;
+      /* عدّاد التحميلات الحقيقي من الـAPI (counts.json مالوش مفتاح تحميلات) */
+      return fetch('/api/count?type=download', { mode: 'cors', cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) {
+          if (j && typeof j.total === 'number') { state.dl = j.total; paint(state); cacheSet(); }
+          if (j && typeof j.today === 'number' && typeof j.total === 'number') { }
+          return d;
+        }, function () { return d; });
     }, function () { return null; });
   }
 
