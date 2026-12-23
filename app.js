@@ -50,9 +50,13 @@
     }
     var names = { ar: { en: 'Arabic', es: 'árabe' }, en: { en: 'English', es: 'inglés' }, es: { en: 'Spanish', es: 'español' } };
     var contentName = names[contentLocale] || names.ar;
+    note.lang = lang;
+    note.dir = dirOf(lang);
     note.textContent = lang === 'es'
       ? 'La interfaz está en español; el contenido principal de esta página sigue en ' + contentName.es + '.'
-      : 'The interface is in English; the main content of this page remains in ' + contentName.en + '.';
+      : lang === 'ar'
+        ? 'واجهة الموقع بالعربية، لكن المحتوى الرئيسي لهذه الصفحة ما زال باللغة ' + (contentLocale === 'en' ? 'الإنجليزية' : 'الإسبانية') + '.'
+        : 'The interface is in English; the main content of this page remains in ' + contentName.en + '.';
     note.hidden = false;
   }
 
