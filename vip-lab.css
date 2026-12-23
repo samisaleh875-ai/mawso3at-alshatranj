@@ -10,7 +10,7 @@
 .vl-hero{display:grid;grid-template-columns:1fr minmax(250px,.7fr);gap:30px;align-items:center;min-height:390px;position:relative}
 .vl-hero-copy{position:relative;z-index:1}.vl-eyebrow{display:inline-flex;align-items:center;gap:8px;color:#e6c36c;font-size:.82rem;font-weight:800;letter-spacing:.1em}
 .vl-eyebrow i{width:7px;height:7px;border-radius:50%;background:#49d5a2;box-shadow:0 0 0 5px #49d5a21c}
-.vl-hero h1{font-size:clamp(2.5rem,7vw,5rem);line-height:1.08;margin:18px 0}.vl-hero h1 span{color:#e4bd5c}
+.vl-hero h1{font-size:clamp(2.5rem,7vw,5rem);line-height:1.08;margin:18px 0}.vl-hero h1 .vl-title-accent{color:#e4bd5c}
 .vl-hero-copy>p{max-width:54ch;color:#aec3c8;font-size:1.12rem}
 .vl-hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
 .vl-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:11px 18px;border-radius:12px;font-weight:800}
@@ -39,3 +39,8 @@
 .vl-disclaimer{text-align:center;color:#91aab1;font-size:.85rem;margin:22px 0 0}
 @media(max-width:760px){html,body{overflow-x:clip}.vl-hero{grid-template-columns:1fr;gap:20px;padding:25px 0}.vl-orbit{width:260px;height:260px;left:-70px;top:10px}.vl-orbit span{font-size:5.5rem}.vl-status-card{max-width:500px}.vl-section-head{align-items:flex-start;flex-direction:column}.vl-principles{grid-template-columns:1fr}.vl-footer-cta{align-items:flex-start;flex-direction:column}}
 @media(max-width:520px){.vl-main{padding:16px 12px 35px}.vl-top{padding:9px 12px}.vl-brand{font-size:.9rem}.vl-brand small{font-size:.55rem}.vl-top-actions{font-size:.8rem;gap:7px}.vl-preview{padding:4px 7px}.vl-hero h1{font-size:2.5rem}.vl-feature-grid{grid-template-columns:1fr}.vl-feature{min-height:unset}.vl-switch{width:100%}.vl-switch button{flex:1}.vl-footer-links a{font-size:.88rem}}
+
+.vl-language-label{color:#a9c0c9;font-size:.85rem}
+.vl-lang{min-height:38px;max-width:120px;padding:6px 9px;border:1px solid #34515a;border-radius:9px;background:#10262e;color:#f1f5f2;font:inherit;font-size:.88rem}
+.vl-lang:focus-visible{outline:3px solid #e0b552;outline-offset:2px}
+@media(max-width:520px){.vl-top{align-items:flex-start;flex-wrap:wrap}.vl-top-actions{width:100%;justify-content:space-between;flex-wrap:wrap}.vl-language-label{display:none}}
