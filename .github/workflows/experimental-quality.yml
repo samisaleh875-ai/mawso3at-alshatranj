@@ -2,7 +2,7 @@ name: Experimental site quality checks
 
 on:
   push:
-    branches: ['experiment/**']
+    branches: ['experiment/**', 'fix/**']
   workflow_dispatch:
 
 permissions:
