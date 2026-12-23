@@ -10,9 +10,9 @@
 - Arabic: 204 HTML pages.
 - English: 190 HTML pages; 15 Arabic routes had no English counterpart.
 - Spanish: 113 HTML pages; 91 Arabic routes had no Spanish counterpart.
-- Shared dictionaries: Arabic 352 keys, English 451 keys, Spanish 352 keys. English contains 99 additional page-specific keys not yet represented in Arabic or Spanish.
+- Shared dictionaries: Arabic 549 keys, English 549 keys, Spanish 549 keys. All three dictionaries now have matching keys; 99 English-only page-title/description keys and two missing navigation labels were translated into Arabic and Spanish.
 
-These are route/key counts, not a quality certification. A translated route can still contain untranslated paragraphs, dynamically generated strings, or metadata gaps. A dictionary comparison on this branch found no Arabic base keys missing from English or Spanish. Both dictionaries still contain the intentionally blank `mt_note` value; this should be confirmed as intentionally blank or removed. English has 99 extra keys, mostly page-specific title strings, which need a separate Spanish/Arabic metadata review.
+These are route/key counts, not a quality certification. A translated route can still contain untranslated paragraphs, dynamically generated strings, or metadata gaps. A dictionary comparison on this branch found matching key sets across all three locales. The intentionally blank `mt_note` value remains in all dictionaries and is explicitly allowlisted by the audit because it is a deliberate empty footer note.
 
 ## Recent multilingual UI work
 - The Digital Hub is now present on the Arabic, English and Spanish homepages, with translated labels, cards, accessibility names and locale-aware date formatting.
