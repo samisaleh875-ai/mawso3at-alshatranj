@@ -10,7 +10,7 @@
 - Arabic: 204 HTML pages.
 - English: 190 HTML pages; 15 Arabic routes had no English counterpart.
 - Spanish: 113 HTML pages; 91 Arabic routes had no Spanish counterpart.
-- Shared dictionaries: Arabic 549 keys, English 549 keys, Spanish 549 keys. All three dictionaries now have matching keys; 99 English-only page-title/description keys and two missing navigation labels were translated into Arabic and Spanish.
+- Shared dictionaries: Arabic 554 keys, English 554 keys, Spanish 554 keys. All three dictionaries now have matching keys; 99 English-only page-title/description keys and two missing navigation labels were translated into Arabic and Spanish.
 
 These are route/key counts, not a quality certification. A translated route can still contain untranslated paragraphs, dynamically generated strings, or metadata gaps. A dictionary comparison on this branch found matching key sets across all three locales. The intentionally blank `mt_note` value remains in all dictionaries and is explicitly allowlisted by the audit because it is a deliberate empty footer note.
 
