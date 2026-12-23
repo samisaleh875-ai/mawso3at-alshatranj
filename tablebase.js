@@ -16,6 +16,7 @@
     return t;
   }
   function ar(side) { return side === 'white' ? 'الأبيض' : 'الأسود'; }
+  function arLi(side) { return side === 'white' ? 'للأبيض' : 'للأسود'; }
 
   function render(el, d, fen) {
     var who = ar(turnName(fen));
@@ -24,8 +25,8 @@
     if (d.checkmate) { verdict = 'كش مات — ' + who + ' كسب'; cls = 'win'; }
     else if (d.stalemate) { verdict = 'تعادل بالجمود (الملك مش بيتحرك ومش في كش)'; cls = 'draw'; }
     else if (d.insufficient_material) { verdict = 'تعادل — قطع مش كفاية للمات'; cls = 'draw'; }
-    else if (d.category === 'win') { verdict = 'فوز لـ' + who + (d.dtm > 0 ? ' — مات في ' + d.dtm + ' نقلة' : ''); cls = 'win'; }
-    else if (d.category === 'loss') { verdict = 'خسارة لـ' + who + ' — ' + other + ' بيكسب' + (d.dtm > 0 ? ' ومات في ' + d.dtm + ' نقلة' : ''); cls = 'loss'; }
+    else if (d.category === 'win') { verdict = 'فوز ' + arLi(turnName(fen)) + (d.dtm > 0 ? ' — مات في ' + d.dtm + ' نقلة' : ''); cls = 'win'; }
+    else if (d.category === 'loss') { verdict = 'خسارة ' + arLi(turnName(fen)) + ' — ' + other + ' بيكسب' + (d.dtm > 0 ? ' ومات في ' + d.dtm + ' نقلة' : ''); cls = 'loss'; }
     else { verdict = 'تعادل — مفيش طريق للفوز لو الطرف التاني لعب صح'; cls = 'draw'; }
     var best = d.moves && d.moves[0];
     var html = '<b>' + T('الحكم:', 'Verdict:') + '</b> <span class="tb-verdict">' + verdict + '</span>';
@@ -48,13 +49,36 @@
     el.textContent = T('بنحسب الحكم من قاعدة النهايات…', 'Checking the tablebase…');
     el.className = 'eg-tb tb-load';
     if (cache[fen]) { render(el, cache[fen], fen); return; }
-    fetch(API + '?fen=' + encodeURIComponent(fen), { cache: 'force-cache' })
-      .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
-      .then(function (d) { cache[fen] = d; render(el, d, fen); })
-      .catch(function () {
-        el.textContent = T('الحكم: تعذّر الوصول لقاعدة النهايات دلوقتي.', 'Verdict: the tablebase is unreachable right now.');
-        el.className = 'eg-tb tb-na';
-      });
+    queue.push({ el: el, fen: fen, tries: 0 });
+    pump();
+  }
+
+  var queue = [], busy = false;
+  function pump() {
+    if (busy || !queue.length) return;
+    busy = true;
+    var job = queue.shift();
+    var url = API + '?fen=' + encodeURIComponent(job.fen);
+    fetch(url, { cache: 'force-cache' })
+      .then(function (r) {
+        if (r.status === 400) { var e = new Error('bad'); e.bad = true; throw e; }
+        if (!r.ok) throw new Error('http ' + r.status);
+        return r.json();
+      })
+      .then(function (d) { cache[job.fen] = d; render(job.el, d, job.fen); })
+      .catch(function (err) {
+        if (err && err.bad) {
+          job.el.textContent = T('الحكم: الوضع ده مش في القاعدة (أو مش قانوني).', 'Verdict: not in the tablebase (or illegal position).');
+          job.el.className = 'eg-tb tb-na';
+        } else if (job.tries < 2) {
+          job.tries++; setTimeout(function () { queue.push(job); pump(); }, 1200);
+          return;
+        } else {
+          job.el.textContent = T('الحكم: تعذّر الوصول لقاعدة النهايات دلوقتي.', 'Verdict: the tablebase is unreachable right now.');
+          job.el.className = 'eg-tb tb-na';
+        }
+      })
+      .then(function () { busy = false; setTimeout(pump, 180); });
   }
 
   window.Tablebase = { load: load, loadAll: function (root) {
