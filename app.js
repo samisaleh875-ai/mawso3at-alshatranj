@@ -203,16 +203,31 @@
       saveLanguage();
       location.href = u.toString();
     }
-    function applyInPlace() {
+    function keepCurrentPage() {
       lang = code;
       saveLanguage();
       try {
         var u = new URL(location.href);
-        u.pathname = basePath;
         u.searchParams.set('lang', code);
         history.replaceState(null, '', u.toString());
       } catch (e) {}
       return loadLang(code);
+    }
+    function applyInPlace() {
+      /* If we are on /en or /es and the target locale route is missing,
+         prefer a real root-language page before falling back in place. */
+      if (currentPrefix !== 'ar') {
+        return fetch(basePath, { method: 'HEAD', cache: 'no-store' })
+          .then(function (r) {
+            if (r && r.ok && r.status !== 404) {
+              goTo(basePath, true);
+              return;
+            }
+            return keepCurrentPage();
+          })
+          .catch(keepCurrentPage);
+      }
+      return keepCurrentPage();
     }
 
     if (code === currentPrefix) {
