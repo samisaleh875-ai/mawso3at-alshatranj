@@ -11,6 +11,7 @@ const ROOT = process.cwd();
 const SITE_ORIGIN = 'https://mawso3at-alshatranj.pages.dev';
 const LOCALES = ['ar', 'en', 'es'];
 const EXCLUDED = new Set(['node_modules', '.git', '.wrangler']);
+const INTENTIONAL_EMPTY_KEYS = new Set(['mt_note']);
 const files = [];
 
 async function walk(dir) {
@@ -115,11 +116,15 @@ for (const locale of LOCALES) {
   const emptyValues = Object.entries(dict)
     .filter(([, value]) => typeof value !== 'string' || value.trim() === '')
     .map(([key]) => key);
+  const intentionalEmptyValues = emptyValues.filter(key => INTENTIONAL_EMPTY_KEYS.has(key));
+  const unexpectedEmptyValues = emptyValues.filter(key => !INTENTIONAL_EMPTY_KEYS.has(key));
   dictionaryCoverage[locale] = {
     keys: Object.keys(dict).length,
     missingArabicKeys: baseKeys.filter(key => !(key in dict)),
     extraKeys: Object.keys(dict).filter(key => !(key in dictionaries.ar)),
-    emptyValues
+    emptyValues,
+    intentionalEmptyValues,
+    unexpectedEmptyValues
   };
 }
 
@@ -168,7 +173,7 @@ const hasGaps =
   LOCALES.some(locale =>
     routeCoverage[locale].missingCounterparts.length ||
     dictionaryCoverage[locale].missingArabicKeys.length ||
-    dictionaryCoverage[locale].emptyValues.length
+    dictionaryCoverage[locale].unexpectedEmptyValues.length
   ) ||
   pageKeyGaps.length > 0 ||
   htmlLangMissing.length > 0 ||
