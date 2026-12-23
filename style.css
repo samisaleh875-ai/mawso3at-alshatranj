@@ -1384,3 +1384,16 @@ header.site .bar>.apk-hdr{order:8}
 @media(min-width:761px){
   header.site .bar>.langquick{order:14}
 }
+
+/* ===== ٢٣ ديسمبر: تباين مضمون — أي خلفية ذهبية في الباليتة يبقى نصّها غامق ===== */
+html[data-jqt] a.lc-vn-a:not(#_nx),
+html[data-jqt] .lc-vnote .lc-vn-a:not(#_nx),
+html[data-jqt] .tab[aria-pressed="true"]:not(#_nx),
+html[data-jqt] button.tab[aria-pressed="true"]:not(#_nx),
+html[data-jqt] a.enc-cta:not(#_nx){color:#1b1408!important}
+/* حقوق الفوتر على الثيمات الداكنة: كان #4e6572 على #0f1620 = 2.97 */
+html[data-jqt="night"] .ftr-rights,
+html[data-jqt="navy"] .ftr-rights,
+html[data-jqt="charcoal"] .ftr-rights{color:#9fb0bf!important}
+/* بلاطة الزمن المختارة: أبيض على #1b8a6b كان 4.29 — تغميق بسيط لـ5.27 */
+html[data-jqt] .tcard[aria-pressed="true"]:not(#_nx){background:#197a5e!important}
