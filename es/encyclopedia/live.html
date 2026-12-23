@@ -158,6 +158,7 @@ html,body{overflow-x:hidden;max-width:100%}
     </div>
     <nav class="main" data-i18n-aria="menu" aria-label="Menu">
 <div class="navhome"><a href="/" data-page="index" data-i18n="nav_home">Home</a></div>
+<div class="navhome"><a href="/mystats" data-page="mystats">إحصائياتي</a></div>
 <div class="navg" data-navgrp="play">
 <button type="button" class="navg-b" data-navg="play" data-i18n="navg_play" aria-expanded="false">Play</button>
 <div class="navg-list">
@@ -193,6 +194,7 @@ html,body{overflow-x:hidden;max-width:100%}
 <a href="/endgames" data-page="endgames" data-i18n="nav_endgames">Endgames</a>
 <a href="/encyclopedia" data-page="enc" data-i18n="nav_enc">Encyclopedia</a>
 <a href="/glossary" data-page="glossary" data-i18n="nav_glossary">Glossary</a>
+<a href="/videos" data-page="videos">دروس فيديو</a>
 </div></div>
 <div class="navg" data-navgrp="watch">
 <button type="button" class="navg-b" data-navg="watch" data-i18n="navg_watch" aria-expanded="false">Watch</button>
@@ -405,13 +407,13 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden){tic
     <p class="small ftr-rights">© <span id="year">2026</span> Sami Saleh — All rights reserved.</p>
     <div class="flinks">
       <a href="https://sami-apps.pages.dev">تطبيقاتي</a>
+      <a class="foot-one" href="https://rawabti.pages.dev" rel="noopener">كل روابطي</a>
       <a href="/about" data-i18n="nav_about">About the app</a>
       <a href="/rights" data-i18n="nav_rights">Copyright</a>
       <a href="/privacy" data-i18n="nav_privacy">Privacy</a>
       <a href="/terms" data-i18n="nav_terms">Terms</a>
       <a href="/contact" data-i18n="nav_contact">Contact</a>
-<a href="/feedback">Feedback & suggestions</a>
-<a href="/mystats">My stats</a>
+      <a href="/feedback">Feedback & suggestions</a>
     </div>
   </div>
   <nav class="langlinks" aria-label="Language"><a href="/" hreflang="ar" lang="ar">Árabe</a><span class="cur" aria-current="page" lang="en">English</span><a href="/es/" hreflang="es" lang="es">Español</a></nav>
@@ -425,7 +427,7 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden){tic
 <script src="/histnav.js?v=4" defer></script>
 
 <script src="/ar-numerals.js" defer></script>
-<script src="/counter.js?v=12" defer></script>
+<script src="/counter.js?v=13" defer></script>
 <script src="/share.js" defer></script>
 <script>window.SAMI_INSTALL={name:'Shatranj Encyclopedia',apk:'/download/latest.apk',manifest:'/manifest.webmanifest',sw:'/sw.js'};</script>
 <script src="/install-app.js?v=58" defer></script>
