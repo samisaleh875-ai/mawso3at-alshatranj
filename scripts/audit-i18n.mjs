@@ -1,13 +1,14 @@
 #!/usr/bin/env node
 /**
- * Static i18n audit for Shatranj Encyclopedia.
- * Run from the repository root: node scripts/audit-i18n.mjs
- * Add --strict to return a non-zero exit code when locale gaps are found.
+ * Static internationalisation and SEO-route audit.
+ * Run: node scripts/audit-i18n.mjs
+ * Use --strict to fail on known coverage or metadata gaps.
  */
 import { readdir, readFile } from 'node:fs/promises';
 import { join, relative, sep } from 'node:path';
 
 const ROOT = process.cwd();
+const SITE_ORIGIN = 'https://mawso3at-alshatranj.pages.dev';
 const LOCALES = ['ar', 'en', 'es'];
 const EXCLUDED = new Set(['node_modules', '.git', '.wrangler']);
 const files = [];
@@ -29,6 +30,35 @@ function routeFor(file) {
   return { locale: 'ar', route: path };
 }
 
+function attrs(tag) {
+  const result = {};
+  for (const match of tag.matchAll(/([a-zA-Z:-]+)\\s*=\\s*["']([^"']*)["']/g)) {
+    result[match[1].toLowerCase()] = match[2];
+  }
+  return result;
+}
+
+function routeExists(urlValue, expectedLocale, pages) {
+  let url;
+  try { url = new URL(urlValue, SITE_ORIGIN); } catch { return false; }
+  if (url.origin !== SITE_ORIGIN) return false;
+  let path = decodeURIComponent(url.pathname).replace(/^\\/+/, '');
+  let locale = 'ar';
+  if (path.startsWith('en/')) { locale = 'en'; path = path.slice(3); }
+  else if (path === 'en') { locale = 'en'; path = ''; }
+  else if (path.startsWith('es/')) { locale = 'es'; path = path.slice(3); }
+  else if (path === 'es') { locale = 'es'; path = ''; }
+  if (expectedLocale && locale !== expectedLocale) return false;
+  const candidates = path === ''
+    ? ['index.html']
+    : path.endsWith('/')
+      ? [path + 'index.html']
+      : path.endsWith('.html')
+        ? [path]
+        : [path + '.html', path + '/index.html'];
+  return candidates.some(candidate => pages.get(locale).has(candidate));
+}
+
 function keysIn(html) {
   return [...html.matchAll(/(?:data-i18n(?:-aria|-ph)?|data-title-key|data-desc-key)=["']([^"']+)["']/g)].map(m => m[1]);
 }
@@ -39,8 +69,9 @@ const dictionaries = {};
 for (const locale of LOCALES) {
   try {
     dictionaries[locale] = JSON.parse(await readFile(join(ROOT, 'lang', locale + '.json'), 'utf8'));
-  } catch {
+  } catch (error) {
     dictionaries[locale] = {};
+    process.stderr.write('Unable to read dictionary ' + locale + ': ' + error.message + '\\n');
   }
 }
 
@@ -53,13 +84,13 @@ for (const file of files) {
   const item = routeFor(file);
   const relativePath = relative(ROOT, file).split(sep).join('/');
   pages.get(item.locale).set(item.route, { file: relativePath, source });
-  const declaredLang = (source.match(/<html[^>]*\\blang=["']([^"']+)/i) || [])[1] || null;
-  metadata.set(relativePath, {
-    locale: item.locale,
-    lang: declaredLang,
-    hasHreflang: /rel=["']alternate["'][^>]*hreflang=/i.test(source),
-    noindex: /<meta[^>]+name=["']robots["'][^>]+content=["'][^"']*noindex/i.test(source)
-  });
+  const htmlTag = (source.match(/<html\\b[^>]*>/i) || [''])[0];
+  const declaredLang = attrs(htmlTag).lang || null;
+  const noindex = /<meta\\b[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(source);
+  const links = [...source.matchAll(/<link\\b[^>]*>/gi)].map(match => attrs(match[0]));
+  const alternates = links.filter(link => link.rel === 'alternate' && link.hreflang && link.href);
+  const canonical = links.find(link => link.rel === 'canonical' && link.href);
+  metadata.set(relativePath, { locale: item.locale, lang: declaredLang, noindex, alternates, canonical });
   const missingKeys = [...new Set(keysIn(source).filter(key => !(key in dictionaries[item.locale])))];
   if (missingKeys.length) pageKeyGaps.push({ file: relativePath, locale: item.locale, missingKeys });
 }
@@ -91,28 +122,43 @@ for (const locale of LOCALES) {
   };
 }
 
-const hreflangMissing = [];
 const htmlLangMissing = [];
 const htmlLangMismatch = [];
+const hreflangMissing = [];
+const hreflangBroken = [];
+const canonicalMissing = [];
+const canonicalBroken = [];
+
 for (const [file, meta] of metadata) {
   if (!meta.lang) htmlLangMissing.push(file);
   else if (meta.lang.toLowerCase().slice(0, 2) !== meta.locale) {
     htmlLangMismatch.push({ file, expected: meta.locale, actual: meta.lang });
   }
-  if (!meta.noindex && !meta.hasHreflang) hreflangMissing.push(file);
+  if (!meta.noindex && meta.alternates.length === 0) hreflangMissing.push(file);
+  for (const alt of meta.alternates) {
+    const expected = alt.hreflang === 'x-default' ? null : alt.hreflang.slice(0, 2);
+    if (!routeExists(alt.href, expected, pages)) hreflangBroken.push({ file, hreflang: alt.hreflang, href: alt.href });
+  }
+  if (!meta.noindex && !meta.canonical) canonicalMissing.push(file);
+  if (meta.canonical && !routeExists(meta.canonical.href, meta.locale, pages)) {
+    canonicalBroken.push({ file, href: meta.canonical.href });
+  }
 }
 
 const report = {
   generatedAt: new Date().toISOString(),
-  scope: 'Static HTML route, visible text keys, title/description keys, dictionary completeness, HTML language declarations and alternate-language metadata. This does not judge translation quality or JavaScript-generated strings.',
+  scope: 'Static HTML route parity, dictionary keys and empty values, HTML lang declarations, canonical routes and hreflang target routes. Translation quality, JS-generated strings and runtime behavior require separate review.',
   routeCoverage,
   dictionaryCoverage,
   pageKeyGaps,
   metadata: {
-    publicHtmlPages: [...metadata.values()].filter(x => !x.noindex).length,
+    publicHtmlPages: [...metadata.values()].filter(item => !item.noindex).length,
     missingHtmlLang: htmlLangMissing,
     htmlLangMismatch,
-    missingHreflang: hreflangMissing
+    missingHreflang: hreflangMissing,
+    brokenHreflangTargets: hreflangBroken,
+    missingCanonical: canonicalMissing,
+    brokenCanonicalTargets: canonicalBroken
   }
 };
 
@@ -126,5 +172,8 @@ const hasGaps =
   pageKeyGaps.length > 0 ||
   htmlLangMissing.length > 0 ||
   htmlLangMismatch.length > 0 ||
-  hreflangMissing.length > 0;
+  hreflangMissing.length > 0 ||
+  hreflangBroken.length > 0 ||
+  canonicalMissing.length > 0 ||
+  canonicalBroken.length > 0;
 if (process.argv.includes('--strict') && hasGaps) process.exitCode = 1;
