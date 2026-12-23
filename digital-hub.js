@@ -24,6 +24,9 @@ function localizeLinks(){
    if(response&&response.ok&&response.status!==404)link.href=target;
   }).catch(function(){});
  });
+ [].slice.call(root.querySelectorAll('[data-dh-lab]')).forEach(function(link){
+  link.href='/vip-lab.html'+(code==='ar'?'':'?lang='+encodeURIComponent(code));
+ });
 }
 window.__dhRelang=localizeLinks;
 function activate(key){
