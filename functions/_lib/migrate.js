@@ -4,8 +4,6 @@ import { putJson, getJson } from './store.js';
 import { sha256hex } from './util.js';
 
 const SKIP = ['_cf_KV', 'sqlite_sequence'];
-const CAP = 5000;
-
 /* Read every legacy row in bounded pages. The old fixed LIMIT 1000 silently
    skipped accounts and records beyond the first thousand, then automigrate
    marked the migration complete. OFFSET pagination keeps memory bounded per
