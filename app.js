@@ -20,6 +20,7 @@
   var SHOWN = LANGS.filter(function (l) { return !(NO_EN && l.code === 'en'); });
   var DICT = {};
   var lang = 'ar';
+  var langRequest = 0;
 
   function dirOf(code) {
     for (var i = 0; i < LANGS.length; i++) if (LANGS[i].code === code) return LANGS[i].dir;
@@ -156,18 +157,20 @@
   }
 
   function loadLang(code) {
+    var request = ++langRequest;
     if (DICT.__code === code) { applyDict(); return Promise.resolve(); }
     /* الترجمة بتبدأ تتحمّل من الهيدر قبل الرسم، فبنستنى نفس الطلب بدل ما نعمله تاني */
     var pre = window.__LANG_PRELOAD_P || Promise.resolve(null);
     return pre.then(function (loaded) {
+      if (request !== langRequest) return;
       if (loaded && loaded.code === code && loaded.dict) {
         DICT = loaded.dict; DICT.__code = code; applyDict();
         return;
       }
       return fetch('/lang/' + code + '.json', { cache: 'no-cache' })
         .then(function (r) { if (!r.ok) throw new Error('lang'); return r.json(); })
-        .then(function (j) { DICT = j; DICT.__code = code; applyDict(); })
-        .catch(function () { if (code !== 'ar') { return loadLang('ar'); } });
+        .then(function (j) { if (request !== langRequest) return; DICT = j; DICT.__code = code; applyDict(); })
+        .catch(function () { if (code !== 'ar' && request === langRequest) { return loadLang('ar'); } });
     });
   }
 
