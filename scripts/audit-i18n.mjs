@@ -86,7 +86,8 @@ for (const file of files) {
   pages.get(item.locale).set(item.route, { file: relativePath, source });
   const htmlTag = (source.match(/<html\b[^>]*>/i) || [''])[0];
   const declaredLang = attrs(htmlTag).lang || null;
-  const noindex = /<meta\b[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(source);
+  const metas = [...source.matchAll(/<meta\b[^>]*>/gi)].map(match => attrs(match[0]));
+  const noindex = metas.some(meta => meta.name === 'robots' && /noindex/i.test(meta.content || ''));
   const links = [...source.matchAll(/<link\b[^>]*>/gi)].map(match => attrs(match[0]));
   const alternates = links.filter(link => link.rel === 'alternate' && link.hreflang && link.href);
   const canonical = links.find(link => link.rel === 'canonical' && link.href);
