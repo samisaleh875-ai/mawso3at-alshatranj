@@ -32,7 +32,7 @@ function routeFor(file) {
 
 function attrs(tag) {
   const result = {};
-  for (const match of tag.matchAll(/([a-zA-Z:-]+)\\s*=\\s*["']([^"']*)["']/g)) {
+  for (const match of tag.matchAll(/([a-zA-Z:-]+)\s*=\s*["']([^"']*)["']/g)) {
     result[match[1].toLowerCase()] = match[2];
   }
   return result;
@@ -42,7 +42,7 @@ function routeExists(urlValue, expectedLocale, pages) {
   let url;
   try { url = new URL(urlValue, SITE_ORIGIN); } catch { return false; }
   if (url.origin !== SITE_ORIGIN) return false;
-  let path = decodeURIComponent(url.pathname).replace(/^\\/+/, '');
+  let path = decodeURIComponent(url.pathname).replace(/^\/+/, '');
   let locale = 'ar';
   if (path.startsWith('en/')) { locale = 'en'; path = path.slice(3); }
   else if (path === 'en') { locale = 'en'; path = ''; }
@@ -71,7 +71,7 @@ for (const locale of LOCALES) {
     dictionaries[locale] = JSON.parse(await readFile(join(ROOT, 'lang', locale + '.json'), 'utf8'));
   } catch (error) {
     dictionaries[locale] = {};
-    process.stderr.write('Unable to read dictionary ' + locale + ': ' + error.message + '\\n');
+    process.stderr.write('Unable to read dictionary ' + locale + ': ' + error.message + '\n');
   }
 }
 
@@ -84,10 +84,10 @@ for (const file of files) {
   const item = routeFor(file);
   const relativePath = relative(ROOT, file).split(sep).join('/');
   pages.get(item.locale).set(item.route, { file: relativePath, source });
-  const htmlTag = (source.match(/<html\\b[^>]*>/i) || [''])[0];
+  const htmlTag = (source.match(/<html\b[^>]*>/i) || [''])[0];
   const declaredLang = attrs(htmlTag).lang || null;
-  const noindex = /<meta\\b[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(source);
-  const links = [...source.matchAll(/<link\\b[^>]*>/gi)].map(match => attrs(match[0]));
+  const noindex = /<meta\b[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(source);
+  const links = [...source.matchAll(/<link\b[^>]*>/gi)].map(match => attrs(match[0]));
   const alternates = links.filter(link => link.rel === 'alternate' && link.hreflang && link.href);
   const canonical = links.find(link => link.rel === 'canonical' && link.href);
   metadata.set(relativePath, { locale: item.locale, lang: declaredLang, noindex, alternates, canonical });
