@@ -3,7 +3,7 @@
 ## Current implementation
 - Arabic, English and Spanish are the only selectable locales.
 - The site contains static language-specific routes under `/en/` and `/es/`, plus shared JSON dictionaries under `/lang/`.
-- The language switcher should prefer a real translated route. If that route does not exist, it stays on the Arabic source route and applies the available interface dictionary rather than navigating to a 404. The page's `html lang` and SEO metadata remain aligned with the actual page content, and a notice identifies when only the interface is translated.
+- The language switcher should prefer a real translated route. If that route does not exist, it prefers an existing Arabic source route; if no source route exists, it keeps the currently served source page rather than navigating to a 404. The page's `html lang` and SEO metadata remain aligned with the actual page content, and a notice identifies when only the interface is translated.
 - Text direction is determined from the dominant script in the page content. This prevents an Arabic article from becoming left-to-right merely because a few navigation labels were translated.
 
 ## Coverage snapshot at the start of this rollout
