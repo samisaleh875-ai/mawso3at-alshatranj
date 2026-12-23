@@ -26,7 +26,11 @@
 
     // جوّه الفوتر لو موجود — وإلا آخر الصفحة
     var f = document.querySelector('footer');
+<<<<<<< HEAD
     if (f && !f.closest('#root,#app,[data-reactroot]')) f.appendChild(wrap);
+=======
+    if (f && !f.closest('#root,#app,[data-reactroot]')) f.parentNode.insertBefore(wrap, f);
+>>>>>>> 4ffeb001 (fix: قايمة الألوان تتقفل (برّه/إغلاق/Escape) + تصغير الزر + «تطبيقاتي» فوق الفوتر)
     else document.body.appendChild(wrap);
   }
 
@@ -36,8 +40,13 @@
     build();
     var b = document.getElementById('samiAppsBlock');
     var f = document.querySelector('footer');
+<<<<<<< HEAD
     if (b && f && b.parentElement !== f && !f.closest('#root,#app,[data-reactroot]')) {
       f.appendChild(b);
+=======
+    if (b && f && b.nextElementSibling !== f && !f.closest('#root,#app,[data-reactroot]')) {
+      f.parentNode.insertBefore(b, f);
+>>>>>>> 4ffeb001 (fix: قايمة الألوان تتقفل (برّه/إغلاق/Escape) + تصغير الزر + «تطبيقاتي» فوق الفوتر)
     }
     if (tries++ < 40 && !f) setTimeout(buildWhenFooter, 150);
   }
