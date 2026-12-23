@@ -100,13 +100,17 @@
     document.body.classList.toggle('lang-full', _full);
 
     var t = document.querySelector('title');
-    if (t && DICT[t.dataset.titleKey]) t.textContent = DICT[t.dataset.titleKey];
     var m = document.querySelector('meta[name="description"]');
-    if (m && DICT[m.dataset.descKey]) m.setAttribute('content', DICT[m.dataset.descKey]);
+    /* Do not localize SEO metadata when only the interface changed and the page body did not. */
+    if (lang === contentLang) {
+      if (t && DICT[t.dataset.titleKey]) t.textContent = DICT[t.dataset.titleKey];
+      if (m && DICT[m.dataset.descKey]) m.setAttribute('content', DICT[m.dataset.descKey]);
+    }
 
     /* الميتا الاجتماعية بتتغير مع اللغة كمان */
     var tk = t && t.dataset.titleKey, dk = m && m.dataset.descKey;
-    var ogt = DICT[tk], ogd = DICT[dk];
+    var ogt = lang === contentLang ? DICT[tk] : null;
+    var ogd = lang === contentLang ? DICT[dk] : null;
     ['og:title', 'twitter:title'].forEach(function (prop) {
       var el = document.querySelector('meta[property="' + prop + '"], meta[name="' + prop + '"]');
       if (el && ogt) el.setAttribute('content', ogt);
@@ -748,7 +752,8 @@
   }
   function mount(cur, meta) {
     if (d.getElementById('appUpdBar')) return;
-    var ar = (d.documentElement.lang || 'ar').toLowerCase().indexOf('ar') === 0;
+    var uiLang = (d.body && d.body.getAttribute('data-lang')) || d.documentElement.lang || 'ar';
+    var ar = uiLang.toLowerCase().indexOf('ar') === 0;
     var needUninstall = (meta.debug_signed || []).indexOf(cur) !== -1;
     var style = d.createElement('style');
     style.textContent =
