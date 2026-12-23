@@ -35,7 +35,13 @@ function makeD1() {
             const row = rows.get(args[0]);
             return row ? { v: row.v } : null;
           }
-          if (sql.includes('RETURNING v')) {\n            const [key, value, exp] = args;\n            const current = Number(rows.get(key)?.v || 0);\n            const next = String(current + Number(value));\n            rows.set(key, { v: next, exp: rows.get(key)?.exp ?? exp });\n            return { v: next };\n          }
+          if (sql.includes('RETURNING v')) {
+            const [key, value, exp] = args;
+            const current = Number(rows.get(key)?.v || 0);
+            const next = String(current + Number(value));
+            rows.set(key, { v: next, exp: rows.get(key)?.exp ?? exp });
+            return { v: next };
+          }
           throw new Error('Unexpected first SQL: ' + sql);
         },
         async all() {
