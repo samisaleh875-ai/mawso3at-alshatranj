@@ -9,7 +9,7 @@
   ];
   /* اسم اللغة بلغة الصفحة: صفحة إنجليزية بتقول Arabic مش العربية */
   function langName(l) {
-    var d = (document.documentElement.getAttribute('lang') || 'ar').slice(0, 2);
+    var d = lang || (document.documentElement.getAttribute('lang') || 'ar').slice(0, 2);
     if (d === 'en') return l.en || l.name;
     if (d === 'es') return l.es || l.name;
     return l.name;
@@ -26,6 +26,35 @@
     return 'ltr';
   }
 
+  function pageLocale() {
+    var match = (location.pathname || '/').match(/^\\/(en|es)(?=\\/|$)/);
+    return match ? match[1] : 'ar';
+  }
+
+  function languageNotice(contentLocale) {
+    var main = document.querySelector('main');
+    if (!main) return;
+    var note = document.getElementById('langSourceNote');
+    if (lang === contentLocale) {
+      if (note) note.hidden = true;
+      return;
+    }
+    if (!note) {
+      note = document.createElement('p');
+      note.id = 'langSourceNote';
+      note.className = 'lang-source-note';
+      note.setAttribute('role', 'status');
+      note.style.cssText = 'margin:0 0 16px;padding:10px 14px;border:1px solid rgba(190,160,90,.45);border-radius:10px;background:rgba(190,160,90,.08);color:inherit;font-size:.92rem;line-height:1.6';
+      main.insertBefore(note, main.firstChild);
+    }
+    var names = { ar: { en: 'Arabic', es: 'árabe' }, en: { en: 'English', es: 'inglés' }, es: { en: 'Spanish', es: 'español' } };
+    var contentName = names[contentLocale] || names.ar;
+    note.textContent = lang === 'es'
+      ? 'La interfaz está en español; el contenido principal de esta página sigue en ' + contentName.es + '.'
+      : 'The interface is in English; the main content of this page remains in ' + contentName.en + '.';
+    note.hidden = false;
+  }
+
   window.T = function (k) {
     var v = DICT[k];
     if (v !== undefined) return v;
@@ -34,7 +63,9 @@
   window.getLang = function () { return lang; };
 
   function applyDict() {
-    document.documentElement.lang = lang;
+    var contentLang = pageLocale();
+    /* lang describes the actual page content; dir follows the selected interface. */
+    document.documentElement.lang = contentLang;
     document.documentElement.dir = dirOf(lang);
     document.body.setAttribute('data-lang', lang);
     var yr = document.getElementById('year');
@@ -86,7 +117,7 @@
     });
     var LOC = { ar: 'ar_EG', en: 'en_US', fr: 'fr_FR', es: 'es_ES', de: 'de_DE', tr: 'tr_TR', ur: 'ur_PK', id: 'id_ID', ru: 'ru_RU', zh: 'zh_CN' };
     var ogl = document.querySelector('meta[property="og:locale"]');
-    if (ogl) ogl.setAttribute('content', LOC[lang] || 'en_US');
+    if (ogl) ogl.setAttribute('content', LOC[contentLang] || 'ar_EG');
 
     /* اتجاه المحتوى بيتحدد من لغة المحتوى نفسه مش من لغة القوائم:
        صفحة نصها عربي مكتوب تفضل RTL حتى لو الواجهة إنجليزي،
@@ -205,7 +236,7 @@
     a.setAttribute('data-page', 'search');
     a.className = 'navsearch';
     a.setAttribute('data-i18n', 'nav_search');
-    var lc = document.documentElement.lang || 'ar';
+    var lc = lang || 'ar';
     a.textContent = lc === 'en' ? 'Search' : (lc === 'es' ? 'Buscar' : 'بحث');
     var home = nav.querySelector('a[data-page="index"]');
     if (home && home.nextSibling) nav.insertBefore(a, home.nextSibling);
@@ -217,7 +248,7 @@
   function liveLabel() {
     var a = LIVE_LINK;
     if (!a) return;
-    var code = document.documentElement.lang || 'ar';
+    var code = lang || 'ar';
     var en = code !== 'ar' && code !== 'ur';
     var st = a.getAttribute('data-live');
     var on = (st === null) || (st === '1');   /* افتراضيًا مباشر، وبس الـAPI يقدر يقول مش شغال */
@@ -465,6 +496,7 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
+    lang = initialLang();
     var sel = document.getElementById('lang');
     if (sel) {
       SHOWN.forEach(function (l) {
@@ -475,7 +507,6 @@
       });
       sel.addEventListener('change', function () { window.setLang(sel.value); });
     }
-    lang = initialLang();
     loadLang(lang);
 
     setupMobileNav();
