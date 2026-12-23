@@ -1,6 +1,8 @@
 name: d1-backup
 # نسخة احتياطية كاملة من قاعدة D1 + مخططها، قبل أي هجرة أو تحويل.
 on:
+  push:
+    branches: [chore/d1-backup]
   workflow_dispatch:
 
 permissions:
