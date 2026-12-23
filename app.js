@@ -236,7 +236,7 @@
     var nav = document.querySelector('header.site nav.main');
     if (!nav || nav.querySelector('a[data-page="search"]')) return;
     var a = document.createElement('a');
-    a.href = '/search';
+    a.href = lang === 'ar' ? '/search' : '/search?lang=' + encodeURIComponent(lang);
     a.setAttribute('data-page', 'search');
     a.className = 'navsearch';
     a.setAttribute('data-i18n', 'nav_search');
