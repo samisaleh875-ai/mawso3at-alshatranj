@@ -545,5 +545,7 @@
   "vl_analysis": "Analysis",
   "vl_openings": "Openings",
   "vl_coach_link": "Coach",
-  "vl_disclaimer": "Notice: This is an experimental interface only. No payment, renewal, personal data submission or account-status change is possible from this page."
+  "vl_disclaimer": "Notice: This is an experimental interface only. No payment, renewal, personal data submission or account-status change is possible from this page.",
+  "nav_daily": "Daily challenge",
+  "nav_enc": "Encyclopedia"
 }
