@@ -22,6 +22,8 @@ buttons.forEach(function(button){
 
 function selectedLanguage(){
  var code='ar';
+ var query=(location.search.match(/[?&]lang=([a-z]{2})/)||[])[1];
+ if(query==='en'||query==='es'||query==='ar')return query;
  try{
   var saved=localStorage.getItem('sc_lang');
   if(saved==='en'||saved==='es'||saved==='ar')code=saved;
@@ -70,6 +72,7 @@ function loadLanguage(code){
   .then(function(dict){
    applyDictionary(code,dict);
    try{localStorage.setItem('sc_lang',code);}catch(e){}
+   try{var url=new URL(location.href);if(code==='ar')url.searchParams.delete('lang');else url.searchParams.set('lang',code);history.replaceState(null,'',url.toString());}catch(e){}
   })
   .catch(function(){
    if(code!=='ar')return loadLanguage('ar');
