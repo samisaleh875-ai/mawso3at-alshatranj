@@ -30,8 +30,7 @@ function routeFor(file) {
 }
 
 function keysIn(html) {
-  const attrs = '(?:data-i18n(?:-aria|-ph)?|data-title-key|data-desc-key)';
-  return [...html.matchAll(new RegExp(attrs + '=["\\']([^"\\']+)["\\']', 'g'))].map(m => m[1]);
+  return [...html.matchAll(/(?:data-i18n(?:-aria|-ph)?|data-title-key|data-desc-key)=["']([^"']+)["']/g)].map(m => m[1]);
 }
 
 await walk(ROOT);
