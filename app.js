@@ -21,6 +21,7 @@
   var DICT = {};
   var lang = 'ar';
   var langRequest = 0;
+  var declaredContentLang = (document.documentElement.getAttribute('lang') || '').slice(0, 2);
 
   function dirOf(code) {
     for (var i = 0; i < LANGS.length; i++) if (LANGS[i].code === code) return LANGS[i].dir;
@@ -28,6 +29,7 @@
   }
 
   function pageLocale() {
+    if (LANGS.some(function (item) { return item.code === declaredContentLang; })) return declaredContentLang;
     var match = (location.pathname || '/').match(/^\/(en|es)(?=\/|$)/);
     return match ? match[1] : 'ar';
   }
