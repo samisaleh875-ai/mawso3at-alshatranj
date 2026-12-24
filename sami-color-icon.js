@@ -13,7 +13,14 @@
     if (btn.dataset.built) { sync(wrap); return; }
     var _lk = document.querySelector('link[rel="apple-touch-icon"]');
     var ICON = wrap.getAttribute("data-icon") || (_lk && _lk.getAttribute("href")) || "";
-    btn.innerHTML = '<svg class="sc-wheel-icon" viewBox="0 0 40 40" aria-hidden="true"><path fill="#e85d75" d="M20 3a17 17 0 0 1 12 5L20 20Z"/><path fill="#f5a623" d="M32 8a17 17 0 0 1 5 12H20Z"/><path fill="#f5d547" d="M37 20a17 17 0 0 1-5 12L20 20Z"/><path fill="#48b889" d="M32 32a17 17 0 0 1-12 5V20Z"/><path fill="#43a5d9" d="M20 37A17 17 0 0 1 8 32l12-12Z"/><path fill="#8b72c8" d="M8 32a17 17 0 0 1-5-12h17Z"/><path fill="#d66bb0" d="M3 20A17 17 0 0 1 8 8l12 12Z"/><path fill="#e85d75" d="M8 8A17 17 0 0 1 20 3v17Z"/><circle cx="20" cy="20" r="6.2" fill="#fff" stroke="#263746" stroke-width="1.4"/></svg>';
+    var colors = ["#f04467","#f47a36","#f5c542","#a9c83c","#36b77b","#22a9a7","#319bd5","#536bd5","#805bd0","#b34db9","#d94e91","#e65a68"];
+    var slices = colors.map(function(color, i){
+      var a1 = (i * 30 - 90) * Math.PI / 180, a2 = ((i + 1) * 30 - 90) * Math.PI / 180;
+      var x1 = 20 + 17 * Math.cos(a1), y1 = 20 + 17 * Math.sin(a1);
+      var x2 = 20 + 17 * Math.cos(a2), y2 = 20 + 17 * Math.sin(a2);
+      return '<path fill="' + color + '" d="M20 20L' + x1.toFixed(3) + ' ' + y1.toFixed(3) + 'A17 17 0 0 1 ' + x2.toFixed(3) + ' ' + y2.toFixed(3) + 'Z"/>';
+    }).join("");
+    btn.innerHTML = '<svg class="sc-wheel-icon" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#101b2b"/>' + slices + '<circle cx="20" cy="20" r="7.2" fill="#f8fbff" stroke="#18283a" stroke-width="1.2"/><circle cx="20" cy="20" r="3.2" fill="#dce8f2"/><circle cx="20" cy="20" r="18" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.1"/></svg>';
     var menu = document.createElement("div");
     menu.className = "sc-menu"; menu.hidden = true;
     var grid = document.createElement("div"); grid.className = "sc-grid";
