@@ -37,7 +37,7 @@
     panel.querySelector('[data-mode]').textContent=mode==='dark'?(ar?'التبديل إلى النهاري':'Switch to light'):(ar?'التبديل إلى الليلي':'Switch to dark');
     panel.querySelector('[data-label="palette"]').textContent=ar?'لون الواجهة':'Interface palette';
     panel.querySelector('[data-label="board"]').textContent=ar?'معاينة الرقعة':'Board preview';
-    panel.querySelectorAll('[data-pick]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.pick===palette));});
+    panel.querySelectorAll('[data-pick]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.pick===palette));b.querySelector('span').textContent=ar?b.dataset.ar:b.dataset.en;});
     button.setAttribute('aria-label',ar?'إعدادات الألوان والمظهر':'Color and appearance settings');
   }
   function mount(){
@@ -46,7 +46,7 @@
     var existing=wrap.querySelector('.sc-btn');if(existing){button=existing;button.innerHTML=icon();}else{button=document.createElement('button');button.type='button';button.className='sc-btn';button.innerHTML=icon();wrap.appendChild(button);}
     button.setAttribute('aria-haspopup','dialog');button.setAttribute('aria-expanded','false');
     panel=document.createElement('section');panel.className='sh-theme-panel';panel.hidden=true;panel.setAttribute('role','dialog');panel.setAttribute('aria-label','Theme settings');
-    panel.innerHTML='<div class="sh-theme-head"><div><strong data-label="mode">المظهر</strong><small>SHATRANJ DESIGN SYSTEM</small></div><button type="button" class="sh-theme-close" aria-label="Close">×</button></div><button type="button" class="sh-mode" data-mode></button><div class="sh-theme-label" data-label="palette">لون الواجهة</div><div class="sh-palette-grid">'+palettes.map(function(p){return '<button type="button" data-pick="'+p.id+'" aria-pressed="false"><i style="--sw:'+p.accent+'"></i><span>'+p.ar+'</span></button>';}).join('')+'</div><div class="sh-theme-label" data-label="board">معاينة الرقعة</div><div class="sh-board-preview" aria-hidden="true">'+Array.from({length:16},function(_,i){return '<i class="'+(((Math.floor(i/4)+i%4)%2)?'d':'l')+'"></i>';}).join('')+'</div>';
+    panel.innerHTML='<div class="sh-theme-head"><div><strong data-label="mode">المظهر</strong><small>SHATRANJ DESIGN SYSTEM</small></div><button type="button" class="sh-theme-close" aria-label="Close">×</button></div><button type="button" class="sh-mode" data-mode></button><div class="sh-theme-label" data-label="palette">لون الواجهة</div><div class="sh-palette-grid">'+palettes.map(function(p){return '<button type="button" data-pick="'+p.id+'" data-ar="'+p.ar+'" data-en="'+p.en+'" aria-pressed="false"><i style="--sw:'+p.accent+'"></i><span>'+p.ar+'</span></button>';}).join('')+'</div><div class="sh-theme-label" data-label="board">معاينة الرقعة</div><div class="sh-board-preview" aria-hidden="true">'+Array.from({length:16},function(_,i){return '<i class="'+(((Math.floor(i/4)+i%4)%2)?'d':'l')+'"></i>';}).join('')+'</div>';
     wrap.appendChild(panel);
     button.addEventListener('click',function(e){e.stopPropagation();panel.hidden=!panel.hidden;button.setAttribute('aria-expanded',String(!panel.hidden));if(!panel.hidden)render();});
     panel.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-mode')){mode=mode==='dark'?'light':'dark';apply();}else if(b.hasAttribute('data-pick')){palette=b.dataset.pick;apply();}else if(b.classList.contains('sh-theme-close')){panel.hidden=true;button.setAttribute('aria-expanded','false');button.focus();}});
