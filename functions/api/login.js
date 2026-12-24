@@ -1,10 +1,13 @@
 import { json, fail, readJson, clean } from '../_lib/util.js';
+import { rateLimit, rateLimitResponse } from '../_lib/rateLimit.js';
 import { hashPassword, checkPassword, startSession, sessionCookie, pub } from '../_lib/auth.js';
 import { getJson } from '../_lib/store.js';
 
 export const onRequest = async function (ctx) {
   const { request, env } = ctx;
   if (request.method !== 'POST') return fail('method', 'POST only', 405);
+  const throttle = await rateLimit(ctx, 'login', 20, 900);
+  if (!throttle.allowed) return rateLimitResponse(throttle);
   const b = await readJson(request);
   const username = clean(b.username, 20).toLowerCase();
   const password = String(b.password || '');
