@@ -8,7 +8,8 @@ var lastDateKey='';
 var tabs=Array.prototype.slice.call(root.querySelectorAll('[data-dh-tab]'));
 var panels=Array.prototype.slice.call(root.querySelectorAll('[data-dh-panel]'));
 var linkRevision=0;
-var timer=0;\nvar signalTimer=0;
+var timer=0;
+var signalTimer=0;
 
 function buildMiniBoard(){
  var board=root.querySelector('[data-dh-mini-board]');
@@ -29,11 +30,22 @@ function buildMiniBoard(){
    var square=document.createElement('span');
    square.className='dh-square '+((r+c)%2===0?'is-light':'is-dark')+(piece?' is-piece':' is-empty');
    square.textContent=piece;
+   square.setAttribute('data-square',String(r*8+c));
    fragment.appendChild(square);
   });
  });
  board.appendChild(fragment);
  board.dataset.built='1';
+ var squares=Array.prototype.slice.call(board.children);
+ var signalIndex=0;
+ function signal(){
+  squares.forEach(function(square){square.removeAttribute('data-signal');});
+  var pattern=[12,21,30,37,42,29,18,11,20,27,36,43];
+  signalIndex=(signalIndex+1)%pattern.length;
+  if(squares[pattern[signalIndex]])squares[pattern[signalIndex]].setAttribute('data-signal','1');
+ }
+ signal();
+ if(!window.matchMedia||!window.matchMedia('(prefers-reduced-motion: reduce)').matches)signalTimer=window.setInterval(signal,1800);
 }
 function currentLanguage(){
  var code=(window.getLang&&window.getLang())||document.documentElement.lang||'ar';
