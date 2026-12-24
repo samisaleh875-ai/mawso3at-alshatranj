@@ -6,7 +6,9 @@
 const TARGET = 'https://samisaleh875-ai.github.io/shatranj';
 const ALLOWED = [
   'https://samisaleh875-ai.github.io',
-  'https://mawso3at-alshatranj.pages.dev'
+  'https://mawso3at-alshatranj.pages.dev',
+  'https://shatranj-pro.pages.dev',
+  'https://sami-vip-admin.netlify.app'
 ];
 
 export async function onRequest(context) {
