@@ -435,7 +435,15 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
     q('#dark').onclick = function () {
       appearance = isDark() ? 'light' : 'dark';
       save();
+      document.dispatchEvent(new CustomEvent('sami:appearance', { detail: { appearance: appearance } }));
     };
+    document.addEventListener('sami:appearance-change', function (event) {
+      var nextMode = event && event.detail && mode(event.detail.appearance);
+      if (!nextMode || appearance === nextMode) return;
+      appearance = nextMode;
+      save();
+      document.dispatchEvent(new CustomEvent('sami:appearance', { detail: { appearance: appearance } }));
+    });
     setupAppearance();
     function refreshAppearance() {
       var next = capabilities();
