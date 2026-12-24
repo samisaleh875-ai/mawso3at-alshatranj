@@ -1,6 +1,23 @@
 /* أيقونة منظومة الألوان الرقمية — رمز تحكم موحّد + ١٦ سمة + تحكم بالخط. */
 (function(){
-  var THEMES = [{"k": "night", "n": "أزرق ليلي", "bg": "#070d15", "a": "#4ec3ff", "g": "غامق"}, {"k": "graphite", "n": "رصاصي غامق", "bg": "#14181c", "a": "#7dc8ff", "g": "غامق"}, {"k": "plum", "n": "بنفسجي غامق", "bg": "#120d1f", "a": "#b89cff", "g": "غامق"}, {"k": "forest", "n": "أخضر غامق", "bg": "#08150f", "a": "#61d6a1", "g": "غامق"}, {"k": "sky", "n": "سماوي", "bg": "#eaf4fb", "a": "#0b5d89", "g": "فاتح"}, {"k": "cream", "n": "كريمي", "bg": "#f7f5f0", "a": "#1d5e89", "g": "فاتح"}, {"k": "mint", "n": "نعناعي", "bg": "#e9f7f1", "a": "#0e7955", "g": "فاتح"}, {"k": "rose", "n": "وردي فاتح", "bg": "#fdf0f2", "a": "#9a2a4c", "g": "فاتح"}, {"k": "ocean", "n": "محيطي", "bg": "#0b3a53", "a": "#80e3ff", "g": "ملوّن"}, {"k": "sand", "n": "رملي", "bg": "#fdf3e0", "a": "#895900", "g": "ملوّن"}, {"k": "lavender", "n": "لافندر", "bg": "#f3f0ff", "a": "#5a3eb6", "g": "ملوّن"}, {"k": "peach", "n": "خوخي", "bg": "#fff1e8", "a": "#a64912", "g": "ملوّن"}, {"k": "slate", "n": "أردوازي", "bg": "#eef1f4", "a": "#2a5a79", "g": "محايد"}, {"k": "warmgray", "n": "رمادي دافئ", "bg": "#f2f0ec", "a": "#395e79", "g": "محايد"}, {"k": "coolgray", "n": "رمادي بارد", "bg": "#eceff2", "a": "#26556e", "g": "محايد"}, {"k": "paper", "n": "ورقي", "bg": "#fbfaf7", "a": "#2f5e6a", "g": "محايد"}];
+  var THEMES = [
+    {k:'night',n:'أزرق ليلي',bg:'#070d15',a:'#4ec3ff'},
+    {k:'graphite',n:'جرافيت',bg:'#141a20',a:'#8ba5b8'},
+    {k:'plum',n:'نيلي عميق',bg:'#111a2b',a:'#7ea6d8'},
+    {k:'forest',n:'زمرد رقمي',bg:'#081a18',a:'#54c9a3'},
+    {k:'sky',n:'سماوي ثلجي',bg:'#eaf4fb',a:'#0b5d89'},
+    {k:'cream',n:'عاجي هادئ',bg:'#f7f5f0',a:'#315c78'},
+    {k:'mint',n:'نعناعي بارد',bg:'#e9f7f1',a:'#137c70'},
+    {k:'rose',n:'ضباب أزرق',bg:'#edf3f8',a:'#315f82'},
+    {k:'ocean',n:'محيطي عميق',bg:'#0b3048',a:'#80d9f3'},
+    {k:'sand',n:'رملي ذهبي',bg:'#fdf3e0',a:'#895900'},
+    {k:'lavender',n:'رمادي مزرق',bg:'#f0f3f6',a:'#48677f'},
+    {k:'peach',n:'شامبين',bg:'#f8f3e9',a:'#8a6c3d'},
+    {k:'slate',n:'أردوازي',bg:'#eef1f4',a:'#2a5a79'},
+    {k:'warmgray',n:'رمادي دافئ',bg:'#f2f0ec',a:'#395e79'},
+    {k:'coolgray',n:'رمادي بارد',bg:'#eceff2',a:'#26556e'},
+    {k:'paper',n:'ورقي',bg:'#fbfaf7',a:'#2f5e6a'}
+  ];
   var TICK = '<span class="sc-tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.6l3.1 3.1L13 4.9"/></svg></span>';
 
   function get(){ try{ return localStorage.getItem("sami:theme") || "ocean"; }catch(e){ return "ocean"; } }
