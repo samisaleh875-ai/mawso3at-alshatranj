@@ -83,6 +83,7 @@
     + 'html[data-jqt][data-theme] .hero :not(.btn):not(.btn *),html[data-jqt][data-theme] .hero-wrap :not(.btn):not(.btn *){color:var(--si-ink)!important}'
     + 'html[data-jqt][data-theme] .dh-card:not(#sami-x),html[data-jqt][data-theme] .dh-card:not(#sami-x) *,html[data-jqt][data-theme] .livecard:not(#sami-x),html[data-jqt][data-theme] .livecard:not(#sami-x) *,html[data-jqt][data-theme] .lc-flag:not(#sami-x),html[data-jqt][data-theme] .navpad:not(#sami-x),html[data-jqt][data-theme] .navpad:not(#sami-x) *{color:#eef6f8!important}'
     + 'html[data-jqt][data-theme] .dh-card:not(#sami-x) .btn-primary,html[data-jqt][data-theme] .dh-card:not(#sami-x) .btn-primary *,html[data-jqt][data-theme] .livecard:not(#sami-x) .btn-primary,html[data-jqt][data-theme] .livecard:not(#sami-x) .btn-primary *{color:#fff!important}'
+    + 'html[data-jqt][data-theme] header.site svg,html[data-jqt][data-theme] header.site svg *{stroke:var(--si-ink)!important}'
     + 'html[data-jqt][data-theme] .btn-ghost:not(#sami-x),html[data-jqt][data-theme] .btn-ghost:not(#sami-x) *{color:var(--si-ink)!important;border-color:var(--si-line)!important}'
     + 'html[data-jqt][data-theme] h1:not(header h1),html[data-jqt][data-theme] h2:not(header h2),html[data-jqt][data-theme] h3:not(header h3){color:var(--si-ink)!important}'
     + 'html[data-jqt][data-theme] .btn-primary,html[data-jqt][data-theme] .btn-primary *{color:#fff!important}'
