@@ -42,8 +42,10 @@ for (const asset of ['/sami-colors.js','/sami-color-icon.js','/sami-color-icon.c
   assert.ok(sw.includes("'" + asset + "'"), 'offline shell missing ' + asset);
 }
 for (const [locale, page] of [['Arabic',html],['English',en],['Spanish',es]]) {
-  assert.ok(page.includes('style.css?v=95') && page.includes('sami-colors.js?v=101') && page.includes('sami-color-icon.js?v=9') && page.includes('sami-color-icon.css?v=8') && page.includes('digital-hub.css?v=3'), locale + ' homepage must load synchronized digital assets');
+  assert.ok(page.includes('style.css?v=95') && page.includes('sami-colors.js?v=101') && page.includes('sami-color-icon.js?v=9') && page.includes('sami-color-icon.css?v=8') && page.includes('digital-hub.css?v=4') && page.includes('digital-hub.js?v=3'), locale + ' homepage must load synchronized digital assets');
 }
+assert.ok(html.includes('data-dh-mini-board') && read('digital-hub.js').includes('function buildMiniBoard') && read('digital-hub.js').includes('buildMiniBoard();'), 'homepage must generate a complete 8x8 mini chessboard');
+assert.ok(hubCss.includes('grid-template-columns:repeat(8,minmax(0,1fr))') && hubCss.includes('.dh-square.is-dark'), 'mini chessboard must render an aligned 8x8 grid');
 assert.ok(html.includes('class="lang-icon"') && css.includes('.lang-icon svg'), 'language selector must use a scalable digital globe icon');
 assert.ok(!html.includes('data-page="mystats">إحصائياتي</a></div>'), 'stats navigation must not be duplicated outside the account group');
 console.log('Digital design system, typography, preview routing and offline shell tests passed.');
