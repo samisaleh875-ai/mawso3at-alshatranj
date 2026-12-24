@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-const css=fs.readFileSync('style.css','utf8'),palette=fs.readFileSync('sami-color-icon.js','utf8'),paletteCss=fs.readFileSync('sami-color-icon.css','utf8'),sw=fs.readFileSync('sw.js','utf8'),version=JSON.parse(fs.readFileSync('version.json','utf8')).version,html=fs.readFileSync('index.html','utf8');
+const css=fs.readFileSync('style.css','utf8'),palette=fs.readFileSync('sami-color-icon.js','utf8'),paletteCss=fs.readFileSync('sami-color-icon.css','utf8'),colorBridge=fs.readFileSync('sami-colors.js','utf8'),sw=fs.readFileSync('sw.js','utf8'),version=JSON.parse(fs.readFileSync('version.json','utf8')).version,html=fs.readFileSync('index.html','utf8');
 for(const token of ['--ui-cyan','--ui-teal','--ui-gold','--ui-radius','--ui-focus','--ui-bg','--ui-panel','--ui-muted'])assert.ok(css.includes(token),'missing design token '+token);
 for(const selector of ['html[data-theme="dark"]','html[data-theme="light"]','html[data-jqt="olive"]','html[data-jqt="rose"]','body :where(.card,.panel,.tool-card','body :where(input,select,textarea)','body :where(.board-square.light)','body :where(.board-square.dark)','.dh-console','.dh-board','.dh-card:hover','prefers-reduced-motion'])assert.ok(css.includes(selector),'missing design rule '+selector);
 for(const theme of ['bronze','gold','emerald','sky','sand','olive','rose','amber','turquoise','navy','violet','charcoal','night'])assert.ok(css.includes('html[data-jqt="'+theme+'"]'),'palette token missing for '+theme);
+assert.ok(colorBridge.includes('var SITE_WIDE_THEME_LAYER')&&colorBridge.includes('MODE + SITE_WIDE_THEME_LAYER'),'live theme bridge must override legacy mode layer');
+for(const token of ['.modal,.dialog,.drawer,.settings-panel','.btn-primary,.btn-gold','.board-square.light','.board-square.dark','prefers-reduced-motion'])assert.ok(colorBridge.includes(token),'live palette layer missing '+token);
 assert.ok(css.includes('grid-template-areas:"top top" "clock board" "date board"'),'clock and mini-board must not overlap');
 assert.ok(palette.includes('|| "ocean"')&&palette.includes('return "ocean"'),'new users default to ocean palette');
 assert.ok(palette.includes('M11 14h18')&&!palette.includes('#f04467'),'palette trigger is digital, not rainbow');
