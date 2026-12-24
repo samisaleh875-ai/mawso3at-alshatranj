@@ -1589,3 +1589,82 @@ button,input,select,textarea{font:inherit;}
 :where(p,li,label,.description,.muted,.small){text-wrap:pretty;}
 @media(max-width:600px){body{font-size:1rem;line-height:1.82}h1{line-height:1.34}h2{line-height:1.42}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+ 
+/* Digital Arena — focused workspace treatment for puzzles and opening explorer. */
+body[data-page="puzzles"] #puzzle,
+body[data-page="openings"] .op-grid{align-items:start}
+body[data-page="puzzles"] #puzzle>.panel,
+body[data-page="openings"] .op-grid>.panel{
+  position:relative;isolation:isolate;
+  background:linear-gradient(155deg,var(--ui-panel,var(--panel)),color-mix(in srgb,var(--ui-panel,var(--panel)) 88%,var(--ui-cyan,#35c8f4) 12%));
+  border:1px solid var(--ui-border,var(--line))!important;
+  border-radius:var(--ui-radius,18px)!important;
+  box-shadow:var(--ui-glow,0 12px 32px rgba(0,0,0,.18));
+  padding:clamp(14px,2.2vw,22px);
+}
+body[data-page="puzzles"] .board-wrap,
+body[data-page="openings"] .board-wrap{
+  padding:clamp(8px,1.6vw,14px);
+  border:1px solid var(--ui-border,rgba(91,190,225,.28));
+  border-radius:calc(var(--ui-radius,18px) + 4px);
+  background:linear-gradient(145deg,color-mix(in srgb,var(--ui-panel2,var(--panel2)) 92%,var(--ui-cyan,#35c8f4) 8%),var(--ui-bg,var(--bg)));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.045),0 12px 28px rgba(0,0,0,.12);
+}
+body[data-page="puzzles"] .board,
+body[data-page="openings"] .board{
+  border:1px solid color-mix(in srgb,var(--ui-cyan,#35c8f4) 34%,#172b36);
+  border-radius:9px;
+  box-shadow:0 0 0 4px color-mix(in srgb,var(--ui-cyan,#35c8f4) 8%,transparent),0 16px 36px rgba(0,0,0,.22);
+}
+body[data-page="puzzles"] .sq.light,
+body[data-page="openings"] .sq.light{background:#dce8e8}
+body[data-page="puzzles"] .sq.dark,
+body[data-page="openings"] .sq.dark{background:#527d83}
+body[data-page="puzzles"] .sq.light .coords,
+body[data-page="openings"] .sq.light .coords{color:#294b53}
+body[data-page="puzzles"] .sq.dark .coords,
+body[data-page="openings"] .sq.dark .coords{color:#f0f7f5}
+body[data-page="puzzles"] .pz-top>div{
+  flex:1 1 120px;min-width:0;
+  background:var(--ui-panel2,var(--panel2));
+  border:1px solid var(--ui-line,var(--line));
+  border-radius:13px;padding:10px 13px;
+}
+body[data-page="puzzles"] .pz-top b{color:var(--ui-gold,var(--gold));font-variant-numeric:tabular-nums}
+body[data-page="puzzles"] .tier-tabs .tab[aria-pressed="true"]{
+  background:linear-gradient(135deg,var(--ui-cyan,#35c8f4),var(--ui-teal,#35d8cf));
+  border-color:transparent;color:#06202c;font-weight:700;
+  box-shadow:0 6px 18px color-mix(in srgb,var(--ui-cyan,#35c8f4) 20%,transparent);
+}
+body[data-page="openings"] .op-list{
+  max-height:min(420px,52vh);padding:4px;
+  scrollbar-color:var(--ui-cyan,#35c8f4) var(--ui-panel2,var(--panel2));
+}
+body[data-page="openings"] .op-item{
+  border:1px solid transparent;border-radius:11px;
+  transition:background .16s ease,border-color .16s ease;
+}
+body[data-page="openings"] .op-item:hover,
+body[data-page="openings"] .op-item:focus-visible{
+  background:color-mix(in srgb,var(--ui-cyan,#35c8f4) 9%,var(--ui-panel,var(--panel)));
+  border-color:var(--ui-border,var(--line));outline:none;
+}
+body[data-page="openings"] .op-eco{color:var(--ui-gold,var(--gold))}
+body[data-page="openings"] .op-kid{
+  background:var(--ui-panel2,var(--panel2));
+  border-color:var(--ui-line,var(--line));
+}
+body[data-page="openings"] .op-kid:hover,
+body[data-page="openings"] .op-kid:focus-visible{
+  border-color:var(--ui-cyan,#35c8f4);color:var(--ui-cyan,#35c8f4);outline:none;
+}
+@media(max-width:899px){
+  body[data-page="puzzles"] .puzzle-grid,
+  body[data-page="openings"] .op-grid{gap:12px}
+  body[data-page="puzzles"] .board,
+  body[data-page="openings"] .board{max-width:min(100%,440px)}
+}
+@media(prefers-reduced-motion:reduce){
+  body[data-page="openings"] .op-item{transition:none}
+}
