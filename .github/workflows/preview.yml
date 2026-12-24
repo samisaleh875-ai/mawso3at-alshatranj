@@ -1,0 +1,45 @@
+name: preview
+
+# أي فرع غير main: نشر معاينة على Cloudflare Pages فقط.
+# مفيش أي نشر إنتاج من هنا — الإنتاج بيتنشر من deploy.yml على main بس.
+on:
+  push:
+    branches-ignore: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: preview-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PROJECT: mawso3at-alshatranj
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: نشر معاينة الفرع على Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          BRANCH="$(printf '%s' "${GITHUB_REF_NAME}" | tr '/' '-' | tr -cd 'A-Za-z0-9._-' | cut -c1-40)"
+          if [ -z "$BRANCH" ]; then BRANCH="preview-${GITHUB_SHA::8}"; fi
+          npx --yes wrangler@3 pages deploy . \
+            --project-name "$PROJECT" \
+            --branch "$BRANCH" \
+            --commit-dirty=true 2>&1 | tee preview.log
+          URL="https://${BRANCH}.${PROJECT}.pages.dev"
+          echo "PREVIEW_URL=$URL" >> "$GITHUB_STEP_SUMMARY"
+          echo "معاينة الفرع: $URL"
