@@ -47,10 +47,15 @@
 
   function apply(id) {
     var root = document.documentElement, bd = document.body;
-    ['data-jqt','data-theme'].forEach(function (a) {
-      if (id) { root.setAttribute(a, id); if (bd) bd.setAttribute(a, id); }
-      else { root.removeAttribute(a); if (bd) bd.removeAttribute(a); }
-    });
+    /* Palette identity is independent from light/dark appearance.
+       data-theme is reserved for the appearance controller (light|dark). */
+    if (id) {
+      root.setAttribute('data-jqt', id);
+      if (bd) bd.setAttribute('data-jqt', id);
+    } else {
+      root.removeAttribute('data-jqt');
+      if (bd) bd.removeAttribute('data-jqt');
+    }
     try { if (id) localStorage.setItem(KEY, id); else localStorage.removeItem(KEY); } catch (e) {}
   }
   var FS = [1, 1.15, 1.3], fsi = 0;
