@@ -1,0 +1,19 @@
+name: deploy-gate
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: بوابة النشر (لازم تخرج 0)
+        run: node .deploy/tools/gate.mjs --root . --config .deploy/project.json --out gate-report.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: gate-report, path: gate-report.json }

@@ -1,0 +1,41 @@
+{
+  "id": "mawso3at-alshatranj",
+  "name_ar": "موسوعة الشطرنج",
+  "url": "https://mawso3at-alshatranj.pages.dev",
+  "repo": "samisaleh875-ai/mawso3at-alshatranj",
+  "platform": "cloudflare-pages",
+  "platform_project": "mawso3at-alshatranj",
+  "branch": "main",
+  "deploy_root": ".",
+  "require": {
+    "core": [
+      "index.html",
+      "404.html",
+      "robots.txt",
+      "sitemap.xml"
+    ],
+    "dirs": [
+      "brand"
+    ],
+    "functions": true
+  },
+  "pages": [
+    "/",
+    "/account.html",
+    "/leaderboard.html",
+    "/coach.html",
+    "/museum.html"
+  ],
+  "api": [
+    "/api/count",
+    "/api/vip/config",
+    "/api/news",
+    "/api/stats"
+  ],
+  "widths": [
+    360,
+    390,
+    1440
+  ],
+  "max_requests": 600
+}
