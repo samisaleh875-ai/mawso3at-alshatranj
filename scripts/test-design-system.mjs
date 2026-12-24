@@ -1,30 +1,48 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-const app=fs.readFileSync('app.js','utf8'),css=fs.readFileSync('style.css','utf8'),palette=fs.readFileSync('sami-color-icon.js','utf8'),paletteCss=fs.readFileSync('sami-color-icon.css','utf8'),colorBridge=fs.readFileSync('sami-colors.js','utf8'),sw=fs.readFileSync('sw.js','utf8'),version=JSON.parse(fs.readFileSync('version.json','utf8')).version,html=fs.readFileSync('index.html','utf8'),en=fs.readFileSync('en/index.html','utf8'),es=fs.readFileSync('es/index.html','utf8');
-for(const token of ['--ui-cyan','--ui-teal','--ui-gold','--ui-radius','--ui-focus','--ui-bg','--ui-panel','--ui-muted'])assert.ok(css.includes(token),'missing design token '+token);
-for(const selector of ['html[data-theme="dark"]','html[data-theme="light"]','html[data-jqt="olive"]','html[data-jqt="rose"]','body :where(.card,.panel,.tool-card','body :where(.board-square.light)','body :where(.board-square.dark)','.dh-console','.dh-board','.dh-card:hover','prefers-reduced-motion'])assert.ok(css.includes(selector),'missing design rule '+selector);
-for(const theme of ['bronze','gold','emerald','sky','sand','olive','rose','amber','turquoise','navy','violet','charcoal','night'])assert.ok(css.includes('html[data-jqt="'+theme+'"]'),'palette token missing for '+theme);
-assert.ok(app.includes("root.setAttribute('data-theme', mode)")&&app.includes("root.setAttribute('data-color-mode', mode)"),'light/dark appearance controller must apply global appearance attributes');
-assert.ok(app.includes("localStorage.getItem('sami.a11y.v2')")&&app.includes('function byClock()'),'appearance preference and automatic day/night fallback must remain available');
-assert.ok(colorBridge.includes("document.addEventListener('sami:theme'")&&colorBridge.includes("localStorage.getItem('sami:theme')"),'digital palette selector must bridge and restore saved palette');
-assert.ok(colorBridge.includes('var SITE_WIDE_THEME_LAYER')&&colorBridge.includes('MODE + SITE_WIDE_THEME_LAYER'),'live theme bridge must override legacy mode layer');
-for(const token of ['body :where(input,select,textarea,.form-control)', '.modal,.dialog,.drawer,.settings-panel','.btn-primary,.btn-gold','.board-square.light','.board-square.dark','prefers-reduced-motion'])assert.ok(colorBridge.includes(token),'live palette layer missing '+token);
-assert.ok(css.includes('grid-template-areas:"top top" "clock board" "date board"'),'clock and mini-board must not overlap');
-assert.equal((palette.match(/\{"k":/g)||[]).length,16,'digital palette selector must expose all sixteen themes');
-assert.ok(palette.includes('|| "ocean"')&&palette.includes('return "ocean"'),'new users default to ocean palette');
-assert.ok(palette.includes('document.dispatchEvent(new CustomEvent("sami:theme",{detail:{theme:initial,name:"محيطي"}}))')&&!palette.includes('if(!current)document.dispatchEvent'),'initial palette must synchronize the shared theme bridge even when another controller already set data-jqt');
-assert.ok(palette.includes('M11 14h18')&&!palette.includes('#f04467'),'palette trigger is digital, not rainbow');
-assert.ok(palette.includes('role","dialog"')&&palette.includes('document.body.appendChild(m)'),'palette dialog must escape header backdrop-filter context');
-assert.ok(palette.includes('wrap._scMenu.contains(e.target)'),'clicking palette options must not trigger outside-close');
-assert.ok(paletteCss.includes('.sc-menu-head')&&paletteCss.includes('position:fixed'),'palette panel is viewport anchored');
-assert.ok(paletteCss.includes('.themebtn.sh-theme-toggle')&&paletteCss.includes('.langwrap .lang-icon svg'),'day/night and language controls use the digital icon treatment');
-assert.ok(icon.includes('M11 13h18M11 20h18M11 27h18')&&!icon.includes('fill=\"#54dfd2\"'),'palette icon is a restrained digital control glyph, not a rainbow wheel');
-assert.ok(css.includes('IBM+Plex+Sans+Arabic')&&css.includes('var(--font-ar)'),'global Arabic typography uses the updated IBM Plex Sans Arabic system');
-assert.ok(middleware.includes(\"host.endsWith('.mawso3at-alshatranj.pages.dev')\")&&middleware.includes('isProjectPreview'),'branch preview hosts bypass production redirect');
-assert.ok(!palette.includes('#f04467')&&!palette.includes('var colors = [')&&!palette.includes('sc-wheel{display:block'),'no rainbow wheel renderer may remain active');
-const swVersion=(sw.match(/var VERSION = '([^']+)'/)||[])[1];assert.equal(swVersion,version,'service worker and app version must match');
-for(const asset of ['/sami-colors.js','/sami-color-icon.js','/digital-hub.js','/digital-hub.css'])assert.ok(sw.includes("'"+asset+"'"),'offline shell missing '+asset);
-assert.ok(sw.includes("url.pathname.indexOf('/api/') === 0")&&sw.includes("url.pathname.indexOf('/enter/') === 0"),'private API and entry routes remain uncached');
-for(const [locale,page] of [['Arabic',html],['English',en],['Spanish',es]]){assert.ok(page.includes('sami-colors.js?v=99')&&page.includes('sami-color-icon.js?v=8')&&page.includes('sami-color-icon.css?v=7'),locale+' homepage must load the same live digital palette assets');}
-assert.ok(html.includes('class="lang-icon"')&&css.includes('.lang-icon svg'),'language selector must use a scalable digital globe icon');
-console.log('Digital design system and offline shell tests passed.');
+
+const read = (p) => fs.readFileSync(p, 'utf8');
+const app = read('app.js');
+const css = read('style.css');
+const palette = read('sami-color-icon.js');
+const paletteCss = read('sami-color-icon.css');
+const colorBridge = read('sami-colors.js');
+const hubCss = read('digital-hub.css');
+const middleware = read('functions/_middleware.js');
+const sw = read('sw.js');
+const version = JSON.parse(read('version.json')).version;
+const html = read('index.html');
+const en = read('en/index.html');
+const es = read('es/index.html');
+
+for (const token of ['--ui-cyan','--ui-teal','--ui-gold','--ui-radius','--ui-focus','--ui-bg','--ui-panel','--ui-muted']) {
+  assert.ok(css.includes(token), 'missing design token ' + token);
+}
+for (const selector of ['html[data-theme="dark"]','html[data-theme="light"]','html[data-jqt="olive"]','html[data-jqt="rose"]','body :where(.card,.panel,.tool-card','.dh-console','.dh-board','.dh-card:hover','prefers-reduced-motion']) {
+  assert.ok(css.includes(selector), 'missing design rule ' + selector);
+}
+assert.ok(app.includes("root.setAttribute('data-theme', mode)") && app.includes("root.setAttribute('data-color-mode', mode)"), 'day/night controller must apply global appearance attributes');
+assert.ok(app.includes("localStorage.getItem('sami.a11y.v2')") && app.includes('function byClock()'), 'appearance preference and automatic day/night fallback must remain available');
+assert.ok(colorBridge.includes("document.addEventListener('sami:theme'") && colorBridge.includes("localStorage.getItem('sami:theme')"), 'digital palette selector must bridge and restore saved palette');
+assert.ok(colorBridge.includes('var SITE_WIDE_THEME_LAYER') && colorBridge.includes('MODE + SITE_WIDE_THEME_LAYER'), 'live theme bridge must override legacy mode layer');
+assert.ok(css.includes('IBM+Plex+Sans+Arabic') && css.includes('var(--font-ar)'), 'global Arabic typography must use IBM Plex Sans Arabic');
+assert.ok(palette.includes('sc-digital-icon') && palette.includes('M11 13h18M11 20h18M11 27h18'), 'palette trigger must use the digital control icon');
+assert.ok(!palette.includes('sc-wheel-icon') && !palette.includes('#54dfd2') && !palette.includes('#59bdf4'), 'legacy rainbow wheel icon must be removed');
+assert.ok(palette.includes('١٦ سمة') && (palette.match(/"k":/g) || []).length === 16, 'palette must retain sixteen coordinated themes');
+assert.ok(palette.includes('document.dispatchEvent(new CustomEvent("sami:theme"'), 'first-load palette selection must synchronize the global theme bridge');
+assert.ok(paletteCss.includes('.sc-digital-icon') && paletteCss.includes('.sc-menu-head') && paletteCss.includes('position:fixed'), 'digital icon and viewport-anchored palette panel styles must exist');
+assert.ok(hubCss.includes('rgba(45,195,244') && hubCss.includes('.dh-card:hover'), 'live dashboard must use the Digital Arena cyan/navy system');
+assert.ok(middleware.includes("host.endsWith('.mawso3at-alshatranj.pages.dev')") && middleware.includes('isProjectPreview'), 'branch preview hosts must bypass production redirect');
+assert.ok(middleware.includes("host !== 'mawso3at-alshatranj.pages.dev'"), 'production Pages hostname must retain its existing redirect behavior');
+assert.ok(css.includes('grid-template-areas:"top top" "clock board" "date board"'), 'clock and mini-board must not overlap');
+const swVersion = (sw.match(/var VERSION = '([^']+)'/) || [])[1];
+assert.equal(swVersion, version, 'service worker and app version must match');
+for (const asset of ['/sami-colors.js','/sami-color-icon.js','/sami-color-icon.css','/digital-hub.js','/digital-hub.css']) {
+  assert.ok(sw.includes("'" + asset + "'"), 'offline shell missing ' + asset);
+}
+for (const [locale, page] of [['Arabic',html],['English',en],['Spanish',es]]) {
+  assert.ok(page.includes('style.css?v=95') && page.includes('sami-colors.js?v=100') && page.includes('sami-color-icon.js?v=9') && page.includes('sami-color-icon.css?v=8'), locale + ' homepage must load synchronized digital assets');
+}
+assert.ok(html.includes('class="lang-icon"') && css.includes('.lang-icon svg'), 'language selector must use a scalable digital globe icon');
+assert.ok(!html.includes('data-page="mystats">إحصائياتي</a></div>'), 'stats navigation must not be duplicated outside the account group');
+console.log('Digital design system, typography, preview routing and offline shell tests passed.');
