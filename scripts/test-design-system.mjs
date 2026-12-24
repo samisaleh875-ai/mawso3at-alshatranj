@@ -30,7 +30,7 @@ assert.ok(css.includes('IBM+Plex+Sans+Arabic') && css.includes('var(--font-ar)')
 assert.ok(palette.includes('sc-digital-icon') && palette.includes('M11 13h18M11 20h18M11 27h18'), 'palette trigger must use the digital control icon');
 assert.ok(!palette.includes('sc-wheel-icon') && !palette.includes('#54dfd2') && !palette.includes('#59bdf4'), 'legacy rainbow wheel icon must be removed');
 assert.ok(palette.includes('أزرق ليلي') && palette.includes('محيطي عميق') && !palette.includes('#9a2a4c') && !palette.includes('#5a3eb6') && !palette.includes('#a64912'), 'palette must avoid rainbow-like pink, purple and orange accents');
-assert.ok(palette.includes('١٦ سمة') && (palette.match(/["\']k["\']\s*:/g) || []).length === 16, 'palette must retain sixteen coordinated themes');
+assert.ok(palette.includes('١٦ سمة') && (palette.match(/\\bk\\s*:/g) || []).length === 16, 'palette must retain sixteen coordinated themes');
 assert.ok(palette.includes('document.dispatchEvent(new CustomEvent("sami:theme"'), 'first-load palette selection must synchronize the global theme bridge');
 assert.ok(paletteCss.includes('.sc-digital-icon') && paletteCss.includes('.sc-menu-head') && paletteCss.includes('position:fixed'), 'digital icon and viewport-anchored palette panel styles must exist');
 assert.ok(hubCss.includes('rgba(45,195,244') && hubCss.includes('.dh-card:hover'), 'live dashboard must use the Digital Arena cyan/navy system');
