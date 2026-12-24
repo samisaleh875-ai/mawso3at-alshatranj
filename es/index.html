@@ -283,6 +283,8 @@
         </div>
         <div class="panel">
           <p id="playStatus" class="status info" role="status" aria-live="polite" data-i18n="play_loading">Cargando el motor…</p>
+          <section id="playResult" class="play-result panel" hidden aria-live="polite" aria-labelledby="playResultTitle"><h3 id="playResultTitle" data-i18n="play_result_title">Resumen de la partida</h3><p id="playResultOutcome"></p><div><span data-i18n="play_result_moves">Movimientos jugados</span>: <b id="playResultMoves">0</b></div></section>
+          <section class="play-moves panel" aria-labelledby="playMovesTitle"><h3 id="playMovesTitle" data-i18n="play_move_history">Historial de movimientos</h3><ol id="playMoveList" class="play-move-list" aria-live="polite" aria-relevant="additions text"><li class="muted" data-i18n="play_no_moves">Aún no hay movimientos</li></ol></section>
           <div class="rowbtns">
             <button class="btn btn-ghost" type="button" id="playNew" data-i18n="play_new">Partida nueva</button>
             <button class="btn btn-ghost" type="button" id="playUndo" data-i18n="play_undo">Deshacer</button>
@@ -486,7 +488,7 @@
 <script src="/daily.js"></script>
 <script src="/dailymove-data.js"></script>
 <script src="/dailymove.js?v=4"></script>
-<script src="/play.js?v=13"></script>
+<script src="/play.js?v=14"></script>
 <script id="scPlayWatchdog">
 /* لو play.js ما اشتغلتش لأي سبب، سطر «جارٍ تحميل المحرك…» ما يفضلش واقف للأبد */
 setTimeout(function () {
