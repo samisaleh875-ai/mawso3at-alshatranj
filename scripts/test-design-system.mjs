@@ -49,7 +49,7 @@ for (const asset of ['/sami-colors.js','/sami-color-icon.js','/sami-color-icon.c
   assert.ok(sw.includes("'" + asset + "'"), 'offline shell missing ' + asset);
 }
 for (const [locale, page] of [['Arabic',html],['English',en],['Spanish',es]]) {
-  assert.ok(page.includes('style.css?v=95') && page.includes('sami-colors.js?v=101') && page.includes('sami-color-icon.js?v=10') && page.includes('sami-color-icon.css?v=9') && page.includes('digital-hub.css?v=6') && page.includes('digital-hub.js?v=5'), locale + ' homepage must load synchronized digital assets');
+  assert.ok(page.includes('style.css?v=96') && page.includes('sami-colors.js?v=101') && page.includes('sami-color-icon.js?v=10') && page.includes('sami-color-icon.css?v=9') && page.includes('digital-hub.css?v=6') && page.includes('digital-hub.js?v=5'), locale + ' homepage must load synchronized digital assets');
 }
 assert.ok(html.includes('data-dh-mini-board') && read('digital-hub.js').includes('function buildMiniBoard') && read('digital-hub.js').includes('buildMiniBoard();'), 'homepage must generate a complete 8x8 mini chessboard');
 assert.ok(hubCss.includes('grid-template-columns:repeat(8,minmax(0,1fr))') && hubCss.includes('.dh-square.is-dark'), 'mini chessboard must render an aligned 8x8 grid');
@@ -64,5 +64,8 @@ assert.ok(puzzles.includes('style.css?v=96') && openings.includes('style.css?v=9
 assert.ok(engine.includes("setAttribute('role', 'grid')") && engine.includes("setAttribute('role', 'gridcell')") && engine.includes("setAttribute('aria-label', sqName(i)"), 'chessboards must expose accessible grid and square semantics');
 assert.ok(play.includes('Keyboard operation for the live game board') && play.includes("e.key === 'ArrowRight'") && play.includes("active.click()"), 'live game must support arrow navigation and keyboard square selection');
 assert.ok(css.includes('#playBoard .sq:focus-visible'), 'keyboard focus must remain visible on the live board');
-assert.ok(html.includes('engine.js?v=4') && html.includes('play.js?v=12'), 'homepage must load the current chessboard accessibility scripts');
-console.log('Digital design system, typography, navigation accessibility, puzzle/opening workspaces, keyboard chess play, preview routing and offline shell tests passed.');
+assert.ok(html.includes('engine.js?v=4') && html.includes('play.js?v=13'), 'homepage must load the current chessboard accessibility scripts');
+assert.ok(html.includes('id="playMoveList"') && play.includes('function renderMoveList()') && play.includes('renderMoveList();') && play.includes("T('play_no_moves')"), 'live move history must render and synchronize with game state');
+assert.ok(css.includes('.play-move-list') && html.includes('data-i18n="play_move_history"'), 'move history must be styled and localized');
+assert.ok(['lang/ar.json','lang/en.json','lang/es.json'].every(p => read(p).includes('play_move_history') && read(p).includes('play_no_moves')), 'move history labels must exist in all supported languages');
+console.log('Digital design system, typography, navigation accessibility, puzzle/opening workspaces, keyboard chess play, live move history, preview routing and offline shell tests passed.');
