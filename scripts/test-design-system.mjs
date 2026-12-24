@@ -13,4 +13,5 @@ const swVersion=(sw.match(/var VERSION = '([^']+)'/)||[])[1];assert.equal(swVers
 for(const asset of ['/sami-colors.js','/sami-color-icon.js','/digital-hub.js','/digital-hub.css'])assert.ok(sw.includes("'"+asset+"'"),'offline shell missing '+asset);
 assert.ok(sw.includes("url.pathname.indexOf('/api/') === 0")&&sw.includes("url.pathname.indexOf('/enter/') === 0"),'private API and entry routes remain uncached');
 assert.ok(html.includes('sami-color-icon.js?v=8')&&html.includes('sami-color-icon.css?v=7'),'homepage palette assets use refreshed versions');
+assert.ok(html.includes('class="lang-icon"')&&css.includes('.lang-icon svg'),'language selector must use a scalable digital globe icon');
 console.log('Digital design system and offline shell tests passed.');
