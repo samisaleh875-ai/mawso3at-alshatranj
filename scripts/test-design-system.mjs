@@ -14,6 +14,8 @@ const middleware = read('functions/_middleware.js');
 const nav = read('navgroups.js');
 const navCss = read('navgroups.css');
 const puzzles = read('puzzles.html');
+const levelsIndex = read('levels/index.html');
+const levelsRoot = read('levels.html');
 const openings = read('openings.html');
 const sw = read('sw.js');
 const version = JSON.parse(read('version.json')).version;
@@ -59,6 +61,7 @@ assert.ok(html.includes('class="lang-icon"') && css.includes('.lang-icon svg'), 
 assert.ok(!html.includes('data-page="mystats">إحصائياتي</a></div>'), 'stats navigation must not be duplicated outside the account group');
 assert.ok(nav.includes("e.key === 'ArrowDown'") && nav.includes("e.key === 'Escape'") && nav.includes("e.key === 'Home'") && nav.includes("e.key === 'End'"), 'navigation menus must support keyboard open, escape, and positional navigation');
 assert.ok(navCss.includes(':focus-visible') && navCss.includes('var(--ui-panel'), 'navigation menus must use theme tokens and visible keyboard focus');
+assert.ok([levelsIndex,levelsRoot].every(page => page.includes('href="/style.css?v=96"') && page.includes('src="/engine.js"') && page.includes('src="/release.js"') && page.includes('sami-colors.js?v=101') && page.includes('sami-color-icon.js?v=10') && page.includes('sami-color-icon.css?v=9') && !page.includes('install-panel.js')), 'level pages must load root assets and current theme assets without missing scripts');
 assert.ok(css.includes('body[data-page="puzzles"] .board-wrap') && css.includes('body[data-page="openings"] .op-grid>.panel'), 'Digital Arena workspace styling must cover puzzles and opening explorer');
 assert.ok(puzzles.includes('style.css?v=96') && openings.includes('style.css?v=96'), 'puzzle and opening pages must load the current shared design system');
 assert.ok(engine.includes("setAttribute('role', 'grid')") && engine.includes("setAttribute('role', 'gridcell')") && engine.includes("setAttribute('aria-label', sqName(i)"), 'chessboards must expose accessible grid and square semantics');
