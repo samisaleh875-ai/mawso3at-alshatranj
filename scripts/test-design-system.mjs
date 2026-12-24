@@ -64,8 +64,9 @@ assert.ok(puzzles.includes('style.css?v=96') && openings.includes('style.css?v=9
 assert.ok(engine.includes("setAttribute('role', 'grid')") && engine.includes("setAttribute('role', 'gridcell')") && engine.includes("setAttribute('aria-label', sqName(i)"), 'chessboards must expose accessible grid and square semantics');
 assert.ok(play.includes('Keyboard operation for the live game board') && play.includes("e.key === 'ArrowRight'") && play.includes("active.click()"), 'live game must support arrow navigation and keyboard square selection');
 assert.ok(css.includes('#playBoard .sq:focus-visible'), 'keyboard focus must remain visible on the live board');
-assert.ok(html.includes('engine.js?v=4') && html.includes('play.js?v=13'), 'homepage must load the current chessboard accessibility scripts');
+assert.ok(html.includes('engine.js?v=4') && html.includes('play.js?v=14') && en.includes('engine.js?v=4') && en.includes('play.js?v=14') && es.includes('engine.js?v=4') && es.includes('play.js?v=14'), 'homepage must load the current chessboard accessibility scripts');
 assert.ok(html.includes('id="playMoveList"') && play.includes('function renderMoveList()') && play.includes('renderMoveList();') && play.includes("T('play_no_moves')"), 'live move history must render and synchronize with game state');
+assert.ok([html,en,es].every(page => page.includes('id="playMoveList"') && page.includes('id="playResult"') && page.includes('id="playResultOutcome"') && page.includes('id="playResultMoves"')), 'live move history and post-game summary must exist in all three localized homepages');
 assert.ok(css.includes('.play-move-list') && html.includes('data-i18n="play_move_history"'), 'move history must be styled and localized');
 assert.ok(['lang/ar.json','lang/en.json','lang/es.json'].every(p => read(p).includes('play_move_history') && read(p).includes('play_no_moves')), 'move history labels must exist in all supported languages');
 assert.ok(html.includes('id="playResult"') && html.includes('id="playResultOutcome"') && play.includes('function renderGameResult(key)') && play.includes('renderGameResult(key);'), 'post-game summary must report result and move count');
