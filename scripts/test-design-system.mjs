@@ -12,6 +12,7 @@ for(const token of ['.modal,.dialog,.drawer,.settings-panel','.btn-primary,.btn-
 assert.ok(css.includes('grid-template-areas:"top top" "clock board" "date board"'),'clock and mini-board must not overlap');
 assert.equal((palette.match(/\{"k":/g)||[]).length,16,'digital palette selector must expose all sixteen themes');
 assert.ok(palette.includes('|| "ocean"')&&palette.includes('return "ocean"'),'new users default to ocean palette');
+assert.ok(palette.includes('document.dispatchEvent(new CustomEvent("sami:theme",{detail:{theme:initial,name:"محيطي"}}))')&&!palette.includes('if(!current)document.dispatchEvent'),'initial palette must synchronize the shared theme bridge even when another controller already set data-jqt');
 assert.ok(palette.includes('M11 14h18')&&!palette.includes('#f04467'),'palette trigger is digital, not rainbow');
 assert.ok(palette.includes('role","dialog"')&&palette.includes('document.body.appendChild(m)'),'palette dialog must escape header backdrop-filter context');
 assert.ok(palette.includes('wrap._scMenu.contains(e.target)'),'clicking palette options must not trigger outside-close');
