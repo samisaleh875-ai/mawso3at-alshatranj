@@ -4,12 +4,12 @@
   var root = document.documentElement;
   var KEY = 'shatranj.design.v1';
   var palettes = [
-    {id:'electric',ar:'أزرق كهربائي',en:'Electric Blue',accent:'#45b8ff',accent2:'#1676d2',light:['#f3f8ff','#e7f0fc','#ffffff','#18283d','#60738d','#d6e4f5','#b8cbe1'],dark:['#081321','#0d1d30','#14283e','#edf5ff','#9eb4ce','#29415e','#3a5878'],sqL:'#e8f0fc',sqD:'#6483a9'},
-    {id:'cyan',ar:'سيان',en:'Cyan',accent:'#27d6df',accent2:'#0b9eae',light:['#effbfc','#e2f5f7','#ffffff','#17343a','#5c7b80','#d0e9eb','#b8dce0'],dark:['#07191e','#0c252c','#12343d','#e7fbfd','#9bc6cc','#28505a','#376a76'],sqL:'#e3f6f6',sqD:'#4e929b'},
-    {id:'violet',ar:'بنفسجي',en:'Violet',accent:'#a78bfa',accent2:'#7656d8',light:['#f7f5ff','#eeeafd','#ffffff','#2a2444','#716a91','#ddd7f5','#c8bff0'],dark:['#120f20','#1c1730','#29213f','#f2edff','#b6acd5','#41375f','#574a7d'],sqL:'#eee9fb',sqD:'#8273ad'},
-    {id:'teal',ar:'فيروزي',en:'Teal',accent:'#36d6c2',accent2:'#0e9f91',light:['#f0fbf9','#e2f5f1','#ffffff','#173b37','#5c817b','#d0e9e3','#b8ddd5'],dark:['#081a19','#102825','#173a35','#e8faf6','#a2c9c1','#2d5952','#3c746a'],sqL:'#e5f4ed',sqD:'#5c9586'},
-    {id:'emerald',ar:'زمردي',en:'Emerald',accent:'#42d6a0',accent2:'#159b70',light:['#f1faf5','#e3f4eb','#ffffff','#193b2d','#638272','#d0e8d9','#b9d9c7'],dark:['#0a1a14','#10271c','#19392a','#eafaf1','#a3cbb4','#2b5941','#3d7657'],sqL:'#e5f2e5',sqD:'#659578'},
-    {id:'graphite',ar:'جرافيت',en:'Graphite',accent:'#a8c2d8',accent2:'#6688a4',light:['#f5f7f9','#e9eef2','#ffffff','#26333d','#697b87','#d7e0e7','#c3d0da'],dark:['#111820','#1a242d','#25333e','#edf3f7','#aab9c4','#3b4c59','#536b7b'],sqL:'#dce4e9',sqD:'#778d9c'}
+    {id:'electric',ar:'أزرق كهربائي',en:'Electric Blue',accent:'#27c7ff',accent2:'#087fd8',light:['#f3f8ff','#e7f0fc','#ffffff','#18283d','#60738d','#d6e4f5','#b8cbe1'],dark:['#06101f','#0b1b31','#142b49','#f4f8ff','#c1d3e8','#35577e','#4a739e'],sqL:'#eaf3ff',sqD:'#416f9e'},
+    {id:'cyan',ar:'سيان',en:'Cyan',accent:'#00e5ff',accent2:'#008eaa',light:['#effbfc','#e2f5f7','#ffffff','#17343a','#5c7b80','#d0e9eb','#b8dce0'],dark:['#061923','#0b2b36','#104453','#f0fdff','#b6eaf0','#287080','#3294a5'],sqL:'#e3f6f6',sqD:'#4e929b'},
+    {id:'violet',ar:'بنفسجي',en:'Violet',accent:'#b18cff',accent2:'#7955ed',light:['#f7f5ff','#eeeafd','#ffffff','#2a2444','#716a91','#ddd7f5','#c8bff0'],dark:['#100b25','#21143d','#302052','#f7f2ff','#d0c4f4','#57417d','#7357a4'],sqL:'#eee9fb',sqD:'#8273ad'},
+    {id:'teal',ar:'فيروزي',en:'Teal',accent:'#22e6c3',accent2:'#009b87',light:['#f0fbf9','#e2f5f1','#ffffff','#173b37','#5c817b','#d0e9e3','#b8ddd5'],dark:['#061b1b','#0b302d','#12463e','#effffb','#b8eee2','#287c6c','#37a28c'],sqL:'#e5f4ed',sqD:'#5c9586'},
+    {id:'emerald',ar:'زمردي',en:'Emerald',accent:'#39ed9b',accent2:'#078d5d',light:['#f1faf5','#e3f4eb','#ffffff','#193b2d','#638272','#d0e8d9','#b9d9c7'],dark:['#071b13','#0d3020','#12472d','#f1fff6','#b9efca','#26784b','#35a565'],sqL:'#e5f2e5',sqD:'#659578'},
+    {id:'graphite',ar:'جرافيت',en:'Graphite',accent:'#b9d5ec',accent2:'#527da0',light:['#f5f7f9','#e9eef2','#ffffff','#26333d','#697b87','#d7e0e7','#c3d0da'],dark:['#101923','#1c2b38','#2a3d4b','#f4f8fb','#c7d5df','#526b7b','#6d899d'],sqL:'#dce4e9',sqD:'#778d9c'}
   ];
   var mode = 'dark', palette = 'electric';
   function read() {
