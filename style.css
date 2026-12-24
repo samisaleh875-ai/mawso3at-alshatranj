@@ -1522,3 +1522,8 @@ html[data-theme="light"] .dh-console-top,html[data-theme="light"] .dh-date,html[
 @media(max-width:520px){.dh{padding-top:18px}.dh-hero{grid-template-columns:1fr}.dh-console{grid-template-columns:minmax(0,1fr) 92px;grid-template-areas:"top top" "clock board" "date board";padding:14px;gap:7px 10px}.dh-board{width:88px;height:88px}.dh-board i{font-size:16px}.dh-clock{font-size:clamp(1.55rem,7vw,2.15rem);white-space:nowrap}.dh-date{font-size:.82rem}.dh-actions .btn{min-width:0}}
 @media(prefers-reduced-motion:reduce){.dh-pulse{animation:none!important}.dh-card,.btn,.sc-btn{transition:none!important}}
 
+
+/* Digital iconography: crisp, scalable line icons inside feature tiles. */
+.dh-ico{display:grid;place-items:center;color:var(--ui-cyan);line-height:1}
+.dh-ico svg{display:block;width:32px;height:32px;max-width:none;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px rgba(53,200,244,.18))}
+html[data-theme="light"] .dh-ico svg{filter:none}
