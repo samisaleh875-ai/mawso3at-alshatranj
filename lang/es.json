@@ -552,5 +552,7 @@
   "nav_videos": "Lecciones en vídeo",
   "nav_arabic_version": "Versión árabe",
   "footer_my_apps": "Mis aplicaciones",
-  "footer_my_links": "Todos mis enlaces"
+  "footer_my_links": "Todos mis enlaces",
+  "play_move_history": "Historial de jugadas",
+  "play_no_moves": "Aún no hay jugadas"
 }
