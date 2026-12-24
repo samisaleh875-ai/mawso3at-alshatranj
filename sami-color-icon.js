@@ -113,7 +113,7 @@
       var reverse={navy:"ocean",violet:"lavender",charcoal:"graphite",emerald:"forest",gold:"cream",turquoise:"mint",amber:"peach",sky:"sky",rose:"rose",sand:"sand",bronze:"cream",olive:"forest",night:"night"};
       var initial=reverse[current]||"ocean";
       set(initial);
-      if(!current)document.dispatchEvent(new CustomEvent("sami:theme",{detail:{theme:initial,name:"محيطي"}}));
+      document.dispatchEvent(new CustomEvent("sami:theme",{detail:{theme:initial,name:"محيطي"}}));
     }
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
