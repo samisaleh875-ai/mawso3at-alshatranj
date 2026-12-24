@@ -22,6 +22,9 @@ jobs:
       - name: Check JavaScript and audit script syntax
         run: |
           node --check app.js
+          node --check sami-colors.js
+          node --check sami-color-icon.js
+          node --check functions/_middleware.js
           node --check digital-hub.js
           node --check vip-lab.js
           node --check scripts/audit-i18n.mjs
