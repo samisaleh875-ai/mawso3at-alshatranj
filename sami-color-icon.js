@@ -112,7 +112,17 @@
     if(!m)return;
     m.querySelectorAll(".sc-sw").forEach(function(b){b.setAttribute("aria-checked",b.dataset.k===cur?"true":"false");});
   }
-  function init(){ document.querySelectorAll(".sc-wrap").forEach(build); }
+  function init(){
+    document.querySelectorAll(".sc-wrap").forEach(build);
+    var saved=null,current=document.documentElement.getAttribute("data-jqt")||"";
+    try{saved=localStorage.getItem("sami:theme");}catch(e){}
+    if(!saved){
+      var reverse={navy:"ocean",violet:"lavender",charcoal:"graphite",emerald:"forest",gold:"cream",turquoise:"mint",amber:"peach",sky:"sky",rose:"rose",sand:"sand",bronze:"cream",olive:"forest",night:"night"};
+      var initial=reverse[current]||"ocean";
+      set(initial);
+      if(!current)document.dispatchEvent(new CustomEvent("sami:theme",{detail:{theme:initial,name:"محيطي"}}));
+    }
+  }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
   window.SamiColors = {
     themes: THEMES,
