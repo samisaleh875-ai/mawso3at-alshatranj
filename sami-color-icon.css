@@ -13,8 +13,8 @@ html[data-theme="graphite"]{
   --sc-ink:#e8edf2; --sc-muted:#a1a5aa; --sc-ok:#41dc99; --sc-bad:#ff7176; --sc-accent:#7ec9ff;
 }
 html[data-theme="plum"]{
-  --sc-bg:#120d1f; --sc-panel:#201c2c; --sc-panel2:#2a2535; --sc-line:#464250;
-  --sc-ink:#efe9fb; --sc-muted:#a59fb1; --sc-ok:#47e0b2; --sc-bad:#ff7c8c; --sc-accent:#b99dff;
+  --sc-bg:#111a2b; --sc-panel:#1b2a3d; --sc-panel2:#23364b; --sc-line:#40556b;
+  --sc-ink:#edf5fc; --sc-muted:#a9bdd0; --sc-ok:#47d6b0; --sc-bad:#e47b7b; --sc-accent:#7ea6d8;
 }
 html[data-theme="forest"]{
   --sc-bg:#08150f; --sc-panel:#17231d; --sc-panel2:#212c27; --sc-line:#3e4844;
@@ -33,8 +33,8 @@ html[data-theme="mint"]{
   --sc-ink:#0f241c; --sc-muted:#485b54; --sc-ok:#0b6948; --sc-bad:#a4231f; --sc-accent:#0e7552;
 }
 html[data-theme="rose"]{
-  --sc-bg:#fdf0f2; --sc-panel:#ffffff; --sc-panel2:#f5e9eb; --sc-line:#daced0;
-  --sc-ink:#2a1620; --sc-muted:#625058; --sc-ok:#0b6948; --sc-bad:#981f1c; --sc-accent:#982a4b;
+  --sc-bg:#edf3f8; --sc-panel:#ffffff; --sc-panel2:#e4edf4; --sc-line:#cbd9e4;
+  --sc-ink:#182c3d; --sc-muted:#526b7d; --sc-ok:#0b6948; --sc-bad:#981f1c; --sc-accent:#315f82;
 }
 html[data-theme="ocean"]{
   --sc-bg:#0a3049; --sc-panel:#193c54; --sc-panel2:#22455b; --sc-line:#405e71;
@@ -45,12 +45,12 @@ html[data-theme="sand"]{
   --sc-ink:#2b2113; --sc-muted:#635949; --sc-ok:#14633d; --sc-bad:#981f1c; --sc-accent:#885800;
 }
 html[data-theme="lavender"]{
-  --sc-bg:#f3f0ff; --sc-panel:#ffffff; --sc-panel2:#ece9f7; --sc-line:#d1cedb;
-  --sc-ink:#231a3b; --sc-muted:#5a536f; --sc-ok:#0b6948; --sc-bad:#981f1c; --sc-accent:#593db4;
+  --sc-bg:#f0f3f6; --sc-panel:#ffffff; --sc-panel2:#e8eef3; --sc-line:#d0dbe3;
+  --sc-ink:#1d2d3b; --sc-muted:#566c7c; --sc-ok:#0b6948; --sc-bad:#981f1c; --sc-accent:#48677f;
 }
 html[data-theme="peach"]{
-  --sc-bg:#fff1e8; --sc-panel:#ffffff; --sc-panel2:#f7eae1; --sc-line:#dbcfc8;
-  --sc-ink:#32200f; --sc-muted:#685849; --sc-ok:#14633d; --sc-bad:#981f1c; --sc-accent:#a44812;
+  --sc-bg:#f8f3e9; --sc-panel:#ffffff; --sc-panel2:#f0e9dc; --sc-line:#ded4c4;
+  --sc-ink:#30291f; --sc-muted:#6d6251; --sc-ok:#14633d; --sc-bad:#981f1c; --sc-accent:#8a6c3d;
 }
 html[data-theme="slate"]{
   --sc-bg:#eef1f4; --sc-panel:#ffffff; --sc-panel2:#e7eaed; --sc-line:#cdcfd2;
