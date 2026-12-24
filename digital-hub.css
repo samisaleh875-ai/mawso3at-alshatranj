@@ -52,3 +52,63 @@
 .dh-ico{background:rgba(45,195,244,.1);color:#59d8f3;border:1px solid rgba(45,195,244,.22)}
 .dh-bottom{border-color:rgba(45,195,244,.18)}
 @media(prefers-reduced-motion:reduce){.dh-pulse{box-shadow:0 0 0 5px rgba(66,217,245,.13)}}
+
+
+/* Digital Arena — visual pass 2: a real 8×8 miniature board and clearer hierarchy. */
+.dh{position:relative;isolation:isolate;padding:clamp(24px,4vw,48px) 0 30px;overflow:hidden}
+.dh:before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 0 54%,rgba(53,200,244,.035) 54.2%,transparent 54.6%),radial-gradient(ellipse at 72% 48%,rgba(53,200,244,.09),transparent 42%)}
+.dh-wrap{max-width:1320px}
+.dh-hero{grid-template-columns:minmax(0,1.15fr) minmax(270px,.85fr);gap:clamp(18px,3vw,38px)}
+.dh-hero>div:first-child{padding:clamp(4px,1.5vw,18px) 0}
+.dh-kicker{font-size:.9rem;letter-spacing:.025em}
+.dh h1,.dh h2{max-width:19ch;font-size:clamp(2rem,4.5vw,3.35rem);line-height:1.24;letter-spacing:-.035em}
+.dh-lead{max-width:54ch;font-size:clamp(1rem,1.45vw,1.12rem);line-height:1.9}
+.dh-actions{gap:12px;margin-top:24px}
+.dh-actions .btn{min-height:50px;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:12px 20px;border-radius:14px}
+.dh-console{min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 154px;grid-template-areas:"top top" "clock board" "date board";align-items:center;gap:10px 18px;padding:20px}
+.dh-console-top{grid-area:top;align-items:center}
+.dh-clock{grid-area:clock;margin:6px 0 0;text-align:center;font-size:clamp(2rem,4vw,3rem);font-variant-numeric:tabular-nums;white-space:nowrap}
+.dh-date{grid-area:date;align-self:start;text-align:center;line-height:1.6}
+.dh-board{position:static;grid-area:board;width:154px;height:154px;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));transform:none;opacity:1;border:2px solid rgba(53,200,244,.48);border-radius:12px;overflow:hidden;box-shadow:0 0 0 5px rgba(53,200,244,.07),0 12px 28px rgba(0,0,0,.24)}
+.dh-board .dh-square{display:grid;place-items:center;min-width:0;min-height:0;font-family:"DejaVu Sans",serif;font-size:clamp(11px,1.45vw,19px);line-height:1;color:#eaf6ff;text-shadow:0 1px 2px rgba(0,0,0,.42)}
+.dh-board .dh-square.is-light{background:#dce8f0;color:#17344a;text-shadow:none}
+.dh-board .dh-square.is-dark{background:#267b9a}
+.dh-board .dh-square.is-empty{opacity:.98}
+.dh-board .dh-square.is-piece{filter:drop-shadow(0 1px 1px rgba(0,0,0,.24))}
+.dh-state{white-space:nowrap}
+.dh-tabs{gap:10px;margin:26px 0 14px;padding-bottom:2px}
+.dh-tab{min-height:42px;padding:9px 17px;font-weight:700}
+.dh-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.dh-card{min-height:112px;align-items:center;padding:18px;gap:15px;border-radius:17px}
+.dh-card b{display:block;font-size:1.03rem;line-height:1.55}
+.dh-card small{display:block;margin-top:3px;font-size:.88rem;line-height:1.65}
+.dh-ico{width:48px;height:48px;flex:0 0 48px;border-radius:14px}
+.dh-ico svg{width:27px;height:27px}
+.dh-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px;padding-top:14px;font-size:.86rem}
+html[data-theme="light"] .dh-board{border-color:rgba(17,104,142,.45);box-shadow:0 0 0 5px rgba(17,104,142,.06),0 12px 24px rgba(20,54,78,.12)}
+html[data-theme="light"] .dh-board .dh-square.is-dark{background:#4c91ad;color:#fff}
+@media(max-width:760px){
+ .dh-hero{grid-template-columns:1fr}
+ .dh-console{grid-template-columns:minmax(0,1fr) 116px;padding:15px;gap:8px 12px}
+ .dh-board{width:116px;height:116px}
+ .dh-board .dh-square{font-size:15px}
+ .dh-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:480px){
+ .dh{padding:20px 0 22px}
+ .dh-hero{gap:16px}
+ .dh h1,.dh h2{font-size:clamp(1.8rem,8vw,2.35rem)}
+ .dh-console{grid-template-columns:minmax(0,1fr) 96px;padding:13px;gap:7px 9px;border-radius:17px}
+ .dh-board{width:96px;height:96px;border-radius:8px}
+ .dh-board .dh-square{font-size:12px}
+ .dh-clock{font-size:clamp(1.55rem,7vw,2.05rem);letter-spacing:.01em}
+ .dh-date{font-size:.78rem}
+ .dh-grid{grid-template-columns:1fr;gap:9px}
+ .dh-card{min-height:78px;padding:12px 14px}
+ .dh-ico{width:42px;height:42px;flex-basis:42px}
+ .dh-ico svg{width:24px;height:24px}
+ .dh-tabs{display:grid;grid-template-columns:1fr;gap:7px;margin-top:20px}
+ .dh-tab{width:100%;text-align:center}
+ .dh-bottom{align-items:flex-start;flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){.dh:before{display:none}.dh-card:hover{transform:none}}
