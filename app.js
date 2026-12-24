@@ -361,8 +361,49 @@
      الموقع بس بيحدد الوضع الافتراضي حسب ساعة الجهاز لو الزائر ما اختارش حاجة. مفيش زرار مظهر تاني. */
   function setupTheme() {
     var root = document.documentElement;
-    function byClock() { var h = new Date().getHours(); return h >= 6 && h < 18 ? 'light' : 'dark'; }
-    if (!root.hasAttribute('data-theme')) root.setAttribute('data-theme', byClock());
+    var key = 'sh_theme';
+    function byClock() {
+      var h = new Date().getHours();
+      return h >= 6 && h < 18 ? 'light' : 'dark';
+    }
+    function readMode() {
+      try {
+        var saved = localStorage.getItem(key);
+        if (saved === 'light' || saved === 'dark') return saved;
+      } catch (e) {}
+      return byClock();
+    }
+    function paint(mode) {
+      mode = mode === 'dark' ? 'dark' : 'light';
+      root.setAttribute('data-theme', mode);
+      root.setAttribute('data-color-mode', mode);
+      try { localStorage.setItem(key, mode); } catch (e) {}
+      var btn = document.getElementById('shThemeToggle');
+      if (btn) {
+        var dark = mode === 'dark';
+        btn.setAttribute('aria-label', dark ? 'التبديل إلى الوضع النهاري' : 'التبديل إلى الوضع الليلي');
+        btn.setAttribute('title', dark ? 'الوضع الليلي — اضغط للنهاري' : 'الوضع النهاري — اضغط لليلي');
+        btn.setAttribute('aria-pressed', String(dark));
+        btn.innerHTML = dark
+          ? '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.8"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>'
+          : '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.8 8.8 0 1 0 20.5 14.2Z"/></svg>';
+      }
+    }
+    var wrap = document.querySelector('header.site .langwrap');
+    if (wrap && !document.getElementById('shThemeToggle')) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.id = 'shThemeToggle';
+      btn.className = 'themebtn sh-theme-toggle';
+      btn.addEventListener('click', function () {
+        var current = root.getAttribute('data-color-mode') || readMode();
+        paint(current === 'dark' ? 'light' : 'dark');
+      });
+      var colorWrap = wrap.querySelector('.sc-wrap');
+      if (colorWrap) wrap.insertBefore(btn, colorWrap);
+      else wrap.appendChild(btn);
+    }
+    paint(readMode());
     window.__themeLabel = function () {};
   }
 
