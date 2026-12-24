@@ -268,6 +268,7 @@
     S.over = false;
     S.thinking = false;
     S.started = false;
+    var oldResult = document.getElementById('playResult'); if (oldResult) oldResult.hidden = true;
     S.promo = null;
     S.reps = {};
     S.log = [];
@@ -302,10 +303,24 @@
     } catch (e) {}
   }
 
+  function renderGameResult(key) {
+    var box = document.getElementById('playResult');
+    var outcome = document.getElementById('playResultOutcome');
+    var count = document.getElementById('playResultMoves');
+    if (!box || !outcome || !count) return;
+    var win = key === 'play_mate_win' || key === 'play_timeout_win';
+    var lose = key === 'play_mate_lose' || key === 'play_timeout_lose' || key === 'play_resigned';
+    outcome.textContent = T(key);
+    outcome.dataset.outcome = win ? 'win' : lose ? 'loss' : 'draw';
+    count.textContent = String(Math.ceil(S.log.length / 2));
+    box.hidden = false;
+  }
+
   function setOver(key, kind) {
     if (window.Sound) Sound.play('end');
     if (!S.undone) { reportToAccount(key); adapt(key); }
     S.over = true;
+    renderGameResult(key);
     S.thinking = false;
     S.sel = -1;
     S.targets = [];
