@@ -1673,3 +1673,12 @@ body[data-page="openings"] .op-kid:focus-visible{
 #playBoard:focus-visible{outline:3px solid var(--ui-cyan,#35c8f4);outline-offset:5px}
 #playBoard .sq:focus-visible{z-index:4;outline:3px solid var(--ui-gold,#d7b45a);outline-offset:-4px}
 @media(prefers-reduced-motion:reduce){#playBoard .sq{scroll-behavior:auto}}
+
+/* Live game move history — compact, scrollable and legible on mobile. */
+.play-moves{margin:14px 0;padding:14px 16px;border:1px solid var(--ui-line,var(--line));border-radius:var(--ui-radius,16px);background:var(--ui-panel,var(--panel))}
+.play-moves h3{margin:0 0 10px;color:var(--ui-gold,var(--gold));font-size:1rem}
+.play-move-list{display:flex;flex-wrap:wrap;gap:8px 14px;max-height:132px;overflow:auto;margin:0;padding:0 22px 0 0;direction:ltr;text-align:left;font-variant-numeric:tabular-nums}
+.play-move-list li{display:flex;gap:7px;align-items:center;white-space:nowrap}
+.play-move-list .move-number{color:var(--ui-muted,var(--muted));font-size:.85em}
+.play-move-list .muted{color:var(--ui-muted,var(--muted));direction:rtl}
+@media(max-width:560px){.play-moves{padding:12px}.play-move-list{max-height:104px;gap:7px 10px}}
