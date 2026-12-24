@@ -6,9 +6,8 @@ name: preview
 # مفيش workflow_dispatch عن قصد: الورك فلو ده بيشتغل من الـpush بس،
 # عشان محدش يقدر يشغّله يدوي على main.
 on:
-  push:
-    branches-ignore: [main]
-
+  # ٢٤ ديسمبر ٢٠٢٦ — قرار المالك: صفر نشر تلقائي على كلاودفلير (يدوي بس).
+  workflow_dispatch:
 permissions:
   contents: read
 
