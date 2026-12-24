@@ -552,5 +552,7 @@
   "nav_videos": "دروس فيديو",
   "nav_arabic_version": "النسخة العربية",
   "footer_my_apps": "تطبيقاتي",
-  "footer_my_links": "كل روابطي"
+  "footer_my_links": "كل روابطي",
+  "play_move_history": "سجل النقلات",
+  "play_no_moves": "لم تبدأ أي نقلة بعد"
 }
