@@ -1,4 +1,4 @@
-/* أيقونة الألوان الموحّدة — سامي. عجلة ألوان + ١٦ سمة + حجم الخط. */
+/* أيقونة منظومة الألوان الرقمية — رمز تحكم موحّد + ١٦ سمة + تحكم بالخط. */
 (function(){
   var THEMES = [{"k": "night", "n": "أزرق ليلي", "bg": "#070d15", "a": "#4ec3ff", "g": "غامق"}, {"k": "graphite", "n": "رصاصي غامق", "bg": "#14181c", "a": "#7dc8ff", "g": "غامق"}, {"k": "plum", "n": "بنفسجي غامق", "bg": "#120d1f", "a": "#b89cff", "g": "غامق"}, {"k": "forest", "n": "أخضر غامق", "bg": "#08150f", "a": "#61d6a1", "g": "غامق"}, {"k": "sky", "n": "سماوي", "bg": "#eaf4fb", "a": "#0b5d89", "g": "فاتح"}, {"k": "cream", "n": "كريمي", "bg": "#f7f5f0", "a": "#1d5e89", "g": "فاتح"}, {"k": "mint", "n": "نعناعي", "bg": "#e9f7f1", "a": "#0e7955", "g": "فاتح"}, {"k": "rose", "n": "وردي فاتح", "bg": "#fdf0f2", "a": "#9a2a4c", "g": "فاتح"}, {"k": "ocean", "n": "محيطي", "bg": "#0b3a53", "a": "#80e3ff", "g": "ملوّن"}, {"k": "sand", "n": "رملي", "bg": "#fdf3e0", "a": "#895900", "g": "ملوّن"}, {"k": "lavender", "n": "لافندر", "bg": "#f3f0ff", "a": "#5a3eb6", "g": "ملوّن"}, {"k": "peach", "n": "خوخي", "bg": "#fff1e8", "a": "#a64912", "g": "ملوّن"}, {"k": "slate", "n": "أردوازي", "bg": "#eef1f4", "a": "#2a5a79", "g": "محايد"}, {"k": "warmgray", "n": "رمادي دافئ", "bg": "#f2f0ec", "a": "#395e79", "g": "محايد"}, {"k": "coolgray", "n": "رمادي بارد", "bg": "#eceff2", "a": "#26556e", "g": "محايد"}, {"k": "paper", "n": "ورقي", "bg": "#fbfaf7", "a": "#2f5e6a", "g": "محايد"}];
   var TICK = '<span class="sc-tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.6l3.1 3.1L13 4.9"/></svg></span>';
@@ -8,18 +8,18 @@
 
   function build(wrap){
     var btn = wrap.querySelector(".sc-btn");
-    btn.setAttribute("title", "لوحة الألوان والسمات");
+    btn.setAttribute("title", "منظومة الألوان الرقمية الذكية");
     btn.setAttribute("aria-label", "فتح منظومة الألوان الرقمية");
     btn.setAttribute("aria-haspopup", "dialog");
     btn.setAttribute("aria-expanded", "false");
     if (btn.dataset.built) { sync(wrap); return; }
     var _lk = document.querySelector('link[rel="apple-touch-icon"]');
     var ICON = wrap.getAttribute("data-icon") || (_lk && _lk.getAttribute("href")) || "";
-    btn.innerHTML = '<svg class="sc-wheel-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="4" y="5" width="32" height="30" rx="9" fill="#102b3d" stroke="#35c8f4" stroke-width="1.5"/><path d="M11 14h18M11 20h18M11 26h18" stroke="#d8eff8" stroke-width="2" stroke-linecap="round"/><circle cx="17" cy="14" r="3.2" fill="#f4c95d" stroke="#102b3d" stroke-width="1.2"/><circle cx="25" cy="20" r="3.2" fill="#54dfd2" stroke="#102b3d" stroke-width="1.2"/><circle cx="15" cy="26" r="3.2" fill="#59bdf4" stroke="#102b3d" stroke-width="1.2"/><path d="M29 8.5l.8 1.7 1.7.8-1.7.8-.8 1.7-.8-1.7-1.7-.8 1.7-.8z" fill="#f4c65d"/></svg>';
+    btn.innerHTML = '<svg class="sc-wheel-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="4" y="4" width="32" height="32" rx="10" fill="#0c2638" stroke="#35c8f4" stroke-width="1.5"/><path d="M11 13h18M11 20h18M11 27h18" stroke="#8feaff" stroke-width="2.2" stroke-linecap="round"/><path d="M17 10v6M25 17v6M15 24v6" stroke="#f1c86b" stroke-width="2.4" stroke-linecap="round"/><circle cx="17" cy="13" r="2.4" fill="#f1c86b"/><circle cx="25" cy="20" r="2.4" fill="#f1c86b"/><circle cx="15" cy="27" r="2.4" fill="#f1c86b"/></svg>';
     var menu = document.createElement("div");
     menu.className = "sc-menu"; menu.hidden = true;
-    menu.setAttribute("role","dialog"); menu.setAttribute("aria-label","منظومة ألوان الموقع");
-    menu.innerHTML = '<div class="sc-menu-head"><span class="sc-menu-mark" aria-hidden="true">◈</span><span><b>منظومة ألوان الموقع</b><small>سمات رقمية متناسقة — ١٦ اختيارًا</small></span></div>';
+    menu.setAttribute("role","dialog"); menu.setAttribute("aria-label","منظومة الألوان الرقمية الذكية");
+    menu.innerHTML = '<div class="sc-menu-head"><span class="sc-menu-mark" aria-hidden="true">◈</span><span><b>منظومة ألوان الموقع</b><small>لوحات متناسقة بإضاءة رقمية — ١٦ سمة</small></span></div>';
     wrap._scMenu = menu;
     var grid = document.createElement("div"); grid.className = "sc-grid";
     THEMES.forEach(function(t){
