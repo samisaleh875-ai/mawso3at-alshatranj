@@ -284,6 +284,7 @@
         </div>
         <div class="panel">
           <p id="playStatus" class="status info" role="status" aria-live="polite" data-i18n="play_loading">جارٍ تحميل المحرك…</p>
+          <section id="playResult" class="play-result panel" hidden aria-live="polite" aria-labelledby="playResultTitle"><h3 id="playResultTitle" data-i18n="play_result_title">ملخص المباراة</h3><p id="playResultOutcome"></p><div><span data-i18n="play_result_moves">عدد النقلات</span>: <b id="playResultMoves">0</b></div></section>
           <section class="play-moves panel" aria-labelledby="playMovesTitle"><h3 id="playMovesTitle" data-i18n="play_move_history">سجل النقلات</h3><ol id="playMoveList" class="play-move-list" aria-live="polite" aria-relevant="additions text"><li class="muted" data-i18n="play_no_moves">لم تبدأ أي نقلة بعد</li></ol></section>
           <div class="rowbtns">
             <button class="btn btn-ghost" type="button" id="playNew" data-i18n="play_new">لعبة جديدة</button>
