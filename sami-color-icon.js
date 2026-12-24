@@ -15,13 +15,6 @@
     if (btn.dataset.built) { sync(wrap); return; }
     var _lk = document.querySelector('link[rel="apple-touch-icon"]');
     var ICON = wrap.getAttribute("data-icon") || (_lk && _lk.getAttribute("href")) || "";
-    var colors = ["#f04467","#f47a36","#f5c542","#a9c83c","#36b77b","#22a9a7","#319bd5","#536bd5","#805bd0","#b34db9","#d94e91","#e65a68"];
-    var slices = colors.map(function(color, i){
-      var a1 = (i * 30 - 90) * Math.PI / 180, a2 = ((i + 1) * 30 - 90) * Math.PI / 180;
-      var x1 = 20 + 17 * Math.cos(a1), y1 = 20 + 17 * Math.sin(a1);
-      var x2 = 20 + 17 * Math.cos(a2), y2 = 20 + 17 * Math.sin(a2);
-      return '<path fill="' + color + '" d="M20 20L' + x1.toFixed(3) + ' ' + y1.toFixed(3) + 'A17 17 0 0 1 ' + x2.toFixed(3) + ' ' + y2.toFixed(3) + 'Z"/>';
-    }).join("");
     btn.innerHTML = '<svg class="sc-wheel-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="4" y="5" width="32" height="30" rx="9" fill="#102b3d" stroke="#35c8f4" stroke-width="1.5"/><path d="M11 14h18M11 20h18M11 26h18" stroke="#d8eff8" stroke-width="2" stroke-linecap="round"/><circle cx="17" cy="14" r="3.2" fill="#f4c95d" stroke="#102b3d" stroke-width="1.2"/><circle cx="25" cy="20" r="3.2" fill="#54dfd2" stroke="#102b3d" stroke-width="1.2"/><circle cx="15" cy="26" r="3.2" fill="#59bdf4" stroke="#102b3d" stroke-width="1.2"/><path d="M29 8.5l.8 1.7 1.7.8-1.7.8-.8 1.7-.8-1.7-1.7-.8 1.7-.8z" fill="#f4c65d"/></svg>';
     var menu = document.createElement("div");
     menu.className = "sc-menu"; menu.hidden = true;
