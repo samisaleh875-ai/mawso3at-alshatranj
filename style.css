@@ -1668,3 +1668,8 @@ body[data-page="openings"] .op-kid:focus-visible{
 @media(prefers-reduced-motion:reduce){
   body[data-page="openings"] .op-item{transition:none}
 }
+
+/* Accessible keyboard focus for the live game board. */
+#playBoard:focus-visible{outline:3px solid var(--ui-cyan,#35c8f4);outline-offset:5px}
+#playBoard .sq:focus-visible{z-index:4;outline:3px solid var(--ui-gold,#d7b45a);outline-offset:-4px}
+@media(prefers-reduced-motion:reduce){#playBoard .sq{scroll-behavior:auto}}
