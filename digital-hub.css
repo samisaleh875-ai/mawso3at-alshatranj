@@ -240,3 +240,10 @@ html[data-theme="light"] .dh-bottom{color:#56778a}
  .dh-console:after{animation:none}
  .dh-card,.dh-tab,.dh-board .dh-square{transition:none}
 }
+
+/* Mini-board control: truthful, keyboard-operable orientation toggle. */
+.dh-board{cursor:pointer;transition:transform .22s ease,box-shadow .22s ease}
+.dh-board:focus-visible{outline:3px solid var(--arena-cyan,#53dcf5);outline-offset:5px}
+.dh-board.is-flipped{transform:rotate(180deg)}
+.dh-board.is-flipped .dh-square.is-piece{transform:rotate(180deg)}
+@media(prefers-reduced-motion:reduce){.dh-board{transition:none}}
