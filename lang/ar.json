@@ -554,5 +554,7 @@
   "footer_my_apps": "تطبيقاتي",
   "footer_my_links": "كل روابطي",
   "play_move_history": "سجل النقلات",
-  "play_no_moves": "لم تبدأ أي نقلة بعد"
+  "play_no_moves": "لم تبدأ أي نقلة بعد",
+  "play_result_title": "ملخص المباراة",
+  "play_result_moves": "عدد النقلات"
 }
