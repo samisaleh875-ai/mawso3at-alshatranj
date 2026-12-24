@@ -1,5 +1,5 @@
 import { json, fail, readJson, clean, randCode } from '../../_lib/util.js';
-import { rateLimit, rateLimitResponse } from '../_lib/rateLimit.js';
+import { rateLimit, rateLimitResponse } from '../../_lib/rateLimit.js';
 import { getJson, putJson, bump } from '../../_lib/store.js';
 
 export const onRequest = async function (ctx) {
