@@ -1682,3 +1682,13 @@ body[data-page="openings"] .op-kid:focus-visible{
 .play-move-list .move-number{color:var(--ui-muted,var(--muted));font-size:.85em}
 .play-move-list .muted{color:var(--ui-muted,var(--muted));direction:rtl}
 @media(max-width:560px){.play-moves{padding:12px}.play-move-list{max-height:104px;gap:7px 10px}}
+
+/* Post-game result summary. */
+.play-result{margin:14px 0;padding:14px 16px;border:1px solid var(--ui-line,var(--line));border-radius:var(--ui-radius,16px);background:linear-gradient(135deg,var(--ui-panel,var(--panel)),color-mix(in srgb,var(--ui-panel,var(--panel)) 88%,var(--ui-gold,#d7b45a) 12%))}
+.play-result h3{margin:0 0 8px;color:var(--ui-gold,var(--gold))}
+.play-result p{margin:0 0 8px;font-weight:750}
+.play-result p[data-outcome="win"]{color:var(--ui-success,#38c99a)}
+.play-result p[data-outcome="loss"]{color:var(--ui-danger,#ef7777)}
+.play-result p[data-outcome="draw"]{color:var(--ui-muted,var(--muted))}
+.play-result div{font-size:.92rem;color:var(--ui-muted,var(--muted))}
+.play-result b{color:var(--ui-ink,var(--ink));font-variant-numeric:tabular-nums}
