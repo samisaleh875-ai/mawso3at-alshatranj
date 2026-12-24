@@ -423,6 +423,33 @@
     }
   });
 
+  /* Keyboard operation for the live game board: arrows move by visible squares; Enter/Space selects. */
+  boardEl.setAttribute('tabindex', '0');
+  boardEl.setAttribute('aria-label', 'لوحة الشطرنج. استخدم الأسهم للتنقل بين المربعات، ثم Enter أو المسافة للاختيار.');
+  boardEl.addEventListener('keydown', function (e) {
+    var keys = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Enter', ' '];
+    if (keys.indexOf(e.key) < 0) return;
+    var cells = Array.prototype.slice.call(boardEl.querySelectorAll('.sq'));
+    if (!cells.length) return;
+    var active = e.target && e.target.closest ? e.target.closest('.sq') : null;
+    var at = active ? cells.indexOf(active) : -1;
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      if (active) active.click();
+      else cells[S.human === 'w' ? 60 : 3].focus();
+      return;
+    }
+    if (at < 0) at = S.human === 'w' ? 60 : 3;
+    var row = Math.floor(at / 8), col = at % 8;
+    if (e.key === 'ArrowUp') row--;
+    if (e.key === 'ArrowDown') row++;
+    if (e.key === 'ArrowLeft') col--;
+    if (e.key === 'ArrowRight') col++;
+    if (row < 0 || row > 7 || col < 0 || col > 7) return;
+    e.preventDefault();
+    cells[row * 8 + col].focus();
+  });
+
   /* ---------- clock ---------- */
   setInterval(function () {
     if (S.over || !S.started) { renderClocks(); return; }
