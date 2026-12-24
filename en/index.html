@@ -278,6 +278,8 @@
         </div>
         <div class="panel">
           <p id="playStatus" class="status info" role="status" aria-live="polite"></p>
+          <section id="playResult" class="play-result panel" hidden aria-live="polite" aria-labelledby="playResultTitle"><h3 id="playResultTitle" data-i18n="play_result_title">Game summary</h3><p id="playResultOutcome"></p><div><span data-i18n="play_result_moves">Moves played</span>: <b id="playResultMoves">0</b></div></section>
+          <section class="play-moves panel" aria-labelledby="playMovesTitle"><h3 id="playMovesTitle" data-i18n="play_move_history">Move history</h3><ol id="playMoveList" class="play-move-list" aria-live="polite" aria-relevant="additions text"><li class="muted" data-i18n="play_no_moves">No moves yet</li></ol></section>
           <div class="rowbtns">
             <button class="btn btn-ghost" type="button" id="playNew" data-i18n="play_new">New game</button>
             <button class="btn btn-ghost" type="button" id="playUndo" data-i18n="play_undo">Undo</button>
@@ -467,7 +469,7 @@
 <script src="/daily.js"></script>
 <script src="/dailymove-data.js"></script>
 <script src="/dailymove.js?v=4"></script>
-<script src="/play.js?v=13"></script>
+<script src="/play.js?v=14"></script>
 <script src="/busy.js?v=2"></script>
 <script src="/app.js?v=67"></script><script src="/pagelang.js?v=21"></script>
 
