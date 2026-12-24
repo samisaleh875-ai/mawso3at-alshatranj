@@ -67,6 +67,33 @@ jobs:
             --branch "$BRANCH" \
             --commit-dirty=true 2>&1 | tee preview.log
 
-          URL="https://${BRANCH}.${PROJECT}.pages.dev"
+          # الرابط من مخرجات wrangler نفسها، مش من تركيب الاسم:
+          # كلاودفلير بتقصّر اسم رابط الفرع لـ٢٨ حرف، فالاسم الكامل بيدي لينك ميّت.
+          CLEAN="$(sed -e 's/\x1b\[[0-9;]*m//g' preview.log)"
+          DEPLOY_URL="$(printf '%s\n' "$CLEAN" | grep -oE 'https://[A-Za-z0-9._-]+\.pages\.dev' | head -1 || true)"
+          ALIAS_URL="$(printf '%s\n' "$CLEAN" | sed -n 's/.*[Dd]eployment alias URL: *\(https[^ ]*\).*/\1/p' | head -1 || true)"
+          URL="${ALIAS_URL:-$DEPLOY_URL}"
+          if [ -z "$URL" ]; then
+            echo "::error::مش لاقي رابط المعاينة في مخرجات wrangler."
+            exit 1
+          fi
+          echo "رابط المعاينة من wrangler: $URL"
+
+          # ما نعلنش رابط إلا لو بيفتح فعلاً.
+          CODE=000
+          for i in $(seq 1 15); do
+            CODE="$(curl -s -o /dev/null -w '%{http_code}' -m 10 "$URL" || true)"
+            [ "$CODE" = "200" ] && break
+            sleep 3
+          done
+          if [ "$CODE" != "200" ] && [ -n "$DEPLOY_URL" ] && [ "$URL" != "$DEPLOY_URL" ]; then
+            CODE2="$(curl -s -o /dev/null -w '%{http_code}' -m 10 "$DEPLOY_URL" || true)"
+            if [ "$CODE2" = "200" ]; then URL="$DEPLOY_URL"; CODE=200; fi
+          fi
+          if [ "$CODE" != "200" ]; then
+            echo "::error::رابط المعاينة $URL مش بيرجّع ٢٠٠ (آخر رد: $CODE)."
+            exit 1
+          fi
+
           echo "PREVIEW_URL=$URL" >> "$GITHUB_STEP_SUMMARY"
-          echo "معاينة الفرع: $URL"
+          echo "معاينة الفرع: $URL (رد: $CODE)"
