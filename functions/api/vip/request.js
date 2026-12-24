@@ -1,9 +1,12 @@
 import { json, fail, readJson, clean, randCode } from '../../_lib/util.js';
+import { rateLimit, rateLimitResponse } from '../../_lib/rateLimit.js';
 import { getJson, putJson, bump } from '../../_lib/store.js';
 
 export const onRequest = async function (ctx) {
   const { request, env } = ctx;
   if (request.method !== 'POST') return fail('method', 'POST only', 405);
+  const throttle = await rateLimit(ctx, 'vip-request', 5, 3600);
+  if (!throttle.allowed) return rateLimitResponse(throttle);
   const b = await readJson(request);
   const phone = String(b.phone || '').replace(/[^\d]/g, '');
   if (!/^01[0125]\d{8}$/.test(phone)) return fail('phone', 'اكتب رقم موبايل مصري صحيح (11 رقم).');
