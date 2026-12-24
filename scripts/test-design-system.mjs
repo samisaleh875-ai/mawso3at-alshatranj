@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-const css=fs.readFileSync('style.css','utf8'),palette=fs.readFileSync('sami-color-icon.js','utf8'),paletteCss=fs.readFileSync('sami-color-icon.css','utf8'),colorBridge=fs.readFileSync('sami-colors.js','utf8'),sw=fs.readFileSync('sw.js','utf8'),version=JSON.parse(fs.readFileSync('version.json','utf8')).version,html=fs.readFileSync('index.html','utf8');
+const css=fs.readFileSync('style.css','utf8'),palette=fs.readFileSync('sami-color-icon.js','utf8'),paletteCss=fs.readFileSync('sami-color-icon.css','utf8'),colorBridge=fs.readFileSync('sami-colors.js','utf8'),sw=fs.readFileSync('sw.js','utf8'),version=JSON.parse(fs.readFileSync('version.json','utf8')).version,html=fs.readFileSync('index.html','utf8'),en=fs.readFileSync('en/index.html','utf8'),es=fs.readFileSync('es/index.html','utf8');
 for(const token of ['--ui-cyan','--ui-teal','--ui-gold','--ui-radius','--ui-focus','--ui-bg','--ui-panel','--ui-muted'])assert.ok(css.includes(token),'missing design token '+token);
 for(const selector of ['html[data-theme="dark"]','html[data-theme="light"]','html[data-jqt="olive"]','html[data-jqt="rose"]','body :where(.card,.panel,.tool-card','body :where(input,select,textarea)','body :where(.board-square.light)','body :where(.board-square.dark)','.dh-console','.dh-board','.dh-card:hover','prefers-reduced-motion'])assert.ok(css.includes(selector),'missing design rule '+selector);
 for(const theme of ['bronze','gold','emerald','sky','sand','olive','rose','amber','turquoise','navy','violet','charcoal','night'])assert.ok(css.includes('html[data-jqt="'+theme+'"]'),'palette token missing for '+theme);
@@ -15,6 +15,6 @@ assert.ok(paletteCss.includes('.sc-menu-head')&&paletteCss.includes('position:fi
 const swVersion=(sw.match(/var VERSION = '([^']+)'/)||[])[1];assert.equal(swVersion,version,'service worker and app version must match');
 for(const asset of ['/sami-colors.js','/sami-color-icon.js','/digital-hub.js','/digital-hub.css'])assert.ok(sw.includes("'"+asset+"'"),'offline shell missing '+asset);
 assert.ok(sw.includes("url.pathname.indexOf('/api/') === 0")&&sw.includes("url.pathname.indexOf('/enter/') === 0"),'private API and entry routes remain uncached');
-assert.ok(html.includes('sami-color-icon.js?v=8')&&html.includes('sami-color-icon.css?v=7'),'homepage palette assets use refreshed versions');
+for(const [locale,page] of [['Arabic',html],['English',en],['Spanish',es]]){assert.ok(page.includes('sami-colors.js?v=99')&&page.includes('sami-color-icon.js?v=8')&&page.includes('sami-color-icon.css?v=7'),locale+' homepage must load the same live digital palette assets');}
 assert.ok(html.includes('class="lang-icon"')&&css.includes('.lang-icon svg'),'language selector must use a scalable digital globe icon');
 console.log('Digital design system and offline shell tests passed.');
