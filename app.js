@@ -378,12 +378,14 @@
       } catch (e) {}
       return byClock();
     }
-    function paint(mode) {
+    function paint(mode, persist) {
       mode = mode === 'dark' ? 'dark' : 'light';
       root.setAttribute('data-theme', mode);
       root.setAttribute('data-color-mode', mode);
-      /* sami-a11y owns persisted appearance; notify it instead of maintaining a competing key. */
-      document.dispatchEvent(new CustomEvent('sami:appearance-change', { detail: { appearance: mode } }));
+      /* sami-a11y owns persisted appearance. بنبلّغه بس لما المستخدم يختار بنفسه؛
+         الوضع الافتراضي (حسب الساعة) ما بيتحفظش، عشان الموقع يفضل يتبع الساعة
+         لحد ما الزائر يضغط الزر. */
+      if (persist) document.dispatchEvent(new CustomEvent('sami:appearance-change', { detail: { appearance: mode } }));
       var btn = document.getElementById('shThemeToggle');
       if (btn) {
         var dark = mode === 'dark';
@@ -403,13 +405,13 @@
       btn.className = 'themebtn sh-theme-toggle';
       btn.addEventListener('click', function () {
         var current = root.getAttribute('data-color-mode') || readMode();
-        paint(current === 'dark' ? 'light' : 'dark');
+        paint(current === 'dark' ? 'light' : 'dark', true);
       });
       var colorWrap = wrap.querySelector('.sc-wrap');
       if (colorWrap) wrap.insertBefore(btn, colorWrap);
       else wrap.appendChild(btn);
     }
-    paint(readMode());
+    paint(readMode(), false);
     document.addEventListener('sami:appearance', function (event) {
       var mode = event && event.detail && event.detail.appearance;
       if (mode === 'light' || mode === 'dark') paintButton(mode);
