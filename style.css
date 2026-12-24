@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap");
 /* شطرنج سامي — site styles. No external fonts, no trackers. */
 :root{
   --bg:#0a171d; --bg2:#0e2129; --panel:#122b34; --panel2:#16323d;
@@ -1573,3 +1574,18 @@ html[data-jqt][data-theme] body :where(.board-square.light){background:color-mix
 html[data-jqt][data-theme] body :where(.board-square.dark){background:color-mix(in srgb,var(--ui-bg) 82%,var(--ui-cyan) 18%)}
 html[data-jqt][data-theme] body :where(.board-square){border-color:color-mix(in srgb,var(--ui-cyan) 12%,transparent)}
 @media(prefers-reduced-motion:reduce){html[data-jqt][data-theme] body *{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* Digital Arena typography system — consistent Arabic and Latin hierarchy across the encyclopedia. */
+:root{--font-ar:"IBM Plex Sans Arabic","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;--font-latin:Inter,"Segoe UI",Roboto,Arial,sans-serif;--type-body:1rem;--type-leading:1.78;--type-heading:1.12;}
+html{font-synthesis:none;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;}
+body{font-family:var(--font-ar);font-size:clamp(1rem,1.8vw,1.08rem);line-height:var(--type-leading);font-weight:400;letter-spacing:0;}
+html[dir="ltr"] body{font-family:var(--font-latin),var(--font-ar);line-height:1.68;}
+h1,h2,h3,h4,h5,h6,.brand,.navg-b,.btn,.button,.section-title,.card-title{font-family:var(--font-ar);font-weight:700;letter-spacing:-.018em;text-wrap:pretty;}
+h1{font-size:clamp(1.8rem,4.8vw,2.75rem);line-height:1.28;}
+h2{font-size:clamp(1.4rem,3.6vw,2rem);line-height:1.38;}
+h3{font-size:clamp(1.12rem,2.5vw,1.42rem);line-height:1.45;}
+button,input,select,textarea{font:inherit;}
+:where(p,li,label,.description,.muted,.small){text-wrap:pretty;}
+@media(max-width:600px){body{font-size:1rem;line-height:1.82}h1{line-height:1.34}h2{line-height:1.42}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
