@@ -6,10 +6,8 @@ name: deploy
 # لو الفحص فشل: الـworkflow يفشل، مفيش نشر، واللي شغال يفضل زي ما هو.
 
 on:
-  push:
-    branches: [main]
+  # ٢٤ ديسمبر ٢٠٢٦ — قرار المالك: صفر نشر تلقائي على كلاودفلير (يدوي بس).
   workflow_dispatch:
-
 permissions:
   contents: read
 
