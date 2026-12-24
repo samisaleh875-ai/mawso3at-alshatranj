@@ -10,6 +10,31 @@ var panels=Array.prototype.slice.call(root.querySelectorAll('[data-dh-panel]'));
 var linkRevision=0;
 var timer=0;
 
+function buildMiniBoard(){
+ var board=root.querySelector('[data-dh-mini-board]');
+ if(!board||board.dataset.built==='1')return;
+ var rows=[
+  ['♜','♞','♝','♛','♚','♝','♞','♜'],
+  ['♟','♟','♟','♟','♟','♟','♟','♟'],
+  ['','','','','','','',''],
+  ['','','','','','','',''],
+  ['','','','','','','',''],
+  ['','','','','','','',''],
+  ['♙','♙','♙','♙','♙','♙','♙','♙'],
+  ['♖','♘','♗','♕','♔','♗','♘','♖']
+ ];
+ var fragment=document.createDocumentFragment();
+ rows.forEach(function(row,r){
+  row.forEach(function(piece,c){
+   var square=document.createElement('span');
+   square.className='dh-square '+((r+c)%2===0?'is-light':'is-dark')+(piece?' is-piece':' is-empty');
+   square.textContent=piece;
+   fragment.appendChild(square);
+  });
+ });
+ board.appendChild(fragment);
+ board.dataset.built='1';
+}
 function currentLanguage(){
  var code=(window.getLang&&window.getLang())||document.documentElement.lang||'ar';
  return /^(ar|en|es)$/.test(code)?code:'ar';
@@ -79,6 +104,7 @@ tabs.forEach(function(button,index){
   activate(tabs[next].getAttribute('data-dh-tab'),true);
  });
 });
+buildMiniBoard();
 activate('play',false);
 localizeLinks();
 startClock();
