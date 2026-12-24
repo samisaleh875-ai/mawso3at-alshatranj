@@ -46,8 +46,16 @@ export async function getRaw(env, key) {
   const db = d1(env);
   if (db) {
     await ensure(db);
-    const row = await db.prepare('SELECT v FROM kv WHERE k = ?1').bind(ns(env) + key).first();
-    return row ? row.v : null;
+    const fullKey = ns(env) + key;
+    const row = await db.prepare('SELECT v, exp FROM kv WHERE k = ?1').bind(fullKey).first();
+    if (!row) return null;
+    if (row.exp !== null && row.exp !== undefined && Number(row.exp) <= Date.now()) {
+      /* Conditional cleanup avoids deleting a value refreshed by a concurrent request. */
+      await db.prepare('DELETE FROM kv WHERE k = ?1 AND exp = ?2 AND v = ?3')
+        .bind(fullKey, row.exp, row.v).run();
+      return null;
+    }
+    return row.v;
   }
   const k = kv(env);
   if (k) return await k.get(ns(env) + key);
@@ -107,10 +115,18 @@ export async function bump(env, key, by, ttlSeconds) {
   const db = d1(env);
   if (db) {
     await ensure(db);
+    const fullKey = ns(env) + key;
     try {
+      /* D1 does not expire rows automatically: remove an expired counter before incrementing it. */
+      await db.prepare('DELETE FROM kv WHERE k = ?1 AND exp IS NOT NULL AND exp <= ?2')
+        .bind(fullKey, Date.now()).run();
       const row = await db.prepare(
-        'INSERT INTO kv (k, v, exp) VALUES (?1, ?2, ?3) ON CONFLICT(k) DO UPDATE SET v = CAST(CAST(kv.v AS INTEGER) + ?2 AS TEXT) RETURNING v'
-      ).bind(ns(env) + key, String(step), exp).first();
+        'INSERT INTO kv (k, v, exp) VALUES (?1, ?2, ?3) ' +
+        'ON CONFLICT(k) DO UPDATE SET ' +
+        'v = CAST(CAST(kv.v AS INTEGER) + ?2 AS TEXT), ' +
+        'exp = CASE WHEN excluded.exp IS NOT NULL THEN excluded.exp ELSE kv.exp END ' +
+        'RETURNING v'
+      ).bind(fullKey, String(step), exp).first();
       if (row && row.v !== undefined && row.v !== null) return Number(row.v) || 0;
     } catch (e) { /* fall through to read+write */ }
   }
@@ -144,7 +160,11 @@ export async function getJsonMany(env, keys) {
     const ph = keys.map(function (_, i) { return '?' + (i + 1); }).join(',');
     try {
       const pre = ns(env);
-      const res = await db.prepare('SELECT k, v FROM kv WHERE k IN (' + ph + ')').bind.apply(null, keys.map(function (k) { return pre + k; })).all();
+      const args = keys.map(function (k) { return pre + k; });
+      args.push(Date.now());
+      const res = await db.prepare(
+        'SELECT k, v FROM kv WHERE k IN (' + ph + ') AND (exp IS NULL OR exp > ?' + (keys.length + 1) + ')'
+      ).bind.apply(null, args).all();
       (res.results || []).forEach(function (r) { out[r.k.slice(pre.length)] = r.v; });
       return out;
     } catch (e) { /* fall back to one read at a time */ }
