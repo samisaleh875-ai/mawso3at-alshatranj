@@ -8,7 +8,7 @@ var lastDateKey='';
 var tabs=Array.prototype.slice.call(root.querySelectorAll('[data-dh-tab]'));
 var panels=Array.prototype.slice.call(root.querySelectorAll('[data-dh-panel]'));
 var linkRevision=0;
-var timer=0;
+var timer=0;\nvar signalTimer=0;
 
 function buildMiniBoard(){
  var board=root.querySelector('[data-dh-mini-board]');
