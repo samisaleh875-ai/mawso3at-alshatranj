@@ -3,7 +3,7 @@
   var THEMES = [{"k": "night", "n": "أزرق ليلي", "bg": "#070d15", "a": "#4ec3ff", "g": "غامق"}, {"k": "graphite", "n": "رصاصي غامق", "bg": "#14181c", "a": "#7dc8ff", "g": "غامق"}, {"k": "plum", "n": "بنفسجي غامق", "bg": "#120d1f", "a": "#b89cff", "g": "غامق"}, {"k": "forest", "n": "أخضر غامق", "bg": "#08150f", "a": "#61d6a1", "g": "غامق"}, {"k": "sky", "n": "سماوي", "bg": "#eaf4fb", "a": "#0b5d89", "g": "فاتح"}, {"k": "cream", "n": "كريمي", "bg": "#f7f5f0", "a": "#1d5e89", "g": "فاتح"}, {"k": "mint", "n": "نعناعي", "bg": "#e9f7f1", "a": "#0e7955", "g": "فاتح"}, {"k": "rose", "n": "وردي فاتح", "bg": "#fdf0f2", "a": "#9a2a4c", "g": "فاتح"}, {"k": "ocean", "n": "محيطي", "bg": "#0b3a53", "a": "#80e3ff", "g": "ملوّن"}, {"k": "sand", "n": "رملي", "bg": "#fdf3e0", "a": "#895900", "g": "ملوّن"}, {"k": "lavender", "n": "لافندر", "bg": "#f3f0ff", "a": "#5a3eb6", "g": "ملوّن"}, {"k": "peach", "n": "خوخي", "bg": "#fff1e8", "a": "#a64912", "g": "ملوّن"}, {"k": "slate", "n": "أردوازي", "bg": "#eef1f4", "a": "#2a5a79", "g": "محايد"}, {"k": "warmgray", "n": "رمادي دافئ", "bg": "#f2f0ec", "a": "#395e79", "g": "محايد"}, {"k": "coolgray", "n": "رمادي بارد", "bg": "#eceff2", "a": "#26556e", "g": "محايد"}, {"k": "paper", "n": "ورقي", "bg": "#fbfaf7", "a": "#2f5e6a", "g": "محايد"}];
   var TICK = '<span class="sc-tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.6l3.1 3.1L13 4.9"/></svg></span>';
 
-  function get(){ try{ return localStorage.getItem("sami:theme") || "sky"; }catch(e){ return "sky"; } }
+  function get(){ try{ return localStorage.getItem("sami:theme") || "ocean"; }catch(e){ return "ocean"; } }
   function set(t){ try{ localStorage.setItem("sami:theme", t); }catch(e){} }
 
   function build(wrap){
@@ -20,9 +20,13 @@
       var x2 = 20 + 17 * Math.cos(a2), y2 = 20 + 17 * Math.sin(a2);
       return '<path fill="' + color + '" d="M20 20L' + x1.toFixed(3) + ' ' + y1.toFixed(3) + 'A17 17 0 0 1 ' + x2.toFixed(3) + ' ' + y2.toFixed(3) + 'Z"/>';
     }).join("");
-    btn.innerHTML = '<svg class="sc-wheel-icon" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#101b2b"/>' + slices + '<circle cx="20" cy="20" r="7.2" fill="#f8fbff" stroke="#18283a" stroke-width="1.2"/><circle cx="20" cy="20" r="3.2" fill="#dce8f2"/><circle cx="20" cy="20" r="18" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.1"/></svg>';
+    btn.innerHTML = '<svg class="sc-wheel-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="4" y="5" width="32" height="30" rx="9" fill="#102b3d" stroke="#35c8f4" stroke-width="1.5"/><path d="M11 14h18M11 20h18M11 26h18" stroke="#d8eff8" stroke-width="2" stroke-linecap="round"/><circle cx="17" cy="14" r="3.2" fill="#f4c95d" stroke="#102b3d" stroke-width="1.2"/><circle cx="25" cy="20" r="3.2" fill="#54dfd2" stroke="#102b3d" stroke-width="1.2"/><circle cx="15" cy="26" r="3.2" fill="#59bdf4" stroke="#102b3d" stroke-width="1.2"/><path d="M29 8.5l.8 1.7 1.7.8-1.7.8-.8 1.7-.8-1.7-1.7-.8 1.7-.8z" fill="#f4c95d"/></svg>';
     var menu = document.createElement("div");
     menu.className = "sc-menu"; menu.hidden = true;
+    menu.setAttribute("role","dialog"); menu.setAttribute("aria-label","منظومة ألوان الموقع");
+    var heading = document.createElement("div"); heading.className = "sc-menu-head";
+    heading.innerHTML = '<span class="sc-menu-mark" aria-hidden="true">◈</span><span><b>منظومة ألوان الموقع</b><small>اختر الهوية الرقمية المناسبة</small></span>';
+    menu.appendChild(heading);
     var grid = document.createElement("div"); grid.className = "sc-grid";
     THEMES.forEach(function(t){
       var b = document.createElement("button");
@@ -78,15 +82,19 @@
     sync(wrap);
   }
   function open(w){
-    w.dataset.open="1"; w.removeAttribute("data-up");
-    var m=w.querySelector(".sc-menu"); m.hidden=false; m.style.maxHeight="";
-    w.querySelector(".sc-btn").setAttribute("aria-expanded","true");
-    /* ٢٣ ديسمبر: القايمة تفضل جوّه الشاشة — تحت الزر، ولو مفيش مساحة تحت تفتح فوق بحد أقصى */
+    w.dataset.open="1";
+    var m=w.querySelector(".sc-menu"), btn=w.querySelector(".sc-btn");
+    m.hidden=false; m.style.maxHeight="";
+    btn.setAttribute("aria-expanded","true");
     try{
-      var r=w.getBoundingClientRect();
-      var below=window.innerHeight-r.bottom-14, above=r.top-14, need=m.offsetHeight;
-      if(below<need && above>below){ w.setAttribute("data-up","1"); m.style.maxHeight=Math.max(160,Math.min(420,above))+"px"; }
-      else { m.style.maxHeight=Math.max(160,Math.min(420,below))+"px"; }
+      var r=btn.getBoundingClientRect(), vw=document.documentElement.clientWidth, vh=window.innerHeight;
+      var width=Math.min(292,Math.max(240,vw-20));
+      var left=Math.max(10,Math.min(vw-width-10,r.right-width));
+      var below=vh-r.bottom-12, above=r.top-12, estimated=Math.min(m.scrollHeight,Math.floor(vh*.62));
+      var top=(below>=Math.min(estimated,250)||below>=above)?r.bottom+8:Math.max(10,r.top-Math.min(estimated,above)-8);
+      top=Math.max(10,Math.min(top,vh-Math.min(estimated,250)-10));
+      m.style.position="fixed";m.style.left=left+"px";m.style.right="auto";m.style.top=top+"px";m.style.bottom="auto";
+      m.style.width=width+"px";m.style.maxHeight=Math.max(190,Math.min(Math.floor(vh*.62),vh-top-12))+"px";
     }catch(e){}
   }
   function close(w){ w.dataset.open="0"; w.querySelector(".sc-menu").hidden=true; w.querySelector(".sc-btn").setAttribute("aria-expanded","false"); }
