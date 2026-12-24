@@ -50,7 +50,7 @@ function localizeLinks(){
   }).catch(function(){});
  });
  Array.prototype.forEach.call(root.querySelectorAll('[data-dh-lab]'),function(link){
-  link.href='/vip-lab.html'+(code==='ar'?'':'?lang='+encodeURIComponent(code));
+  link.href='/vip-lab'+(code==='ar'?'':'?lang='+encodeURIComponent(code));
  });
 }
 function activate(key,focus){
