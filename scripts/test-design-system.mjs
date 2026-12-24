@@ -8,7 +8,7 @@ assert.ok(app.includes("root.setAttribute('data-theme', mode)")&&app.includes("r
 assert.ok(app.includes("localStorage.getItem('sami.a11y.v2')")&&app.includes('function byClock()'),'appearance preference and automatic day/night fallback must remain available');
 assert.ok(colorBridge.includes("document.addEventListener('sami:theme'")&&colorBridge.includes("localStorage.getItem('sami:theme')"),'digital palette selector must bridge and restore saved palette');
 assert.ok(colorBridge.includes('var SITE_WIDE_THEME_LAYER')&&colorBridge.includes('MODE + SITE_WIDE_THEME_LAYER'),'live theme bridge must override legacy mode layer');
-for(const token of ['body :where(input,select,textarea)', '.modal,.dialog,.drawer,.settings-panel','.btn-primary,.btn-gold','.board-square.light','.board-square.dark','prefers-reduced-motion'])assert.ok(colorBridge.includes(token),'live palette layer missing '+token);
+for(const token of ['body :where(input,select,textarea,.form-control)', '.modal,.dialog,.drawer,.settings-panel','.btn-primary,.btn-gold','.board-square.light','.board-square.dark','prefers-reduced-motion'])assert.ok(colorBridge.includes(token),'live palette layer missing '+token);
 assert.ok(css.includes('grid-template-areas:"top top" "clock board" "date board"'),'clock and mini-board must not overlap');
 assert.equal((palette.match(/\{"k":/g)||[]).length,16,'digital palette selector must expose all sixteen themes');
 assert.ok(palette.includes('|| "ocean"')&&palette.includes('return "ocean"'),'new users default to ocean palette');
