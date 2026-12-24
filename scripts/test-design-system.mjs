@@ -68,4 +68,6 @@ assert.ok(html.includes('engine.js?v=4') && html.includes('play.js?v=13'), 'home
 assert.ok(html.includes('id="playMoveList"') && play.includes('function renderMoveList()') && play.includes('renderMoveList();') && play.includes("T('play_no_moves')"), 'live move history must render and synchronize with game state');
 assert.ok(css.includes('.play-move-list') && html.includes('data-i18n="play_move_history"'), 'move history must be styled and localized');
 assert.ok(['lang/ar.json','lang/en.json','lang/es.json'].every(p => read(p).includes('play_move_history') && read(p).includes('play_no_moves')), 'move history labels must exist in all supported languages');
-console.log('Digital design system, typography, navigation accessibility, puzzle/opening workspaces, keyboard chess play, live move history, preview routing and offline shell tests passed.');
+assert.ok(html.includes('id="playResult"') && html.includes('id="playResultOutcome"') && play.includes('function renderGameResult(key)') && play.includes('renderGameResult(key);'), 'post-game summary must report result and move count');
+assert.ok(['lang/ar.json','lang/en.json','lang/es.json'].every(p => read(p).includes('play_result_title') && read(p).includes('play_result_moves')), 'post-game summary must be localized in all supported languages');
+console.log('Digital design system, typography, navigation accessibility, puzzle/opening workspaces, keyboard chess play, live move history, post-game summary, preview routing and offline shell tests passed.');
