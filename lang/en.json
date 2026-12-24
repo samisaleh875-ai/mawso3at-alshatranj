@@ -554,5 +554,7 @@
   "footer_my_apps": "My apps",
   "footer_my_links": "All my links",
   "play_move_history": "Move history",
-  "play_no_moves": "No moves yet"
+  "play_no_moves": "No moves yet",
+  "play_result_title": "Game summary",
+  "play_result_moves": "Full moves"
 }
