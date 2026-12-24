@@ -1,7 +1,7 @@
 /* _middleware.js — موسوعة الشطرنج
    ١) الصفحات اتنقلت لـ https://samisaleh875-ai.github.io/shatranj/ — أي طلب لصفحة هنا يتحوّل هناك (301).
    ٢) /api/* فاضل هنا: بيسمح للأصل الجديد (CORS) وبيخلي الكوكي SameSite=None.
-   ٣) نسخ المعاينة (preflight-*) بتتخدم عادي عشان فحص النشر يشتغل. */
+   ٣) نسخ المعاينة على نطاق Pages الفرعي بتتخدم مباشرة، بينما النطاق الإنتاجي يواصل التحويل للموقع الأساسي. */
 
 const TARGET = 'https://samisaleh875-ai.github.io/shatranj';
 const ALLOWED = [
@@ -14,7 +14,8 @@ export async function onRequest(context) {
   const url = new URL(req.url);
   const host = url.hostname;
   const isApi = url.pathname === '/api' || url.pathname.indexOf('/api/') === 0;
-  const isPreview = host.indexOf('preflight-') === 0 || host.indexOf('preview') === 0;
+  const isProjectPreview = host.endsWith('.mawso3at-alshatranj.pages.dev') && host !== 'mawso3at-alshatranj.pages.dev';
+  const isPreview = host.indexOf('preflight-') === 0 || host.indexOf('preview') === 0 || isProjectPreview;
 
   if (!isApi && !isPreview) {
     return Response.redirect(TARGET + url.pathname + url.search, 301);
