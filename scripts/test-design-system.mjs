@@ -3,6 +3,8 @@ import fs from 'node:fs';
 
 const read = (p) => fs.readFileSync(p, 'utf8');
 const app = read('app.js');
+const engine = read('engine.js');
+const play = read('play.js');
 const css = read('style.css');
 const palette = read('sami-color-icon.js');
 const paletteCss = read('sami-color-icon.css');
@@ -59,4 +61,8 @@ assert.ok(nav.includes("e.key === 'ArrowDown'") && nav.includes("e.key === 'Esca
 assert.ok(navCss.includes(':focus-visible') && navCss.includes('var(--ui-panel'), 'navigation menus must use theme tokens and visible keyboard focus');
 assert.ok(css.includes('body[data-page="puzzles"] .board-wrap') && css.includes('body[data-page="openings"] .op-grid>.panel'), 'Digital Arena workspace styling must cover puzzles and opening explorer');
 assert.ok(puzzles.includes('style.css?v=96') && openings.includes('style.css?v=96'), 'puzzle and opening pages must load the current shared design system');
-console.log('Digital design system, typography, navigation accessibility, puzzle/opening workspaces, preview routing and offline shell tests passed.');
+assert.ok(engine.includes("setAttribute('role', 'grid')") && engine.includes("setAttribute('role', 'gridcell')") && engine.includes("setAttribute('aria-label', sqName(i)"), 'chessboards must expose accessible grid and square semantics');
+assert.ok(play.includes('Keyboard operation for the live game board') && play.includes("e.key === 'ArrowRight'") && play.includes("active.click()"), 'live game must support arrow navigation and keyboard square selection');
+assert.ok(css.includes('#playBoard .sq:focus-visible'), 'keyboard focus must remain visible on the live board');
+assert.ok(html.includes('engine.js?v=4') && html.includes('play.js?v=12'), 'homepage must load the current chessboard accessibility scripts');
+console.log('Digital design system, typography, navigation accessibility, puzzle/opening workspaces, keyboard chess play, preview routing and offline shell tests passed.');
