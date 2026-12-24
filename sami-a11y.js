@@ -98,7 +98,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       } finally {
         _iterator2.f();
       }
-      var palettes = root.hasAttribute('data-jqt') || getComputedStyle(root).getPropertyValue('--t-bg1').trim() !== '' || !!document.querySelector('link[href*="sami-themes"], link[href*="themes"]');
+      var palettes = false; /* Palette ownership moved to Sami Chess Design System. */
       return {
         attr: attr,
         body: body,
@@ -430,7 +430,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
           _iterator7.f();
         }
       }
-      if (caps.attr || caps.body) q('#darkwrap').hidden = false;
+      q('#darkwrap').hidden = true; /* Day/night control is owned by the unified theme system. */
     }
     q('#dark').onclick = function () {
       appearance = isDark() ? 'light' : 'dark';
