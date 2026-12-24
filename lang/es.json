@@ -554,5 +554,7 @@
   "footer_my_apps": "Mis aplicaciones",
   "footer_my_links": "Todos mis enlaces",
   "play_move_history": "Historial de jugadas",
-  "play_no_moves": "Aún no hay jugadas"
+  "play_no_moves": "Aún no hay jugadas",
+  "play_result_title": "Resumen de la partida",
+  "play_result_moves": "Jugada completa"
 }
