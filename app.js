@@ -371,7 +371,10 @@
         var prefs = JSON.parse(localStorage.getItem('sami.a11y.v2') || '{}');
         if (prefs && (prefs.appearance === 'light' || prefs.appearance === 'dark')) return prefs.appearance;
         var saved = localStorage.getItem(key);
-        if (saved === 'light' || saved === 'dark') return saved;
+        if (saved) {
+          try { saved = JSON.parse(saved); } catch (ignore) {}
+          if (saved === 'light' || saved === 'dark') return saved;
+        }
       } catch (e) {}
       return byClock();
     }
