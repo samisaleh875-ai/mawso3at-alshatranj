@@ -9,6 +9,8 @@ const paletteCss = read('sami-color-icon.css');
 const colorBridge = read('sami-colors.js');
 const hubCss = read('digital-hub.css');
 const middleware = read('functions/_middleware.js');
+const nav = read('navgroups.js');
+const navCss = read('navgroups.css');
 const sw = read('sw.js');
 const version = JSON.parse(read('version.json')).version;
 const html = read('index.html');
@@ -51,4 +53,6 @@ assert.ok(hubCss.includes('arenaSweep') && hubCss.includes('.dh-square[data-sign
 assert.ok(hubCss.includes('linear-gradient(135deg,#06111e') && hubCss.includes('.dh-card:before'), 'Digital Arena must use the rebuilt cinematic interface system');
 assert.ok(html.includes('class="lang-icon"') && css.includes('.lang-icon svg'), 'language selector must use a scalable digital globe icon');
 assert.ok(!html.includes('data-page="mystats">إحصائياتي</a></div>'), 'stats navigation must not be duplicated outside the account group');
-console.log('Digital design system, typography, preview routing and offline shell tests passed.');
+assert.ok(nav.includes("e.key === 'ArrowDown'") && nav.includes("e.key === 'Escape'") && nav.includes("e.key === 'Home'") && nav.includes("e.key === 'End'"), 'navigation menus must support keyboard open, escape, and positional navigation');
+assert.ok(navCss.includes(':focus-visible') && navCss.includes('var(--ui-panel'), 'navigation menus must use theme tokens and visible keyboard focus');
+console.log('Digital design system, typography, navigation accessibility, preview routing and offline shell tests passed.');
