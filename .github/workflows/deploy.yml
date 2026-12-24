@@ -62,7 +62,7 @@ jobs:
             if curl -sf -o /dev/null "$PREVIEW_URL/"; then break; fi
             sleep 3
           done
-          python3 .github/scripts/preflight.py --base "$PREVIEW_URL" --pages /,/pro,/puzzles,/vip --widths 360,390,1366
+          python3 .github/scripts/preflight.py --base "$PREVIEW_URL" --pages /,/pro,/puzzles,/vip,/vip-lab.html --widths 360,390,1366
 
   deploy:
     needs: preflight
