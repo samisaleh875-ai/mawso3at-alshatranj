@@ -11,6 +11,8 @@ const hubCss = read('digital-hub.css');
 const middleware = read('functions/_middleware.js');
 const nav = read('navgroups.js');
 const navCss = read('navgroups.css');
+const puzzles = read('puzzles.html');
+const openings = read('openings.html');
 const sw = read('sw.js');
 const version = JSON.parse(read('version.json')).version;
 const html = read('index.html');
@@ -55,4 +57,6 @@ assert.ok(html.includes('class="lang-icon"') && css.includes('.lang-icon svg'), 
 assert.ok(!html.includes('data-page="mystats">إحصائياتي</a></div>'), 'stats navigation must not be duplicated outside the account group');
 assert.ok(nav.includes("e.key === 'ArrowDown'") && nav.includes("e.key === 'Escape'") && nav.includes("e.key === 'Home'") && nav.includes("e.key === 'End'"), 'navigation menus must support keyboard open, escape, and positional navigation');
 assert.ok(navCss.includes(':focus-visible') && navCss.includes('var(--ui-panel'), 'navigation menus must use theme tokens and visible keyboard focus');
-console.log('Digital design system, typography, navigation accessibility, preview routing and offline shell tests passed.');
+assert.ok(css.includes('body[data-page="puzzles"] .board-wrap') && css.includes('body[data-page="openings"] .op-grid>.panel'), 'Digital Arena workspace styling must cover puzzles and opening explorer');
+assert.ok(puzzles.includes('style.css?v=96') && openings.includes('style.css?v=96'), 'puzzle and opening pages must load the current shared design system');
+console.log('Digital design system, typography, navigation accessibility, puzzle/opening workspaces, preview routing and offline shell tests passed.');
