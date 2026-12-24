@@ -29,6 +29,7 @@ assert.ok(!colorBridge.includes('.dh-card:not(#sami-x)') && !colorBridge.include
 assert.ok(css.includes('IBM+Plex+Sans+Arabic') && css.includes('var(--font-ar)'), 'global Arabic typography must use IBM Plex Sans Arabic');
 assert.ok(palette.includes('sc-digital-icon') && palette.includes('M11 13h18M11 20h18M11 27h18'), 'palette trigger must use the digital control icon');
 assert.ok(!palette.includes('sc-wheel-icon') && !palette.includes('#54dfd2') && !palette.includes('#59bdf4'), 'legacy rainbow wheel icon must be removed');
+assert.ok(palette.includes('أزرق ليلي') && palette.includes('محيطي عميق') && !palette.includes('#9a2a4c') && !palette.includes('#5a3eb6') && !palette.includes('#a64912'), 'palette must avoid rainbow-like pink, purple and orange accents');
 assert.ok(palette.includes('١٦ سمة') && (palette.match(/"k":/g) || []).length === 16, 'palette must retain sixteen coordinated themes');
 assert.ok(palette.includes('document.dispatchEvent(new CustomEvent("sami:theme"'), 'first-load palette selection must synchronize the global theme bridge');
 assert.ok(paletteCss.includes('.sc-digital-icon') && paletteCss.includes('.sc-menu-head') && paletteCss.includes('position:fixed'), 'digital icon and viewport-anchored palette panel styles must exist');
@@ -42,7 +43,7 @@ for (const asset of ['/sami-colors.js','/sami-color-icon.js','/sami-color-icon.c
   assert.ok(sw.includes("'" + asset + "'"), 'offline shell missing ' + asset);
 }
 for (const [locale, page] of [['Arabic',html],['English',en],['Spanish',es]]) {
-  assert.ok(page.includes('style.css?v=95') && page.includes('sami-colors.js?v=101') && page.includes('sami-color-icon.js?v=9') && page.includes('sami-color-icon.css?v=8') && page.includes('digital-hub.css?v=4') && page.includes('digital-hub.js?v=3'), locale + ' homepage must load synchronized digital assets');
+  assert.ok(page.includes('style.css?v=95') && page.includes('sami-colors.js?v=101') && page.includes('sami-color-icon.js?v=10') && page.includes('sami-color-icon.css?v=9') && page.includes('digital-hub.css?v=4') && page.includes('digital-hub.js?v=3'), locale + ' homepage must load synchronized digital assets');
 }
 assert.ok(html.includes('data-dh-mini-board') && read('digital-hub.js').includes('function buildMiniBoard') && read('digital-hub.js').includes('buildMiniBoard();'), 'homepage must generate a complete 8x8 mini chessboard');
 assert.ok(hubCss.includes('grid-template-columns:repeat(8,minmax(0,1fr))') && hubCss.includes('.dh-square.is-dark'), 'mini chessboard must render an aligned 8x8 grid');
