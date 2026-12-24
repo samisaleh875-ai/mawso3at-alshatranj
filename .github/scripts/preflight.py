@@ -10,7 +10,7 @@
 import argparse, json, sys
 from playwright.sync_api import sync_playwright
 
-PAGES = ["/", "/pro", "/puzzles", "/vip"]
+PAGES = ["/", "/pro", "/puzzles", "/vip", "/vip-lab.html"]
 WIDTHS = [360, 390, 1366]
 UA_MOBILE = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1"
 
