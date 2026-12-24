@@ -16,6 +16,8 @@ assert.ok(palette.includes('M11 14h18')&&!palette.includes('#f04467'),'palette t
 assert.ok(palette.includes('role","dialog"')&&palette.includes('document.body.appendChild(m)'),'palette dialog must escape header backdrop-filter context');
 assert.ok(palette.includes('wrap._scMenu.contains(e.target)'),'clicking palette options must not trigger outside-close');
 assert.ok(paletteCss.includes('.sc-menu-head')&&paletteCss.includes('position:fixed'),'palette panel is viewport anchored');
+assert.ok(paletteCss.includes('.themebtn.sh-theme-toggle')&&paletteCss.includes('.langwrap .lang-icon svg'),'day/night and language controls use the digital icon treatment');
+assert.ok(!palette.includes('#f04467')&&!palette.includes('var colors = [')&&!palette.includes('sc-wheel{display:block'),'no rainbow wheel renderer may remain active');
 const swVersion=(sw.match(/var VERSION = '([^']+)'/)||[])[1];assert.equal(swVersion,version,'service worker and app version must match');
 for(const asset of ['/sami-colors.js','/sami-color-icon.js','/digital-hub.js','/digital-hub.css'])assert.ok(sw.includes("'"+asset+"'"),'offline shell missing '+asset);
 assert.ok(sw.includes("url.pathname.indexOf('/api/') === 0")&&sw.includes("url.pathname.indexOf('/enter/') === 0"),'private API and entry routes remain uncached');
