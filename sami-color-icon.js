@@ -15,7 +15,7 @@
     if (btn.dataset.built) { sync(wrap); return; }
     var _lk = document.querySelector('link[rel="apple-touch-icon"]');
     var ICON = wrap.getAttribute("data-icon") || (_lk && _lk.getAttribute("href")) || "";
-    btn.innerHTML = '<svg class="sc-wheel-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="4" y="4" width="32" height="32" rx="10" fill="#0c2638" stroke="#35c8f4" stroke-width="1.5"/><path d="M11 13h18M11 20h18M11 27h18" stroke="#8feaff" stroke-width="2.2" stroke-linecap="round"/><path d="M17 10v6M25 17v6M15 24v6" stroke="#f1c86b" stroke-width="2.4" stroke-linecap="round"/><circle cx="17" cy="13" r="2.4" fill="#f1c86b"/><circle cx="25" cy="20" r="2.4" fill="#f1c86b"/><circle cx="15" cy="27" r="2.4" fill="#f1c86b"/></svg>';
+    btn.innerHTML = '<svg class="sc-digital-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="4" y="4" width="32" height="32" rx="10" fill="#0c2638" stroke="#35c8f4" stroke-width="1.5"/><path d="M11 13h18M11 20h18M11 27h18" stroke="#8feaff" stroke-width="2.2" stroke-linecap="round"/><path d="M17 10v6M25 17v6M15 24v6" stroke="#f1c86b" stroke-width="2.4" stroke-linecap="round"/><circle cx="17" cy="13" r="2.4" fill="#f1c86b"/><circle cx="25" cy="20" r="2.4" fill="#f1c86b"/><circle cx="15" cy="27" r="2.4" fill="#f1c86b"/></svg>';
     var menu = document.createElement("div");
     menu.className = "sc-menu"; menu.hidden = true;
     menu.setAttribute("role","dialog"); menu.setAttribute("aria-label","منظومة الألوان الرقمية الذكية");
