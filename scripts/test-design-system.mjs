@@ -18,6 +18,9 @@ assert.ok(palette.includes('role","dialog"')&&palette.includes('document.body.ap
 assert.ok(palette.includes('wrap._scMenu.contains(e.target)'),'clicking palette options must not trigger outside-close');
 assert.ok(paletteCss.includes('.sc-menu-head')&&paletteCss.includes('position:fixed'),'palette panel is viewport anchored');
 assert.ok(paletteCss.includes('.themebtn.sh-theme-toggle')&&paletteCss.includes('.langwrap .lang-icon svg'),'day/night and language controls use the digital icon treatment');
+assert.ok(icon.includes('M11 13h18M11 20h18M11 27h18')&&!icon.includes('fill=\"#54dfd2\"'),'palette icon is a restrained digital control glyph, not a rainbow wheel');
+assert.ok(css.includes('IBM+Plex+Sans+Arabic')&&css.includes('var(--font-ar)'),'global Arabic typography uses the updated IBM Plex Sans Arabic system');
+assert.ok(middleware.includes(\"host.endsWith('.mawso3at-alshatranj.pages.dev')\")&&middleware.includes('isProjectPreview'),'branch preview hosts bypass production redirect');
 assert.ok(!palette.includes('#f04467')&&!palette.includes('var colors = [')&&!palette.includes('sc-wheel{display:block'),'no rainbow wheel renderer may remain active');
 const swVersion=(sw.match(/var VERSION = '([^']+)'/)||[])[1];assert.equal(swVersion,version,'service worker and app version must match');
 for(const asset of ['/sami-colors.js','/sami-color-icon.js','/digital-hub.js','/digital-hub.css'])assert.ok(sw.includes("'"+asset+"'"),'offline shell missing '+asset);
