@@ -8,10 +8,12 @@
 
   function build(wrap){
     var btn = wrap.querySelector(".sc-btn");
+    btn.setAttribute("title", "لوحة الألوان والسمات");
+    btn.setAttribute("aria-label", "فتح لوحة الألوان والسمات");
     if (btn.dataset.built) { sync(wrap); return; }
     var _lk = document.querySelector('link[rel="apple-touch-icon"]');
     var ICON = wrap.getAttribute("data-icon") || (_lk && _lk.getAttribute("href")) || "";
-    btn.innerHTML = ICON ? '<img src="' + ICON + '" alt="">' : '<span class="sc-wheel"></span>';
+    btn.innerHTML = '<svg class="sc-wheel-icon" viewBox="0 0 40 40" aria-hidden="true"><path fill="#e85d75" d="M20 3a17 17 0 0 1 12 5L20 20Z"/><path fill="#f5a623" d="M32 8a17 17 0 0 1 5 12H20Z"/><path fill="#f5d547" d="M37 20a17 17 0 0 1-5 12L20 20Z"/><path fill="#48b889" d="M32 32a17 17 0 0 1-12 5V20Z"/><path fill="#43a5d9" d="M20 37A17 17 0 0 1 8 32l12-12Z"/><path fill="#8b72c8" d="M8 32a17 17 0 0 1-5-12h17Z"/><path fill="#d66bb0" d="M3 20A17 17 0 0 1 8 8l12 12Z"/><path fill="#e85d75" d="M8 8A17 17 0 0 1 20 3v17Z"/><circle cx="20" cy="20" r="6.2" fill="#fff" stroke="#263746" stroke-width="1.4"/></svg>';
     var menu = document.createElement("div");
     menu.className = "sc-menu"; menu.hidden = true;
     var grid = document.createElement("div"); grid.className = "sc-grid";
