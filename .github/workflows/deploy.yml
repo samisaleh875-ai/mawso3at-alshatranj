@@ -55,13 +55,31 @@ jobs:
           echo "PREVIEW_URL=$URL" >> "$GITHUB_ENV"
           echo "نسخة الفحص: $URL"
 
+      - name: استقرار النسخة على الـedge قبل الفحص
+        run: |
+          set -euo pipefail
+          # بعد النشر، edge كلاودفلير بيسلّم HTML قديم لنافذة قصيرة (اتشاف فعليًا
+          # بعد نشر 2026-12-24: الرئيسية رجّعت لينك قديم دقيقة تقريبًا). لو الفحص
+          # اشتغل في النافذة دي بيفشل على نسخة سليمة، فبنستنى لحد ما كل صفحة ترجّع
+          # ٢٠٠ قبل ما نشغّل الفحص. لو ما استقرّتش، الفحص بيكمّل وبيبلّغ بالحقيقة.
+          sleep 10
+          ready=0
+          for i in $(seq 1 12); do
+            ok=1
+            for p in / /pro /puzzles /vip /vip-lab; do
+              code=$(curl -s -o /dev/null -w '%{http_code}' "$PREVIEW_URL$p" || true)
+              if [ "$code" != "200" ]; then ok=0; fi
+            done
+            if [ "$ok" = "1" ]; then ready=1; echo "كل الصفحات بترجّع ٢٠٠ (محاولة $i)"; break; fi
+            sleep 5
+          done
+          if [ "$ready" != "1" ]; then
+            echo "تحذير: الصفحات ما استقرّتش على ٢٠٠ خلال ٧٠ ثانية — الفحص هيكمّل ويبلّغ بالتفاصيل"
+          fi
+
       - name: فحص النسخة المرشّحة (٣٦٠/٣٩٠/١٣٦٦ · صفر سحب · صفر أخطاء · صفر ٤xx)
         run: |
           set -euo pipefail
-          for i in $(seq 1 20); do
-            if curl -sf -o /dev/null "$PREVIEW_URL/"; then break; fi
-            sleep 3
-          done
           python3 .github/scripts/preflight.py --base "$PREVIEW_URL" --pages /,/pro,/puzzles,/vip,/vip-lab --widths 360,390,1366
 
   deploy:
