@@ -47,10 +47,15 @@
 
   function apply(id) {
     var root = document.documentElement, bd = document.body;
-    ['data-jqt','data-theme'].forEach(function (a) {
-      if (id) { root.setAttribute(a, id); if (bd) bd.setAttribute(a, id); }
-      else { root.removeAttribute(a); if (bd) bd.removeAttribute(a); }
-    });
+    /* Palette identity is independent from light/dark appearance.
+       data-theme is reserved for the appearance controller (light|dark). */
+    if (id) {
+      root.setAttribute('data-jqt', id);
+      if (bd) bd.setAttribute('data-jqt', id);
+    } else {
+      root.removeAttribute('data-jqt');
+      if (bd) bd.removeAttribute('data-jqt');
+    }
     try { if (id) localStorage.setItem(KEY, id); else localStorage.removeItem(KEY); } catch (e) {}
   }
   var FS = [1, 1.15, 1.3], fsi = 0;
@@ -65,6 +70,26 @@
   try { saved = localStorage.getItem(KEY); } catch (e) {}
   var st = document.createElement('style'); st.textContent = PALETTE + CSS;
   (document.head || document.documentElement).appendChild(st);
+
+  /* طبقة الوضع: النهاري/الليلي بيملك الأسطح (الخلفية، الهيدر، الهيرو، الكروت) ولون النص،
+     واللوحة تلوّن العناصر المميزة (الأزرار، الروابط، الشرائط، الحدود). بنكتب متغيّرات
+     اللوحة بخصوصية أعلى (‎[data-jqt][data-theme]‎) فبتكسب مهما كان ترتيب الحقن.
+     النتيجة: ١٦ لون × وضعين، ومفيش لون بيدوس على الوضع أو يخلي نص غير مقروء. */
+  var MODE = 'html[data-jqt][data-theme="light"]{--si-bg:#faf7ef;--si-card:#ffffff;--si-line:#d9d2c1;--si-ink:#13232a;--si-muted:#4e6572;--si-surface:#ffffff;--si-surface2:#f2eee3;--t-accent:#1d5b74;--t-accent2:#15516a}'
+    + 'html[data-jqt][data-theme="dark"]{--si-bg:#0a171d;--si-card:#122b34;--si-line:#1d3a45;--si-ink:#eef6f8;--si-muted:#a8bfc9;--si-surface:#122b34;--si-surface2:#16323d;--t-accent:#8fd3f0;--t-accent2:#6fc4e8}'
+    + 'html[data-jqt][data-theme] header.site{background:var(--si-surface)!important;border-bottom-color:var(--si-line)!important}'
+    + 'html[data-jqt][data-theme] header.site a,html[data-jqt][data-theme] header.site button,html[data-jqt][data-theme] header.site span,html[data-jqt][data-theme] header.site .brand,html[data-jqt][data-theme] header.site .brand *{color:var(--si-ink)!important}'
+    + 'html[data-jqt][data-theme] .hero,html[data-jqt][data-theme] .hero-wrap{background:var(--si-surface)!important;color:var(--si-ink)!important}'
+    + 'html[data-jqt][data-theme] .hero :not(.btn):not(.btn *),html[data-jqt][data-theme] .hero-wrap :not(.btn):not(.btn *){color:var(--si-ink)!important}'
+    + 'html[data-jqt][data-theme] .dh-card:not(#sami-x),html[data-jqt][data-theme] .dh-card:not(#sami-x) *,html[data-jqt][data-theme] .livecard:not(#sami-x),html[data-jqt][data-theme] .livecard:not(#sami-x) *,html[data-jqt][data-theme] .lc-flag:not(#sami-x),html[data-jqt][data-theme] .navpad:not(#sami-x),html[data-jqt][data-theme] .navpad:not(#sami-x) *{color:#eef6f8!important}'
+    + 'html[data-jqt][data-theme] .dh-card:not(#sami-x) .btn-primary,html[data-jqt][data-theme] .dh-card:not(#sami-x) .btn-primary *,html[data-jqt][data-theme] .livecard:not(#sami-x) .btn-primary,html[data-jqt][data-theme] .livecard:not(#sami-x) .btn-primary *{color:#fff!important}'
+    + 'html[data-jqt][data-theme] header.site svg,html[data-jqt][data-theme] header.site svg *{stroke:var(--si-ink)!important}'
+    + 'html[data-jqt][data-theme] .btn-ghost:not(#sami-x),html[data-jqt][data-theme] .btn-ghost:not(#sami-x) *{color:var(--si-ink)!important;border-color:var(--si-line)!important}'
+    + 'html[data-jqt][data-theme] h1:not(header h1),html[data-jqt][data-theme] h2:not(header h2),html[data-jqt][data-theme] h3:not(header h3){color:var(--si-ink)!important}'
+    + 'html[data-jqt][data-theme] .btn-primary,html[data-jqt][data-theme] .btn-primary *{color:#fff!important}'
+    + 'html[data-jqt][data-theme] .btn-primary{background:linear-gradient(180deg,var(--si-hd2,#20637e),var(--si-hd1,#17495f))!important;border-color:transparent!important}'
+  var stMode = document.createElement('style'); stMode.id = 'sami-mode-layer'; stMode.textContent = MODE;
+  (document.head || document.documentElement).appendChild(stMode);
   if (saved) apply(saved);
 
   /* جسر أيقونة الألوان الموحّدة (sami-color-icon) → باليتة الشطرنج */

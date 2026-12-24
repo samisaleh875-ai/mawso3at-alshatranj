@@ -8,10 +8,19 @@
 
   function build(wrap){
     var btn = wrap.querySelector(".sc-btn");
+    btn.setAttribute("title", "لوحة الألوان والسمات");
+    btn.setAttribute("aria-label", "فتح لوحة الألوان والسمات");
     if (btn.dataset.built) { sync(wrap); return; }
     var _lk = document.querySelector('link[rel="apple-touch-icon"]');
     var ICON = wrap.getAttribute("data-icon") || (_lk && _lk.getAttribute("href")) || "";
-    btn.innerHTML = ICON ? '<img src="' + ICON + '" alt="">' : '<span class="sc-wheel"></span>';
+    var colors = ["#f04467","#f47a36","#f5c542","#a9c83c","#36b77b","#22a9a7","#319bd5","#536bd5","#805bd0","#b34db9","#d94e91","#e65a68"];
+    var slices = colors.map(function(color, i){
+      var a1 = (i * 30 - 90) * Math.PI / 180, a2 = ((i + 1) * 30 - 90) * Math.PI / 180;
+      var x1 = 20 + 17 * Math.cos(a1), y1 = 20 + 17 * Math.sin(a1);
+      var x2 = 20 + 17 * Math.cos(a2), y2 = 20 + 17 * Math.sin(a2);
+      return '<path fill="' + color + '" d="M20 20L' + x1.toFixed(3) + ' ' + y1.toFixed(3) + 'A17 17 0 0 1 ' + x2.toFixed(3) + ' ' + y2.toFixed(3) + 'Z"/>';
+    }).join("");
+    btn.innerHTML = '<svg class="sc-wheel-icon" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#101b2b"/>' + slices + '<circle cx="20" cy="20" r="7.2" fill="#f8fbff" stroke="#18283a" stroke-width="1.2"/><circle cx="20" cy="20" r="3.2" fill="#dce8f2"/><circle cx="20" cy="20" r="18" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.1"/></svg>';
     var menu = document.createElement("div");
     menu.className = "sc-menu"; menu.hidden = true;
     var grid = document.createElement("div"); grid.className = "sc-grid";
