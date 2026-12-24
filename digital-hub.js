@@ -9,7 +9,6 @@ var tabs=Array.prototype.slice.call(root.querySelectorAll('[data-dh-tab]'));
 var panels=Array.prototype.slice.call(root.querySelectorAll('[data-dh-panel]'));
 var linkRevision=0;
 var timer=0;
-var signalTimer=0;
 
 function buildMiniBoard(){
  var board=root.querySelector('[data-dh-mini-board]');
@@ -36,16 +35,20 @@ function buildMiniBoard(){
  });
  board.appendChild(fragment);
  board.dataset.built='1';
- var squares=Array.prototype.slice.call(board.children);
- var signalIndex=0;
- function signal(){
-  squares.forEach(function(square){square.removeAttribute('data-signal');});
-  var pattern=[12,21,30,37,42,29,18,11,20,27,36,43];
-  signalIndex=(signalIndex+1)%pattern.length;
-  if(squares[pattern[signalIndex]])squares[pattern[signalIndex]].setAttribute('data-signal','1');
- }
- signal();
- if(!window.matchMedia||!window.matchMedia('(prefers-reduced-motion: reduce)').matches)signalTimer=window.setInterval(signal,1800);
+ var flip=function(){
+  var flipped=board.classList.toggle('is-flipped');
+  board.setAttribute('aria-pressed',flipped?'true':'false');
+  board.setAttribute('aria-label',flipped?'لوحة العرض — الاتجاه الأبيض':'لوحة العرض — الاتجاه الأسود');
+ };
+ board.setAttribute('role','button');
+ board.setAttribute('tabindex','0');
+ board.setAttribute('aria-pressed','false');
+ board.setAttribute('aria-label','لوحة العرض — الاتجاه الأسود');
+ board.setAttribute('title','اضغط لتدوير اتجاه لوحة العرض');
+ board.addEventListener('click',flip);
+ board.addEventListener('keydown',function(event){
+  if(event.key==='Enter'||event.key===' '){event.preventDefault();flip();}
+ });
 }
 function currentLanguage(){
  var code=(window.getLang&&window.getLang())||document.documentElement.lang||'ar';
