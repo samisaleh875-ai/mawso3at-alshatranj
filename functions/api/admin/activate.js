@@ -1,6 +1,7 @@
 import { json, fail, readJson, clean } from '../../_lib/util.js';
 import { guard, audit } from '../../_lib/admin.js';
 import { getJson, putJson } from '../../_lib/store.js';
+import { grantUserVip, validPhone, rememberTx } from '../../_lib/vip.js';
 
 export const onRequest = guard(async function (ctx) {
   if (ctx.request.method !== 'POST') return fail('method', 'POST only', 405);
@@ -17,8 +18,10 @@ export const onRequest = guard(async function (ctx) {
     const until2 = new Date(Date.now() + days2 * 86400000).toISOString();
     u.vipUntil = until2;
     await putJson(env, 'u:' + uname, u);
+    const ph = validPhone(u.phone);
+    if (ph) await putJson(env, 'vip:' + ph, { until: until2, plan: plan2, by: 'admin', at: Date.now() });
     await audit(env, ctx.request, 'activate_user', 'تفعيل ' + plan2 + ' للحساب ' + uname + ' لحد ' + until2.slice(0, 10));
-    return json({ ok: true, username: uname, until: until2, plan: plan2 });
+    return json({ ok: true, username: uname, until: until2, plan: plan2, phone: ph || null });
   }
   const id = clean(b.request_id, 20);
   const requests = await getJson(env, 'vipreq:list', []);
@@ -29,9 +32,13 @@ export const onRequest = guard(async function (ctx) {
   const days = plan === 'year' ? 365 : 30;
   const until = new Date(Date.now() + days * 86400000).toISOString();
   await putJson(env, 'vip:' + req.phone, { until: until, plan: plan, by: 'admin', at: Date.now() });
+  const granted = await grantUserVip(env, req.username, req.phone, until);
   req.status = 'active';
   req.active_at = Date.now();
+  req.until = until;
+  if (granted) req.username = granted.key;
   await putJson(env, 'vipreq:list', list);
-  await audit(env, ctx.request, 'activate', 'تفعيل ' + plan + ' للرقم ' + req.phone + ' لحد ' + until.slice(0, 10));
-  return json({ ok: true, until: until, phone: req.phone, plan: plan });
+  await rememberTx(env, req.ref, req);
+  await audit(env, ctx.request, 'activate', 'تفعيل ' + plan + ' للرقم ' + req.phone + (granted ? ' والحساب ' + granted.key : '') + ' لحد ' + until.slice(0, 10));
+  return json({ ok: true, until: until, phone: req.phone, plan: plan, username: granted ? granted.key : (req.username || '') });
 });

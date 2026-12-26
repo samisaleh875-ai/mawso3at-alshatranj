@@ -1,5 +1,5 @@
 import { json, fail, readJson, clean, int, randHex } from '../_lib/util.js';
-import { hashPassword, recoveryCode, startSession, sessionCookie, pub } from '../_lib/auth.js';
+import { hashPassword, recoveryCode, startSession, sessionCookie, pubSelf } from '../_lib/auth.js';
 import { getJson, putJson, bump } from '../_lib/store.js';
 import { sha256hex } from '../_lib/util.js';
 
@@ -46,5 +46,5 @@ export const onRequest = async function (ctx) {
     if (arr.indexOf(country) < 0) { arr.push(country); await putJson(env, 'c:countries', arr.slice(0, 200)); }
   }
   const token = await startSession(env, key, u.pv);
-  return json({ ok: true, user: pub(u), recovery_code: rc.code }, 200, { 'set-cookie': sessionCookie(token) });
+  return json({ ok: true, user: await pubSelf(env, u), recovery_code: rc.code }, 200, { 'set-cookie': sessionCookie(token) });
 };

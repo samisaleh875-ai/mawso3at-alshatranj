@@ -1,5 +1,5 @@
 import { json, fail, readJson, clean, int } from '../_lib/util.js';
-import { session, pub, pubPublic } from '../_lib/auth.js';
+import { session, pubSelf, pubPublic } from '../_lib/auth.js';
 import { getJson, putJson } from '../_lib/store.js';
 
 export const onRequest = async function (ctx) {
@@ -10,7 +10,7 @@ export const onRequest = async function (ctx) {
     const s = await session(request, env);
     if (!who || (s && s.key === who)) {
       if (!s) return json({ ok: false, user: null });
-      return json({ ok: true, user: pub(s.user) });
+      return json({ ok: true, user: await pubSelf(env, s.user) });
     }
     const u = await getJson(env, 'u:' + who, null);
     return json({ ok: true, user: u ? pubPublic(u) : null });
@@ -25,5 +25,5 @@ export const onRequest = async function (ctx) {
   if (b.avatar !== undefined) u.avatar = int(b.avatar, 0, 11, 0);
   u.updated_at = Math.floor(Date.now() / 1000);
   await putJson(env, 'u:' + s.key, u);
-  return json({ ok: true, user: pub(u) });
+  return json({ ok: true, user: await pubSelf(env, u) });
 };

@@ -1,5 +1,5 @@
 import { json, fail, readJson, clean, sha256hex } from '../_lib/util.js';
-import { hashPassword, recoveryCode, startSession, sessionCookie, pub } from '../_lib/auth.js';
+import { hashPassword, recoveryCode, startSession, sessionCookie, pubSelf } from '../_lib/auth.js';
 import { getJson, putJson } from '../_lib/store.js';
 
 export const onRequest = async function (ctx) {
@@ -22,5 +22,5 @@ export const onRequest = async function (ctx) {
   u.recovery = rc.hash;
   await putJson(env, 'u:' + username, u);
   const token = await startSession(env, username, u.pv);
-  return json({ ok: true, user: pub(u), recovery_code: rc.code }, 200, { 'set-cookie': sessionCookie(token) });
+  return json({ ok: true, user: await pubSelf(env, u), recovery_code: rc.code }, 200, { 'set-cookie': sessionCookie(token) });
 };

@@ -40,7 +40,7 @@ export const onRequest = guard(async function (ctx) {
 
   const reqs = (Array.isArray(requests) ? requests : []).map(function (r) {
     return {
-      id: r.id, phone: r.phone, plan: r.plan, ref: r.ref, at: r.at,
+      id: r.id, phone: r.phone, username: r.username || '', plan: r.plan, ref: r.ref, at: r.at,
       status: r.status || 'pending', code: r.code || '', seen: ms(r.at) <= ms(seen.vip)
     };
   });

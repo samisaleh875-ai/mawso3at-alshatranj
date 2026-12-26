@@ -5,6 +5,7 @@
 import { json, fail, readJson, clean } from '../../_lib/util.js';
 import { guard, audit } from '../../_lib/admin.js';
 import { getJson, putJson } from '../../_lib/store.js';
+import { grantUserVip, rememberTx } from '../../_lib/vip.js';
 
 export const onRequest = guard(async function (ctx) {
   const env = ctx.env;
@@ -18,6 +19,7 @@ export const onRequest = guard(async function (ctx) {
       out.push({
         id: r.id,
         phone: r.phone,
+        username: r.username || '',
         plan: r.plan,
         ref: r.ref,
         at: r.at,
@@ -44,6 +46,7 @@ export const onRequest = guard(async function (ctx) {
     req.rejected_at = Date.now();
     req.note = clean(b.note, 200);
     await putJson(env, 'vipreq:list', arr);
+    await rememberTx(env, req.ref, req);
     await audit(env, ctx.request, 'vip_reject', 'رفض طلب ' + id + (req.note ? ' — ' + req.note : ''));
     return json({ ok: true, id: id, status: 'rejected' });
   }
@@ -53,10 +56,21 @@ export const onRequest = guard(async function (ctx) {
   const days = plan === 'year' ? 365 : 30;
   const until = new Date(Date.now() + days * 86400000).toISOString();
   await putJson(env, 'vip:' + req.phone, { until: until, plan: plan, by: 'admin', at: Date.now() });
+  const granted = await grantUserVip(env, req.username, req.phone, until);
   req.status = 'active';
   req.active_at = Date.now();
   req.until = until;
+  if (granted && granted.user && granted.user.username) req.username = String(granted.key);
   await putJson(env, 'vipreq:list', arr);
-  await audit(env, ctx.request, 'vip_activate', 'تفعيل ' + plan + ' للرقم ' + req.phone + ' لحد ' + until.slice(0, 10) + ' (طلب ' + id + ')');
-  return json({ ok: true, id: id, status: 'active', phone: req.phone, until: until, plan: plan });
+  await rememberTx(env, req.ref, req);
+  await audit(env, ctx.request, 'vip_activate', 'تفعيل ' + plan + ' للرقم ' + req.phone + (granted ? ' والحساب ' + granted.key : '') + ' لحد ' + until.slice(0, 10) + ' (طلب ' + id + ')');
+  return json({
+    ok: true,
+    id: id,
+    status: 'active',
+    phone: req.phone,
+    username: granted ? granted.key : (req.username || ''),
+    until: until,
+    plan: plan
+  });
 });
