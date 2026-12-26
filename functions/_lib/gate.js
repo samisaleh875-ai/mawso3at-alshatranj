@@ -5,8 +5,9 @@
        نسمح له يلعب من غير تسجيل من غير ما الحد يبقى بلا معنى.
    التصفير نص الليل بتوقيت القاهرة (cairoDay). الـVIP بيتقرا من الحساب
    (u.vipUntil) أو من رقم موبايل مربوط بالاشتراك. */
-import { getJson, getNum, setRaw } from './store.js';
+import { getNum, setRaw } from './store.js';
 import { session } from './auth.js';
+import { isVip as userIsVip } from './vip.js';
 import { randHex, cookie, setCookie, cairoDay } from './util.js';
 
 const DEV = 'sc_dev';
@@ -25,14 +26,7 @@ export async function who(ctx) {
 export function deviceCookie(id) { return setCookie(DEV, id, 400 * 86400); }
 
 export async function isVip(env, user) {
-  if (!user) return false;
-  if (user.vipUntil && Date.parse(user.vipUntil) > Date.now()) return true;
-  const phone = String(user.phone || '').replace(/[^\d]/g, '');
-  if (phone) {
-    const rec = await getJson(env, 'vip:' + phone, null);
-    if (rec && Date.parse(rec.until) > Date.now()) return true;
-  }
-  return false;
+  return userIsVip(env, user);
 }
 
 /* take() بيحسب محاولة واحدة ويقول مسموحة ولا لأ. مفاتيح العدّ على اليوم،

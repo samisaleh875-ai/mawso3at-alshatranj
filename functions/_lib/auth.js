@@ -1,6 +1,7 @@
 /* auth.js — sessions, password hashing and the public user shape. */
 import { cookie, setCookie, clearCookie, randHex, sha256hex, pbkdf2, eqHex } from './util.js';
 import { getJson, putJson, delRaw } from './store.js';
+import { vipState } from './vip.js';
 
 export const SESS_COOKIE = 'sc_sess';
 const SESS_TTL = 60 * 60 * 24 * 30;
@@ -50,6 +51,8 @@ export async function endSession(req, env) {
 }
 
 export function pub(u) {
+  const until = u && u.vipUntil ? u.vipUntil : null;
+  const vip = !!(until && Date.parse(until) > Date.now());
   return {
     username: u.username,
     rating: u.rating,
@@ -62,13 +65,28 @@ export function pub(u) {
     losses: u.losses || 0,
     puzzles: u.puzzles || 0,
     analyses: u.analyses || 0,
-    email: u.email || ''
+    email: u.email || '',
+    vip: vip,
+    vipUntil: vip ? until : null
   };
+}
+
+/* الشكل الخاص بصاحب الحساب: VIP من الحساب أو من vip:<phone>، والرقم المربوط. */
+export async function pubSelf(env, u) {
+  const p = pub(u);
+  const st = await vipState(env, u);
+  p.vip = st.vip;
+  p.vipUntil = st.vipUntil;
+  p.phone = st.phone;
+  return p;
 }
 
 export function pubPublic(u) {
   const p = pub(u);
   delete p.email;
+  delete p.phone;
+  delete p.vip;
+  delete p.vipUntil;
   return p;
 }
 
